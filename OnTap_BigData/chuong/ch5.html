@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 5 – Bài tập</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../index.html#ch5">📖 Lý thuyết</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="container">
+  <section class="card hero">
+    <h1>Chương 5. Data streaming</h1>
+    <p class="muted">Kiến trúc streaming, Kafka &amp; delivery semantics, cửa sổ thời gian, sampling, Bloom filter, Count-Min sketch, Flajolet–Martin, Edge/Fog/Cloud.</p>
+  </section>
+  <div id="app"></div>
+  <div class="pager">
+    <a class="btn" href="ch4.html">← Chương 4</a>
+    <a class="btn primary" href="ch6.html">Chương 6 →</a>
+  </div>
+</div>
+
+<div id="data" data-id="ch5" hidden>
+  <div class="mcq" data-answer="A">
+    <div class="stem">Hệ thống phanh ABS thuộc loại hệ thời gian thực nào?</div>
+    <ol class="choices"><li>Hard real-time</li><li>Soft real-time</li><li>Near real-time</li><li>Batch</li></ol>
+    <div class="why">Hard: độ trễ µs–ms, không chấp nhận trễ (lỗi hệ thống, nguy hiểm tính mạng) – máy tạo nhịp tim, ABS. Soft: đặt vé, báo giá, VoIP. Near: Skype video, nhà thông minh.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Mẫu thu thập dữ liệu “fire and forget” – client không cần phản hồi, thậm chí không biết request có tới hay không – là:</div>
+    <ol class="choices"><li>Request/response</li><li>Request/acknowledge</li><li>One-way</li><li>Stream</li></ol>
+    <div class="why">One-way: cảm biến môi trường, server gửi dữ liệu cho hệ giám sát, RFID tag → receiver.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Ngữ nghĩa giao nhận <strong>at-least-once</strong> trong Kafka được hiện thực bằng cách:</div>
+    <ol class="choices">
+      <li>Commit offset ngay khi nhận message</li>
+      <li>Commit offset sau khi xử lý message thành công</li>
+      <li>Không bao giờ commit offset</li>
+      <li>Dùng ZooKeeper để xoá message trùng</li>
+    </ol>
+    <div class="why">At-least-once: cập nhật offset sau khi xử lý xong; lỗi ⇒ đọc lại ⇒ không mất nhưng có thể xử lý trùng (email/thông báo bị gửi 2 lần). At-most-once: commit ngay khi lấy ⇒ có thể mất.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Ngữ nghĩa “message không bao giờ mất và chỉ được xử lý đúng một lần” là:</div>
+    <ol class="choices"><li>At most once</li><li>At least once</li><li>Best effort</li><li>Exactly once</li></ol>
+    <div class="why">Exactly-once: trong Kafka chỉ đạt được qua Streams API, hoặc tự cài đặt bằng metadata (lưu offset message cuối) + phát hiện và bỏ qua trùng lặp.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Vai trò của ZooKeeper trong Kafka (theo slide) là:</div>
+    <ol class="choices">
+      <li>Dịch vụ tập trung quản lý cấu hình, trạng thái broker/topic/partition và thông báo thay đổi</li>
+      <li>Lưu trữ nội dung message</li>
+      <li>Thực thi truy vấn SQL trên luồng</li>
+      <li>Nén dữ liệu trước khi gửi</li>
+    </ol>
+    <div class="why">“Zookeeper keeps track of status of the Kafka brokers, topics, partitions… and notify all changes to Kafka. Kafka cannot run without Zookeeper!”</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Khác biệt cơ bản giữa DBMS truyền thống và hệ streaming:</div>
+    <ol class="choices">
+      <li>DBMS dùng truy vấn liên tục, streaming dùng truy vấn một lần</li>
+      <li>Streaming chỉ xử lý dữ liệu có cấu trúc</li>
+      <li>DBMS: dữ liệu “tĩnh”, truy vấn một lần (pull); Streaming: dữ liệu di chuyển qua truy vấn được đăng ký liên tục, kết quả được push</li>
+      <li>Không có khác biệt</li>
+    </ol>
+    <div class="why">Streaming system: in-flight data, continuous query model – user đăng ký query một lần, kết quả được đẩy đều đặn.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Hiện tượng các thuộc tính thống kê của dữ liệu thay đổi theo thời gian, làm mô hình dự đoán kém đi, gọi là:</div>
+    <ol class="choices"><li>Load shedding</li><li>Concept drift</li><li>Time skew</li><li>Backpressure</li></ol>
+    <div class="why">Concept drift. Load shedding = bỏ bớt tuple khi quá tải; time skew = $T_{stream} - T_{event}$; backpressure = áp lực tồn đọng khi consumer chậm hơn producer.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Trong sliding window, <em>window length</em> và <em>sliding interval</em> lần lượt định nghĩa:</div>
+    <ol class="choices"><li>Trigger policy và eviction policy</li><li>Số phần tử và thời gian</li><li>Hai trigger policy</li><li>Eviction policy và trigger policy</li></ol>
+    <div class="why">Window length = dữ liệu được giữ bao lâu (eviction); sliding interval = bao lâu xử lý một lần (trigger). Tumbling window: eviction khi cửa sổ đầy, trigger theo count hoặc thời gian.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Reservoir sampling với kích thước mẫu s: khi phần tử thứ n (n &gt; s) đến, nó được giữ lại với xác suất:</div>
+    <ol class="choices"><li>$s/n$</li><li>$1/n$</li><li>$1/s$</li><li>$(n-s)/n$</li></ol>
+    <div class="why">Giữ với xác suất s/n và thay một phần tử ngẫu nhiên đều trong mẫu ⇒ sau n phần tử, mỗi phần tử đã thấy có xác suất s/n nằm trong mẫu.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Bloom filter có thể cho kết quả sai loại nào?</div>
+    <ol class="choices"><li>Chỉ false negative</li><li>Chỉ false positive</li><li>Cả hai</li><li>Không bao giờ sai</li></ol>
+    <div class="why">Phần tử đã thêm luôn có mọi bit = 1 ⇒ không có false negative. Phần tử chưa thêm có thể trùng mọi bit do phần tử khác ⇒ false positive.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Count-Min sketch ước lượng tần suất của phần tử x bằng:</div>
+    <ol class="choices"><li>Tổng các ô $h_j(x)$ ở mọi hàng</li><li>Trung bình các ô</li><li>Giá trị nhỏ nhất trong các ô $h_j(x)$ – không bao giờ đếm thiếu, có thể đếm dư</li><li>Giá trị lớn nhất trong các ô</li></ol>
+    <div class="why">Mỗi ô ≥ số lần thật (va chạm chỉ cộng thêm), nên min là ước lượng tốt nhất và vẫn ≥ giá trị thật.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Flajolet–Martin ước lượng số phần tử phân biệt dựa trên:</div>
+    <ol class="choices"><li>Số phần tử lớn nhất thấy được</li><li>Tổng giá trị băm</li><li>Số hàm băm dùng</li><li>Độ dài đuôi 0 lớn nhất R của giá trị băm: ước lượng $2^R$</li></ol>
+    <div class="why">Xác suất một giá trị băm có ≥ r số 0 ở cuối là $2^{-r}$; càng nhiều phần tử phân biệt càng dễ gặp đuôi dài ⇒ $\hat m = 2^R$ (hiệu chỉnh $2^R/0{,}77351$).</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Lớp nào nằm giữa edge và cloud, phân tán, có kiến trúc mạng (các node kết nối và chia tải), lọc dữ liệu quan trọng gửi lên cloud?</div>
+    <ol class="choices"><li>Edge</li><li>Fog</li><li>Data lake</li><li>Message broker</li></ol>
+    <div class="why">Fog computing: mở rộng của cloud, gần edge; lợi ích: đặt xử lý đúng chỗ, tối ưu độ trễ, tiết kiệm băng thông, bảo mật dữ liệu. Edge: gần thiết bị nhất, node làm việc độc lập.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Câu hỏi “giá trị lớn nhất từng thấy, xuất mỗi 5 phút và cảnh báo nếu vượt ngưỡng” là ví dụ của:</div>
+    <ol class="choices"><li>Continuous query</li><li>Ad-hoc query</li><li>Batch query</li><li>Point query trong Count-Min</li></ol>
+    <div class="why">Ad-hoc: hỏi một lần (“max đến giờ là bao nhiêu?”). Continuous: được hỏi liên tục về luồng.</div>
+  </div>
+
+  <!-- ===== TỰ LUẬN ===== -->
+  <div class="ex" data-title="Bloom filter lọc spam">
+    <div class="stem">Tập S có 1 tỷ địa chỉ email hợp lệ, mảng Bloom có 8 tỷ bit. (a) Với k = 1 hàm băm, tỉ lệ bit 1 (≈ xác suất false positive)? (b) Với k = 2? (c) Số hàm băm tối ưu và FP tương ứng?</div>
+    <ul class="checks">
+      <li data-ans="0.1175" data-tol="0.01">(a) FP với k = 1</li>
+      <li data-ans="0.0489" data-tol="0.02">(b) FP với k = 2</li>
+    </ul>
+    <div class="sol">
+      <p>Mô hình “ném phi tiêu”: y phi tiêu vào x mục tiêu ⇒ P(mục tiêu không bị trúng) = $(1-1/x)^y \approx e^{-y/x}$.</p>
+      <p>(a) k = 1: y = 1 tỷ, x = 8 tỷ ⇒ P(bit = 0) = $e^{-1/8} = 0{,}8825$ ⇒ P(bit = 1) = <strong>0,1175</strong> (hơi nhỏ hơn 1/8). Email lạ bị coi nhầm là hợp lệ với xác suất 0,1175.</p>
+      <p>(b) k = 2: 2 tỷ phi tiêu ⇒ P(bit = 0) = $e^{-1/4} = 0{,}7788$; P(bit = 1) = 0,2212; FP = $0{,}2212^2 \approx$ <strong>0,0489</strong>.</p>
+      <p>(c) $k^* = \frac{n}{m}\ln2 = 8\cdot0{,}693 \approx 5{,}5$ (chọn 5 hoặc 6) ⇒ FP ≈ $(1-e^{-5{,}5/8})^{5{,}5} \approx 0{,}021$.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Flajolet–Martin">
+    <div class="stem">Luồng: 3, 1, 4, 1, 5, 9, 2, 6, 5. Dùng $h(x) = (3x + 7) \bmod 32$, biểu diễn 5 bit. (a) Tính các giá trị băm và tail length. (b) Ước lượng số phần tử phân biệt. (c) So sánh với giá trị thật.</div>
+    <ul class="checks">
+      <li data-ans="4" data-tol="0">(b) R (tail lớn nhất)</li>
+      <li data-ans="16" data-tol="0">(b) Ước lượng $2^R$</li>
+      <li data-ans="7" data-tol="0">(c) Số phân biệt thật</li>
+    </ul>
+    <div class="sol">
+      <div class="table-wrap"><table>
+        <tr><th>x</th><td>3</td><td>1</td><td>4</td><td>1</td><td>5</td><td>9</td><td>2</td><td>6</td><td>5</td></tr>
+        <tr><th>h(x)</th><td>16</td><td>10</td><td>19</td><td>10</td><td>22</td><td>2</td><td>13</td><td>25</td><td>22</td></tr>
+        <tr><th>nhị phân</th><td>10000</td><td>01010</td><td>10011</td><td>01010</td><td>10110</td><td>00010</td><td>01101</td><td>11001</td><td>10110</td></tr>
+        <tr><th>tail</th><td>4</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+      </table></div>
+      <p>(b) R = 4 ⇒ $\hat m = 2^4 = 16$ (hiệu chỉnh $16/0{,}77351 \approx 20{,}7$).</p>
+      <p>(c) Thật: {3,1,4,5,9,2,6} = 7. Một hàm băm cho phương sai rất lớn ⇒ thực tế dùng nhiều hàm băm, chia nhóm, lấy trung vị của các trung bình (hoặc HyperLogLog).</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Count-Min sketch">
+    <div class="stem">Sketch 2 hàng × 3 cột (chỉ số 0–2). $h_1$: a→0, b→1, c→0; $h_2$: a→2, b→2, c→1. Luồng: a, b, a, c, a, b. (a) Vẽ bảng đếm sau khi xử lý luồng. (b) Ước lượng tần suất a, b, c. (c) Phần tử nào bị đếm dư?</div>
+    <ul class="checks">
+      <li data-ans="4" data-tol="0">(b) Ước lượng a</li>
+      <li data-ans="2" data-tol="0">(b) Ước lượng b</li>
+      <li data-ans="1" data-tol="0">(b) Ước lượng c</li>
+    </ul>
+    <div class="sol">
+      <p>Tần suất thật: a = 3, b = 2, c = 1.</p>
+      <div class="table-wrap"><table>
+        <tr><th></th><th>0</th><th>1</th><th>2</th></tr>
+        <tr><th>hàng 1 ($h_1$)</th><td>a·3 + c·1 = 4</td><td>b·2 = 2</td><td>0</td></tr>
+        <tr><th>hàng 2 ($h_2$)</th><td>0</td><td>c·1 = 1</td><td>a·3 + b·2 = 5</td></tr>
+      </table></div>
+      <p>(b) a = min(4, 5) = <strong>4</strong>; b = min(2, 5) = <strong>2</strong>; c = min(4, 1) = <strong>1</strong>.</p>
+      <p>(c) a bị đếm dư (4 &gt; 3) do va chạm với c ở hàng 1 và với b ở hàng 2. Count-Min không bao giờ đếm thiếu; tăng số hàng/cột để giảm sai số.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Reservoir sampling, time skew & cửa sổ">
+    <div class="stem">(a) Reservoir kích thước s = 10, phần tử thứ 50 đến: xác suất nó được giữ? Sau khi xử lý 50 phần tử, xác suất phần tử thứ 7 nằm trong mẫu? (b) Sự kiện xảy ra lúc 10:00:00,0 và vào hệ thống lúc 10:00:03,5 – time skew? (c) Sliding window dài 10 phút, trượt mỗi 2 phút: mỗi sự kiện thuộc bao nhiêu cửa sổ? Tumbling window 10 phút thì sao?</div>
+    <ul class="checks">
+      <li data-ans="0.2" data-tol="0.001">(a) Xác suất giữ phần tử thứ 50</li>
+      <li data-ans="3.5" data-tol="0.001">(b) Time skew (giây)</li>
+      <li data-ans="5" data-tol="0">(c) Số cửa sổ trượt chứa một sự kiện</li>
+    </ul>
+    <div class="sol">
+      <p>(a) $s/n = 10/50 = $ <strong>0,2</strong>. Mọi phần tử đã thấy (kể cả phần tử thứ 7) đều nằm trong mẫu với xác suất $s/n = 0{,}2$ – đó là tính chất mẫu đều của reservoir sampling.</p>
+      <p>(b) Time skew = $T_{stream} - T_{event}$ = <strong>3,5 s</strong>.</p>
+      <p>(c) Sliding: window length / sliding interval = 10/2 = <strong>5</strong> cửa sổ (các cửa sổ chồng lấn). Tumbling: các cửa sổ không chồng lấn ⇒ mỗi sự kiện thuộc đúng 1 cửa sổ.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Thiết kế hệ thống tưới tiêu thông minh">
+    <div class="stem">Thiết kế kiến trúc streaming cho hệ thống tưới thông minh: cảm biến độ ẩm đất, nhiệt độ; bơm nước; phân tích tức thời và phân tích theo lô. Chỉ rõ các tầng (collection, message queuing, analysis, lưu trữ, data access), vai trò edge/fog/cloud và chọn delivery semantics cho lệnh bật bơm.</div>
+    <div class="sol">
+      <ul>
+        <li><strong>Data source / Edge:</strong> cảm biến gửi dữ liệu kiểu one-way (MQTT) tới gateway; gateway (edge node) lọc nhiễu, phát hiện ngưỡng khẩn cấp (đất quá khô) và bật bơm ngay – độ trễ thấp nhất.</li>
+        <li><strong>Collection tier:</strong> data collection node nhận dữ liệu từ nhiều gateway (stream / publish-subscribe).</li>
+        <li><strong>Message queuing tier:</strong> Kafka (topic theo loại cảm biến, partition theo khu vực) tách producer khỏi consumer, tránh backpressure.</li>
+        <li><strong>Analysis tier (fog/cloud):</strong> in-stream analytics (Spark Streaming/Flink) với sliding window 10 phút tính độ ẩm trung bình, ra quyết định tưới; batch analytics trên cloud (lịch sử, dự báo thời tiết, mô hình học máy).</li>
+        <li><strong>Lưu trữ:</strong> in-memory store cho trạng thái hiện tại; long-term store (HDFS/Cassandra) cho lịch sử. <strong>Data access tier:</strong> app/dashboard truy cập kết quả.</li>
+        <li><strong>Delivery semantics:</strong> lệnh bật/tắt bơm nên là <em>at-least-once</em> kèm thao tác <em>idempotent</em> (lệnh “đặt trạng thái bơm = ON đến 10:30” thay vì “bật thêm 5 phút”), hoặc exactly-once nếu dùng Kafka Streams – tránh mất lệnh tưới.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

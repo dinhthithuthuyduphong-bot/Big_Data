@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 6 – Bài tập</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../index.html#ch6">📖 Lý thuyết</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="container">
+  <section class="card hero">
+    <h1>Chương 6. PageRank</h1>
+    <p class="muted">Flow equations, ma trận stochastic, power iteration, dead ends &amp; spider traps, teleport, Google matrix, tính PageRank quy mô lớn.</p>
+  </section>
+  <div id="app"></div>
+  <div class="pager">
+    <a class="btn" href="ch5.html">← Chương 5</a>
+    <a class="btn primary" href="ch7.html">Chương 7 →</a>
+  </div>
+</div>
+
+<div id="data" data-id="ch6" hidden>
+  <div class="mcq" data-answer="B">
+    <div class="stem">Trong mô hình “flow”, trang j có PageRank bằng:</div>
+    <ol class="choices"><li>Số in-link của j</li><li>$\sum_{i\to j} r_i/d_i$ với $d_i$ là bậc ra của i</li><li>$\sum_{j\to k} r_k$</li><li>Số out-link của j chia cho N</li></ol>
+    <div class="why">Mỗi trang i chia đều importance $r_i$ cho $d_i$ out-link; trang j nhận tổng các “phiếu” từ in-link.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Ma trận M trong $r = M r$ có tính chất:</div>
+    <ol class="choices"><li>Mỗi hàng có tổng bằng 1</li><li>Đối xứng</li><li>Column stochastic: nếu $i\to j$ thì $M_{ji} = 1/d_i$, mỗi cột tổng bằng 1</li><li>Mọi phần tử bằng 1/N</li></ol>
+    <div class="why">Cột i mô tả cách trang i phân phối importance cho các trang nó trỏ tới.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Vector PageRank r là:</div>
+    <ol class="choices"><li>Vector riêng chính của M ứng với trị riêng 1</li><li>Vector riêng ứng với trị riêng nhỏ nhất</li><li>Hàng đầu tiên của M</li><li>Vector kỳ dị trái của M</li></ol>
+    <div class="why">$r = Mr$ ⇒ r là vector riêng với λ = 1; với M column stochastic không âm, 1 là trị riêng lớn nhất.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Trong ví dụ y, a, m với $r_y = r_y/2 + r_a/2$, $r_a = r_y/2 + r_m$, $r_m = r_a/2$ và $r_y + r_a + r_m = 1$, nghiệm là:</div>
+    <ol class="choices"><li>(1/3, 1/3, 1/3)</li><li>(1/2, 1/4, 1/4)</li><li>(2/5, 1/5, 2/5)</li><li>(2/5, 2/5, 1/5)</li></ol>
+    <div class="why">Từ phương trình 1: $r_y = r_a$; phương trình 3: $r_m = r_a/2$. Tổng: $r_a + r_a + r_a/2 = 1 ⇒ r_a = 2/5$.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Trang không có out-link nào gọi là gì và gây ra vấn đề gì?</div>
+    <ol class="choices"><li>Spider trap – hút toàn bộ importance</li><li>Dead end – importance bị “rò rỉ”, M không còn column stochastic</li><li>Hub – PageRank tăng vọt</li><li>Authority – không hội tụ</li></ol>
+    <div class="why">Dead end: random walk “không có chỗ đi” ⇒ cột 0 ⇒ tổng PageRank giảm dần về 0. Giải pháp: từ dead end luôn teleport (cột thành 1/N).</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Với β = 0,8, random surfer làm gì ở mỗi bước?</div>
+    <ol class="choices"><li>Luôn đi theo link</li><li>Với xác suất 0,8 nhảy tới trang ngẫu nhiên</li><li>Với xác suất 0,8 đi theo link ngẫu nhiên, 0,2 nhảy tới trang ngẫu nhiên</li><li>Đứng yên với xác suất 0,2</li></ol>
+    <div class="why">β = xác suất theo link; 1 − β = xác suất teleport. β ≈ 0,8–0,9 ⇒ trung bình nhảy mỗi 5 bước.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Vì sao teleport giải quyết được spider trap?</div>
+    <ol class="choices"><li>Surfer sẽ thoát khỏi trap sau một số hữu hạn bước</li><li>Teleport xoá các trang trap</li><li>Teleport làm M đối xứng</li><li>Teleport làm mọi trang có cùng PageRank</li></ol>
+    <div class="why">Spider trap không phá vỡ toán học (M vẫn stochastic) nhưng kết quả không như mong muốn; teleport cho phép thoát khỏi trap trong vài bước.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Google matrix là:</div>
+    <ol class="choices"><li>$A = M + I$</li><li>$A = \beta M$</li><li>$A = (1-\beta)M + \beta[1/N]$</li><li>$A = \beta M + (1-\beta)[1/N]_{N\times N}$</li></ol>
+    <div class="why">$r = Ar$ với $A = \beta M + (1-\beta)\frac{1}{N}\mathbf{1}\mathbf{1}^T$; power method vẫn áp dụng được.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Điều kiện dừng thường dùng của power iteration là:</div>
+    <ol class="choices"><li>Sau đúng N vòng</li><li>$\|r^{(t+1)} - r^{(t)}\|_1 &lt; \varepsilon$</li><li>Khi mọi $r_i$ bằng nhau</li><li>Khi $r$ = 0</li></ol>
+    <div class="why">Dừng khi thay đổi theo chuẩn L1 nhỏ hơn ε; khoảng 50 vòng thường đủ.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Tại sao không lưu trực tiếp Google matrix A cho N = 1 tỷ trang?</div>
+    <ol class="choices"><li>A không stochastic</li><li>A có trị riêng âm</li><li>A dày đặc với $N^2 = 10^{18}$ phần tử – quá lớn; thay vào đó dùng M thưa và cộng hằng số $(1-\beta)/N$</li><li>A không có vector riêng</li></ol>
+    <div class="why">Viết lại $r = \beta Mr + [(1-\beta)/N]_N$. M thưa (~10 link/trang) mã hoá (source, degree, destinations) ≈ 40 GB.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Chi phí mỗi vòng của thuật toán <strong>block-stripe update</strong> (k khối) là:</div>
+    <ol class="choices"><li>$|M|(1+\varepsilon) + (k+1)|r|$</li><li>$k|M| + (k+1)|r|$</li><li>$2|r| + |M|$</li><li>$k^2|M|$</li></ol>
+    <div class="why">Basic: $2|r| + |M|$. Block-based: $k|M| + (k+1)|r|$ (đọc M k lần – tệ vì M lớn hơn r 10–20 lần). Block-stripe: chia M thành stripe theo khối đích ⇒ chỉ đọc M ~1 lần + overhead ε.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Giải pháp nào được đề xuất cho hạn chế “PageRank dễ bị link spam”?</div>
+    <ol class="choices"><li>Topic-Specific PageRank</li><li>Hubs-and-Authorities</li><li>Tăng β lên 1</li><li>TrustRank</li></ol>
+    <div class="why">Generic popularity ⇒ Topic-Specific PageRank; single measure ⇒ Hubs-and-Authorities; link spam ⇒ TrustRank.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Đồ thị chỉ có a → b và b → a. Bắt đầu $r = (1, 0)$, power iteration không teleport sẽ:</div>
+    <ol class="choices"><li>Hội tụ về (0,5; 0,5) ngay</li><li>Dao động (1,0), (0,1), (1,0)… – không hội tụ</li><li>Hội tụ về (0, 0)</li><li>Hội tụ về (1, 0)</li></ol>
+    <div class="why">Ví dụ “Does this converge?” trong slide: chuỗi tuần hoàn nên dao động. Teleport phá tính tuần hoàn.</div>
+  </div>
+
+  <!-- ===== TỰ LUẬN ===== -->
+  <div class="ex" data-title="Power iteration không teleport (y, a, m)">
+    <div class="stem">Đồ thị: y → y, y → a; a → y, a → m; m → a. (a) Viết ma trận M. (b) Thực hiện 3 vòng power iteration từ $r^{(0)} = (1/3, 1/3, 1/3)$. (c) Nghiệm hội tụ?</div>
+    <ul class="checks">
+      <li data-ans="0.4" data-tol="0.01" data-show="2/5">(c) $r_y$</li>
+      <li data-ans="0.2" data-tol="0.01" data-show="1/5">(c) $r_m$</li>
+    </ul>
+    <div class="sol">
+      <p>(a) $M = \begin{bmatrix}1/2&amp;1/2&amp;0\\1/2&amp;0&amp;1\\0&amp;1/2&amp;0\end{bmatrix}$ (cột y, a, m).</p>
+      <p>(b) $r^{(1)} = (1/3,\ 1/2,\ 1/6)$; $r^{(2)} = (5/12,\ 1/3,\ 1/4)$; $r^{(3)} = (3/8,\ 11/24,\ 1/6)$ ≈ (0,375; 0,458; 0,167).</p>
+      <p>(c) Hội tụ về $(2/5,\ 2/5,\ 1/5)$ – trùng với nghiệm giải flow equations bằng khử Gauss.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Google matrix với spider trap (β = 0,8)">
+    <div class="stem">Đồ thị: y → y, y → a; a → y, a → m; m → m (m là spider trap). Với β = 0,8, N = 3: (a) Viết A. (b) Hai vòng lặp đầu từ (1/3, 1/3, 1/3). (c) Nghiệm cuối cùng.</div>
+    <ul class="checks">
+      <li data-ans="0.2121" data-tol="0.01" data-show="7/33">(c) $r_y$</li>
+      <li data-ans="0.1515" data-tol="0.01" data-show="5/33">(c) $r_a$</li>
+      <li data-ans="0.6364" data-tol="0.01" data-show="21/33">(c) $r_m$</li>
+    </ul>
+    <div class="sol">
+      <p>(a) $A = 0{,}8\begin{bmatrix}1/2&amp;1/2&amp;0\\1/2&amp;0&amp;0\\0&amp;1/2&amp;1\end{bmatrix} + 0{,}2\begin{bmatrix}1/3&amp;1/3&amp;1/3\\1/3&amp;1/3&amp;1/3\\1/3&amp;1/3&amp;1/3\end{bmatrix} = \begin{bmatrix}7/15&amp;7/15&amp;1/15\\7/15&amp;1/15&amp;1/15\\1/15&amp;7/15&amp;13/15\end{bmatrix}$.</p>
+      <p>(b) $r^{(1)} = (0{,}33;\ 0{,}20;\ 0{,}46)$; $r^{(2)} = (0{,}28;\ 0{,}20;\ 0{,}52)$; $r^{(3)} = (0{,}26;\ 0{,}18;\ 0{,}56)$ …</p>
+      <p>(c) Giải $r = Ar$: $r = (7/33,\ 5/33,\ 21/33) \approx (0{,}212;\ 0{,}152;\ 0{,}636)$. m vẫn cao nhất nhưng không hút <em>toàn bộ</em> importance như khi không teleport (khi đó → (0, 0, 1)).</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="PageRank cho đồ thị 4 trang">
+    <div class="stem">Đồ thị: A → B, A → C; B → C; C → A; D → C. (a) Viết M. (b) PageRank không teleport (nghiệm dừng)? (c) PageRank với β = 0,8 (giải hệ phương trình). (d) Nhận xét về D.</div>
+    <ul class="checks">
+      <li data-ans="0.3632" data-tol="0.01">(c) $r_A$</li>
+      <li data-ans="0.1953" data-tol="0.01">(c) $r_B$</li>
+      <li data-ans="0.3915" data-tol="0.01">(c) $r_C$</li>
+      <li data-ans="0.05" data-tol="0.01">(c) $r_D$</li>
+    </ul>
+    <div class="sol">
+      <p>(a) Cột (nguồn) A, B, C, D: $M = \begin{bmatrix}0&amp;0&amp;1&amp;0\\1/2&amp;0&amp;0&amp;0\\1/2&amp;1&amp;0&amp;1\\0&amp;0&amp;0&amp;0\end{bmatrix}$.</p>
+      <p>(b) Không teleport: D không có in-link ⇒ $r_D \to 0$; còn lại $r_A = r_C$, $r_B = r_A/2$ ⇒ $(0{,}4;\ 0{,}2;\ 0{,}4;\ 0)$.</p>
+      <p>(c) Với β = 0,8, mỗi trang nhận thêm $0{,}2/4 = 0{,}05$:</p>
+      <ul>
+        <li>$r_D = 0{,}05$ (không có in-link)</li>
+        <li>$r_B = 0{,}8\cdot r_A/2 + 0{,}05 = 0{,}4r_A + 0{,}05$</li>
+        <li>$r_C = 0{,}8(r_A/2 + r_B + r_D) + 0{,}05 = 0{,}72r_A + 0{,}13$</li>
+        <li>$r_A = 0{,}8r_C + 0{,}05 = 0{,}576r_A + 0{,}154 \Rightarrow r_A = 0{,}154/0{,}424 = 0{,}3632$</li>
+      </ul>
+      <p>⇒ $r = (0{,}3632;\ 0{,}1953;\ 0{,}3915;\ 0{,}05)$, tổng = 1.</p>
+      <p>(d) D chỉ có PageRank từ teleport $(1-\beta)/N$. C cao nhất vì nhận link từ A, B, D.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Dead end & bù rò rỉ">
+    <div class="stem">Đồ thị: y → y, y → a; a → y, a → m; m không có out-link (dead end). (a) Tính 2 vòng $r' = Mr$ từ (1/3, 1/3, 1/3) và tổng PageRank sau mỗi vòng. (b) Sửa M bằng cách “luôn teleport” từ dead end. (c) Nếu dùng công thức $r'^{new} = \beta M r^{old}$ rồi bù $(1-S)/N$, với β = 0,8 và $r^{old} = (1/3,1/3,1/3)$ thì $r^{new}$ bằng bao nhiêu?</div>
+    <ul class="checks"><li data-ans="0.6667" data-tol="0.01" data-show="2/3">(a) Tổng PageRank sau vòng 1</li></ul>
+    <div class="sol">
+      <p>(a) $M = \begin{bmatrix}1/2&amp;1/2&amp;0\\1/2&amp;0&amp;0\\0&amp;1/2&amp;0\end{bmatrix}$. $r^{(1)} = (1/3,\ 1/6,\ 1/6)$ – tổng 2/3. $r^{(2)} = (1/4,\ 1/6,\ 1/12)$ – tổng 1/2 ⇒ importance “rò rỉ” dần về 0.</p>
+      <p>(b) Cột m thay bằng (1/3, 1/3, 1/3): $M' = \begin{bmatrix}1/2&amp;1/2&amp;1/3\\1/2&amp;0&amp;1/3\\0&amp;1/2&amp;1/3\end{bmatrix}$ – column stochastic.</p>
+      <p>(c) $\beta M r^{old} = 0{,}8\cdot(1/3, 1/6, 1/6) = (0{,}2667;\ 0{,}1333;\ 0{,}1333)$, S = 0,5333 ⇒ bù $(1-0{,}5333)/3 = 0{,}1556$ cho mỗi trang ⇒ $r^{new} = (0{,}4222;\ 0{,}2889;\ 0{,}2889)$, tổng = 1.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Chi phí tính PageRank trên đĩa">
+    <div class="stem">N = 1 tỷ trang, mỗi phần tử vector 4 byte ⇒ |r| = 4 GB; mỗi trang trung bình 10 link ⇒ |M| ≈ 40 GB. RAM chỉ chứa được 1 GB của $r^{new}$. Tính lượng I/O mỗi vòng của (a) basic update (giả sử đủ RAM), (b) block-based update, (c) block-stripe với ε = 0,1.</div>
+    <ul class="checks">
+      <li data-ans="48" data-tol="0.01">(a) Basic (GB)</li>
+      <li data-ans="180" data-tol="0.01">(b) Block-based (GB)</li>
+      <li data-ans="64" data-tol="0.01">(c) Block-stripe (GB)</li>
+    </ul>
+    <div class="sol">
+      <p>(a) $2|r| + |M| = 8 + 40 =$ <strong>48 GB</strong> (đọc $r^{old}$ và M, ghi $r^{new}$).</p>
+      <p>(b) Chia $r^{new}$ thành $k = 4$ khối 1 GB: $k|M| + (k+1)|r| = 160 + 20 =$ <strong>180 GB</strong> – đọc M 4 lần, rất tốn.</p>
+      <p>(c) $|M|(1+\varepsilon) + (k+1)|r| = 44 + 20 =$ <strong>64 GB</strong> – mỗi stripe chỉ chứa các đích thuộc khối tương ứng, nên M gần như chỉ đọc một lần.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

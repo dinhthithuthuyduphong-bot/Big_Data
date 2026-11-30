@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 4 – Bài tập</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../index.html#ch4">📖 Lý thuyết</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="container">
+  <section class="card hero">
+    <h1>Chương 4. Dimensionality reduction</h1>
+    <p class="muted">PCA, power iteration, SVD (giảm chiều, năng lượng, truy vấn concept space), CUR, autoencoder. Gồm 12 câu Quiz LMS và bài tập từ file <code>4. Dimensionality reduction- BT.xlsx</code>.</p>
+  </section>
+  <div id="app"></div>
+  <div class="pager">
+    <a class="btn" href="ch3.html">← Chương 3</a>
+    <a class="btn primary" href="ch5.html">Chương 5 →</a>
+  </div>
+</div>
+
+<div id="data" data-id="ch4" hidden>
+  <!-- ===== 12 câu Quiz LMS ===== -->
+  <div class="mcq" data-answer="B" data-tag="Quiz LMS">
+    <div class="stem">Hai (nhiều) mô hình SVD được đánh giá:
+      <div class="table-wrap"><table>
+        <tr><th>Rank</th><th>Training reconstruction error</th><th>Validation error</th></tr>
+        <tr><td>10</td><td>0,31</td><td>0,35</td></tr><tr><td>20</td><td>0,20</td><td>0,24</td></tr>
+        <tr><td>40</td><td>0,11</td><td>0,23</td></tr><tr><td>80</td><td>0,05</td><td>0,30</td></tr>
+      </table></div>
+      Nếu mục đích là <em>dự đoán về sau</em> (không chỉ tái tạo ma trận huấn luyện), rank nào tốt nhất?</div>
+    <ol class="choices"><li>20</li><li>40</li><li>80</li><li>10</li></ol>
+    <div class="why">Chọn theo <strong>validation error nhỏ nhất</strong> = 0,23 tại rank 40. Rank 80 có training error nhỏ nhất nhưng validation tăng lên 0,30 ⇒ overfitting.</div>
+  </div>
+
+  <div class="mcq" data-answer="D" data-tag="Quiz LMS">
+    <div class="stem">Kiến trúc nào phù hợp nhất để nén cả một <strong>chuỗi có độ dài thay đổi</strong> thành biểu diễn có số chiều cố định, đồng thời mô hình hoá thứ tự thời gian?</div>
+    <ol class="choices"><li>Chỉ dùng CUR decomposition</li><li>PCA chuẩn áp dụng độc lập cho từng quan sát</li><li>Ma trận hiệp phương sai thông thường không mô hình thời gian</li><li>Sequence autoencoder với encoder RNN/LSTM/GRU</li></ol>
+    <div class="why">Sequence autoencoder: encoder RNN/LSTM/GRU đọc chuỗi và tạo vector latent độ dài cố định, decoder tái tạo chuỗi – nắm bắt phụ thuộc thời gian.</div>
+  </div>
+
+  <div class="mcq" data-answer="C" data-tag="Quiz LMS">
+    <div class="stem">Phát biểu nào là nguyên tắc chọn phương pháp tổng quát tốt nhất?</div>
+    <ol class="choices"><li>Luôn dùng PCA/SVD vì nghiệm tối ưu về toán học</li><li>Luôn dùng autoencoder vì mô hình phi tuyến mạnh hơn</li><li>Phụ thuộc thời gian có thể đòi hỏi mô hình nhận biết chuỗi (sequence-aware)</li><li>Phương pháp có nhiều chiều latent nhất là tốt nhất</li></ol>
+    <div class="why">Không có phương pháp “luôn” tốt nhất; phải chọn theo bản chất dữ liệu. Các phương án “always…” sai; nhiều chiều hơn không đồng nghĩa tốt hơn.</div>
+  </div>
+
+  <div class="mcq" data-answer="B" data-tag="Quiz LMS">
+    <div class="stem">Trong CUR decomposition, các cột của A được lấy mẫu để tạo C như thế nào?</div>
+    <ol class="choices">
+      <li>Chọn các vector có tích vô hướng nhỏ nhất với các cột khác</li>
+      <li>Lấy mẫu với xác suất tỉ lệ với bình phương chuẩn Euclid của cột so với chuẩn (Frobenius) của cả ma trận</li>
+      <li>Lấy mẫu đều không hoàn lại để đảm bảo trực giao</li>
+      <li>Theo thứ tự trị riêng từ power iteration</li>
+    </ol>
+    <div class="why">$P(j) = \sum_i a_{ij}^2 / \sum_{i,j} a_{ij}^2$, lấy mẫu có hoàn lại (một cột có thể được chọn nhiều lần).</div>
+  </div>
+
+  <div class="mcq" data-answer="A" data-tag="Quiz LMS">
+    <div class="stem">Vì sao vector riêng trong PCA thường được chuẩn hoá về độ dài đơn vị?</div>
+    <ol class="choices"><li>Để biểu diễn hướng độc lập với độ lớn vector</li><li>Để mọi trị riêng bằng nhau</li><li>Để loại bỏ hiệp phương sai khỏi dữ liệu gốc</li><li>Để mọi giá trị chiếu nằm trong [0, 1]</li></ol>
+    <div class="why">Nếu e là vector riêng thì ce cũng là vector riêng; chuẩn hoá $\|e\| = 1$ cho biểu diễn duy nhất của <em>hướng</em>.</div>
+  </div>
+
+  <div class="mcq" data-answer="C" data-tag="Quiz LMS">
+    <div class="stem">Một sinh viên nói: “PCA chọn <em>đặc trưng gốc</em> có phương sai lớn nhất.” Sai ở đâu?</div>
+    <ol class="choices"><li>PCA không làm việc với biến liên tục</li><li>PCA chỉ dùng các đặc trưng có hiệp phương sai bằng 0</li><li>PCA thường chọn một hướng là tổ hợp tuyến tính của các đặc trưng gốc</li><li>PCA cực tiểu phương sai</li></ol>
+    <div class="why">Thành phần chính là vector riêng của ma trận hiệp phương sai – tổ hợp tuyến tính các đặc trưng, không phải chọn một đặc trưng gốc.</div>
+  </div>
+
+  <div class="mcq" data-answer="C" data-tag="Quiz LMS">
+    <div class="stem">Cho $M = \begin{bmatrix}1&amp;2\\2&amp;4\\3&amp;6\end{bmatrix}$. Có thể kết luận gì mà không cần tính $M^TM$?</div>
+    <ol class="choices"><li>M có hạng 2</li><li>PCA không thể giảm M về 1 chiều mà không mất thông tin</li><li>M có hạng 1</li><li>Cả hai trị riêng của $M^TM$ đều dương</li></ol>
+    <div class="why">Cột 2 = 2 × cột 1 ⇒ rank = 1. Do đó $M^TM$ có một trị riêng bằng 0 và PCA giảm về 1 chiều <em>không mất thông tin</em>.</div>
+  </div>
+
+  <div class="mcq" data-answer="C" data-tag="Quiz LMS">
+    <div class="stem">Vì sao autoencoder dựa trên LSTM/GRU có thể được ưu tiên hơn autoencoder feed-forward cho chuỗi thời gian?</div>
+    <ol class="choices"><li>Mạng feed-forward không dùng được số thực</li><li>Mô hình hồi quy không cần huấn luyện</li><li>Mô hình hồi quy nắm bắt tường minh phụ thuộc giữa các bước thời gian</li><li>LSTM tự động tính SVD</li></ol>
+    <div class="why">LSTM/GRU có trạng thái ẩn mang thông tin từ các bước trước ⇒ mô hình hoá phụ thuộc thời gian.</div>
+  </div>
+
+  <div class="mcq" data-answer="D" data-tag="Quiz LMS">
+    <div class="stem">A có các giá trị kỳ dị 7, 5, 0, 0. SVD rút gọn hạng 2 cho:</div>
+    <ol class="choices"><li>Xấp xỉ có lỗi tái tạo khác 0</li><li>Lỗi bằng xấp xỉ hạng 1</li><li>Xấp xỉ hạng 4</li><li>Tái tạo chính xác A</li></ol>
+    <div class="why">$\|A - A_2\|_F^2 = \sum_{i&gt;2}\sigma_i^2 = 0^2 + 0^2 = 0$ ⇒ tái tạo chính xác (rank A = 2).</div>
+  </div>
+
+  <div class="mcq" data-answer="B" data-tag="Quiz LMS">
+    <div class="stem">Ma trận có $\sigma = [10, 6, 3, 1]$. Muốn giữ ít nhất 90% năng lượng (tổng bình phương giá trị kỳ dị), k nhỏ nhất là:</div>
+    <ol class="choices"><li>3</li><li>2</li><li>1</li><li>4</li></ol>
+    <div class="why">Năng lượng: 100, 36, 9, 1 (tổng 146). k = 1: 100/146 = 68,5%; k = 2: 136/146 = <strong>93,2%</strong> ≥ 90% ⇒ k = 2.</div>
+  </div>
+
+  <div class="mcq" data-answer="B" data-tag="Quiz LMS">
+    <div class="stem">Vì sao giảm chiều bằng SVD giữ các giá trị kỳ dị <strong>lớn nhất</strong>?</div>
+    <ol class="choices"><li>Chúng ứng với các hướng ít quan trọng nhất</li><li>Chúng ứng với các hướng/thành phần quan trọng hơn trong việc biểu diễn ma trận</li><li>Giá trị kỳ dị chỉ quyết định số chiều của U</li><li>Giá trị kỳ dị nhỏ không thể dương</li></ol>
+    <div class="why">$A = \sum_i \sigma_i u_i v_i^T$ với $u_i, v_i$ đơn vị ⇒ $\sigma_i$ là “trọng lượng” của thành phần; bỏ $\sigma_i$ nhỏ gây ít lỗi nhất.</div>
+  </div>
+
+  <div class="mcq" data-answer="B" data-tag="Quiz LMS">
+    <div class="stem">Phát biểu nào mô tả đúng tính tối ưu của SVD rút gọn?</div>
+    <ol class="choices"><li>Luôn tạo xấp xỉ gồm các cột thật của A</li><li>Cho xấp xỉ hạng k tốt nhất theo chuẩn Frobenius</li><li>Đảm bảo lỗi tái tạo 0 với mọi k</li><li>Cực tiểu số phần tử khác 0 của A</li></ol>
+    <div class="why">Định lý Eckart–Young: $B = U S V^T$ (giữ k giá trị lớn nhất) là nghiệm của $\min_{rank(B)=k}\|A-B\|_F$. Cột thật là đặc điểm của CUR.</div>
+  </div>
+
+  <!-- ===== Bổ sung ===== -->
+  <div class="mcq" data-answer="A">
+    <div class="stem">Trong $A = U\Sigma V^T$ với ví dụ users–movies, ma trận V biểu diễn:</div>
+    <ol class="choices"><li>Độ tương tự movie–concept</li><li>Độ tương tự user–concept</li><li>Sức mạnh mỗi concept</li><li>Rating dự đoán</li></ol>
+    <div class="why">U: user-to-concept; V: movie-to-concept; Σ: “strength” của mỗi concept.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Ưu điểm của CUR so với SVD là:</div>
+    <ol class="choices"><li>Luôn cho lỗi nhỏ hơn SVD</li><li>Các ma trận C, R trực giao</li><li>Không cần lấy mẫu ngẫu nhiên</li><li>Dễ diễn giải và thưa vì C, R là các cột/hàng thật của A</li></ol>
+    <div class="why">SVD: U, V dày đặc và khó diễn giải. CUR: C, R thưa (nếu A thưa), dễ hiểu; U nhỏ. Nhược: có thể trùng cột/hàng; lỗi chỉ xấp xỉ lỗi SVD.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Mối liên hệ giữa SVD của A và phân rã trị riêng của $A^TA$:</div>
+    <ol class="choices"><li>$A^TA = U\Sigma U^T$</li><li>$A^TA = V\Sigma V^T$</li><li>$A^TA = V\Sigma^2V^T$ – trị riêng của $A^TA$ là $\sigma_i^2$</li><li>Không có liên hệ</li></ol>
+    <div class="why">$A^TA = V\Sigma U^TU\Sigma V^T = V\Sigma^2V^T$ (vì $U^TU = I$). Tương tự $AA^T = U\Sigma^2U^T$.</div>
+  </div>
+
+  <!-- ===== TỰ LUẬN ===== -->
+  <div class="ex" data-title="PCA ma trận 2×2 (slide 18)">
+    <div class="stem">Cho $M = \begin{bmatrix}3&amp;2\\2&amp;6\end{bmatrix}$. Tìm trị riêng và vector riêng đơn vị. Sau đó thực hiện 2 bước power iteration từ $x_0 = [1,1]^T$.</div>
+    <ul class="checks">
+      <li data-ans="7" data-tol="0.001">Trị riêng lớn $\lambda_1$</li>
+      <li data-ans="2" data-tol="0.001">Trị riêng nhỏ $\lambda_2$</li>
+    </ul>
+    <div class="sol">
+      <p>$\det(M-\lambda I) = (3-\lambda)(6-\lambda) - 4 = \lambda^2 - 9\lambda + 14 = 0 \Rightarrow \lambda_1 = 7,\ \lambda_2 = 2$.</p>
+      <p>λ = 7: $3x + 2y = 7x \Rightarrow y = 2x$ ⇒ $e_1 = \frac1{\sqrt5}[1, 2]^T \approx [0{,}447;\ 0{,}894]$.</p>
+      <p>λ = 2: $3x + 2y = 2x \Rightarrow x = -2y$ ⇒ $e_2 = \frac1{\sqrt5}[2, -1]^T$ (hoặc $[-2,1]/\sqrt5$).</p>
+      <p><strong>Power iteration:</strong> $Mx_0 = [5, 8]$, $\|\cdot\| = \sqrt{89} = 9{,}434$ ⇒ $x_1 = [0{,}530;\ 0{,}848]$. $Mx_1 = [3{,}286;\ 6{,}148]$, chuẩn 6,971 ⇒ $x_2 = [0{,}471;\ 0{,}882]$ → hội tụ về $[0{,}447;\ 0{,}894]$; $\lambda_1 = x^TMx \approx 7$.</p>
+      <p>Trị riêng thứ hai: lặp tiếp trên $M^* = M - \lambda_1 x x^T$.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Bài tập slide 22 – giảm M về 1 chiều">
+    <div class="stem">$M = \begin{bmatrix}1&amp;3\\3&amp;5\\5&amp;3\\0&amp;4\\1&amp;5\end{bmatrix}$. (1) Tính trị riêng, vector riêng của $M^TM$. (2) Giảm M về một chiều.</div>
+    <ul class="checks">
+      <li data-ans="104.944" data-tol="0.002">$\lambda_1$</li>
+      <li data-ans="15.056" data-tol="0.005">$\lambda_2$</li>
+      <li data-ans="5.827" data-tol="0.005">Toạ độ mới của hàng 2 [3, 5]</li>
+    </ul>
+    <div class="sol">
+      <p>$M^TM = \begin{bmatrix}1+9+25+0+1 &amp; 3+15+15+0+5\\ 38 &amp; 9+25+9+16+25\end{bmatrix} = \begin{bmatrix}36&amp;38\\38&amp;84\end{bmatrix}$.</p>
+      <p>$\det = (36-\lambda)(84-\lambda) - 38^2 = \lambda^2 - 120\lambda + 1580 = 0 \Rightarrow \lambda = 60 \pm \sqrt{2020} \Rightarrow \lambda_1 \approx 104{,}944,\ \lambda_2 \approx 15{,}056$.</p>
+      <p>λ₁: $36x + 38y = 104{,}944x \Rightarrow y = 1{,}8143x$ ⇒ $e_1 = [0{,}4827;\ 0{,}8758]$. λ₂: $e_2 = [-0{,}8758;\ 0{,}4827]$ (trực giao $e_1$).</p>
+      <p>(2) Chiếu lên $e_1$: $Me_1$:</p>
+      <ul>
+        <li>[1,3] → 0,4827 + 2,6274 = <strong>3,110</strong></li>
+        <li>[3,5] → 1,4481 + 4,3790 = <strong>5,827</strong></li>
+        <li>[5,3] → 2,4135 + 2,6274 = <strong>5,041</strong></li>
+        <li>[0,4] → <strong>3,503</strong></li>
+        <li>[1,5] → <strong>4,862</strong></li>
+      </ul>
+      <p>PC1 giữ $104{,}94/120 \approx 87{,}5\%$ năng lượng.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="SVD: truy vấn trong concept space (file BT.xlsx)">
+    <div class="stem">Ma trận rating 7 user × 5 phim (Matrix, Alien, Star Wars, Casablanca, Titanic) có SVD hạng 2 với
+      $$V = \begin{bmatrix}0{,}58&amp;0\\0{,}58&amp;0\\0{,}58&amp;0\\0&amp;0{,}71\\0&amp;0{,}71\end{bmatrix}\ (\text{cột 1: Sci-fi, cột 2: Romance})$$
+      Cho user mới $q = [4, 5, 0, 0, 2]$. (a) Tính $q' = qV$ (2 chiều). (b) Tính $q'' = q'V^T$ (dự đoán lại 5 chiều). (c) Làm tương tự với $q = [0, 3, 0, 0, 4]$.</div>
+    <ul class="checks">
+      <li data-ans="5.22,1.42">(a) q' (2 số)</li>
+      <li data-ans="3.0276" data-tol="0.002">(b) Rating dự đoán cho Matrix</li>
+      <li data-ans="1.0082" data-tol="0.002">(b) Rating dự đoán cho Titanic</li>
+    </ul>
+    <div class="sol">
+      <p>(a) $q' = qV = [4\cdot0{,}58 + 5\cdot0{,}58 + 0\cdot0{,}58,\ 2\cdot0{,}71] = [5{,}22;\ 1{,}42]$ – user thiên về concept Sci-fi.</p>
+      <p>(b) $q'' = q'V^T = [5{,}22\cdot0{,}58;\ 5{,}22\cdot0{,}58;\ 5{,}22\cdot0{,}58;\ 1{,}42\cdot0{,}71;\ 1{,}42\cdot0{,}71] = [3{,}0276;\ 3{,}0276;\ 3{,}0276;\ 1{,}0082;\ 1{,}0082]$.</p>
+      <p>⇒ Dự đoán user sẽ thích Star Wars (≈ 3,03) – phim chưa xem cùng thể loại Sci-fi; Casablanca chỉ ≈ 1,01.</p>
+      <p>(c) $q = [0,3,0,0,4]$: $q' = [3\cdot0{,}58;\ 4\cdot0{,}71] = [1{,}74;\ 2{,}84]$; $q'' = [1{,}0092;\ 1{,}0092;\ 1{,}0092;\ 2{,}0164;\ 2{,}0164]$ ⇒ thiên Romance.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Bài tập Leslie (slide 62)">
+    <div class="stem">Leslie chấm Alien = 5, Titanic = 2 ⇒ $q = [0, 5, 0, 0, 2]$ trong “movie space”. Dùng V như bài trên, tìm biểu diễn của Leslie trong concept space và dự đoán Leslie thích các phim khác thế nào.</div>
+    <ul class="checks"><li data-ans="2.9,1.42">Biểu diễn concept (2 số)</li></ul>
+    <div class="sol">
+      <p>$qV = [5\cdot0{,}58;\ 2\cdot0{,}71] = [2{,}9;\ 1{,}42]$.</p>
+      <p>$qVV^T = [2{,}9\cdot0{,}58 \times 3;\ 1{,}42\cdot0{,}71 \times 2] = [1{,}682;\ 1{,}682;\ 1{,}682;\ 1{,}008;\ 1{,}008]$.</p>
+      <p>⇒ Leslie quan tâm Sci-fi nhiều hơn: dự đoán Matrix, Star Wars ≈ 1,68; Casablanca ≈ 1,01 (cùng mức với Titanic). Đây là cách SVD “gợi ý” dựa trên concept: hai user không có phim chung vẫn so sánh được.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Năng lượng SVD & lỗi tái tạo">
+    <div class="stem">SVD của ma trận rating trong slide có $\sigma = [12{,}4;\ 9{,}5;\ 1{,}3]$. (a) Phần trăm năng lượng khi giữ k = 1, k = 2. (b) Nên giữ bao nhiêu thành phần theo quy tắc 80–90%? (c) Lỗi Frobenius $\|A - B\|_F$ khi giữ k = 2?</div>
+    <ul class="checks">
+      <li data-ans="0.6258" data-tol="0.01" data-show="62,6%">(a) Năng lượng k = 1 (tỉ lệ)</li>
+      <li data-ans="0.9930" data-tol="0.002" data-show="99,3%">(a) Năng lượng k = 2 (tỉ lệ)</li>
+      <li data-ans="1.3" data-tol="0.01">(c) $\|A-B\|_F$</li>
+    </ul>
+    <div class="sol">
+      <p>$\sigma^2 = [153{,}76;\ 90{,}25;\ 1{,}69]$, tổng 245,70.</p>
+      <p>(a) k = 1: 153,76/245,70 = <strong>62,6%</strong>; k = 2: 244,01/245,70 = <strong>99,3%</strong>.</p>
+      <p>(b) k = 1 chưa đạt 80% ⇒ giữ <strong>k = 2</strong> (concept Sci-fi và Romance), bỏ σ₃ = 1,3.</p>
+      <p>(c) $\|A-B\|_F = \sqrt{\sum_{i&gt;2}\sigma_i^2} = \sqrt{1{,}3^2} = 1{,}3$.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="CUR – xác suất chọn cột/hàng">
+    <div class="stem">A (7 × 5): các hàng [1,1,1,0,0], [3,3,3,0,0], [4,4,4,0,0], [5,5,5,0,0], [0,0,0,4,4], [0,0,0,5,5], [0,0,0,2,2]. (a) Tính $\|A\|_F^2$. (b) Xác suất chọn mỗi cột. (c) Xác suất chọn hàng [5,5,5,0,0]. (d) Nếu chọn cột Matrix trong c = 2 lần lấy mẫu thì cột được chia cho bao nhiêu?</div>
+    <ul class="checks">
+      <li data-ans="243" data-tol="0">(a) $\|A\|_F^2$</li>
+      <li data-ans="0.21" data-tol="0.02">(b) P(cột Matrix)</li>
+      <li data-ans="0.185" data-tol="0.02">(b) P(cột Titanic)</li>
+      <li data-ans="0.3086" data-tol="0.01">(c) P(hàng [5,5,5,0,0])</li>
+    </ul>
+    <div class="sol">
+      <p>(a) Tổng bình phương: 3·(1+9+16+25) + 2·(16+25+4) = 3·51 + 2·45 = <strong>243</strong>.</p>
+      <p>(b) Cột 1–3: mỗi cột 1+9+16+25 = 51 ⇒ $51/243 = 0{,}210$. Cột 4–5: 16+25+4 = 45 ⇒ $45/243 = 0{,}185$.</p>
+      <p>(c) Hàng [5,5,5,0,0]: 75/243 = <strong>0,309</strong> (lớn nhất ⇒ dễ bị chọn trùng).</p>
+      <p>(d) Chia cho $\sqrt{c\cdot P(j)} = \sqrt{2\cdot0{,}210} \approx 0{,}648$ (tức nhân với ≈ 1,54).</p>
+      <p>Sau đó W = giao của các cột/hàng được chọn, $U = W^+$ (giả nghịch đảo qua SVD của W).</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 8 – Bài tập</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../index.html#ch8">📖 Lý thuyết</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="container">
+  <section class="card hero">
+    <h1>Chương 8. Clustering</h1>
+    <p class="muted">Độ đo &amp; chuẩn hoá, hierarchical (AGNES/DIANA), K-means, elbow, silhouette, bisecting K-means, BFR, CURE, phân cụm phân tán. Gồm 15 câu Quiz LMS và các bài tập trong slide.</p>
+  </section>
+  <div id="app"></div>
+  <div class="pager">
+    <a class="btn" href="ch7.html">← Chương 7</a>
+    <a class="btn primary" href="ch9.html">Chương 9 →</a>
+  </div>
+</div>
+
+<div id="data" data-id="ch8" hidden>
+  <div class="mcq" data-answer="D" data-tag="Quiz LMS">
+    <div class="stem">Ma trận khoảng cách:
+      <div class="table-wrap"><table><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>A</th><td>0</td><td>6</td><td>2</td></tr><tr><th>B</th><td>6</td><td>0</td><td>3</td></tr><tr><th>C</th><td>2</td><td>3</td><td>0</td></tr></table></div>
+      Dùng AGNES single link, hai điểm nào được gộp đầu tiên?</div>
+    <ol class="choices"><li>A, B</li><li>B, C</li><li>Không phương án nào</li><li>A, C</li></ol>
+    <div class="why">Gộp cặp có khoảng cách nhỏ nhất: d(A,C) = 2.</div>
+  </div>
+
+  <div class="mcq" data-answer="C" data-tag="Quiz LMS">
+    <div class="stem">Giả định nào BFR yêu cầu nhưng các thuật toán phân cụm nói chung không yêu cầu?</div>
+    <ol class="choices"><li>Cụm phải cân bằng</li><li>Cụm phải lồi</li><li>Cụm phải phân phối chuẩn</li><li>Cụm phải phân cấp</li></ol>
+    <div class="why">BFR giả định mỗi cụm phân phối chuẩn quanh centroid, các trục song song trục toạ độ (ellipse không xoay).</div>
+  </div>
+
+  <div class="mcq" data-answer="C" data-tag="Quiz LMS">
+    <div class="stem">Vì sao BFR chỉ lưu N, SUM, SUMSQ?</div>
+    <ol class="choices"><li>Để khử nhiễu</li><li>Để xấp xỉ mật độ</li><li>Để tóm tắt cụm hiệu quả</li><li>Để giảm độ chính xác</li></ol>
+    <div class="why">2d + 1 số đủ để tính centroid (SUM/N) và phương sai (SUMSQ/N − (SUM/N)²) cho cụm kích thước bất kỳ ⇒ bộ nhớ O(số cụm) chứ không O(số điểm).</div>
+  </div>
+
+  <div class="mcq" data-answer="A" data-tag="Quiz LMS">
+    <div class="stem">Vì sao BFR dùng khoảng cách Mahalanobis thay cho Euclid?</div>
+    <ol class="choices"><li>Xử lý được khác biệt phương sai giữa các chiều</li><li>Tính nhanh hơn</li><li>Tránh hình cầu</li><li>Chỉ hoạt động ở 2D</li></ol>
+    <div class="why">Mahalanobis chuẩn hoá mỗi chiều theo độ lệch chuẩn $\sigma_i$ của cụm ⇒ phù hợp cụm hình ellipse có độ trải khác nhau theo từng chiều.</div>
+  </div>
+
+  <div class="mcq" data-answer="D" data-tag="Quiz LMS">
+    <div class="stem">Nếu số điểm đại diện bằng 1, CURE trở nên giống với:</div>
+    <ol class="choices"><li>AGNES</li><li>DBSCAN</li><li>BFR</li><li>K-means</li></ol>
+    <div class="why">Một đại diện duy nhất (gần centroid) ⇒ gán điểm vào cụm có tâm gần nhất – như K-means.</div>
+  </div>
+
+  <div class="mcq" data-answer="B" data-tag="Quiz LMS">
+    <div class="stem">Thuật toán nào xử lý được tập dữ liệu rất lớn nằm trên đĩa với mức tăng bộ nhớ tối thiểu?</div>
+    <ol class="choices"><li>CURE</li><li>BFR</li><li>K-means</li><li>Hierarchical clustering</li></ol>
+    <div class="why">BFR đọc dữ liệu từng “memory-load” và chỉ giữ thống kê tóm tắt (DS, CS) + RS.</div>
+  </div>
+
+  <div class="mcq" data-answer="B" data-tag="Quiz LMS">
+    <div class="stem">Cho A(1, 2, 3), B(2, 4, 6). Cosine similarity của A và B là:</div>
+    <ol class="choices"><li>0</li><li>1</li><li>0,5</li><li>0,25</li></ol>
+    <div class="why">B = 2A (cùng hướng) ⇒ cos = 28/(√14·√56) = 28/28 = 1.</div>
+  </div>
+
+  <div class="mcq" data-answer="D" data-tag="Quiz LMS">
+    <div class="stem">Vì sao CURE được đề xuất để cải tiến K-means và BFR?</div>
+    <ol class="choices"><li>Giảm bộ nhớ</li><li>Tránh tính khoảng cách</li><li>Loại bỏ centroid</li><li>Xử lý cụm có hình dạng bất kỳ</li></ol>
+    <div class="why">K-means/BFR giả định cụm lồi/chuẩn, trục cố định; CURE dùng nhiều điểm đại diện ⇒ cụm hình dạng tuỳ ý.</div>
+  </div>
+
+  <div class="mcq" data-answer="A" data-tag="Quiz LMS">
+    <div class="stem">Vì sao CURE dùng nhiều điểm đại diện thay cho một centroid?</div>
+    <ol class="choices"><li>Để biểu diễn hình học của cụm tốt hơn</li><li>Để loại bỏ hoàn toàn nhiễu</li><li>Để giảm bộ nhớ</li><li>Để giảm thời gian chạy</li></ol>
+    <div class="why">Các điểm phân tán (dịch 20% về tâm) mô tả biên/hình dạng cụm.</div>
+  </div>
+
+  <div class="mcq" data-answer="A" data-tag="Quiz LMS">
+    <div class="stem">Khi nào cosine similarity được ưu tiên hơn khoảng cách Euclid?</div>
+    <ol class="choices"><li>Khi hướng quan trọng hơn độ lớn</li><li>Khi độ lớn tuyệt đối quan trọng</li><li>Khi cụm hình cầu</li><li>Khi dữ liệu là categorical</li></ol>
+    <div class="why">Cosine chỉ đo góc (ví dụ văn bản: tài liệu dài/ngắn cùng chủ đề vẫn giống nhau).</div>
+  </div>
+
+  <div class="mcq" data-answer="C" data-tag="Quiz LMS">
+    <div class="stem">Trong không gian nhiều chiều, vì sao phân cụm trở nên khó hơn?</div>
+    <ol class="choices"><li>Không tính được khoảng cách Euclid</li><li>Số chiều làm giảm phương sai</li><li>Hầu hết các điểm trở nên gần như cách đều nhau</li><li>Cosine similarity bằng 0</li></ol>
+    <div class="why">“Almost all pairs of points are at about the same distance” – lời nguyền số chiều.</div>
+  </div>
+
+  <div class="mcq" data-answer="A" data-tag="Quiz LMS">
+    <div class="stem">Điểm A(1,1), B(2,1), C(4,3), D(5,4). Centroid ban đầu C1 = (1,1), C2 = (5,4). Sau một bước gán của K-means:</div>
+    <ol class="choices"><li>Cluster1: A, B</li><li>Cluster2: B, C, D</li><li>Cluster1: A, B, C</li><li>Cluster1: A, C</li></ol>
+    <div class="why">d(B,C1) = 1 &lt; d(B,C2) = 4,24; d(C,C1) = 3,61 &gt; d(C,C2) = 1,41 ⇒ Cluster1 = {A, B}, Cluster2 = {C, D}.</div>
+  </div>
+
+  <div class="mcq" data-answer="B" data-tag="Quiz LMS">
+    <div class="stem">Phát biểu nào về K-means là đúng chặt chẽ?</div>
+    <ol class="choices"><li>Luôn tạo cụm có kích thước bằng nhau</li><li>Luôn hội tụ</li><li>Luôn tìm được tối ưu toàn cục</li><li>Hoạt động với mọi độ đo khoảng cách</li></ol>
+    <div class="why">K-means luôn hội tụ (SSE không tăng, số phân hoạch hữu hạn) nhưng có thể chỉ tới tối ưu cục bộ.</div>
+  </div>
+
+  <div class="mcq" data-answer="B" data-tag="Quiz LMS">
+    <div class="stem">Điều kiện nào đảm bảo K-means hội tụ?</div>
+    <ol class="choices"><li>Khoảng cách tăng mỗi vòng</li><li>Hàm mục tiêu giảm (không tăng) mỗi vòng</li><li>Số cụm tăng</li><li>Khởi tạo ngẫu nhiên tốt hơn</li></ol>
+    <div class="why">Cả bước gán và bước cập nhật tâm đều không làm tăng SSE; SSE bị chặn dưới và số cấu hình hữu hạn ⇒ hội tụ.</div>
+  </div>
+
+  <div class="mcq" data-answer="D" data-tag="Quiz LMS">
+    <div class="stem">Điểm yếu chính của hierarchical clustering single-link là:</div>
+    <ol class="choices"><li>Không phát hiện được cụm</li><li>Tốn quá nhiều bộ nhớ</li><li>Cần biết k</li><li>Nhạy với hiệu ứng chuỗi (chaining effect)</li></ol>
+    <div class="why">Single link gộp theo cặp điểm gần nhất ⇒ một chuỗi điểm mỏng có thể nối hai cụm khác nhau.</div>
+  </div>
+
+  <!-- bổ sung -->
+  <div class="mcq" data-answer="C">
+    <div class="stem">Trong BFR, nhóm điểm gần nhau nhưng không đủ gần centroid nào, được tóm tắt nhưng chưa gán vào cụm, thuộc tập:</div>
+    <ol class="choices"><li>Discard set (DS)</li><li>Retained set (RS)</li><li>Compression set (CS)</li><li>Representative set</li></ol>
+    <div class="why">DS: đủ gần centroid ⇒ tóm tắt rồi bỏ. CS: mini-cluster được tóm tắt, chưa gán. RS: điểm cô lập.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Silhouette s(i) gần −1 cho biết:</div>
+    <ol class="choices"><li>Điểm nằm đúng cụm</li><li>Điểm có lẽ bị gán sai cụm (gần cụm khác hơn cụm của mình)</li><li>Điểm nằm trên biên hai cụm</li><li>Cụm chỉ có một điểm</li></ol>
+    <div class="why">$s(i) = (b-a)/\max(a,b)$: s ≈ 1 tốt; s ≈ 0 ở biên; s &lt; 0 ⇒ a &gt; b, điểm gần cụm khác hơn.</div>
+  </div>
+
+  <!-- ===== TỰ LUẬN ===== -->
+  <div class="ex" data-title="K-means với khoảng cách Manhattan (slide 75)">
+    <div class="stem">Điểm: P1(1,10), P2(2,10), P3(2,8), P4(1,9), P5(7,10), P6(10,10), P7(8,7), P8(9,9). Hạt giống ban đầu P5, P7. Chạy K-means với khoảng cách Manhattan, k = 2, trong 2 epoch. (Quy ước: khi khoảng cách bằng nhau, gán vào cụm 1.)</div>
+    <ul class="checks">
+      <li data-ans="2.6,9.4">Centroid cụm 1 sau epoch 2</li>
+      <li data-ans="9,8.67">Centroid cụm 2 sau epoch 2 (làm tròn 2 chữ số)</li>
+    </ul>
+    <div class="sol">
+      <p><strong>Epoch 1</strong> – c1 = P5(7,10), c2 = P7(8,7):</p>
+      <div class="table-wrap"><table>
+        <tr><th></th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>P7</th><th>P8</th></tr>
+        <tr><th>d(·,c1)</th><td>6</td><td>5</td><td>7</td><td>7</td><td>0</td><td>3</td><td>4</td><td>3</td></tr>
+        <tr><th>d(·,c2)</th><td>10</td><td>9</td><td>7</td><td>9</td><td>4</td><td>5</td><td>0</td><td>3</td></tr>
+        <tr><th>Cụm</th><td>1</td><td>1</td><td>1*</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1*</td></tr>
+      </table></div>
+      <p>(* bằng nhau, theo quy ước vào cụm 1.) Cụm 1 = {P1,P2,P3,P4,P5,P6,P8}, cụm 2 = {P7}. Tâm mới: c1 = (32/7, 66/7) ≈ (4,57; 9,43); c2 = (8, 7).</p>
+      <p><strong>Epoch 2:</strong></p>
+      <div class="table-wrap"><table>
+        <tr><th></th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>P7</th><th>P8</th></tr>
+        <tr><th>d(·,c1)</th><td>4,14</td><td>3,14</td><td>4,00</td><td>4,00</td><td>3,00</td><td>6,00</td><td>5,86</td><td>4,86</td></tr>
+        <tr><th>d(·,c2)</th><td>10</td><td>9</td><td>7</td><td>9</td><td>4</td><td>5</td><td>0</td><td>3</td></tr>
+        <tr><th>Cụm</th><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td></tr>
+      </table></div>
+      <p>Cụm 1 = {P1,P2,P3,P4,P5} ⇒ c1 = (13/5, 47/5) = <strong>(2,6; 9,4)</strong>. Cụm 2 = {P6,P7,P8} ⇒ c2 = (27/3, 26/3) = <strong>(9; 8,67)</strong>.</p>
+      <p>(Nếu chạy tiếp epoch 3: P5 chuyển sang cụm 2 ⇒ {P1..P4}, {P5..P8}, tâm (1,5; 9,25), (8,5; 9) và hội tụ.)</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Single-link agglomerative (slide 76)">
+    <div class="stem">Ma trận khoảng cách: d(A,B) = 1, d(A,C) = 4, d(A,D) = 5, d(B,C) = 2, d(B,D) = 6, d(C,D) = 3. Dùng single link, liệt kê các bước gộp, chiều cao gộp và mô tả dendrogram.</div>
+    <ul class="checks">
+      <li data-ans="1" data-tol="0">Chiều cao lần gộp 1</li>
+      <li data-ans="2" data-tol="0">Chiều cao lần gộp 2</li>
+      <li data-ans="3" data-tol="0">Chiều cao lần gộp 3</li>
+    </ul>
+    <div class="sol">
+      <p><strong>Bước 1:</strong> nhỏ nhất d(A,B) = 1 ⇒ gộp {A,B} ở độ cao 1. Cập nhật single link: d({A,B},C) = min(4,2) = 2; d({A,B},D) = min(5,6) = 5; d(C,D) = 3.</p>
+      <p><strong>Bước 2:</strong> nhỏ nhất d({A,B},C) = 2 ⇒ gộp {A,B,C} ở độ cao 2. d({A,B,C},D) = min(5,6,3) = 3.</p>
+      <p><strong>Bước 3:</strong> gộp {A,B,C,D} ở độ cao 3.</p>
+<pre><code>  3 ┤           ┌───────┐
+  2 ┤     ┌─────┴─┐     │
+  1 ┤   ┌─┴─┐     │     │
+  0 ┤   A   B     C     D</code></pre>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Dissimilarity biến nhị phân bất đối xứng (slide 69)">
+    <div class="stem">
+      <div class="table-wrap"><table>
+        <tr><th>Name</th><th>Gender</th><th>Fever</th><th>Cough</th><th>Test-1</th><th>Test-2</th><th>Test-3</th><th>Test-4</th></tr>
+        <tr><td>Jack</td><td>M</td><td>Y</td><td>N</td><td>P</td><td>N</td><td>N</td><td>N</td></tr>
+        <tr><td>Mary</td><td>F</td><td>Y</td><td>N</td><td>P</td><td>N</td><td>P</td><td>N</td></tr>
+        <tr><td>Jim</td><td>M</td><td>Y</td><td>P</td><td>N</td><td>N</td><td>N</td><td>N</td></tr>
+      </table></div>
+      Gender đối xứng (bỏ qua); các thuộc tính còn lại nhị phân bất đối xứng, Y/P = 1, N = 0. Tính d(Jack, Mary), d(Jack, Jim), d(Jim, Mary) bằng hệ số Jaccard.</div>
+    <ul class="checks">
+      <li data-ans="0.33" data-tol="0.02">d(Jack, Mary)</li>
+      <li data-ans="0.67" data-tol="0.01">d(Jack, Jim)</li>
+      <li data-ans="0.75" data-tol="0.01">d(Jim, Mary)</li>
+    </ul>
+    <div class="sol">
+      <p>Mã hoá: Jack = [1,0,1,0,0,0]; Mary = [1,0,1,0,1,0]; Jim = [1,1,0,0,0,0]. Công thức $d = \frac{b+c}{a+b+c}$ (bỏ d – số cặp 0-0).</p>
+      <ul>
+        <li>Jack–Mary: a = 2 (Fever, Test-1), b = 0, c = 1 (Test-3) ⇒ 1/3 = <strong>0,33</strong>.</li>
+        <li>Jack–Jim: a = 1 (Fever), b = 1 (Test-1), c = 1 (Cough) ⇒ 2/3 = <strong>0,67</strong>.</li>
+        <li>Jim–Mary: a = 1, b = 1 (Cough), c = 2 (Test-1, Test-3) ⇒ 3/4 = <strong>0,75</strong>.</li>
+      </ul>
+      <p>⇒ Jack và Mary có khả năng mắc bệnh giống nhau nhất.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Biến hỗn hợp – 4 gia đình (slide 74)">
+    <div class="stem">
+      <div class="table-wrap"><table>
+        <tr><th>Family</th><th>Time</th><th>Mode</th><th>Activity</th><th>Satisfaction</th><th>With children</th></tr>
+        <tr><td>A</td><td>20</td><td>Car</td><td>football, skiing, swimming</td><td>2</td><td>Y</td></tr>
+        <tr><td>B</td><td>25</td><td>Moto</td><td>volleyball, football, skiing</td><td>1</td><td>N</td></tr>
+        <tr><td>C</td><td>30</td><td>Bus</td><td>skiing, swimming, volleyball</td><td>−2</td><td>N</td></tr>
+        <tr><td>D</td><td>45</td><td>Train</td><td>football, volleyball, swimming</td><td>−1</td><td>Y</td></tr>
+      </table></div>
+      Tính ma trận dissimilarity giữa các gia đình. Giả định: Time – khoảng, chuẩn hoá theo range; Mode – nominal; Activity – tập (khoảng cách Jaccard); Satisfaction – ordinal (−2 &lt; −1 &lt; 1 &lt; 2); With children – nhị phân đối xứng; trọng số bằng nhau.</div>
+    <ul class="checks">
+      <li data-ans="0.607" data-tol="0.01">d(A, B)</li>
+      <li data-ans="0.473" data-tol="0.01">d(B, C)</li>
+      <li data-ans="0.78" data-tol="0.01">d(A, C)</li>
+    </ul>
+    <div class="sol">
+      <p><strong>Thành phần:</strong></p>
+      <ul>
+        <li>Time: $d = |x_i - x_j|/(45-20)$.</li>
+        <li>Mode: 0 nếu trùng, 1 nếu khác (cả 4 khác nhau ⇒ luôn 1).</li>
+        <li>Activity: mỗi cặp có 2 hoạt động chung trên tổng 4 ⇒ $d = 1 - 2/4 = 0{,}5$.</li>
+        <li>Satisfaction: rank −2→1, −1→2, 1→3, 2→4 ⇒ $z = (r-1)/3$: A = 1, B = 2/3, C = 0, D = 1/3.</li>
+        <li>With children: 0 nếu giống, 1 nếu khác.</li>
+      </ul>
+      <div class="table-wrap"><table>
+        <tr><th>Cặp</th><th>Time</th><th>Mode</th><th>Activity</th><th>Satisf.</th><th>Children</th><th>d = trung bình</th></tr>
+        <tr><td>A–B</td><td>0,2</td><td>1</td><td>0,5</td><td>0,333</td><td>1</td><td><strong>0,607</strong></td></tr>
+        <tr><td>A–C</td><td>0,4</td><td>1</td><td>0,5</td><td>1</td><td>1</td><td><strong>0,780</strong></td></tr>
+        <tr><td>A–D</td><td>1,0</td><td>1</td><td>0,5</td><td>0,667</td><td>0</td><td><strong>0,633</strong></td></tr>
+        <tr><td>B–C</td><td>0,2</td><td>1</td><td>0,5</td><td>0,667</td><td>0</td><td><strong>0,473</strong></td></tr>
+        <tr><td>B–D</td><td>0,8</td><td>1</td><td>0,5</td><td>0,333</td><td>1</td><td><strong>0,727</strong></td></tr>
+        <tr><td>C–D</td><td>0,6</td><td>1</td><td>0,5</td><td>0,333</td><td>1</td><td><strong>0,687</strong></td></tr>
+      </table></div>
+      <p>⇒ B và C giống nhau nhất (0,473); A và C khác nhau nhất (0,78). (Nếu coi Satisfaction là biến khoảng chuẩn hoá theo range 4, kết quả thay đổi nhẹ – cần nêu rõ giả định khi làm bài.)</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="BFR: tóm tắt cụm & Mahalanobis">
+    <div class="stem">Một cụm trong DS gồm các điểm (4,10), (6,12), (5,8). (a) Tính N, SUM, SUMSQ. (b) Centroid và phương sai từng chiều. (c) Điểm mới x = (7,10): tính Mahalanobis; với ngưỡng $3\sqrt d$, có nhận x vào cụm không? (d) Cập nhật N, SUM, SUMSQ nếu nhận.</div>
+    <ul class="checks">
+      <li data-ans="2.449" data-tol="0.005">(c) Mahalanobis d(x, c)</li>
+    </ul>
+    <div class="sol">
+      <p>(a) N = 3; SUM = (15, 30); SUMSQ = (16+36+25, 100+144+64) = (77, 308).</p>
+      <p>(b) Centroid = SUM/N = (5, 10). Var = SUMSQ/N − (SUM/N)² = (77/3 − 25, 308/3 − 100) = (0,667; 2,667) ⇒ σ = (0,816; 1,633).</p>
+      <p>(c) $y = ((7-5)/0{,}816;\ (10-10)/1{,}633) = (2{,}449;\ 0)$ ⇒ $d = \sqrt{6} \approx$ <strong>2,449</strong>. Ngưỡng $3\sqrt2 = 4{,}243$ ⇒ <strong>nhận</strong> x vào cụm (DS).</p>
+      <p>(d) N = 4; SUM = (22, 40); SUMSQ = (126, 408).</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Silhouette & chuẩn hoá">
+    <div class="stem">(a) Dữ liệu 1 chiều: cụm 1 = {1, 2, 3}, cụm 2 = {8, 9}. Tính s(1) và silhouette trung bình. (b) Thu nhập 73.000 trong khoảng [12.000; 98.000]: chuẩn hoá min-max về [0,1]; z-score với μ = 54.000, σ = 16.000.</div>
+    <ul class="checks">
+      <li data-ans="0.8" data-tol="0.005">(a) s(1)</li>
+      <li data-ans="0.813" data-tol="0.005">(a) Silhouette trung bình</li>
+      <li data-ans="0.709" data-tol="0.003">(b) Min-max</li>
+      <li data-ans="1.1875" data-tol="0.002">(b) Z-score</li>
+    </ul>
+    <div class="sol">
+      <p>(a) Điểm 1: a = (1+2)/2 = 1,5; b = (7+8)/2 = 7,5 ⇒ s = (7,5−1,5)/7,5 = <strong>0,8</strong>.</p>
+      <p>Điểm 2: a = 1, b = 6,5 ⇒ 0,846. Điểm 3: a = 1,5, b = 5,5 ⇒ 0,727. Điểm 8: a = 1, b = 6 ⇒ 0,833. Điểm 9: a = 1, b = 7 ⇒ 0,857.</p>
+      <p>Trung bình = (0,8 + 0,846 + 0,727 + 0,833 + 0,857)/5 = <strong>0,813</strong> ⇒ phân cụm tốt.</p>
+      <p>(b) Min-max: (73.000 − 12.000)/(98.000 − 12.000) = 61/86 = <strong>0,709</strong>. Z-score: (73.000 − 54.000)/16.000 = <strong>1,1875</strong>.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

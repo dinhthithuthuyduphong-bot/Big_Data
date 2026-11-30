@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 3 – Bài tập</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../index.html#ch3">📖 Lý thuyết</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="container">
+  <section class="card hero">
+    <h1>Chương 3. Finding similar items</h1>
+    <p class="muted">Độ đo khoảng cách, Shingling, Min-Hashing, LSH (banding, S-curve), họ LS, AND/OR, LSH cho cosine và Euclid.</p>
+  </section>
+  <div id="app"></div>
+  <div class="pager">
+    <a class="btn" href="ch2.html">← Chương 2</a>
+    <a class="btn primary" href="ch4.html">Chương 4 →</a>
+  </div>
+</div>
+
+<div id="data" data-id="ch3" hidden>
+  <div class="mcq" data-answer="B">
+    <div class="stem">Cho $C_1 = 10111$, $C_2 = 10011$ (bit vector). Khoảng cách Jaccard $d(C_1,C_2)$ bằng:</div>
+    <ol class="choices"><li>3/4</li><li>1/4</li><li>1/2</li><li>3/5</li></ol>
+    <div class="why">Giao (AND) = 10011 ⇒ 3; hợp (OR) = 10111 ⇒ 4. $sim = 3/4$ ⇒ $d = 1 - 3/4 = 1/4$.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Tập 2-shingle (dạng tập hợp) của tài liệu “abcdabd” là:</div>
+    <ol class="choices"><li>{ab, bc, cd, da, ab, bd}</li><li>{ab, cd, bd}</li><li>{ab, bc, cd, da, bd}</li><li>{a, b, c, d}</li></ol>
+    <div class="why">Các chuỗi con độ dài 2: ab, bc, cd, da, ab, bd. Dạng tập bỏ trùng: {ab, bc, cd, da, bd}. Dạng bag (multiset) mới giữ “ab” hai lần.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Tính chất cốt lõi của Min-Hashing là:</div>
+    <ol class="choices">
+      <li>$\Pr[h_\pi(C_1)=h_\pi(C_2)] = sim_{Jaccard}(C_1,C_2)$</li>
+      <li>$\Pr[h_\pi(C_1)=h_\pi(C_2)] = 1 - sim(C_1,C_2)$</li>
+      <li>$h_\pi(C_1)=h_\pi(C_2)$ khi và chỉ khi $C_1=C_2$</li>
+      <li>Min-hash bảo toàn khoảng cách Euclid</li>
+    </ol>
+    <div class="why">Xét hàng đầu tiên (theo hoán vị) mà ít nhất một cột có 1: hai min-hash bằng nhau khi và chỉ khi hàng đó là loại (1,1) ⇒ xác suất $a/(a+b+c)$ = Jaccard.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Chọn k (độ dài shingle) quá nhỏ dẫn tới:</div>
+    <ol class="choices">
+      <li>Không tài liệu nào có shingle chung</li>
+      <li>Tốn quá nhiều bộ nhớ cho mỗi shingle</li>
+      <li>Phải dùng nhiều hàm băm hơn</li>
+      <li>Hầu hết tài liệu đều có độ tương tự cao (mọi shingle đều xuất hiện ở mọi nơi)</li>
+    </ol>
+    <div class="why">k phải đủ lớn để xác suất một shingle bất kỳ xuất hiện trong tài liệu bất kỳ là nhỏ: k = 5 cho tài liệu ngắn, k = 10 cho tài liệu dài.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">LSH với b = 20 băng, r = 5 hàng. Hai tài liệu có độ tương tự 0,8. Xác suất chúng <strong>không</strong> trở thành cặp ứng viên (false negative) xấp xỉ:</div>
+    <ol class="choices"><li>0,328</li><li>0,00035</li><li>0,0474</li><li>0,672</li></ol>
+    <div class="why">Một băng trùng: $0{,}8^5 = 0{,}328$. Không băng nào trùng: $(1-0{,}328)^{20} \approx 0{,}00035 \approx 1/3000$.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Ngưỡng tương tự xấp xỉ của đường cong S với b băng, r hàng là:</div>
+    <ol class="choices"><li>$b/r$</li><li>$(1/r)^{1/b}$</li><li>$(1/b)^{1/r}$</li><li>$1-(1-1/b)^r$</li></ol>
+    <div class="why">Điểm dốc nhất của $1-(1-t^r)^b$ nằm quanh $t \approx (1/b)^{1/r}$. Ví dụ b = 20, r = 5: $(1/20)^{0{,}2} \approx 0{,}55$.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Giữ cố định số hàng của ma trận chữ ký ($M = b\cdot r$), nếu giảm số băng b (tăng r) thì:</div>
+    <ol class="choices">
+      <li>False positive giảm, false negative tăng</li>
+      <li>False positive tăng, false negative giảm</li>
+      <li>Cả hai đều giảm</li>
+      <li>Không ảnh hưởng</li>
+    </ol>
+    <div class="why">Ví dụ slide: “If we had only 15 bands of 5 rows, the number of false positives would go down, but the number of false negatives would go up.” Ít băng/băng dài hơn ⇒ khó trùng hơn ⇒ đường cong S dịch sang phải.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Phép <strong>AND</strong> r hàm từ họ $(d_1,d_2,p_1,p_2)$-sensitive tạo ra họ:</div>
+    <ol class="choices">
+      <li>$(d_1,d_2,1-(1-p_1)^r,1-(1-p_2)^r)$</li>
+      <li>$(d_1,d_2,p_1^r,p_2^r)$</li>
+      <li>$(d_1^r,d_2^r,p_1,p_2)$</li>
+      <li>$(d_1,d_2,rp_1,rp_2)$</li>
+    </ol>
+    <div class="why">AND = mọi hàm phải bằng nhau (giống “các hàng trong một băng”) ⇒ xác suất nhân lên $p^r$: giảm p₂ (tốt) nhưng cũng giảm p₁ (xấu). OR (b hàm) ⇒ $1-(1-p)^b$.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Min-Hash là họ hàm nhạy cục bộ nào đối với khoảng cách Jaccard (với $d_1 &lt; d_2$)?</div>
+    <ol class="choices"><li>$(d_1,d_2,d_1,d_2)$</li><li>$(d_1,d_2,1-d_2,1-d_1)$</li><li>$(d_1,d_2,d_1/\pi,d_2/\pi)$</li><li>$(d_1,d_2,1-d_1,1-d_2)$</li></ol>
+    <div class="why">$\Pr[h(x)=h(y)] = 1-d(x,y)$, nên khi $d \le d_1$ thì xác suất ≥ $1-d_1$, khi $d \ge d_2$ thì ≤ $1-d_2$. Ví dụ (1/3, 2/3, 2/3, 1/3).</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Với LSH random hyperplanes cho khoảng cách cosine, xác suất hai vector có cùng giá trị băm là:</div>
+    <ol class="choices"><li>$\cos\theta$</li><li>$\theta/\pi$</li><li>$1-\theta/\pi$</li><li>$1-\cos\theta$</li></ol>
+    <div class="why">Một siêu phẳng ngẫu nhiên tách hai vector với xác suất $\theta/\pi$ ⇒ cùng phía (cùng hash) với xác suất $1-\theta/\pi$. Họ $(d_1,d_2,1-d_1/\pi,1-d_2/\pi)$-sensitive.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Hàm băm LSH cho khoảng cách Euclid trong slide là:</div>
+    <ol class="choices">
+      <li>$h_{a,b}(v) = \lfloor (a\cdot v + b)/w \rfloor$</li>
+      <li>$h(v) = \text{sign}(a\cdot v)$</li>
+      <li>$h(v) = (a v + b) \bmod p$</li>
+      <li>$h(v) = \min \pi(v)$</li>
+    </ol>
+    <div class="why">Chiếu v lên đường thẳng ngẫu nhiên a ($\sim\mathcal N(0,1)$), dịch b ∈ [0, w) rồi chia thành các bucket rộng w. Điểm gần nhau thường cùng bucket; điểm xa hiếm khi cùng bucket.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Khi ngưỡng tương tự rất cao (J ≥ 90%), slide gợi ý kỹ thuật nào thay cho MinHash + LSH?</div>
+    <ol class="choices"><li>Tăng số băng b thật lớn</li><li>Lọc theo độ dài, prefix indexing, dùng vị trí và độ dài</li><li>Dùng k-shingle với k = 1</li><li>Dùng khoảng cách Hamming</li></ol>
+    <div class="why">Với J rất cao, MinHash cần quá nhiều hàm, LSH quá nhiều băng gây FP. Kỹ thuật chuyên biệt: biểu diễn chuỗi, length filtering (tập giống nhau có kích thước gần bằng), prefix indexing, position indexing, position + length indexing.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Độ đo nào phù hợp nhất cho khoảng cách giữa hai toạ độ GPS trên mặt đất?</div>
+    <ol class="choices"><li>Jaccard</li><li>Hamming</li><li>Chebyshev</li><li>Haversine</li></ol>
+    <div class="why">Haversine tính khoảng cách trên mặt cầu (tính đến độ cong Trái Đất) – dùng cho GPS/định vị.</div>
+  </div>
+
+  <!-- ===== TỰ LUẬN ===== -->
+  <div class="ex" data-title="Thêm hàm băm vào chữ ký (slide 37)">
+    <div class="stem">
+      <div class="table-wrap"><table>
+        <tr><th>Element</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th></tr>
+        <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>2</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+        <tr><td>3</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>4</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>5</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+      </table></div>
+      Tính giá trị min-hash của các cột với (a) $h_3(x) = (2x+1) \bmod 5$, (b) $h_4(x) = (3x+2) \bmod 5$. Nhập chữ ký dạng “a,b,c,d”.</div>
+    <ul class="checks">
+      <li data-ans="0,1,2,0">(a) Chữ ký theo h3 (S1,S2,S3,S4)</li>
+      <li data-ans="2,0,1,2">(b) Chữ ký theo h4 (S1,S2,S3,S4)</li>
+    </ul>
+    <div class="sol">
+      <p>Tính giá trị băm cho từng hàng x = 0…5:</p>
+      <div class="table-wrap"><table>
+        <tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+        <tr><th>$h_3=(2x+1)\bmod5$</th><td>1</td><td>3</td><td>0</td><td>2</td><td>4</td><td>1</td></tr>
+        <tr><th>$h_4=(3x+2)\bmod5$</th><td>2</td><td>0</td><td>3</td><td>1</td><td>4</td><td>2</td></tr>
+      </table></div>
+      <p>Mỗi cột lấy min trên các hàng có giá trị 1:</p>
+      <ul>
+        <li>S1 (hàng 2, 5): $h_3 = \min(0, 1) = 0$; $h_4 = \min(3, 2) = 2$.</li>
+        <li>S2 (hàng 0, 1): $h_3 = \min(1, 3) = 1$; $h_4 = \min(2, 0) = 0$.</li>
+        <li>S3 (hàng 3, 4): $h_3 = \min(2, 4) = 2$; $h_4 = \min(1, 4) = 1$.</li>
+        <li>S4 (hàng 0, 2, 4): $h_3 = \min(1, 0, 4) = 0$; $h_4 = \min(2, 3, 4) = 2$.</li>
+      </ul>
+      <p>⇒ $h_3$: <strong>[0, 1, 2, 0]</strong>, $h_4$: <strong>[2, 0, 1, 2]</strong>. Nhận xét: S1 và S4 trùng ở cả 2 hàm (Jaccard thật S1–S4 = |{2}|/|{0,2,4,5}| = 1/4 – với chỉ 2 hàm băm, ước lượng còn sai số lớn).</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="LSH chia băng (slide 46)">
+    <div class="stem">Ba tài liệu có chữ ký $S_1 = [1,4,3,2,7,6]$, $S_2 = [1,4,3,8,5,6]$, $S_3 = [2,9,5,3,4,0]$. Chọn b = 3, r = 2, hàm băm băng $h(\text{band}) = (\text{tổng các phần tử}) \bmod 10$. Tìm các cặp ứng viên.</div>
+    <ul class="checks"><li data-ans="1" data-tol="0">Số cặp ứng viên</li></ul>
+    <div class="sol">
+      <div class="table-wrap"><table>
+        <tr><th></th><th>Băng 1 (hàng 1–2)</th><th>Băng 2 (hàng 3–4)</th><th>Băng 3 (hàng 5–6)</th></tr>
+        <tr><th>S1</th><td>(1,4) → 5</td><td>(3,2) → 5</td><td>(7,6) → 13 mod 10 = 3</td></tr>
+        <tr><th>S2</th><td>(1,4) → 5</td><td>(3,8) → 11 → 1</td><td>(5,6) → 11 → 1</td></tr>
+        <tr><th>S3</th><td>(2,9) → 11 → 1</td><td>(5,3) → 8</td><td>(4,0) → 4</td></tr>
+      </table></div>
+      <p>Băng 1: S1 và S2 cùng bucket 5 ⇒ (S1, S2) là cặp ứng viên. Băng 2: bucket 5, 1, 8 – khác nhau. Băng 3: 3, 1, 4 – khác nhau.</p>
+      <p>⇒ Chỉ <strong>1 cặp ứng viên: (S1, S2)</strong>. Kiểm tra lại: chữ ký S1, S2 trùng 4/6 vị trí ⇒ sim ước lượng ≈ 0,67. (Chú ý: hàm “tổng mod 10” có thể gây va chạm giả, ví dụ (3,8) và (2,9) cùng 1 dù khác nhau; trên thực tế dùng số bucket rất lớn.)</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="MinHash + LSH cho hai tài liệu (slide 87)">
+    <div class="stem">D1 = “abcdab”, D2 = “abceab”. Mã băm shingle: ab = 101, bc = 205, cd = 309, da = 401, ce = 503, ea = 607. Ba hàm băm $h_1(x) = (2x+1)\bmod 10$, $h_2(x) = (3x+2)\bmod 10$, $h_3(x) = (5x+4)\bmod 10$. Dùng LSH với b = 3, r = 1 để kiểm tra D1 có giống D2 không. Tính thêm Jaccard thật.</div>
+    <ul class="checks">
+      <li data-ans="1,5,9">Chữ ký D1</li>
+      <li data-ans="1,1,9">Chữ ký D2</li>
+      <li data-ans="0.3333" data-tol="0.01" data-show="1/3">Jaccard thật J(D1, D2)</li>
+    </ul>
+    <div class="sol">
+      <p>Tập 2-shingle: D1 = {ab, bc, cd, da}; D2 = {ab, bc, ce, ea}.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Shingle</th><th>x</th><th>$h_1$</th><th>$h_2$</th><th>$h_3$</th></tr>
+        <tr><td>ab</td><td>101</td><td>203→3</td><td>305→5</td><td>509→9</td></tr>
+        <tr><td>bc</td><td>205</td><td>411→1</td><td>617→7</td><td>1029→9</td></tr>
+        <tr><td>cd</td><td>309</td><td>619→9</td><td>929→9</td><td>1549→9</td></tr>
+        <tr><td>da</td><td>401</td><td>803→3</td><td>1205→5</td><td>2009→9</td></tr>
+        <tr><td>ce</td><td>503</td><td>1007→7</td><td>1511→1</td><td>2519→9</td></tr>
+        <tr><td>ea</td><td>607</td><td>1215→5</td><td>1823→3</td><td>3039→9</td></tr>
+      </table></div>
+      <p>sig(D1) = [min(3,1,9,3), min(5,7,9,5), 9] = <strong>[1, 5, 9]</strong>; sig(D2) = [min(3,1,7,5), min(5,7,1,3), 9] = <strong>[1, 1, 9]</strong>.</p>
+      <p>b = 3, r = 1: mỗi hàng là một băng. Băng 1: 1 = 1 ✔; băng 2: 5 ≠ 1; băng 3: 9 = 9 ✔ ⇒ trùng ít nhất 1 băng ⇒ <strong>(D1, D2) là cặp ứng viên</strong> (được coi là tương tự, cần kiểm tra lại).</p>
+      <p>Độ tương tự chữ ký = 2/3 ≈ 0,67, trong khi Jaccard thật = |{ab, bc}| / |{ab, bc, cd, da, ce, ea}| = 2/6 = <strong>1/3</strong>. Ước lượng lệch nhiều vì chỉ có 3 hàm băm và $h_3$ luôn cho 9 (vì 5x lẻ ⇒ 5x mod 10 = 5) – một hàm băm kém. Với r = 1, b = 3, LSH rất “dễ dãi” (nhiều false positive).</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Phân tích đường cong S">
+    <div class="stem">Với b = 20, r = 5: (a) Tính xác suất cặp có độ tương tự 0,3 trở thành ứng viên. (b) Tính xác suất với t = 0,6. (c) Ngưỡng xấp xỉ. (d) Với AND r = 4 rồi OR b = 4, tính $1-(1-s^4)^4$ tại s = 0,8.</div>
+    <ul class="checks">
+      <li data-ans="0.0474" data-tol="0.03">(a) P(ứng viên | t = 0,3)</li>
+      <li data-ans="0.802" data-tol="0.01">(b) P(ứng viên | t = 0,6)</li>
+      <li data-ans="0.549" data-tol="0.02">(c) Ngưỡng s</li>
+      <li data-ans="0.8785" data-tol="0.005">(d) Giá trị tại s = 0,8</li>
+    </ul>
+    <div class="sol">
+      <p>(a) $0{,}3^5 = 0{,}00243$; $1-(1-0{,}00243)^{20} \approx$ <strong>0,0474</strong> (4,74% false positive).</p>
+      <p>(b) $0{,}6^5 = 0{,}07776$; $1-(0{,}92224)^{20} \approx$ <strong>0,802</strong>.</p>
+      <p>(c) $s \approx (1/20)^{1/5} = e^{-\ln 20/5} \approx$ <strong>0,549</strong>.</p>
+      <p>(d) $0{,}8^4 = 0{,}4096$; $1-(0{,}5904)^4 = 1-0{,}1215 =$ <strong>0,8785</strong>. Tương tự tại s = 0,2: $1-(1-0{,}0016)^4 = 0{,}0064$ ⇒ họ (.2,.8,.8,.2) trở thành (.2,.8,.8785,.0064).</p>
+      <div class="table-wrap"><table>
+        <tr><th>t</th><td>.2</td><td>.3</td><td>.4</td><td>.5</td><td>.6</td><td>.7</td><td>.8</td></tr>
+        <tr><th>$1-(1-t^5)^{20}$</th><td>.006</td><td>.047</td><td>.186</td><td>.470</td><td>.802</td><td>.975</td><td>.9996</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="ex" data-title="LSH cho cosine & Euclid">
+    <div class="stem">(a) Random hyperplane $r = [0{,}5; -0{,}2]$, $h_r(v) = 1$ nếu $r\cdot v \ge 0$, ngược lại 0. Tính hash của $v_1 = [1,1]$, $v_2 = [1; 0{,}9]$, $v_3 = [-1,-1]$. Vector nào cùng bucket?
+    <br>(b) (Slide 84) $v_1 = [2,3]$, $v_2 = [3,4]$, $v_3 = [8,1]$; hash 1: $a_1 = [0{,}5; -0{,}2]$, $b_1 = 1$; hash 2: $a_2 = [-0{,}3; 0{,}7]$, $b_2 = 0{,}5$; hash 3: $a_3 = [0{,}8; 0{,}1]$, $b_3 = 1{,}2$. Với $h(v) = \lfloor (a\cdot v + b)/w\rfloor$ và giả sử <strong>w = 1</strong>, tính ma trận chữ ký (nhập chữ ký của $v_3$).</div>
+    <ul class="checks"><li data-ans="4,-2,7">(b) Chữ ký của v3 (h1,h2,h3)</li></ul>
+    <div class="sol">
+      <p>(a) $r\cdot v_1 = 0{,}5 - 0{,}2 = 0{,}3 \ge 0 ⇒ 1$; $r\cdot v_2 = 0{,}5 - 0{,}18 = 0{,}32 ⇒ 1$; $r\cdot v_3 = -0{,}3 ⇒ 0$. ⇒ <strong>v1, v2 cùng bucket</strong>, v3 khác (đúng trực giác: v1, v2 gần cùng hướng, v3 ngược hướng).</p>
+      <p>(b) Tính $a\cdot v + b$:</p>
+      <div class="table-wrap"><table>
+        <tr><th></th><th>v1 = [2,3]</th><th>v2 = [3,4]</th><th>v3 = [8,1]</th></tr>
+        <tr><th>h1</th><td>1 − 0,6 + 1 = 1,4 → 1</td><td>1,5 − 0,8 + 1 = 1,7 → 1</td><td>4 − 0,2 + 1 = 4,8 → 4</td></tr>
+        <tr><th>h2</th><td>−0,6 + 2,1 + 0,5 = 2,0 → 2</td><td>−0,9 + 2,8 + 0,5 = 2,4 → 2</td><td>−2,4 + 0,7 + 0,5 = −1,2 → −2</td></tr>
+        <tr><th>h3</th><td>1,6 + 0,3 + 1,2 = 3,1 → 3</td><td>2,4 + 0,4 + 1,2 = 4,0 → 4</td><td>6,4 + 0,1 + 1,2 = 7,7 → 7</td></tr>
+      </table></div>
+      <p>Ma trận chữ ký (w = 1): v1 = [1, 2, 3], v2 = [1, 2, 4], <strong>v3 = [4, −2, 7]</strong>. v1, v2 trùng ở h1, h2 (khoảng cách Euclid $\sqrt2 \approx 1{,}41$), v3 khác hoàn toàn (xa: $d(v_1,v_3) = \sqrt{40} \approx 6{,}3$). Lưu ý $\lfloor -1{,}2\rfloor = -2$. (Nếu chọn w = 2: v1 = [0,1,1], v2 = [0,1,2], v3 = [2,−1,3].)</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

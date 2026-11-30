@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 2 – Bài tập</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../index.html#ch2">📖 Lý thuyết</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="container">
+  <section class="card hero">
+    <h1>Chương 2. MapReduce (Hadoop) &amp; Spark</h1>
+    <p class="muted">Mô hình map/reduce, combiner, partitioner, HDFS, thiết kế thuật toán MapReduce, hạn chế của MapReduce, Spark RDD.</p>
+  </section>
+  <div id="app"></div>
+  <div class="pager">
+    <a class="btn" href="ch1.html">← Chương 1</a>
+    <a class="btn primary" href="ch3.html">Chương 3 →</a>
+  </div>
+</div>
+
+<div id="data" data-id="ch2" hidden>
+  <div class="mcq" data-answer="B">
+    <div class="stem">Trong MapReduce, điều nào được framework <strong>đảm bảo</strong>?</div>
+    <ol class="choices">
+      <li>Các reducer chạy theo thứ tự khoá toàn cục</li>
+      <li>Mọi giá trị cùng một khoá được gửi tới cùng một reducer, và khoá đến mỗi reducer theo thứ tự đã sắp xếp</li>
+      <li>Lập trình viên biết mapper nào xử lý input nào</li>
+      <li>Combiner luôn được chạy đúng một lần</li>
+    </ol>
+    <div class="why">“All values with the same key are sent to the same reducer”; “Keys arrive at each reducer in sorted order – no enforced ordering across reducers”. Combiner có thể chạy 0, 1 hoặc nhiều lần; lập trình viên không biết mapper/reducer chạy ở đâu, xử lý input/khoá nào.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Hàm <code>partition(k2, n)</code> mặc định thường là gì và dùng để làm gì?</div>
+    <ol class="choices">
+      <li>Sắp xếp các giá trị theo khoá trong mapper</li>
+      <li>Gộp cục bộ kết quả map để giảm lưu lượng mạng</li>
+      <li>$\text{hash}(k_2) \bmod n$ – chia không gian khoá cho các reducer chạy song song</li>
+      <li>Chia file input thành các block 128 MB</li>
+    </ol>
+    <div class="why">Partitioner quyết định khoá trung gian đi tới reducer nào, thường là hash(key) mod số reducer. Gộp cục bộ là việc của combiner.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Lợi ích chính của <strong>combiner</strong> là:</div>
+    <ol class="choices">
+      <li>Giảm yêu cầu bộ nhớ/đĩa của map task và giảm lưu lượng mạng</li>
+      <li>Thay thế hoàn toàn reducer</li>
+      <li>Đảm bảo thứ tự khoá toàn cục</li>
+      <li>Tăng số lần nhân bản dữ liệu trên HDFS</li>
+    </ol>
+    <div class="why">Combiner = mini-reducer chạy sau map trên cùng node. Không thể bỏ reducer vì vẫn phải gộp các bản ghi cùng khoá đến từ <em>nhiều mapper khác nhau</em>.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Hàm tổng hợp nào <strong>không</strong> thể dùng reducer làm combiner một cách trực tiếp?</div>
+    <ol class="choices"><li>Max</li><li>Sum</li><li>Count</li><li>Mean (trung bình)</li></ol>
+    <div class="why">Distributive: Min/Max, Sum, Count, TopK. Non-distributive: Mean, Median, Rank. Trung bình của các trung bình con ≠ trung bình chung (ví dụ (95+80)/2 = 87,5 ≠ 90). Cách sửa: combiner phát &lt;sum, count&gt;.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Với HDFS replication factor = 3, chính sách đặt bản sao mặc định là:</div>
+    <ol class="choices">
+      <li>Cả 3 bản trên cùng một rack để đọc nhanh</li>
+      <li>Bản 1 ở node cục bộ, bản 2 ở rack khác, bản 3 cùng rack với bản 2</li>
+      <li>3 bản trên 3 rack khác nhau</li>
+      <li>Bản 1 trên NameNode, 2 bản còn lại trên DataNode</li>
+    </ol>
+    <div class="why">Block placement policy: first replica on local node; second in a different rack; third in the same rack as the second – cân bằng giữa độ tin cậy (chịu lỗi rack) và chi phí băng thông.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Thành phần nào trong HDFS lưu <strong>metadata</strong> (file gồm những block nào, block nằm trên DataNode nào)?</div>
+    <ol class="choices"><li>DataNode</li><li>Secondary DataNode</li><li>NameNode</li><li>JobTracker</li></ol>
+    <div class="why">NameNode là “trái tim” của HDFS, quản lý metadata; DataNode lưu dữ liệu thực sự.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">HDFS được thiết kế phù hợp nhất cho kiểu truy cập nào?</div>
+    <ol class="choices"><li>Write-once-read-many trên tập dữ liệu lớn</li><li>Truy cập ngẫu nhiên, độ trễ thấp</li><li>Cập nhật tại chỗ thường xuyên</li><li>Giao dịch OLTP</li></ol>
+    <div class="why">“HDFS is designed to process large data sets with write-once-read-many, it is not for low latency access.”</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Ưu điểm của <strong>in-mapper combining</strong> so với combiner thông thường và nhược điểm của nó là:</div>
+    <ol class="choices">
+      <li>Không cần reducer / tốn mạng hơn</li>
+      <li>Nhanh hơn / phải quản lý bộ nhớ tường minh, có thể lỗi phụ thuộc thứ tự</li>
+      <li>Đúng với mọi hàm / chậm hơn</li>
+      <li>Không giữ trạng thái / không chịu lỗi</li>
+    </ol>
+    <div class="why">In-mapper combining gộp chức năng combiner vào mapper bằng cách giữ trạng thái qua nhiều lần gọi map ⇒ nhanh hơn (không tạo/serialize cặp trung gian). Nhược: “explicit memory management required; potential for order-dependent bugs”.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Muốn xuất mọi từ <strong>sắp xếp theo tần suất</strong> khi có nhiều reducer, cách được slide đề xuất là:</div>
+    <ol class="choices">
+      <li>Sắp xếp trong mapper</li>
+      <li>Dùng đúng một reducer duy nhất cho mọi trường hợp</li>
+      <li>Dùng combiner để sắp xếp</li>
+      <li>Hai vòng MapReduce: vòng 2 đảo (word, count) thành (count, word) để tận dụng shuffle/sort</li>
+    </ol>
+    <div class="why">Sắp xếp trong reducer chỉ đúng cục bộ khi có nhiều reducer. Giải pháp: 2 vòng MR, vòng 2 hoán đổi key–value để framework sắp xếp toàn cục theo count.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Hạn chế nào của MapReduce là lý do chính dẫn tới Spark?</div>
+    <ol class="choices">
+      <li>Không chạy được trên cluster</li>
+      <li>Không chịu lỗi</li>
+      <li>Ứng dụng nhiều bước phải ghi dữ liệu trung gian xuống DFS (đĩa + nhân bản) giữa các job và khó lập trình</li>
+      <li>Không hỗ trợ Java</li>
+    </ol>
+    <div class="why">Hai hạn chế: (1) khó lập trình trực tiếp (nhiều bước ⇒ spaghetti code), (2) nút thắt hiệu năng (I/O trung gian, job sau đợi job trước). Spark giữ kết quả trung gian trong RAM, chương trình là DAG.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Phát biểu nào về <strong>RDD</strong> là đúng?</div>
+    <ol class="choices">
+      <li>RDD có thể sửa tại chỗ (mutable)</li>
+      <li>RDD bất biến; khi mất partition, Spark tính lại nhờ lineage</li>
+      <li>RDD chỉ lưu trên đĩa</li>
+      <li>RDD luôn nằm trọn trên driver</li>
+    </ol>
+    <div class="why">RDD: immutable, typed, ordered, partitioned. Driver theo dõi chuỗi transformation (lineage/dependency graph) để tái tạo partition bị mất.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Trong các thao tác sau, đâu là <strong>action</strong>?</div>
+    <ol class="choices"><li><code>count()</code></li><li><code>map()</code></li><li><code>reduceByKey()</code></li><li><code>filter()</code></li></ol>
+    <div class="why">Transformation (lazy, trả RDD): map, filter, groupByKey, reduceByKey, join… Action (kích hoạt tính toán, trả giá trị): reduce, collect, count, first, take, saveAsTextFile.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Vì sao transformation trong Spark được gọi là <strong>lazy</strong>?</div>
+    <ol class="choices">
+      <li>Vì chúng chạy chậm hơn action</li>
+      <li>Vì chúng chỉ chạy trên một executor</li>
+      <li>Vì chúng chỉ được tính khi có action cần dữ liệu của chúng</li>
+      <li>Vì chúng không được ghi vào lineage</li>
+    </ol>
+    <div class="why">“Transformations are evaluated lazily, which means they are computed only when some task wants their data.” Khi gọi action, driver mới lập lịch thực thi chuỗi transformation cần thiết.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Trong kiến trúc Spark, <strong>executor</strong> là:</div>
+    <ol class="choices">
+      <li>Chương trình chính chứa SparkContext</li>
+      <li>Bộ quản lý tài nguyên cluster</li>
+      <li>Một block dữ liệu HDFS</li>
+      <li>Một tiến trình JVM trên worker node, chạy task và giữ cache dữ liệu, tồn tại suốt thời gian ứng dụng</li>
+    </ol>
+    <div class="why">Driver tạo SparkContext → cluster manager cấp worker và khởi chạy executor (JVM). Executor sống suốt ứng dụng ⇒ khởi động task nhanh hơn MapReduce, và giữ cache trong RAM.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">So sánh Hadoop và HPC, phát biểu nào đúng?</div>
+    <ol class="choices">
+      <li>Hadoop dành cho tác vụ CPU-intensive, HPC cho data-intensive</li>
+      <li>Hadoop dành cho tác vụ data-intensive; HPC (đo bằng FLOPS) dành cho tác vụ CPU-intensive với dữ liệu tương đối nhỏ</li>
+      <li>Cả hai đều chỉ xử lý dữ liệu có cấu trúc</li>
+      <li>HPC luôn dùng HDFS</li>
+    </ol>
+    <div class="why">Slide “Hadoop vs. HPC”: Hadoop – data-intensive, thường không nặng CPU; HPC – siêu máy tính, đo FLOPS, CPU-intensive, dữ liệu “nhỏ”.</div>
+  </div>
+
+  <!-- ===== TỰ LUẬN ===== -->
+  <div class="ex" data-title="Word count – các pha MapReduce">
+    <div class="stem">Input chia làm 3 split: <code>"Deer Beer River"</code>, <code>"Car Car River"</code>, <code>"Deer Car Beer"</code>. (a) Viết output của pha Map, Shuffle/Sort, Reduce. (b) Nếu dùng combiner thì output của mapper thứ 2 là gì? (c) Có bao nhiêu cặp (key, value) được gửi qua mạng khi <em>không</em> và <em>có</em> combiner?</div>
+    <ul class="checks">
+      <li data-ans="9" data-tol="0">(c) Số cặp không combiner</li>
+      <li data-ans="8" data-tol="0">(c) Số cặp có combiner</li>
+    </ul>
+    <div class="sol">
+      <p><strong>Map</strong> (key = từ, value = 1):<br>
+      M1: (Deer,1) (Beer,1) (River,1)<br>M2: (Car,1) (Car,1) (River,1)<br>M3: (Deer,1) (Car,1) (Beer,1)</p>
+      <p><strong>Shuffle/Sort:</strong> Beer → [1,1]; Car → [1,1,1]; Deer → [1,1]; River → [1,1].</p>
+      <p><strong>Reduce</strong> (key = từ, value = tổng): (Beer,2) (Car,3) (Deer,2) (River,2).</p>
+      <p>(b) Combiner ở M2 gộp cục bộ: (Car,2) (River,1).</p>
+      <p>(c) Không combiner: 3+3+3 = <strong>9</strong> cặp. Có combiner: 3 + 2 + 3 = <strong>8</strong> cặp (chỉ M2 có khoá lặp). Với dữ liệu thật (từ lặp rất nhiều), combiner giảm lưu lượng rất đáng kể.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Nhiệt độ trung bình theo năm">
+    <div class="stem">Input: (200707,100), (200706,90) | (200508,90), (200607,100) | (200708,80), (200606,80) – ba mapper, mỗi mapper một dòng. (a) Viết Map/Reduce tìm nhiệt độ <em>cao nhất</em> mỗi năm; combiner có dùng được không? (b) Nếu dùng reducer “tính trung bình” làm combiner cho bài nhiệt độ <em>trung bình</em> thì kết quả năm 2007 là bao nhiêu? Kết quả đúng là bao nhiêu? (c) Sửa thế nào?</div>
+    <ul class="checks">
+      <li data-ans="87.5" data-tol="0.001">(b) Kết quả sai năm 2007</li>
+      <li data-ans="90" data-tol="0.001">(b) Kết quả đúng năm 2007</li>
+    </ul>
+    <div class="sol">
+<pre><code>Map(key = số dòng, value = các tuple):
+  for each tuple t in value: Emit(t.year, t.temperature)
+Reduce(key = year, values):
+  max_temp = -100
+  for v in values: max_temp = max(v, max_temp)
+  Emit(key, max_temp)</code></pre>
+      <p>(a) Max là hàm <em>phân phối</em> ⇒ combiner = reducer. Kết quả: (2005,90), (2006,100), (2007,100).</p>
+      <p>(b) Combiner M1: (2007, (100+90)/2 = 95); M3: (2007,80). Reducer: (95+80)/2 = <strong>87,5</strong> ≠ trung bình thật (100+90+80)/3 = <strong>90</strong>.</p>
+      <p>(c) Combiner phát cặp &lt;sum, count&gt;: M1 → (2007, &lt;190,2&gt;), M3 → (2007, &lt;80,1&gt;). Reducer cộng: &lt;270, 3&gt; ⇒ 270/3 = 90. Mapper cũng có thể phát &lt;t, 1&gt; để combiner và reducer có cùng kiểu dữ liệu.</p>
+<pre><code>Combine(year, values): s = sum(values); Emit(year, &lt;s, len(values)&gt;)
+Reduce(year, pairs):  S = Σ p.sum; C = Σ p.count; Emit(year, S / C)</code></pre>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Tìm bạn chung (Common friends)">
+    <div class="stem">Cho danh sách bạn: A → B, C, D; B → A, C, D; C → A, B; D → A, B. Viết Mapper/Reducer tìm bạn chung của mọi cặp bạn bè và đưa ra kết quả cho từng cặp.</div>
+    <div class="sol">
+      <p><strong>Map</strong>(person, friends): với mỗi f ∈ friends phát (cặp sắp thứ tự (person, f), friends).</p>
+      <p>Ví dụ: A → (A,B):{B,C,D}, (A,C):{B,C,D}, (A,D):{B,C,D}; B → (A,B):{A,C,D}, (B,C):{A,C,D}, (B,D):{A,C,D}; C → (A,C):{A,B}, (B,C):{A,B}; D → (A,D):{A,B}, (B,D):{A,B}.</p>
+      <p><strong>Reduce</strong>((x,y), [L1, L2]) phát (x,y) → L1 ∩ L2:</p>
+      <ul>
+        <li>(A,B) → {B,C,D} ∩ {A,C,D} = <strong>{C, D}</strong></li>
+        <li>(A,C) → {B,C,D} ∩ {A,B} = <strong>{B}</strong></li>
+        <li>(A,D) → {B,C,D} ∩ {A,B} = <strong>{B}</strong></li>
+        <li>(B,C) → {A,C,D} ∩ {A,B} = <strong>{A}</strong></li>
+        <li>(B,D) → {A,C,D} ∩ {A,B} = <strong>{A}</strong></li>
+      </ul>
+      <p>Lưu ý: phải sắp thứ tự cặp (A,B) = (B,A) để hai danh sách về cùng một reducer.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Phân phối độ dài từ & chỉ mục theo PageRank">
+    <div class="stem">(a) Viết Map/Reduce đếm số từ theo từng độ dài trong tập tài liệu; áp dụng cho câu “This is a test data for the word length distribution problem” (đếm số từ có độ dài 4). (b) Viết Map/Reduce tạo, với mỗi từ, danh sách trang chứa từ đó sắp xếp theo PageRank giảm dần.</div>
+    <ul class="checks"><li data-ans="4" data-tol="0">(a) Số từ có độ dài 4</li></ul>
+    <div class="sol">
+      <p>(a) Map(doc, words): <code>for w in words: Emit(len(w), w)</code>; Reduce(len, words): <code>Emit(len, size_of(words))</code> (combiner có thể phát (len, 1) và cộng).</p>
+      <p>Độ dài: This 4, is 2, a 1, test 4, data 4, for 3, the 3, word 4, length 6, distribution 12, problem 7 ⇒ độ dài 4: This, test, data, word = <strong>4 từ</strong>. Kết quả đầy đủ: 1:1, 2:1, 3:2, 4:4, 6:1, 7:1, 12:1.</p>
+      <p>(b) Map(page_id, &lt;text, rank&gt;): <code>for w in text: Emit(w, &lt;page_id, rank&gt;)</code>; Reduce(w, pages): <code>Emit(w, sort(pages, by rank desc))</code>.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Spark: log mining & phân loại thao tác">
+    <div class="stem">Cho đoạn mã:
+<pre><code>lines    = spark.textFile("hdfs://...")
+errors   = lines.filter(lambda s: s.startswith("ERROR"))
+messages = errors.map(lambda s: s.split("\t")[2])
+messages.cache()
+messages.filter(lambda s: "mysql" in s).count()
+messages.filter(lambda s: "php" in s).count()</code></pre>
+    (a) Dòng nào là transformation, dòng nào là action? (b) Khi nào dữ liệu thực sự được đọc từ HDFS? (c) Vai trò của <code>cache()</code>? (d) Nếu một worker chết sau khi cache, Spark khôi phục thế nào?</div>
+    <div class="sol">
+      <p>(a) Transformation: <code>textFile</code> (tạo RDD), <code>filter</code>, <code>map</code>, các <code>filter</code> “mysql”/“php”. Action: hai lệnh <code>count()</code>. <code>cache()</code> chỉ đánh dấu lưu trữ.</p>
+      <p>(b) Lazy evaluation: chỉ khi gặp action đầu tiên <code>count()</code>, driver mới gửi task tới worker, worker đọc block HDFS, lọc, map và cache kết quả.</p>
+      <p>(c) Lần <code>count()</code> thứ hai xử lý trực tiếp từ cache trong RAM (không đọc lại HDFS) ⇒ rất nhanh (ví dụ Wikipedia 60 GB: 0,5 s so với 20 s).</p>
+      <p>(d) Nhờ <strong>lineage</strong>: driver biết messages = textFile → filter → map, nên chỉ tính lại các partition bị mất từ block HDFS tương ứng, không cần nhân bản dữ liệu trung gian.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
