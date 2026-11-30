@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 1 – Bài tập</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../index.html#ch1">📖 Lý thuyết</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="container">
+  <section class="card hero">
+    <h1>Chương 1. Giới thiệu Big Data</h1>
+    <p class="muted">Định nghĩa, các chữ V, ba góc nhìn, chuỗi giá trị, nút thắt cổ chai của xử lý dữ liệu lớn.</p>
+  </section>
+  <div id="app"></div>
+  <div class="pager">
+    <a class="btn" href="../index.html">← Trang chủ</a>
+    <a class="btn primary" href="ch2.html">Chương 2 →</a>
+  </div>
+</div>
+
+<div id="data" data-id="ch1" hidden>
+  <!-- ===== TRẮC NGHIỆM ===== -->
+  <div class="mcq" data-answer="C">
+    <div class="stem">Định nghĩa nào sau đây phù hợp nhất với “Big Data” theo bài giảng?</div>
+    <ol class="choices">
+      <li>Dữ liệu có dung lượng lớn hơn 1 TB.</li>
+      <li>Dữ liệu được lưu trong các CSDL quan hệ phân tán.</li>
+      <li>Dữ liệu có quy mô, độ đa dạng và độ phức tạp đòi hỏi kiến trúc, kỹ thuật, thuật toán và phân tích mới để quản lý và khai thác giá trị.</li>
+      <li>Dữ liệu chỉ sinh ra từ mạng xã hội.</li>
+    </ol>
+    <div class="why">Big Data không được định nghĩa bằng một ngưỡng dung lượng cố định. Slide định nghĩa: “Data whose scale, diversity and complexity require new architectures, techniques, algorithms and analytics…” – nhấn mạnh việc <em>công nghệ truyền thống không còn xử lý hiệu quả</em>.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Một ứng dụng phải tích hợp dữ liệu bảng giao dịch, log web, file XML, ảnh và đồ thị mạng xã hội để tạo “Single Customer View”. Thách thức này chủ yếu thuộc chữ V nào?</div>
+    <ol class="choices"><li>Volume</li><li>Variety</li><li>Velocity</li><li>Value</li></ol>
+    <div class="why"><strong>Variety</strong> = đa dạng định dạng, kiểu và cấu trúc (quan hệ, văn bản, bán cấu trúc XML, đồ thị, RDF…). Dữ liệu không đồng nhất ⇒ bài toán tích hợp dữ liệu phức tạp; “Single Customer View” là ví dụ trong slide.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Hệ thống gửi khuyến mãi cho khách hàng dựa trên <em>vị trí hiện tại</em> và lịch sử mua, nếu gửi trễ sẽ mất cơ hội. Đây là ví dụ của:</div>
+    <ol class="choices"><li>Veracity</li><li>Volume</li><li>Velocity</li><li>Variety</li></ol>
+    <div class="why"><strong>Velocity</strong>: dữ liệu sinh ra nhanh và cần được xử lý nhanh (online analytics). “Late decisions ⇒ missing opportunities” – ví dụ E-Promotions và giám sát sức khoẻ.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Chữ V nào nói về <strong>chất lượng / độ tin cậy</strong> của dữ liệu?</div>
+    <ol class="choices"><li>Veracity</li><li>Value</li><li>Variety</li><li>Velocity</li></ol>
+    <div class="why"><strong>Veracity</strong> = data quality: dữ liệu nhiễu, thiếu, mâu thuẫn, không chắc chắn.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Trong ví dụ “kẹo mút” ở slide, bước “<em>các bà mẹ tin rằng kẹo mút làm hỏng răng</em>” tương ứng với mức nào trong chuỗi Data → Information → Knowledge → Value?</div>
+    <ol class="choices"><li>Data</li><li>Information</li><li>Value</li><li>Knowledge</li></ol>
+    <div class="why">Problem: doanh số giảm → <em>Data</em>: toàn bộ dữ liệu bán hàng → <em>Information</em>: người &gt;25 tuổi mua, trẻ &lt;10 tuổi ăn → <strong>Knowledge</strong>: mẹ tin kẹo = sâu răng → <em>Value</em>: nhờ nha sĩ quảng cáo kẹo.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Theo góc nhìn <strong>triết học</strong>, “mô hình khoa học thứ 4” (Data Science) gồm các bước theo thứ tự nào?</div>
+    <ol class="choices">
+      <li>Xây mô hình → hiện thực → trả lời câu hỏi</li>
+      <li>Thu thập dữ liệu → sinh giả thuyết → kiểm định giả thuyết → lặp lại</li>
+      <li>Sinh giả thuyết → thu thập dữ liệu → kết luận</li>
+      <li>Thiết kế CSDL → nạp dữ liệu → truy vấn</li>
+    </ol>
+    <div class="why">4th paradigm: Step 1 Collect data, Step 2 Generate hypotheses, Step 3 Validate hypotheses, Step 4 quay lại bước 1 hoặc 2. Ưu: tự động hoá được; nhược: khó debug khi không có ground truth.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Phát biểu nào <strong>không</strong> phải là lợi ích của việc có nhiều dữ liệu hơn (bigger = smarter) theo slide?</div>
+    <ol class="choices">
+      <li>Chịu lỗi tốt hơn</li>
+      <li>Phát hiện long tail và các trường hợp góc</li>
+      <li>Không còn cần con người đặt câu hỏi</li>
+      <li>Machine learning hoạt động tốt hơn</li>
+    </ol>
+    <div class="why">Slide nhấn mạnh “But!”: nhiều dữ liệu hơn cũng nhiều lỗi hơn, “with enough data you can prove anything”, và <strong>vẫn cần con người đặt đúng câu hỏi</strong>.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Theo góc nhìn <strong>kỹ thuật</strong>, điểm khác biệt lớn của Big Data so với hệ thống thông tin truyền thống là:</div>
+    <ol class="choices">
+      <li>Thu thập tất cả dữ liệu, quyết định xử lý gì sau khi có câu hỏi</li>
+      <li>Thiết kế trước dữ liệu cần lưu và lý do lưu (waterfall)</li>
+      <li>Chỉ lưu dữ liệu có cấu trúc</li>
+      <li>Xoá dữ liệu cũ thường xuyên để tiết kiệm</li>
+    </ol>
+    <div class="why">“You collect all data – keeping all is cheaper than deciding what to keep; you decide independently what to do with data.” Hệ truyền thống thì “design upfront what data to keep and why”.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Web crawler thuộc hoạt động nào trong chuỗi giá trị Big Data?</div>
+    <ol class="choices"><li>Generation – passive recording</li><li>Acquisition – collection (pull-based)</li><li>Storage – data management</li><li>Analysis – predictive</li></ol>
+    <div class="why">Acquisition gồm Collection (pull-based: web crawler; push-based: camera giám sát, click stream), Transmission, Preprocessing.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">MongoDB, Cassandra, Memcached và HDFS được xếp vào giai đoạn nào của chuỗi giá trị?</div>
+    <ol class="choices"><li>Generation</li><li>Acquisition</li><li>Analysis</li><li>Storage – Data management</li></ol>
+    <div class="why">Storage gồm: hạ tầng (HDD, SSD, DAS/NAS/SAN), <strong>quản lý dữ liệu</strong> (HDFS, key-value Memcached, column-oriented Cassandra, document MongoDB), mô hình lập trình (MapReduce, stream, graph).</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Dữ liệu do người dùng tạo ra trên mạng xã hội (bài đăng, bình luận) thuộc loại sinh dữ liệu nào?</div>
+    <ol class="choices"><li>Passive recording</li><li>Automatic production</li><li>Active generation</li><li>Preprocessing</li></ol>
+    <div class="why">Active generation: dữ liệu bán cấu trúc/không cấu trúc, user-generated content. Passive recording: dữ liệu có cấu trúc (giao dịch, hồ sơ). Automatic production: cảm biến, dữ liệu theo vị trí, ngữ cảnh.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Giải pháp cho “nút thắt cổ chai” (bottleneck) khi xử lý dữ liệu lớn được trình bày trong slide là:</div>
+    <ol class="choices">
+      <li>Chuyển năng lực xử lý đến nơi có dữ liệu; chia dữ liệu ra nhiều đĩa và xử lý song song</li>
+      <li>Mua CPU nhanh hơn</li>
+      <li>Nén toàn bộ dữ liệu vào một ổ SSD lớn</li>
+      <li>Đưa toàn bộ dữ liệu về một máy chủ trung tâm</li>
+    </ol>
+    <div class="why">Bottleneck: phải truyền dữ liệu từ đĩa đến CPU. Solution: “Transfer the processing power to the data”, nhiều đĩa phân tán giữ từng phần dữ liệu, xử lý song song – đây chính là tư tưởng của Hadoop/MapReduce (Chương 2).</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Mục tiêu “prescriptive analytics” trả lời câu hỏi nào?</div>
+    <ol class="choices"><li>Chuyện gì đã xảy ra?</li><li>Nên làm gì / hành động nào là tốt nhất?</li><li>Chuyện gì sẽ xảy ra?</li><li>Dữ liệu được lưu ở đâu?</li></ol>
+    <div class="why">Descriptive: điều gì đã xảy ra; Predictive: điều gì sẽ xảy ra; <strong>Prescriptive</strong>: nên làm gì.</div>
+  </div>
+
+  <!-- ===== TỰ LUẬN ===== -->
+  <div class="ex" data-title="Thời gian đọc dữ liệu web">
+    <div class="stem">Cần phân tích 10 tỷ trang web, mỗi trang trung bình 20 KB. (a) Tổng dung lượng? (b) Thời gian chỉ để đọc hết dữ liệu với ổ HDD 150 MB/s? (c) Với SSD 550 MB/s? (d) Nếu chia đều cho 1000 máy đọc song song (HDD) thì mất bao lâu? (Dùng 1 KB = $10^3$ B, 1 MB = $10^6$ B.)</div>
+    <ul class="checks">
+      <li data-ans="200" data-tol="0.01">(a) Dung lượng (TB)</li>
+      <li data-ans="15.4" data-tol="0.02">(b) Thời gian HDD (ngày)</li>
+      <li data-ans="4.2" data-tol="0.03">(c) Thời gian SSD (ngày)</li>
+      <li data-ans="22.2" data-tol="0.02">(d) 1000 máy HDD (phút)</li>
+    </ul>
+    <div class="sol">
+      <p>(a) $10^{10} \times 20\cdot10^3 = 2\cdot10^{14}$ B = <strong>200 TB</strong>.</p>
+      <p>(b) $\dfrac{2\cdot10^{14}}{150\cdot10^6} \approx 1{,}33\cdot10^6$ s $= \dfrac{1{,}33\cdot10^6}{86400} \approx$ <strong>15,4 ngày</strong>.</p>
+      <p>(c) $\dfrac{2\cdot10^{14}}{550\cdot10^6} \approx 3{,}64\cdot10^5$ s ≈ <strong>4,2 ngày</strong>.</p>
+      <p>(d) $1{,}33\cdot10^6/1000 = 1333$ s ≈ <strong>22,2 phút</strong>.</p>
+      <p>Kết luận: kiến trúc một node không đáp ứng ⇒ cần lưu trữ phân tán và <em>đưa tính toán đến dữ liệu</em> (Hadoop/HDFS).</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Phân tích các chữ V">
+    <div class="stem">Một thành phố thông minh lắp 1 triệu cảm biến giao thông, mỗi cảm biến gửi 1 bản ghi 200 byte mỗi giây; kèm camera, bài đăng mạng xã hội về tình hình giao thông. Hãy phân tích bài toán theo 5V và ước tính lượng dữ liệu cảm biến mỗi ngày (GB).</div>
+    <ul class="checks"><li data-ans="17280" data-tol="0.01">Dữ liệu cảm biến / ngày (GB)</li></ul>
+    <div class="sol">
+      <ul>
+        <li><strong>Volume:</strong> $10^6 \times 200 \times 86400 = 1{,}728\cdot10^{13}$ B ≈ <strong>17.280 GB ≈ 17,3 TB/ngày</strong> (chưa tính video camera).</li>
+        <li><strong>Velocity:</strong> 1 triệu bản ghi/giây, cần phát hiện ùn tắc gần thời gian thực ⇒ xử lý luồng (Chương 5).</li>
+        <li><strong>Variety:</strong> số liệu cảm biến (time series), video, văn bản mạng xã hội ⇒ dữ liệu không đồng nhất, cần tích hợp.</li>
+        <li><strong>Veracity:</strong> cảm biến hỏng/nhiễu, bài đăng sai lệch ⇒ cần làm sạch, đánh giá độ tin cậy.</li>
+        <li><strong>Value:</strong> điều khiển đèn tín hiệu, gợi ý tuyến đường, quy hoạch hạ tầng.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Chuỗi giá trị Big Data">
+    <div class="stem">Mô tả 4 giai đoạn của chuỗi giá trị Big Data (Generation, Acquisition, Storage, Analysis) cho một hệ thống thương mại điện tử. Ở mỗi giai đoạn, nêu ít nhất một ví dụ/công nghệ cụ thể.</div>
+    <div class="sol">
+      <ul>
+        <li><strong>Generation:</strong> passive recording (đơn hàng, thanh toán – có cấu trúc), active generation (đánh giá, bình luận sản phẩm), automatic production (log click, vị trí app di động).</li>
+        <li><strong>Acquisition:</strong> collection – push (click stream từ web/app), pull (crawler giá đối thủ); transmission về data center; preprocessing – tích hợp, làm sạch, loại trùng.</li>
+        <li><strong>Storage:</strong> HDFS cho log, Cassandra (cột) cho lịch sử sự kiện, MongoDB (document) cho catalog, Memcached (key-value) cho cache; mô hình lập trình MapReduce/Spark, stream processing.</li>
+        <li><strong>Analysis:</strong> descriptive (báo cáo doanh số), predictive (dự báo nhu cầu), prescriptive (định giá, gợi ý sản phẩm – Chương 7), clustering khách hàng (Chương 8).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Ba góc nhìn về Big Data">
+    <div class="stem">Trình bày ba góc nhìn (triết học, kinh doanh, kỹ thuật) về Big Data. Vì sao nói “dữ liệu tự nó im lặng” (data alone is silent)?</div>
+    <div class="sol">
+      <ul>
+        <li><strong>Triết học:</strong> chuyển từ “trí tuệ” (logic, xây mô hình rồi trả lời từ mô hình) sang “kinh nghiệm” (thống kê – trả lời từ dữ liệu, “người khác đã làm gì”). Mô hình khoa học thứ 4: thu thập dữ liệu → sinh giả thuyết → kiểm định → lặp.</li>
+        <li><strong>Kinh doanh:</strong> mô hình kinh doanh mới – người dùng “trả bằng dữ liệu” (Facebook, Google bán quảng cáo) hoặc vừa trả tiền vừa cho dữ liệu (Amazon dùng dữ liệu cải thiện dịch vụ). Ẩn dụ Databank – giữ và “cho dữ liệu sinh lời”.</li>
+        <li><strong>Kỹ thuật:</strong> thu thập mọi dữ liệu (càng nhiều càng có ý nghĩa thống kê, long tail; giữ hết rẻ hơn chọn lọc), quyết định độc lập sẽ làm gì khi có câu hỏi.</li>
+      </ul>
+      <p>“Data alone is silent”: dữ liệu không tự đưa ra câu trả lời – cần <strong>đặt đúng câu hỏi</strong>, và cần công nghệ + tổ chức giúp tập trung vào việc đặt câu hỏi đúng; ngoài ra thường cần nhiều dữ liệu hơn kho dữ liệu hiện có (log, Twitter, blog, khảo sát…).</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

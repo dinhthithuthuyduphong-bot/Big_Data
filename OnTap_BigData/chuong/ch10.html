@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 10 – Bài tập</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../index.html#ch10">📖 Lý thuyết</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="container">
+  <section class="card hero">
+    <h1>Chương 10. Big data visualization &amp; Review</h1>
+    <p class="muted">Nguyên tắc Tufte (story, graphical integrity – lie factor, data-ink ratio, chartjunk), kỹ thuật trực quan dữ liệu lớn, và <strong>câu hỏi ôn tập tổng hợp</strong> toàn môn.</p>
+  </section>
+  <div id="app"></div>
+  <div class="pager">
+    <a class="btn" href="ch9.html">← Chương 9</a>
+    <a class="btn primary" href="../index.html">Trang chủ ↑</a>
+  </div>
+</div>
+
+<div id="data" data-id="ch10" hidden>
+  <div class="mcq" data-answer="C">
+    <div class="stem">Theo Card, Mackinlay &amp; Shneiderman (1999), information visualization là:</div>
+    <ol class="choices"><li>Vẽ biểu đồ 3D cho mọi dữ liệu</li><li>Lưu trữ dữ liệu dưới dạng ảnh</li><li>Dùng biểu diễn trực quan, tương tác, có máy tính hỗ trợ của dữ liệu trừu tượng để khuếch đại nhận thức</li><li>Thay thế hoàn toàn bảng số liệu</li></ol>
+    <div class="why">“The use of computer-supported, interactive, visual representations of abstract data to amplify cognition.”</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Lie Factor của Tufte bằng 3 nghĩa là:</div>
+    <ol class="choices"><li>Đồ thị phóng đại hiệu ứng gấp 3 lần so với dữ liệu</li><li>Đồ thị trung thực</li><li>Đồ thị giảm nhẹ hiệu ứng</li><li>Đồ thị có 3 chuỗi dữ liệu</li></ol>
+    <div class="why">Lie factor = hiệu ứng trong đồ hoạ / hiệu ứng trong dữ liệu; nên ≈ 1; &gt; 1 phóng đại, &lt; 1 giảm nhẹ.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Data-ink ratio lý tưởng nên:</div>
+    <ol class="choices"><li>Bằng 0</li><li>Nhỏ hơn 0,5</li><li>Lớn hơn 1</li><li>Tiến về 1 – mọi mực in đều dành cho dữ liệu</li></ol>
+    <div class="why">“Erase ink whenever possible.” Data-ink ratio thấp ⇒ chartjunk cao.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Vì sao “Never use 3D” là quy tắc vàng?</div>
+    <ol class="choices"><li>3D tốn mực</li><li>3D làm méo số liệu (khó so sánh – vi phạm integrity) và thêm phần tử thừa (tường, sàn – tăng complexity)</li><li>3D không in được</li><li>3D chỉ dùng cho dữ liệu địa lý</li></ol>
+    <div class="why">3D skews numbers ⇒ lie factor; side/floor panels ⇒ chartjunk.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Khi nào một <strong>bảng</strong> có thể tốt hơn biểu đồ?</div>
+    <ol class="choices"><li>Khi có hàng triệu điểm</li><li>Khi cần thấy xu hướng</li><li>Khi chỉ có vài điểm dữ liệu cần tra cứu giá trị chính xác</li><li>Không bao giờ</li></ol>
+    <div class="why">“For a few data points, a table can do just as well.” Box score thể thao: rất nhiều thông tin trong không gian nhỏ, dựa vào hiểu biết của người đọc.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">“Law of Proximity” nói rằng:</div>
+    <ol class="choices"><li>Ta có xu hướng nhóm các phần tử gần nhau</li><li>Ta đọc biểu đồ từ trái sang phải</li><li>Màu đỏ luôn nổi bật nhất</li><li>Phần tử lớn hơn quan trọng hơn</li></ol>
+    <div class="why">Nguyên lý Gestalt dùng để giải thích vì sao trực quan giúp tìm mẫu (nhận ra nhóm điểm).</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Thách thức đặc thù khi trực quan hoá Big Data là:</div>
+    <ol class="choices"><li>Thiếu màu sắc</li><li>Dữ liệu quá ít</li><li>Không có phần mềm</li><li>Hàng tỷ bản ghi nhưng chỉ ~2 triệu pixel; tránh chồng lấn, render thời gian thực, tránh quá tải thông tin</li></ol>
+    <div class="why">1600 × 1200 ≈ 2 triệu pixel – phải tổng hợp, lấy mẫu, giảm clutter.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Kỹ thuật xây cây tổng hợp dữ liệu từ dưới lên hoặc từ trên xuống, cho phép phóng to xem chi tiết, là:</div>
+    <ol class="choices"><li>Pixel-oriented</li><li>Aggregation &amp; Level of Detail (LOD)</li><li>Distortion</li><li>Chartjunk</li></ol>
+    <div class="why">Kỹ thuật: (1) pixel-oriented, (2) aggregation &amp; LOD, (3) distortion (fisheye), (4) clutter reduction.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Mục đích “exploratory” của một visualization là:</div>
+    <ol class="choices"><li>Đưa ra một khẳng định</li><li>Trang trí báo cáo</li><li>Tìm kiếm ý tưởng/mẫu mới trong dữ liệu</li><li>Thay thế phân tích thống kê</li></ol>
+    <div class="why">Declarative = make a statement; exploratory = look for new ideas.</div>
+  </div>
+
+  <!-- ===== ÔN TẬP TỔNG HỢP ===== -->
+  <div class="mcq" data-answer="B" data-tag="Ôn tập">
+    <div class="stem">Một công ty có 100 triệu tài liệu và muốn tìm các cặp gần trùng lặp. Pipeline phù hợp nhất là:</div>
+    <ol class="choices"><li>So sánh Jaccard mọi cặp</li><li>Shingling → Min-Hashing → LSH (banding) → kiểm tra lại cặp ứng viên</li><li>PCA rồi K-means</li><li>PageRank trên đồ thị tài liệu</li></ol>
+    <div class="why">Mọi cặp: ~5·10¹⁵ phép so sánh. MinHash nén tập, LSH chỉ sinh cặp ứng viên (Chương 3).</div>
+  </div>
+
+  <div class="mcq" data-answer="A" data-tag="Ôn tập">
+    <div class="stem">Cần đếm số người dùng phân biệt truy cập website mỗi ngày với bộ nhớ rất nhỏ. Thuật toán phù hợp:</div>
+    <ol class="choices"><li>Flajolet–Martin / HyperLogLog</li><li>Bloom filter</li><li>Reservoir sampling</li><li>Count-Min sketch</li></ol>
+    <div class="why">Counting distinct ⇒ FM/HLL. Bloom: membership; Count-Min: frequency; Reservoir: sampling.</div>
+  </div>
+
+  <div class="mcq" data-answer="D" data-tag="Ôn tập">
+    <div class="stem">Thuật toán lặp (như PageRank, K-means) chạy nhanh hơn nhiều trên Spark so với Hadoop MapReduce chủ yếu vì:</div>
+    <ol class="choices"><li>Spark viết bằng Python</li><li>Spark không cần cluster</li><li>Spark không chịu lỗi</li><li>Spark giữ dữ liệu trung gian (RDD) trong bộ nhớ giữa các vòng lặp, thay vì ghi xuống HDFS</li></ol>
+    <div class="why">MapReduce ghi dữ liệu trung gian xuống DFS (đĩa + nhân bản) mỗi job; Spark cache RDD trong RAM.</div>
+  </div>
+
+  <div class="mcq" data-answer="C" data-tag="Ôn tập">
+    <div class="stem">Hệ gợi ý cho cửa hàng mới mở, rất ít rating, nhưng sản phẩm có mô tả chi tiết. Phương pháp ban đầu phù hợp:</div>
+    <ol class="choices"><li>User-user CF</li><li>Latent factor model</li><li>Content-based (item profile từ mô tả, TF-IDF)</li><li>Item-item CF</li></ol>
+    <div class="why">CF và latent factor cần nhiều rating (cold start, sparsity). Content-based dùng đặc trưng sản phẩm.</div>
+  </div>
+
+  <div class="mcq" data-answer="B" data-tag="Ôn tập">
+    <div class="stem">Dữ liệu điểm khổng lồ trên đĩa, cụm có hình dạng cong bất kỳ. Thuật toán phân cụm phù hợp nhất:</div>
+    <ol class="choices"><li>BFR</li><li>CURE</li><li>K-means một máy</li><li>AGNES trên toàn bộ dữ liệu</li></ol>
+    <div class="why">BFR giả định cụm chuẩn, trục cố định; CURE dùng mẫu + điểm đại diện, xử lý cụm hình dạng tuỳ ý, 2 pass trên dữ liệu lớn.</div>
+  </div>
+
+  <div class="mcq" data-answer="A" data-tag="Ôn tập">
+    <div class="stem">Quan hệ giữa PageRank (Chương 6) và tìm cộng đồng (Chương 9):</div>
+    <ol class="choices"><li>Personalized PageRank từ một seed giúp tìm cụm cục bộ chứa seed (kết hợp sweep theo conductance)</li><li>PageRank thay thế modularity</li><li>Không liên quan</li><li>PageRank chỉ dùng cho đồ thị vô hướng</li></ol>
+    <div class="why">PPR với teleport {s} “nhốt” random walk trong cụm của s; sắp xếp theo PPR rồi sweep tìm cực tiểu φ.</div>
+  </div>
+
+  <div class="mcq" data-answer="D" data-tag="Ôn tập">
+    <div class="stem">Trong SVD của ma trận rating và latent factor model của recommender, điểm khác nhau quan trọng là:</div>
+    <ol class="choices"><li>SVD không có giá trị kỳ dị</li><li>Latent factor yêu cầu P, Q trực chuẩn</li><li>SVD xử lý tốt giá trị thiếu</li><li>Latent factor chỉ tối thiểu lỗi trên rating đã biết (có regularization), không cần trực giao; SVD cổ điển không xác định khi thiếu dữ liệu</li></ol>
+    <div class="why">Liên hệ Chương 4 – Chương 7: R ≈ Q·Pᵀ với Q = U, Pᵀ = ΣVᵀ khi ma trận đầy đủ.</div>
+  </div>
+
+  <!-- ===== TỰ LUẬN ===== -->
+  <div class="ex" data-title="Tính Lie Factor">
+    <div class="stem">Một biểu đồ quảng cáo thể hiện tiêu chuẩn tiết kiệm nhiên liệu tăng từ 18 lên 27,5 dặm/gallon, nhưng đường kẻ minh hoạ dài từ 0,6 inch lên 5,3 inch. Tính hiệu ứng trong dữ liệu, trong đồ hoạ và Lie Factor. Nhận xét.</div>
+    <ul class="checks">
+      <li data-ans="0.528" data-tol="0.01" data-show="52,8%">Hiệu ứng dữ liệu</li>
+      <li data-ans="7.83" data-tol="0.01" data-show="783%">Hiệu ứng đồ hoạ</li>
+      <li data-ans="14.8" data-tol="0.01">Lie Factor</li>
+    </ul>
+    <div class="sol">
+      <p>Hiệu ứng dữ liệu = (27,5 − 18)/18 = 0,528 (52,8%).</p>
+      <p>Hiệu ứng đồ hoạ = (5,3 − 0,6)/0,6 = 7,83 (783%).</p>
+      <p>Lie Factor = 7,83/0,528 ≈ <strong>14,8</strong> ≫ 1 ⇒ đồ thị phóng đại gần 15 lần, vi phạm nghiêm trọng nguyên tắc graphical integrity (ví dụ kinh điển của Tufte).</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Data-ink ratio & chartjunk">
+    <div class="stem">Một biểu đồ cột 3D có: 30 đơn vị mực cho các cột dữ liệu, 25 cho tường/sàn 3D, 20 cho lưới đậm, 15 cho hình nền trang trí, 10 cho nhãn trục và tiêu đề. (a) Tính data-ink ratio (coi nhãn/tiêu đề không phải data-ink). (b) Đề xuất cách thiết kế lại theo Tufte.</div>
+    <ul class="checks"><li data-ans="0.3" data-tol="0.01">(a) Data-ink ratio</li></ul>
+    <div class="sol">
+      <p>(a) Tổng mực = 30 + 25 + 20 + 15 + 10 = 100 ⇒ data-ink ratio = 30/100 = <strong>0,3</strong> – thấp, nhiều chartjunk.</p>
+      <p>(b) Bỏ 3D (tránh méo số liệu, tường/sàn), bỏ hình nền, làm lưới mảnh/nhạt hoặc bỏ, giữ nhãn trục cần thiết, ghi giá trị trực tiếp lên cột nếu ít cột, sắp xếp cột theo giá trị, dùng một màu nhấn cho điểm cần kể chuyện ⇒ data-ink ratio → 1, chart kể một câu chuyện rõ ràng. Nếu chỉ có vài giá trị, cân nhắc dùng bảng.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Thiết kế trực quan cho dữ liệu lớn">
+    <div class="stem">Bạn có 2 tỷ bản ghi GPS taxi (vĩ độ, kinh độ, thời gian, tốc độ). Đề xuất cách trực quan hoá trên màn hình 1600 × 1200 để phát hiện điểm nóng ùn tắc theo giờ, nêu rõ kỹ thuật big-data visualization dùng ở mỗi bước.</div>
+    <div class="sol">
+      <ul>
+        <li><strong>Aggregation:</strong> chia bản đồ thành lưới ô (hoặc hexbin/geohash) và khung giờ; dùng Spark (Chương 2) tính tốc độ trung bình, số chuyến mỗi ô ⇒ từ 2 tỷ điểm còn vài trăm nghìn ô.</li>
+        <li><strong>Pixel-oriented / heatmap:</strong> mỗi ô ánh xạ thành pixel/màu (thang màu tuần tự cho tốc độ thấp = đỏ).</li>
+        <li><strong>Level of Detail:</strong> cây tổng hợp nhiều mức (quận → phường → ô 100 m); khi phóng to mới tải chi tiết.</li>
+        <li><strong>Clutter reduction:</strong> lọc theo ngưỡng, lấy mẫu khi hiển thị điểm thô; <strong>distortion</strong> (fisheye) để xem chi tiết một khu mà vẫn giữ ngữ cảnh.</li>
+        <li><strong>Tương tác / query-based:</strong> thanh trượt thời gian (spatio-temporal), truy vấn khu vực; công cụ như Tableau/Power BI hoặc web map.</li>
+        <li>Tuân thủ Tufte: một câu chuyện (“điểm nóng giờ cao điểm”), không dùng 3D, chú thích thang màu trung thực.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Ôn tập: bài tính toán tổng hợp" data-tag="Ôn tập">
+    <div class="stem">(a) Ch3: LSH với b = 10, r = 5: xác suất một cặp có độ tương tự 0,7 thành ứng viên? (b) Ch4: σ = [8, 4, 2, 1]: k nhỏ nhất giữ ≥ 90% năng lượng? (c) Ch5: Bloom filter 2 hàm băm, 1 triệu phần tử, 10 triệu bit: xác suất false positive? (d) Ch6: đồ thị 2 trang a ⇄ b với β = 0,8 – PageRank mỗi trang? (e) Ch8: cosine của (1, 0, 1) và (0, 1, 1)?</div>
+    <ul class="checks">
+      <li data-ans="0.841" data-tol="0.01">(a) Xác suất</li>
+      <li data-ans="2" data-tol="0">(b) k</li>
+      <li data-ans="0.0329" data-tol="0.03">(c) FP</li>
+      <li data-ans="0.5" data-tol="0.001">(d) $r_a$</li>
+      <li data-ans="0.5" data-tol="0.001">(e) cosine</li>
+    </ul>
+    <div class="sol">
+      <p>(a) $0{,}7^5 = 0{,}16807$; $1 - (1 - 0{,}16807)^{10} = 1 - 0{,}83193^{10} = 1 - 0{,}1588 \approx$ <strong>0,841</strong>.</p>
+      <p>(b) Năng lượng 64, 16, 4, 1 (tổng 85): k = 1: 75,3%; k = 2: 80/85 = 94,1% ⇒ <strong>k = 2</strong>.</p>
+      <p>(c) $kn/m = 2\cdot10^6/10^7 = 0{,}2$ ⇒ $P(\text{bit}=1) = 1 - e^{-0{,}2} = 0{,}1813$ ⇒ FP = $0{,}1813^2 \approx$ <strong>0,0329</strong>.</p>
+      <p>(d) Đối xứng ⇒ $r_a = r_b =$ <strong>0,5</strong> (teleport không đổi kết quả nhưng đảm bảo hội tụ, phá tính tuần hoàn).</p>
+      <p>(e) $\frac{0+0+1}{\sqrt2\cdot\sqrt2} =$ <strong>0,5</strong>.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Ôn tập: thiết kế hệ thống end-to-end" data-tag="Ôn tập">
+    <div class="stem">Thiết kế hệ thống Big Data cho một nền tảng nghe nhạc trực tuyến (50 triệu người dùng): thu thập sự kiện nghe nhạc theo thời gian thực, gợi ý bài hát, phát hiện nhóm người dùng có gu giống nhau, phát hiện bài hát gần trùng lặp, và dashboard cho quản lý. Chỉ rõ công nghệ/thuật toán từ các chương đã học.</div>
+    <div class="sol">
+      <ul>
+        <li><strong>Thu thập (Ch1, Ch5):</strong> app gửi sự kiện (stream/publish-subscribe) → Kafka (topic “plays”, at-least-once + xử lý idempotent). Velocity cao, Variety (sự kiện, metadata, audio).</li>
+        <li><strong>Xử lý luồng (Ch5):</strong> Spark Streaming/Flink với sliding window: top bài hát 10 phút gần nhất (Count-Min sketch), số người nghe phân biệt (HyperLogLog), lọc bot (Bloom filter danh sách đen).</li>
+        <li><strong>Lưu trữ &amp; batch (Ch2):</strong> HDFS/data lake; Spark xử lý batch (RDD/DataFrame, cache).</li>
+        <li><strong>Gợi ý (Ch7, Ch4):</strong> latent factor $\hat r = \mu + b_x + b_i + q_i\cdot p_x$ học bằng SGD/ALS trên Spark MLlib; content-based (đặc trưng audio, thể loại) cho bài mới – hybrid giải quyết cold start; SVD/autoencoder giảm chiều đặc trưng.</li>
+        <li><strong>Tìm bài trùng (Ch3):</strong> fingerprint audio → shingles → MinHash → LSH; hoặc random hyperplanes trên embedding (cosine).</li>
+        <li><strong>Nhóm người dùng (Ch8, Ch9):</strong> K-means/BFR trên vector latent $p_x$; hoặc xây k-NN graph (NN-Descent) giữa user rồi tìm cộng đồng bằng modularity / PPR + sweep.</li>
+        <li><strong>Xếp hạng nghệ sĩ (Ch6):</strong> PageRank trên đồ thị “nghe tiếp” giữa nghệ sĩ.</li>
+        <li><strong>Dashboard (Ch10):</strong> aggregation + LOD, biểu đồ đơn giản, lie factor ≈ 1, không 3D; công cụ Power BI/Tableau.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

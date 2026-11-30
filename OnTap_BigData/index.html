@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Big Data</title>
+<meta name="description" content="Tóm tắt lý thuyết, công thức và bài tập 10 chương môn Big Data (HCMUT).">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <button class="btn small hide-sm" id="toggleAll" type="button">Mở tất cả</button>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-title">Mục lục</div>
+    <nav>
+      <a href="#tong-quan">Tổng quan</a>
+      <a href="#ch1">1. Giới thiệu Big Data</a>
+      <a href="#ch2">2. MapReduce &amp; Spark</a>
+      <a href="#ch3">3. Finding similar items</a>
+      <a href="#ch4">4. Dimensionality reduction</a>
+      <a href="#ch5">5. Data streaming</a>
+      <a href="#ch6">6. PageRank</a>
+      <a href="#ch7">7. Recommender systems</a>
+      <a href="#ch8">8. Clustering</a>
+      <a href="#ch9">9. Graph computing</a>
+      <a href="#ch10">10. Visualization &amp; Review</a>
+      <a href="#bang-cong-thuc">Bảng công thức nhanh</a>
+    </nav>
+  </aside>
+
+<main>
+  <section class="card hero" id="tong-quan">
+    <h1>Ôn tập môn Big Data</h1>
+    <p>Trang này tóm tắt <strong>lý thuyết và công thức</strong> trong slide của 10 chương. Mỗi chương có một trang con riêng với <strong>câu hỏi trắc nghiệm</strong> và <strong>bài tập tự luận</strong>. Làm xong, bấm <strong>OK</strong> để hiện đáp án và lời giải chi tiết.</p>
+    <p class="muted">Nguồn: slide bài giảng (Thoại Nam – HPC Lab; TS. Lê Thanh Vân), Quiz LMS chương 4 &amp; 8, file bài tập <code>4. Dimensionality reduction- BT.xlsx</code>, <code>7. Recommender systems- BT.xlsx</code>.</p>
+    <div class="chap-grid">
+      <a href="chuong/ch1.html"><span class="num">1</span><span>Giới thiệu Big Data<small>Trắc nghiệm · Tự luận</small></span></a>
+      <a href="chuong/ch2.html"><span class="num">2</span><span>MapReduce &amp; Spark<small>Trắc nghiệm · Tự luận</small></span></a>
+      <a href="chuong/ch3.html"><span class="num">3</span><span>Finding similar items<small>Trắc nghiệm · Tự luận</small></span></a>
+      <a href="chuong/ch4.html"><span class="num">4</span><span>Dimensionality reduction<small>Trắc nghiệm · Tự luận</small></span></a>
+      <a href="chuong/ch5.html"><span class="num">5</span><span>Data streaming<small>Trắc nghiệm · Tự luận</small></span></a>
+      <a href="chuong/ch6.html"><span class="num">6</span><span>PageRank<small>Trắc nghiệm · Tự luận</small></span></a>
+      <a href="chuong/ch7.html"><span class="num">7</span><span>Recommender systems<small>Trắc nghiệm · Tự luận</small></span></a>
+      <a href="chuong/ch8.html"><span class="num">8</span><span>Clustering<small>Trắc nghiệm · Tự luận</small></span></a>
+      <a href="chuong/ch9.html"><span class="num">9</span><span>Graph computing<small>Trắc nghiệm · Tự luận</small></span></a>
+      <a href="chuong/ch10.html"><span class="num">10</span><span>Visualization &amp; Review<small>Trắc nghiệm · Tự luận</small></span></a>
+    </div>
+  </section>
+
+  <!-- ================= CHƯƠNG 1 ================= -->
+  <details class="card chapter" id="ch1" open>
+    <summary><span class="num">1</span><h2>Giới thiệu Big Data</h2><span class="chip">Lecture</span></summary>
+
+    <h3>1.1. Big Data là gì?</h3>
+    <ul>
+      <li>Dữ liệu <strong>quá lớn và phức tạp</strong> để có thể xử lý hiệu quả bằng công nghệ CSDL truyền thống đang dùng trong phần lớn tổ chức.</li>
+      <li>Dữ liệu có quy mô, độ đa dạng và độ phức tạp đòi hỏi <strong>kiến trúc, kỹ thuật, thuật toán và phân tích mới</strong> để quản lý và rút ra giá trị, tri thức ẩn.</li>
+      <li>Nguồn dữ liệu: CERN LHC (~15 PB/năm), Earthscope (67 TB), mạng xã hội (12+ TB tweet/ngày), RFID, GPS, smart meter, log (25+ TB/ngày), IoT (≈100 tỷ cảm biến), thành phố thông minh…</li>
+      <li>Tiến hoá: PC–Internet (1 tỷ người dùng) → Mobile–Cloud (2,5 tỷ smartphone) → <strong>IoT – Big Data – AI</strong> (100 tỷ cảm biến).</li>
+    </ul>
+
+    <h3>1.2. Các chữ “V” của Big Data</h3>
+    <div class="grid2">
+      <div class="box"><strong>Volume – Khối lượng</strong>Dữ liệu rất lớn (TB, PB, EB…), vượt khả năng lưu trữ/xử lý của một máy.</div>
+      <div class="box"><strong>Variety – Đa dạng</strong>Nhiều định dạng: số, ảnh, âm thanh, video, văn bản, chuỗi thời gian, quan hệ (bảng), bán cấu trúc (XML), đồ thị, mạng xã hội, RDF… ⇒ bài toán <em>tích hợp dữ liệu không đồng nhất</em> (ví dụ: <em>Single Customer View</em>).</div>
+      <div class="box"><strong>Velocity – Tốc độ</strong>Dữ liệu sinh ra nhanh và cần xử lý nhanh (online analytics). Quyết định trễ ⇒ mất cơ hội (e-promotion theo vị trí, giám sát sức khoẻ).</div>
+      <div class="box"><strong>Veracity – Độ tin cậy</strong>Chất lượng dữ liệu: nhiễu, thiếu, không nhất quán, sai lệch.</div>
+      <div class="box"><strong>Value – Giá trị</strong>Biến dữ liệu thành lợi thế kinh doanh. Chuỗi: <em>Data → Information → Knowledge → Value</em> (ví dụ kẹo mút: doanh số giảm → dữ liệu bán hàng → người &gt;25 tuổi mua, trẻ &lt;10 tuổi ăn → các bà mẹ tin kẹo hại răng → nhờ nha sĩ quảng cáo).</div>
+    </div>
+
+    <h3>1.3. Ba góc nhìn về Big Data</h3>
+    <ul>
+      <li><strong>Triết học:</strong> “kinh nghiệm” (thống kê, dữ liệu) vs. “trí tuệ” (logic, mô hình). <em>Mô hình khoa học thứ 4 (Data Science)</em>: thu thập dữ liệu → sinh giả thuyết → kiểm định giả thuyết → lặp. Ưu: tự động hoá được; nhược: khó “debug” khi không có ground truth. Nhiều dữ liệu hơn ⇒ chịu lỗi tốt hơn, phát hiện long-tail, ML tốt hơn; nhưng cũng nhiều lỗi hơn và vẫn cần con người đặt đúng câu hỏi.</li>
+      <li><strong>Kinh doanh:</strong> mô hình kinh doanh mới – “người dùng trả bằng dữ liệu” (Facebook, Google), hoặc vừa trả tiền vừa cho dữ liệu (Amazon). Ẩn dụ <em>Databank</em> giống ngân hàng.</li>
+      <li><strong>Kỹ thuật:</strong> thu thập <em>tất cả</em> dữ liệu (giữ hết rẻ hơn quyết định giữ gì), quyết định xử lý gì sau – khác hẳn hệ thống thông tin truyền thống (thiết kế trước dữ liệu cần giữ).</li>
+    </ul>
+
+    <h3>1.4. Chuỗi giá trị Big Data (Value chain)</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Generation</th><th>Acquisition</th><th>Storage</th><th>Analysis</th></tr>
+      <tr>
+        <td style="text-align:left">Passive recording (dữ liệu có cấu trúc: giao dịch ngân hàng…)<br>Active generation (bán/không cấu trúc: UGC, MXH)<br>Automatic production (cảm biến, định vị)</td>
+        <td style="text-align:left">Collection: pull (web crawler), push (camera, click stream)<br>Transmission: về data center<br>Preprocessing: tích hợp, làm sạch, khử trùng lặp</td>
+        <td style="text-align:left">Hạ tầng: HDD, SSD; DAS, NAS, SAN<br>Quản lý: HDFS, key-value (Memcached), cột (Cassandra), tài liệu (MongoDB)<br>Mô hình lập trình: MapReduce, stream, graph</td>
+        <td style="text-align:left">Mục tiêu: descriptive, predictive, prescriptive<br>Phương pháp: thống kê, data/text/graph mining, clustering, classification, regression, association</td>
+      </tr>
+    </table></div>
+
+    <h3>1.5. Thách thức &amp; “nút thắt cổ chai”</h3>
+    <ul>
+      <li>Thách thức: hạ tầng (kiến trúc, mô hình lập trình mới) và quản lý/phân tích dữ liệu (data science).</li>
+      <li><strong>Nút thắt:</strong> truyền dữ liệu từ đĩa đến bộ xử lý. <strong>Giải pháp:</strong> <em>mang tính toán đến dữ liệu</em> – dữ liệu chia ra nhiều đĩa phân tán, xử lý song song từng phần.</li>
+    </ul>
+    <div class="cta"><a class="btn primary" href="chuong/ch1.html">Làm bài tập Chương 1 →</a></div>
+  </details>
+
+  <!-- ================= CHƯƠNG 2 ================= -->
+  <details class="card chapter" id="ch2">
+    <summary><span class="num">2</span><h2>MapReduce (Hadoop) &amp; Spark</h2><span class="chip">Lecture</span></summary>
+
+    <h3>2.1. Mô hình lập trình MapReduce</h3>
+    <div class="box formula"><strong>Hai hàm lập trình viên định nghĩa</strong>
+      $$\text{map}(k_1, v_1) \rightarrow [\langle k_2, v_2\rangle] \qquad \text{reduce}(k_2, [v_2]) \rightarrow [\langle k_3, v_3\rangle]$$
+      Mọi giá trị cùng khoá được gửi tới <strong>cùng một reducer</strong>. Ngoài ra thường có:
+      <ul>
+        <li><code>partition(k2, số partition)</code> → partition cho k2, thường là $\text{hash}(k') \bmod n$; chia không gian khoá cho các reducer.</li>
+        <li><code>combine(k2, v2)</code> → $\langle k_2, v_2\rangle^*$: “mini-reducer” chạy trong bộ nhớ sau pha map, giảm lưu lượng mạng.</li>
+      </ul>
+    </div>
+    <ul>
+      <li>Ví dụ đời thường: máy đếm xu – <em>Mapper</em> phân loại xu theo mệnh giá, <em>Reducer</em> đếm số xu mỗi mệnh giá song song.</li>
+      <li><strong>Runtime</strong> lo: lập lịch (gán worker cho task map/reduce), “phân phối dữ liệu” (<em>đưa tiến trình đến dữ liệu</em>), đồng bộ (gather, sort, shuffle dữ liệu trung gian), xử lý lỗi (phát hiện worker hỏng và khởi động lại). Tất cả chạy trên hệ thống file phân tán.</li>
+      <li><strong>Đồng bộ:</strong> có barrier giữa pha map và reduce (nhưng dữ liệu trung gian có thể copy ngay khi mapper xong); khoá đến mỗi reducer theo thứ tự đã sắp xếp; không có thứ tự giữa các reducer.</li>
+      <li>Lập trình viên <em>không biết/không kiểm soát</em>: mapper/reducer chạy ở đâu, khi nào bắt đầu/kết thúc, mapper xử lý input nào, reducer xử lý khoá nào.</li>
+      <li>MapReduce tách <em>“cái gì”</em> (dev mô tả phép tính) khỏi <em>“như thế nào”</em> (runtime thực thi) – không còn race condition, lock contention.</li>
+    </ul>
+
+    <h3>2.2. Hadoop &amp; HDFS</h3>
+    <ul>
+      <li>Ví dụ Google: 10 tỷ trang × 20 KB = 200 TB; đọc với HDD 150 MB/s mất ≈ 1,33 triệu giây (&gt; 15 ngày); SSD 550 MB/s vẫn &gt; 4 ngày ⇒ một máy không đủ.</li>
+      <li><strong>Hadoop</strong>: hệ thống phân tán, khả mở, chịu lỗi cho Big Data (lưu trữ + xử lý phân tán), dựa trên ý tưởng GFS &amp; MapReduce của Google, mã nguồn mở Apache (bản thương mại: Cloudera, Hortonworks, MapR).</li>
+      <li><strong>Hadoop vs. HPC:</strong> Hadoop cho tác vụ <em>data-intensive</em>; HPC (siêu máy tính, đo bằng FLOPS) cho tác vụ <em>CPU-intensive</em> trên dữ liệu “nhỏ”.</li>
+      <li><strong>HDFS:</strong> file chia thành <em>block</em>, mỗi block có nhiều <em>replica</em> (mặc định <strong>3</strong>). Chính sách đặt: bản 1 ở node cục bộ, bản 2 ở <em>rack khác</em>, bản 3 cùng rack với bản 2.</li>
+      <li><strong>NameNode</strong> = trái tim, quản lý metadata (file gồm block nào, block nằm ở DataNode nào). <strong>DataNode</strong> lưu dữ liệu thật.</li>
+      <li>Đặc điểm HDFS: chịu lỗi (nhân bản), khả mở (truyền trực tiếp với DataNode), thêm dung lượng bằng cách thêm DataNode, chuẩn công nghiệp (HBase, MapReduce chạy trên đó). Thiết kế <strong>write-once-read-many</strong>, <em>không</em> dành cho truy cập độ trễ thấp.</li>
+    </ul>
+
+    <h3>2.3. Thiết kế thuật toán MapReduce</h3>
+    <ul>
+      <li><strong>Word count:</strong> Map phát $(w, 1)$; Reduce cộng: $(w, \sum)$.</li>
+      <li><strong>Combiner</strong> (gộp cục bộ ở mapper): giảm bộ nhớ/đĩa của map task và giảm lưu lượng mạng; vẫn cần reducer (gộp các khoá từ nhiều mapper). Combiner là tối ưu tuỳ chọn – <em>không được ảnh hưởng tính đúng</em>, có thể chạy 0, 1 hoặc nhiều lần.</li>
+      <li><strong>In-mapper combining:</strong> gộp trong mapper bằng cách giữ trạng thái qua nhiều lần gọi map – nhanh hơn, nhưng phải quản lý bộ nhớ và dễ lỗi phụ thuộc thứ tự.</li>
+      <li><strong>Hàm phân phối (distributive)</strong> dùng được combiner = reducer: <code>Min/Max, Sum, Count, TopK</code>. <strong>Không phân phối:</strong> <code>Mean, Median, Rank</code>.</li>
+      <li><strong>Tính trung bình:</strong> combiner không được tính trung bình con (ví dụ 2007: (100,90)→95 và 80 ⇒ (95+80)/2 = 87,5 ≠ 90). Mẹo: phát cặp <code>&lt;sum, count&gt;</code>: (2007,&lt;190,2&gt;), (2007,&lt;80,1&gt;) ⇒ 270/3 = 90.</li>
+      <li><strong>Sắp xếp theo tần suất:</strong> 2 vòng MapReduce – vòng 2 đảo (key, value) để tận dụng sort của shuffle. <strong>Top-K:</strong> mỗi reducer chỉ xuất top-K cục bộ (top-K toàn cục phải nằm trong top-K cục bộ của một reducer nào đó).</li>
+      <li>Bài toán mẫu: max nhiệt độ theo năm (combiner = reducer), phân phối độ dài từ (Map: (len(w), w), Reduce: (len, số từ)), chỉ mục + PageRank (Map: (w, &lt;page, rank&gt;), Reduce: sắp xếp theo rank), bạn chung (Map: ((A,B) sắp thứ tự, danh sách bạn của A); Reduce: giao 2 danh sách).</li>
+      <li>Lưu ý cài đặt: đừng tạo object không cần thiết (tốn GC), đừng buffer object (heap giới hạn).</li>
+    </ul>
+
+    <h3>2.4. Hạn chế của MapReduce</h3>
+    <ul>
+      <li>Nhiều ứng dụng cần nhiều pass MapReduce; mỗi pass ghi dữ liệu trung gian xuống HDFS (ghi đĩa + nhân bản) ⇒ chậm; pha sau phải đợi job trước xong hoàn toàn.</li>
+      <li>Chỉ đọc từ DFS; khó lập trình (Google indexing 21 bước; thuật toán lặp như PageRank: hàng chục bước ⇒ “spaghetti code”).</li>
+      <li>Hai hạn chế chính: <strong>khó lập trình</strong> và <strong>nút thắt hiệu năng</strong> ⇒ ra đời các hệ chuyên biệt và <strong>Spark</strong>.</li>
+    </ul>
+
+    <h3>2.5. Apache Spark</h3>
+    <ul>
+      <li>Linh hoạt, đa dụng: chương trình là <strong>DAG</strong> tuỳ ý các <em>transformation</em> và <em>action</em>; hỗ trợ SQL, streaming, ML (MLlib), đồ thị (GraphX); <strong>lưu kết quả trung gian trong bộ nhớ</strong>.</li>
+      <li>Hiệu năng: sort 100 TB – Hadoop 2100 máy/72 phút (2013) vs. Spark 207 máy/23 phút (2014). WordCount: 3 dòng Spark vs. 50+ dòng Java MR.</li>
+      <li>Kiến trúc: <em>Driver program</em> tạo <code>SparkContext</code> → kết nối <em>cluster manager</em> → cấp worker, khởi chạy <em>executor</em> (một JVM). Executor chạy task, giữ cache dữ liệu trong RAM, sống suốt thời gian ứng dụng (khởi động task nhanh hơn MR).</li>
+    </ul>
+    <div class="box"><strong>RDD – Resilient Distributed Dataset</strong>
+      Tập hợp phần tử phân tán, chịu lỗi, thao tác song song. Tạo từ: file HDFS/S3/HBase/Cassandra, nguồn streaming, hoặc output của một transformation (hoặc parallelize collection).
+      <br>Tính chất: <strong>immutable</strong> (bất biến), <strong>typed</strong>, <strong>ordered</strong>, <strong>partitioned</strong> (mặc định <code>hash(key) mod số server</code>).
+      <br><strong>Transformation</strong> (lazy, trả về RDD mới): <code>map, filter, groupByKey, reduceByKey, sortByKey, join, cogroup, cartesian, union…</code>
+      <br><strong>Action</strong> (kích hoạt tính toán, trả giá trị): <code>reduce, collect, count, first, take(n), takeSample, saveAsTextFile…</code>
+      <br><strong>Chịu lỗi bằng lineage:</strong> driver ghi lại chuỗi transformation tạo ra mỗi RDD; partition mất được tính lại từ dữ liệu gốc. <code>cache()</code> giữ RDD trong RAM (ví dụ Wikipedia 60 GB: 0,5 s từ RAM vs. 20 s từ đĩa).
+    </div>
+<pre><code># WordCount với PySpark
+counts = (sc.textFile("hdfs://...")
+            .flatMap(lambda line: line.split())
+            .map(lambda w: (w, 1))
+            .reduceByKey(lambda a, b: a + b))
+counts.saveAsTextFile("hdfs://.../out")</code></pre>
+    <div class="cta"><a class="btn primary" href="chuong/ch2.html">Làm bài tập Chương 2 →</a></div>
+  </details>
+
+  <!-- ================= CHƯƠNG 3 ================= -->
+  <details class="card chapter" id="ch3">
+    <summary><span class="num">3</span><h2>Finding similar items</h2><span class="chip">TS. LT Vân</span></summary>
+
+    <p>Mục tiêu: tìm mọi cặp điểm $(x_i, x_j)$ có $d(x_i, x_j) \le s$. So sánh ngây thơ tốn $O(N^2)$ (N = 1 triệu tài liệu ⇒ ≈ $5\times10^{11}$ phép so sánh ≈ 5 ngày); dùng băm để chỉ so sánh các <em>cặp ứng viên</em> ⇒ ≈ $O(N)$.</p>
+
+    <h3>3.1. Các độ đo khoảng cách</h3>
+    <div class="box formula">
+      $$\text{Jaccard: } sim(C_1,C_2)=\frac{|C_1\cap C_2|}{|C_1\cup C_2|},\qquad d_J = 1 - sim$$
+      $$\text{Euclid: } d=\sqrt{\textstyle\sum_i (p_i-q_i)^2}\quad \text{Manhattan: } d=\textstyle\sum_i |p_i-q_i| \quad \text{Minkowski: } d=\left(\textstyle\sum_i |p_i-q_i|^p\right)^{1/p}$$
+      $$\text{Cosine: } \cos\theta=\frac{A\cdot B}{\|A\|\,\|B\|}\qquad \text{Hamming: } \#\{i: p_i\ne q_i\}\qquad \text{Chebyshev: } \max_i |p_i-q_i|$$
+      $$\text{Sørensen–Dice: } DSC=\frac{2|A\cap B|}{|A|+|B|}\qquad \text{Haversine: } d=2r\arcsin\sqrt{\sin^2\tfrac{\varphi_2-\varphi_1}{2}+\cos\varphi_1\cos\varphi_2\sin^2\tfrac{\lambda_2-\lambda_1}{2}}$$
+    </div>
+    <p>Với bit vector: giao = AND, hợp = OR. Ví dụ $C_1 = 10111,\ C_2 = 10011$: giao 3, hợp 4 ⇒ $sim = 3/4$, $d = 1/4$.</p>
+
+    <h3>3.2. Ba bước tìm tài liệu tương tự</h3>
+    <ol>
+      <li><strong>Shingling:</strong> tài liệu → tập k-shingle (chuỗi k token liên tiếp). Ví dụ $k=2$, “abcab” ⇒ {ab, bc, ca}. Chọn k: k = 5 cho tài liệu ngắn, k = 10 cho tài liệu dài (k quá nhỏ ⇒ mọi tài liệu đều giống nhau). Có thể băm shingle về 4 byte.</li>
+      <li><strong>Min-Hashing:</strong> tập lớn → chữ ký ngắn mà vẫn bảo toàn độ tương tự.</li>
+      <li><strong>Locality-Sensitive Hashing (LSH):</strong> chỉ tập trung vào các cặp chữ ký nhiều khả năng tương tự (cặp ứng viên).</li>
+    </ol>
+
+    <h3>3.3. Min-Hashing</h3>
+    <div class="box formula"><strong>Tính chất Min-Hash</strong>
+      Với hoán vị ngẫu nhiên $\pi$ các hàng, $h_\pi(C) = $ chỉ số hàng đầu tiên (theo $\pi$) mà cột C có giá trị 1:
+      $$\Pr[h_\pi(C_1) = h_\pi(C_2)] = sim(C_1, C_2) = \frac{a}{a+b+c}$$
+      (a = số hàng loại (1,1), b = (1,0), c = (0,1); hàng (0,0) không ảnh hưởng). Độ tương tự của hai chữ ký = tỉ lệ hàm băm cho giá trị bằng nhau.
+    </div>
+    <ul>
+      <li>Thực tế dùng K ≈ 100 hàm băm thay cho hoán vị (chữ ký ≈ 100 byte). Universal hashing: $h_{a,b}(x) = ((a x + b) \bmod p) \bmod N$.</li>
+      <li><strong>Thuật toán 1 lượt:</strong> khởi tạo $sig(C)[i] = \infty$; duyệt từng hàng $j$; nếu cột C có 1 ở hàng j thì với mỗi $h_i$: $sig(C)[i] \leftarrow \min(sig(C)[i], h_i(j))$.</li>
+    </ul>
+
+    <h3>3.4. LSH với chia băng (banding)</h3>
+    <div class="box formula">
+      Chia ma trận chữ ký M thành <strong>b băng</strong>, mỗi băng <strong>r hàng</strong> ($M = b\cdot r$). Hai cột là ứng viên nếu trùng nhau ở <em>ít nhất một</em> băng. Với độ tương tự $t$:
+      $$P(\text{một băng trùng}) = t^r,\qquad P(\text{là ứng viên}) = 1-(1-t^r)^b,\qquad \text{ngưỡng } s \approx (1/b)^{1/r}$$
+    </div>
+    <ul>
+      <li>Ví dụ b = 20, r = 5, $s = 0{,}8$: cặp 80% tương tự: $0{,}8^5 = 0{,}328$; không trùng băng nào: $(1-0{,}328)^{20}\approx 0{,}00035$ ⇒ chỉ ~1/3000 false negative. Cặp 30%: $1-(1-0{,}3^5)^{20} \approx 0{,}0474$ ⇒ 4,74% false positive.</li>
+      <li>Đường cong chữ S: tăng b (nhiều băng) ⇒ ↑ FP, ↓ FN; tăng r ⇒ ↓ FP, ↑ FN.</li>
+    </ul>
+
+    <h3>3.5. Họ hàm nhạy cục bộ (LS families)</h3>
+    <div class="box formula">
+      Họ $H$ là <strong>$(d_1, d_2, p_1, p_2)$-sensitive</strong> nếu: $d(x,y) \le d_1 \Rightarrow P[h(x)=h(y)] \ge p_1$; $d(x,y) \ge d_2 \Rightarrow P[h(x)=h(y)] \le p_2$.
+      <br>Min-Hash là họ $(d_1, d_2, 1-d_1, 1-d_2)$-sensitive (Jaccard). Ví dụ $(1/3, 2/3, 2/3, 1/3)$.
+      $$\textbf{AND } (r): (d_1,d_2,p_1^r,p_2^r)\qquad \textbf{OR } (b): (d_1,d_2,1-(1-p_1)^b,1-(1-p_2)^b)$$
+      AND giảm mọi xác suất (giảm FP); OR tăng mọi xác suất (giảm FN). AND r rồi OR b ⇒ $1-(1-p^r)^b$. Ví dụ r = b = 4 biến $(.2,.8,.8,.2)$ thành $(.2,.8,.8785,.0064)$.
+    </div>
+
+    <h3>3.6. LSH cho các khoảng cách khác</h3>
+    <ul>
+      <li><strong>Cosine – Random hyperplanes:</strong> chọn vector ngẫu nhiên $r$; $h_r(v) = 1$ nếu $r\cdot v \ge 0$, ngược lại 0. $\Pr[h(x)=h(y)] = 1 - \theta/\pi$ ⇒ họ $(d_1, d_2, 1-d_1/\pi, 1-d_2/\pi)$-sensitive. Khoảng cách cosine $\theta = \arccos\frac{A\cdot B}{\|A\|\|B\|} \in [0,\pi]$.</li>
+      <li><strong>Euclid – chiếu lên đường thẳng:</strong> $h_{a,b}(v) = \left\lfloor \dfrac{a\cdot v + b}{w}\right\rfloor$, $a \sim \mathcal N(0,1)$, $b \in [0,w)$, $w$ = độ rộng bucket. Nếu $d \ll a$ (bucket rộng a) thì xác suất cùng bucket ≥ $1 - d/a$.</li>
+      <li><strong>Độ tương tự rất cao (J ≥ 90%):</strong> biểu diễn chuỗi, lọc theo độ dài (tập giống nhau có kích thước gần bằng), prefix indexing, dùng thông tin vị trí, vị trí + độ dài.</li>
+      <li>Ứng dụng LSH: phát hiện đạo văn/trùng lặp, mirror website, gom tin tức, ảnh/âm thanh, sinh học, recommender, ML…</li>
+    </ul>
+    <div class="cta"><a class="btn primary" href="chuong/ch3.html">Làm bài tập Chương 3 →</a></div>
+  </details>
+
+  <!-- ================= CHƯƠNG 4 ================= -->
+  <details class="card chapter" id="ch4">
+    <summary><span class="num">4</span><h2>Dimensionality reduction</h2><span class="chip">TS. LT Vân</span></summary>
+
+    <h3>4.1. Lời nguyền số chiều &amp; lợi ích giảm chiều</h3>
+    <ul>
+      <li>Số chiều tăng ⇒ không gian tăng theo hàm mũ: dữ liệu thưa, đặc trưng thừa, mô hình phức tạp/tốn kém, khó gom cụm, khó trực quan, overfitting.</li>
+      <li>Giả định: dữ liệu nằm trên/gần một không gian con d chiều thấp. Lợi ích: phát hiện tương quan/chủ đề ẩn, loại đặc trưng nhiễu/dư thừa, dễ trực quan, lưu trữ và xử lý nhanh hơn.</li>
+      <li><strong>Hạng (rank)</strong> của ma trận = số hàng/cột độc lập tuyến tính. Ma trận hạng r biểu diễn được bằng r vector cơ sở.</li>
+    </ul>
+
+    <h3>4.2. PCA – Principal Component Analysis</h3>
+    <div class="box formula">
+      $$s^2 = \frac{\sum_{i=1}^n (X_i - \bar X)^2}{n-1}\qquad \operatorname{cov}(X,Y)=\frac{\sum_{i=1}^n (X_i-\bar X)(Y_i-\bar Y)}{n-1}$$
+      $\operatorname{cov} &gt; 0$: cùng chiều; $&lt; 0$: ngược chiều; $= 0$: không tương quan.
+      $$M e = \lambda e \iff (M - \lambda I)e = 0,\quad \det(M-\lambda I) = 0$$
+      Vector riêng được chuẩn hoá thành vector đơn vị ($\sum e_i^2 = 1$) để biểu diễn <em>hướng</em> độc lập với độ lớn.
+    </div>
+    <ol>
+      <li>Tính $M^TM$ (hoặc ma trận hiệp phương sai).</li>
+      <li>Giải $\det(M^TM - \lambda I) = 0$ tìm trị riêng; thay vào tìm vector riêng; chuẩn hoá.</li>
+      <li>Sắp xếp trị riêng giảm dần; ma trận E gồm các vector riêng (phép quay cứng).</li>
+      <li>Chọn k cột đầu $E_k$ và chiếu: $M E_k$.</li>
+    </ol>
+    <ul>
+      <li><strong>PC1</strong>: hướng có phương sai lớn nhất (trị riêng lớn nhất). <strong>PC2</strong>: phương sai lớn nhất còn lại, trực giao PC1. PCA chọn <em>tổ hợp tuyến tính</em> các đặc trưng, không phải đặc trưng gốc có phương sai lớn nhất.</li>
+      <li>Ví dụ: $M=\begin{bmatrix}3&amp;2\\2&amp;6\end{bmatrix}$: $\lambda^2-9\lambda+14=0 \Rightarrow \lambda=7, 2$; $e_7 = (1,2)/\sqrt5$, $e_2=(2,-1)/\sqrt5$.</li>
+    </ul>
+    <div class="box formula"><strong>Power iteration</strong>
+      Chọn $x_0$ ngẫu nhiên; lặp $x_{k+1} = \dfrac{M x_k}{\|M x_k\|_F}$ đến khi $\|x_k - x_{k+1}\| &lt; \varepsilon$. Khi đó $x$ ≈ vector riêng chính, $\lambda_1 = x^T M x$.
+      Trị riêng thứ hai: lặp trên $M^* = M - \lambda_1 x x^T$. ($\|M\|_F = \sqrt{\sum_{ij} M_{ij}^2}$)
+    </div>
+
+    <h3>4.3. SVD – Singular Value Decomposition</h3>
+    <div class="box formula">
+      $$A_{m\times n} = U_{m\times r}\,\Sigma_{r\times r}\,V^T_{r\times n} = \sum_i \sigma_i u_i v_i^T$$
+      <ul>
+        <li>U: vector kỳ dị trái (ví dụ: <em>user-to-concept</em>), V: vector kỳ dị phải (<em>movie-to-concept</em>), Σ: đường chéo, $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$ = “sức mạnh” mỗi concept; r = rank(A).</li>
+        <li>U, V trực chuẩn theo cột: $U^TU = I$, $V^TV = I$. Phân rã luôn tồn tại và duy nhất.</li>
+        <li>Liên hệ trị riêng: $AA^T = U\Sigma^2U^T$, $A^TA = V\Sigma^2V^T$ ⇒ $\sigma_i^2$ là trị riêng của $A^TA$.</li>
+      </ul>
+    </div>
+    <ul>
+      <li><strong>Giảm chiều:</strong> đặt các $\sigma_i$ nhỏ nhất bằng 0. Định lý: $B = U S V^T$ (giữ k giá trị lớn nhất) là xấp xỉ hạng k tốt nhất theo chuẩn Frobenius: $\min_{rank(B)=k}\|A-B\|_F$, với $\|A-B\|_F^2 = \sum_{i&gt;k}\sigma_i^2$. Nếu chỉ có k giá trị kỳ dị khác 0 thì xấp xỉ hạng k là chính xác.</li>
+      <li><strong>Giữ bao nhiêu σ?</strong> Giữ 80–90% “năng lượng” $\sum_i \sigma_i^2$. Ví dụ σ = [10, 6, 3, 1]: năng lượng 100+36+9+1 = 146; k = 2 giữ 136/146 = 93,2% ⇒ k = 2.</li>
+      <li>Độ phức tạp: $O(nm^2)$ hoặc $O(n^2m)$ (lấy nhỏ hơn); nhanh hơn nếu chỉ cần trị kỳ dị, k vector đầu hoặc ma trận thưa.</li>
+      <li>$U\Sigma$ = toạ độ các điểm trên trục concept. <strong>Truy vấn:</strong> $q_{concept} = qV$; tái tạo $q' = q V V^T$. Hai user không có phim chung vẫn có thể tương tự trong không gian concept.</li>
+      <li>Chọn rank: dùng <em>validation error</em> (không chỉ training error) – rank quá cao gây overfitting.</li>
+      <li>Nhược điểm SVD: khó diễn giải (vector kỳ dị là tổ hợp tuyến tính mọi cột), vector kỳ dị <em>dày đặc</em> (không thưa).</li>
+    </ul>
+
+    <h3>4.4. CUR decomposition</h3>
+    <div class="box formula">
+      $A \approx C\cdot U\cdot R$, với C = các <strong>cột thật</strong>, R = các <strong>hàng thật</strong> của A, lấy mẫu ngẫu nhiên có hoàn lại với xác suất tỉ lệ với bình phương chuẩn:
+      $$P(\text{cột } j) = \frac{\sum_i a_{ij}^2}{\|A\|_F^2},\qquad \text{cột được chọn chia cho } \sqrt{c\,P(j)}$$
+      W = giao của C và R; $W = XZY^T$ ⇒ $U = W^+ = Y Z^+ X^T$ (giả nghịch đảo, $Z^+_{ii} = 1/Z_{ii}$ với $Z_{ii}\ne0$).
+    </div>
+    <ul>
+      <li>Chọn $c = O(k\log k/\varepsilon^2)$ cột/hàng ⇒ với xác suất 98%: lỗi CUR ≤ (2+ε)·lỗi SVD; thực tế chọn 4k cột/hàng cho xấp xỉ hạng k.</li>
+      <li>Ưu: dễ diễn giải, cơ sở <em>thưa</em> (cột/hàng thật). Nhược: cột/hàng trùng lặp (cột chuẩn lớn bị chọn nhiều lần) ⇒ bỏ trùng và nhân với căn số lần trùng.</li>
+      <li>SVD: U, V lớn và dày; CUR: C, R lớn nhưng thưa, U nhỏ và dày. Thực nghiệm DBLP: CUR nhanh và tiết kiệm bộ nhớ hơn nhiều.</li>
+    </ul>
+
+    <h3>4.5. Phương pháp phi tuyến: Isomap, Autoencoder</h3>
+    <ul>
+      <li>SVD/PCA chỉ là phép chiếu <em>tuyến tính</em>. <strong>Isomap</strong>: dữ liệu nằm trên đa tạp – xây đồ thị kề, khoảng cách geodesic = khoảng cách đồ thị, rồi PCA trên ma trận khoảng cách.</li>
+      <li><strong>Autoencoder</strong>: mạng nơ-ron học không giám sát, input = target. Encoder $z = f(x) = \sigma(Wx+b)$; decoder $x' = g(z) = \sigma(W'z+b')$; loss đo khác biệt $x$ và $x'$ (ví dụ $\|x - x'\|^2$). $z\in\mathbb R^m$, $m \ll n$.</li>
+      <li><strong>Sequence autoencoder</strong> (RNN/LSTM/GRU): nén chuỗi có độ dài thay đổi thành vector cố định, mô hình hoá thứ tự thời gian (time series, anomaly detection, speech, text).</li>
+      <li>Ưu: phi tuyến, kiến trúc linh hoạt, tự học đặc trưng, khử nhiễu. Nhược: tốn tính toán, nhạy siêu tham số, khó diễn giải, cần nhiều dữ liệu. Phát hiện bất thường: lỗi tái tạo cao ⇒ bất thường.</li>
+      <li>Nguyên tắc chọn: không có phương pháp “luôn tốt nhất” – phụ thuộc dữ liệu (quan hệ phi tuyến? phụ thuộc thời gian ⇒ mô hình chuỗi).</li>
+    </ul>
+    <div class="cta"><a class="btn primary" href="chuong/ch4.html">Làm bài tập Chương 4 →</a></div>
+  </details>
+
+  <!-- ================= CHƯƠNG 5 ================= -->
+  <details class="card chapter" id="ch5">
+    <summary><span class="num">5</span><h2>Data streaming</h2><span class="chip">Lecture</span></summary>
+
+    <h3>5.1. Hệ thời gian thực &amp; kiến trúc streaming</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Loại</th><th>Ví dụ</th><th>Độ trễ</th><th>Chịu trễ</th></tr>
+      <tr><td>Hard</td><td>Máy tạo nhịp tim, phanh ABS</td><td>µs – ms</td><td>Không – lỗi hệ thống, nguy hiểm tính mạng</td></tr>
+      <tr><td>Soft</td><td>Đặt vé máy bay, báo giá chứng khoán, VoIP</td><td>ms – s</td><td>Thấp</td></tr>
+      <tr><td>Near</td><td>Skype video, nhà thông minh</td><td>s – phút</td><td>Cao</td></tr>
+    </table></div>
+    <p>Kiến trúc: <strong>Collection tier → Message queuing tier → Analysis tier → In-memory data store / Long-term store → Data access tier</strong>.</p>
+    <ul>
+      <li>Mẫu thu thập (ingestion): <em>request/response</em> (sync, half-async, full-async), <em>request/acknowledge</em> (ack là định danh duy nhất), <em>publish/subscribe</em>, <em>one-way</em> (“fire and forget”: cảm biến, RFID), <em>stream</em> (một request ⇒ luồng dữ liệu liên tục).</li>
+      <li>Message queue: <strong>Producer</strong> gửi → <strong>Broker</strong> xếp hàng → <strong>Consumer</strong> đọc; tách producer khỏi consumer để tránh <em>backpressure</em> làm vỡ pipeline.</li>
+      <li>Mô hình: Point-to-Point (queue, mỗi message một receiver) vs. Publish/Subscribe (topic, nhiều subscriber).</li>
+    </ul>
+
+    <h3>5.2. Kafka &amp; ngữ nghĩa giao nhận</h3>
+    <ul>
+      <li><strong>Kafka</strong>: “publish-subscribe messaging rethought as a distributed commit log” – nhanh, khả mở, bền, phân tán. Khái niệm: Topic, Partition, Offset, Broker, Replica, Cluster. <strong>ZooKeeper</strong> quản lý cấu hình, trạng thái broker/topic/partition (Kafka truyền thống không chạy được thiếu ZooKeeper).</li>
+      <li><strong>At most once</strong>: commit offset ngay khi nhận ⇒ có thể <em>mất</em>, không đọc lại.</li>
+      <li><strong>At least once</strong> (ưu tiên): commit sau khi xử lý xong ⇒ không mất, có thể <em>xử lý trùng</em> (cần xử lý idempotent).</li>
+      <li><strong>Exactly once</strong>: không mất, đúng một lần – chỉ qua Streams API của Kafka, hoặc tự cài đặt bằng metadata (offset) + phát hiện trùng.</li>
+    </ul>
+
+    <h3>5.3. Phân tích dữ liệu luồng</h3>
+    <ul>
+      <li>DBMS truyền thống: dữ liệu “tĩnh”, truy vấn một lần (pull). Hệ streaming: dữ liệu “đang bay”, <strong>truy vấn liên tục</strong> (continuous query), kết quả được push.</li>
+      <li>Truy vấn ad-hoc (hỏi một lần) vs. continuous (hỏi liên tục, ví dụ cảnh báo mỗi 5 phút).</li>
+      <li>Kiến trúc phân tán: Application driver, Streaming manager, Stream processor, Data source(s). Công cụ: Spark Streaming, Storm, Flink, Samza.</li>
+      <li>Ràng buộc: <strong>one-pass</strong>, <strong>concept drift</strong> (phân phối dữ liệu thay đổi), <strong>resource constraints</strong> (<em>load shedding</em> – bỏ bớt tuple), domain constraints.</li>
+      <li><strong>Stream time</strong> $T_{stream}(e)$ (lúc vào hệ thống) &gt; <strong>event time</strong> $T_{event}(e)$ (lúc xảy ra); <strong>time skew</strong> $= T_{stream}(e) - T_{event}(e)$.</li>
+      <li><strong>Cửa sổ:</strong> <em>trigger policy</em> (khi nào xử lý) và <em>eviction policy</em> (khi nào loại phần tử). <strong>Sliding window</strong>: dựa thời gian – window length = eviction, sliding interval = trigger (cửa sổ chồng lấn). <strong>Tumbling window</strong>: eviction khi cửa sổ đầy; trigger theo số lượng (count-based) hoặc thời gian (temporal) – không chồng lấn.</li>
+    </ul>
+
+    <h3>5.4. Thuật toán trên luồng</h3>
+    <div class="box formula"><strong>Sampling</strong>
+      Tỉ lệ cố định (ví dụ 1/10: băm khoá vào 10 bucket, giữ 1 bucket). Kích thước cố định – <strong>Reservoir sampling</strong>: giữ s phần tử đầu; phần tử thứ n (n &gt; s) được giữ với xác suất $s/n$, thay một phần tử ngẫu nhiên trong mẫu. Mọi phần tử đều có xác suất $s/n$ nằm trong mẫu.
+    </div>
+    <div class="box formula"><strong>Membership – Bloom filter</strong>
+      Mảng m bit, k hàm băm. Thêm x: đặt bit $h_i(x) = 1$. Kiểm tra z: thuộc nếu <em>mọi</em> bit $h_i(z)$ đều bằng 1 (có false positive, <em>không có</em> false negative).
+      $$P(\text{bit} = 0) \approx e^{-kn/m},\qquad P(\text{FP}) \approx \left(1-e^{-kn/m}\right)^k$$
+      (n phần tử, m bit). Ví dụ 1 tỷ email, 8 tỷ bit, k = 1: $1-e^{-1/8} = 0{,}1175$; k = 2: $(1-e^{-1/4})^2 \approx 0{,}0489$. Số hàm tối ưu $k = \frac{m}{n}\ln2$.
+    </div>
+    <div class="box formula"><strong>Frequency – Count-Min Sketch</strong>
+      w mảng (hàng) đếm, mỗi mảng dài m ($m \ll n$), mỗi hàng một hàm băm độc lập từng đôi. <em>Count</em>: tăng ô $h_j(x)$ ở mọi hàng. <em>Min</em>: ước lượng = $\min_j \text{count}[j][h_j(x)]$. <strong>Không bao giờ đếm thiếu, có thể đếm dư.</strong> Hỗ trợ point query, range query, inner product query.
+    </div>
+    <div class="box formula"><strong>Counting distinct – Flajolet–Martin</strong>
+      Băm mỗi phần tử thành chuỗi bit; tail length = số bit 0 ở cuối; R = tail length lớn nhất. Ước lượng số phần tử phân biệt $\approx 2^R$ (hiệu chỉnh: $2^R/\varphi$, $\varphi \approx 0{,}77351$). $P(\text{tail} \ge r) = 2^{-r}$; m phần tử phân biệt: $P(\text{không phần tử nào có tail} \ge r) = (1-2^{-r})^m \approx e^{-m2^{-r}}$. Họ khác: LogLog, HyperLogLog, HyperLogLog++ (dựa bit-pattern); MinCount, Bar-Yossef (order statistics).
+    </div>
+
+    <h3>5.5. Edge / Fog / Cloud</h3>
+    <ul>
+      <li><strong>Edge:</strong> xử lý ngay tại thiết bị/gateway – độ trễ thấp nhất, lưu trữ hạn chế, các node làm việc độc lập.</li>
+      <li><strong>Fog:</strong> lớp trung gian giữa edge và cloud, phân tán, có kiến trúc mạng (các fog node kết nối, chia sẻ tải); lọc dữ liệu quan trọng gửi lên cloud ⇒ giảm độ trễ, tiết kiệm băng thông, bảo mật.</li>
+      <li><strong>Cloud:</strong> tập trung, mạnh, khả mở – phân tích big data, lưu trữ dài hạn; độ trễ và chi phí băng thông cao nhất.</li>
+      <li><strong>Cloudlet:</strong> data center nhỏ ở rìa Internet, tầng giữa của mobile – cloudlet – cloud. Ví dụ: tưới tiêu thông minh, xe buýt thông minh. ThingsBoard: giải pháp quy mô nhỏ (không cần Kafka + Spark).</li>
+    </ul>
+    <div class="cta"><a class="btn primary" href="chuong/ch5.html">Làm bài tập Chương 5 →</a></div>
+  </details>
+
+  <!-- ================= CHƯƠNG 6 ================= -->
+  <details class="card chapter" id="ch6">
+    <summary><span class="num">6</span><h2>PageRank</h2><span class="chip">Lecture</span></summary>
+
+    <h3>6.1. Ý tưởng</h3>
+    <ul>
+      <li>Web là đồ thị có hướng; xếp hạng trang theo cấu trúc liên kết. <strong>Liên kết là phiếu bầu</strong>: in-link từ trang quan trọng có giá trị hơn (định nghĩa đệ quy).</li>
+      <li><strong>Random surfer</strong>: bắt đầu ở trang ngẫu nhiên, đi theo out-link ngẫu nhiên; PageRank = xác suất giới hạn ở mỗi trang.</li>
+    </ul>
+    <div class="box formula"><strong>Mô hình “dòng chảy” (flow)</strong>
+      $$r_j = \sum_{i \to j} \frac{r_i}{d_i}\qquad (d_i = \text{bậc ra của } i),\qquad \sum_j r_j = 1$$
+      Ví dụ y, a, m: $r_y = r_y/2 + r_a/2$, $r_a = r_y/2 + r_m$, $r_m = r_a/2$ ⇒ $r_y = r_a = 2/5$, $r_m = 1/5$.
+    </div>
+    <div class="box formula"><strong>Dạng ma trận</strong>
+      Ma trận ngẫu nhiên cột (column stochastic) $M$: nếu $i \to j$ thì $M_{ji} = 1/d_i$, ngược lại 0. Khi đó $r = M\cdot r$ ⇒ r là <strong>vector riêng chính</strong> của M ứng với trị riêng 1.
+      <br><strong>Power iteration:</strong> $r^{(0)} = [1/N,\dots,1/N]^T$; lặp $r^{(t+1)} = M r^{(t)}$ đến khi $\|r^{(t+1)} - r^{(t)}\|_1 &lt; \varepsilon$ (≈ 50 vòng là đủ).
+    </div>
+
+    <h3>6.2. Vấn đề &amp; Teleport</h3>
+    <ul>
+      <li><strong>Dead end</strong> (trang không có out-link): importance “rò rỉ” ra ngoài, M không còn stochastic theo cột ⇒ <em>là vấn đề thật</em>. Giải pháp: từ dead end luôn teleport (thay cột 0 bằng cột $1/N$).</li>
+      <li><strong>Spider trap</strong> (mọi out-link nằm trong nhóm): random walk bị kẹt, trap hút hết importance ⇒ kết quả không như mong muốn. Giải pháp: teleport.</li>
+      <li>Có thể không hội tụ (dao động, ví dụ a ⇄ b) hoặc hội tụ về 0.</li>
+    </ul>
+    <div class="box formula"><strong>Google formulation (Brin–Page ’98)</strong>
+      Với xác suất β đi theo link ngẫu nhiên, với xác suất $1-\beta$ nhảy tới trang ngẫu nhiên (β ≈ 0,8–0,9, nhảy trung bình mỗi 5 bước):
+      $$r_j = \sum_{i\to j}\beta\frac{r_i}{d_i} + (1-\beta)\frac1N \qquad\Longleftrightarrow\qquad A = \beta M + (1-\beta)\left[\tfrac1N\right]_{N\times N},\quad r = A r$$
+      Ví dụ β = 0,8 (y, a, m với m là spider trap): $A = \frac1{15}\begin{bmatrix}7&amp;7&amp;1\\7&amp;1&amp;1\\1&amp;7&amp;13\end{bmatrix}$ ⇒ $r = (7/33,\ 5/33,\ 21/33)$.
+    </div>
+
+    <h3>6.3. Tính PageRank quy mô lớn</h3>
+    <ul>
+      <li>N = 1 tỷ trang: vector cần ~4 GB mỗi cái, ma trận A dày có $N^2 = 10^{18}$ phần tử ⇒ không thể. Viết lại: $r = \beta M r + [(1-\beta)/N]_N$ – M thưa.</li>
+      <li>Nếu có dead end: tính $r'^{new} = \beta M r^{old}$ rồi bù $r^{new}_j = r'^{new}_j + (1-S)/N$ với $S = \sum_j r'^{new}_j$.</li>
+      <li><strong>Mã hoá thưa:</strong> (source, degree, destinations) – ~10 link/trang ⇒ 4·10·1 tỷ = 40 GB (vừa đĩa).</li>
+      <li><strong>Basic update</strong> ($r^{new}$ vừa RAM): khởi tạo $r^{new} = (1-\beta)/N$; với mỗi trang i: $r^{new}(dest_j) \mathrel{+}= \beta\, r^{old}(i)/d_i$. Chi phí/vòng: $2|r| + |M|$.</li>
+      <li><strong>Block-based</strong> (chia $r^{new}$ thành k khối): $k(|M| + |r|) + |r| = k|M| + (k+1)|r|$.</li>
+      <li><strong>Block-stripe</strong> (chia M thành stripe theo khối đích): $|M|(1+\varepsilon) + (k+1)|r|$.</li>
+      <li>Hạn chế PageRank: đo độ phổ biến chung (⇒ Topic-Specific PageRank), một thước đo duy nhất (⇒ Hubs &amp; Authorities), dễ bị link spam (⇒ TrustRank).</li>
+    </ul>
+    <div class="cta"><a class="btn primary" href="chuong/ch6.html">Làm bài tập Chương 6 →</a></div>
+  </details>
+
+  <!-- ================= CHƯƠNG 7 ================= -->
+  <details class="card chapter" id="ch7">
+    <summary><span class="num">7</span><h2>Recommender systems</h2><span class="chip">TS. LT Vân</span></summary>
+
+    <h3>7.1. Mô hình hình thức</h3>
+    <ul>
+      <li>Từ khan hiếm đến dồi dào (hiện tượng <strong>Long Tail</strong>) ⇒ cần bộ lọc tốt. Loại gợi ý: biên tập thủ công, tổng hợp đơn giản (Top 10), cá nhân hoá (Amazon, Netflix).</li>
+      <li>X = tập khách hàng, S = tập sản phẩm, hàm tiện ích $u: X\times S \to R$ (R có thứ tự toàn phần). <strong>Utility matrix</strong> rất thưa.</li>
+      <li>Vấn đề: thu thập rating (explicit – hỏi trực tiếp; implicit – suy từ hành vi mua/xem), ngoại suy rating chưa biết (chủ yếu quan tâm rating cao), đánh giá phương pháp. <strong>Cold start</strong>: item mới không có rating, user mới không có lịch sử.</li>
+      <li>Ba hướng: <strong>Content-based</strong>, <strong>Collaborative filtering</strong>, <strong>Latent factor</strong>.</li>
+    </ul>
+
+    <h3>7.2. Content-based</h3>
+    <div class="box formula">
+      Item profile = vector đặc trưng. Văn bản dùng TF-IDF:
+      $$TF_{ij} = \frac{f_{ij}}{\max_k f_{kj}},\qquad IDF_i = \log\frac{N}{n_i},\qquad w_{ij} = TF_{ij}\times IDF_i$$
+      User profile = trung bình (có trọng số) các item profile user đã đánh giá; có thể chuẩn hoá trọng số bằng cách trừ rating trung bình của user. Dự đoán:
+      $$u(x, i) = \cos(x, i) = \frac{x\cdot i}{\|x\|\,\|i\|}$$
+    </div>
+    <ul>
+      <li>Ví dụ boolean: user thích 5 phim, 3 có actor A, 2 có actor B ⇒ profile (0,6; 0,4). Ví dụ chuẩn hoá: trừ trung bình rating rồi lấy trung bình theo từng đặc trưng.</li>
+      <li>Ví dụ số (slide 20): trung bình có trọng số theo rating các item user thích: Feature 1 = (3·2 + 4·3)/7 = 2,57; Feature 2 = (3·10 + 4·12)/7 = 11,14.</li>
+      <li><strong>Ưu:</strong> không cần dữ liệu user khác, không cold-start item/first-rater, gợi ý được cho user có gu riêng và item mới/ít phổ biến, giải thích được. <strong>Nhược:</strong> khó chọn đặc trưng (ảnh, nhạc), khó với user mới, <em>overspecialization</em>, không tận dụng đánh giá của người khác.</li>
+    </ul>
+
+    <h3>7.3. Collaborative filtering (CF)</h3>
+    <div class="box formula">
+      Độ tương tự giữa user x, y ($S_{xy}$ = item cả hai đã đánh giá):
+      $$\text{Jaccard (bỏ qua giá trị)},\qquad \cos(r_x, r_y)\ (\text{coi thiếu} = 0 \text{ – “ghét”}),\qquad sim(x,y)=\frac{\sum_{s\in S_{xy}}(r_{xs}-\bar r_x)(r_{ys}-\bar r_y)}{\sqrt{\sum_{s\in S_{xy}}(r_{xs}-\bar r_x)^2}\sqrt{\sum_{s\in S_{xy}}(r_{ys}-\bar r_y)^2}}$$
+      (Pearson / centered cosine). Dự đoán (N = k user giống x nhất đã đánh giá i):
+      $$r_{xi} = \frac1k\sum_{y\in N} r_{yi}\qquad\text{hoặc}\qquad r_{xi} = \frac{\sum_{y\in N} s_{xy}\,r_{yi}}{\sum_{y\in N} s_{xy}}$$
+      <strong>Item-item:</strong> $r_{xi} = \dfrac{\sum_{j\in N(i;x)} s_{ij}\, r_{xj}}{\sum_{j\in N(i;x)} s_{ij}}$ – thường tốt hơn user-user (item “đơn giản” hơn, user có nhiều sở thích).
+    </div>
+    <ul>
+      <li>Ví dụ slide: Jaccard: sim(A,B) = 1/5 &lt; sim(A,C) = 2/4 (sai trực giác); cosine 0,38 &gt; 0,322; trừ trung bình hàng ⇒ sim(A,B) = 0,09 &gt; sim(A,C) = −0,56 (đúng trực giác).</li>
+      <li>Ví dụ item-item (12 user, 6 phim): sim(1,3) = 0,41, sim(1,6) = 0,59 ⇒ $r_{1,5} = (0{,}41\cdot2 + 0{,}59\cdot3)/(0{,}41+0{,}59) = 2{,}6$.</li>
+      <li><strong>Ưu CF:</strong> áp dụng mọi loại item, không cần chọn đặc trưng. <strong>Nhược:</strong> cold start, sparsity, first rater (item mới), popularity bias.</li>
+      <li><strong>Hybrid:</strong> kết hợp nhiều recommender; thêm content-based cho item mới, demographic cho user mới.</li>
+      <li>Độ phức tạp: tìm k user tương tự $O(|X|)$ ⇒ tiền tính toán, dùng LSH, clustering, giảm chiều.</li>
+    </ul>
+
+    <h3>7.4. Đánh giá</h3>
+    <div class="box formula">
+      $$RMSE = \sqrt{\frac{1}{|R|}\sum_{(x,i)\in R}(\hat r_{xi} - r_{xi})^2}\qquad \text{Spearman: } \rho = 1 - \frac{6\sum d_i^2}{n(n^2-1)}$$
+      Khác: Precision at top 10, coverage, ROC (đánh đổi FP/FN), mô hình 0/1. Netflix Prize: 100 triệu rating, 480.000 user, 17.770 phim; Netflix RMSE 0,9514; cải thiện 10% ⇒ $1 triệu (Grand Prize 0,8563).
+    </div>
+
+    <h3>7.5. Global/local effects &amp; latent factor</h3>
+    <div class="box formula">
+      <strong>Baseline:</strong> $b_{xi} = \mu + b_x + b_i$ ($\mu$ = trung bình toàn cục, $b_x$ = trung bình user − μ, $b_i$ = trung bình item − μ). Ví dụ: μ = 3,7; Sixth Sense +0,5; Joe −0,2 ⇒ 4; Joe không thích phim liên quan (−1) ⇒ 3.
+      <br><strong>Interpolation weights:</strong> $\hat r_{xi} = b_{xi} + \sum_{j\in N(i;x)} w_{ij}(r_{xj} - b_{xj})$, tìm $w$ tối thiểu SSE bằng gradient descent: $w \leftarrow w - \eta\nabla_w J$.
+      <br><strong>Latent factor:</strong> $R \approx Q\cdot P^T$, $\hat r_{xi} = q_i\cdot p_x = \sum_f q_{if}p_{xf}$. Không dùng SVD trực tiếp (SVD không xác định khi thiếu giá trị) ⇒ tối thiểu chỉ trên rating đã biết, có regularization:
+      $$\min_{P,Q}\sum_{(x,i)\in R}(r_{xi} - q_i\cdot p_x)^2 + \lambda\Big[\sum_x\|p_x\|^2 + \sum_i\|q_i\|^2\Big]$$
+      <strong>Có bias:</strong> $\hat r_{xi} = \mu + b_x + b_i + q_i\cdot p_x$ (ví dụ 3,7 − 1 + 0,5 = 3,2), học bằng <em>stochastic gradient descent</em>.
+    </div>
+    <ul>
+      <li>Nhiều factor (k lớn) ⇒ overfitting (SSE test tăng khi k &gt; 2 trong ví dụ) ⇒ regularization: “cho mô hình giàu khi đủ dữ liệu, co mạnh khi dữ liệu ít”.</li>
+      <li>RMSE: Global avg 1,1296; User avg 1,0651; Movie avg 1,0533; Netflix 0,9514; CF 0,94; CF++ 0,91; Latent factors 0,90; +Biases 0,89; Grand prize 0,8563.</li>
+      <li>Ứng dụng khác: lấp dữ liệu ảnh vệ tinh bị mây che; recommender dựa trên đồ thị/GNN (HybridGCN).</li>
+    </ul>
+    <div class="cta"><a class="btn primary" href="chuong/ch7.html">Làm bài tập Chương 7 →</a></div>
+  </details>
+
+  <!-- ================= CHƯƠNG 8 ================= -->
+  <details class="card chapter" id="ch8">
+    <summary><span class="num">8</span><h2>Clustering</h2><span class="chip">TS. LT Vân</span></summary>
+
+    <h3>8.1. Khái niệm</h3>
+    <ul>
+      <li>Cụm: đối tượng giống nhau trong cùng cụm, khác nhau giữa các cụm; là <strong>học không giám sát</strong>. Ứng dụng: hiểu phân phối dữ liệu, tiền xử lý (ví dụ: phân cụm khách hàng viễn thông, thiên hà SDSS, CD nhạc, tài liệu, GPS).</li>
+      <li>Khó ở số chiều cao: <em>hầu hết các cặp điểm có khoảng cách xấp xỉ nhau</em>.</li>
+      <li>Cấu trúc dữ liệu: data matrix (n × p, hai mode) và dissimilarity matrix (n × n, một mode).</li>
+    </ul>
+
+    <h3>8.2. Độ đo &amp; chuẩn hoá</h3>
+    <div class="box formula">
+      $$\text{Min-max: } v' = \frac{v-\min_A}{\max_A-\min_A}(new\_max - new\_min) + new\_min \qquad \text{Z-score: } v' = \frac{v-\mu}{\sigma}\qquad \text{Decimal: } v' = \frac{v}{10^j}$$
+      Ví dụ: thu nhập 73.000 trong [12.000; 98.000] ⇒ 0,709; μ = 54.000, σ = 16.000 ⇒ z = 1,1875.
+      <br>Biến khoảng: $m_f = \frac1n\sum x_{if}$, $s_f = \frac1n\sum|x_{if} - m_f|$ (mean absolute deviation), $z_{if} = (x_{if}-m_f)/s_f$.
+      $$\text{Minkowski: } d(i,j) = \Big(\sum_f |x_{if}-x_{jf}|^q\Big)^{1/q}\ (q=1: \text{Manhattan},\ q=2: \text{Euclid})$$
+      Tính chất metric: $d\ge0$, $d(i,i)=0$, đối xứng, bất đẳng thức tam giác.
+      <br><strong>Nhị phân</strong> (a: 1-1, b: 1-0, c: 0-1, d: 0-0): đối xứng $d=\frac{b+c}{a+b+c+d}$; bất đối xứng (Jaccard) $d=\frac{b+c}{a+b+c}$.
+      <br><strong>Nominal:</strong> $d = \frac{p-m}{p}$ (m = số thuộc tính trùng). <strong>Ordinal:</strong> $z_{if} = \frac{r_{if}-1}{M_f-1}$. <strong>Hỗn hợp:</strong> $d(i,j) = \frac{\sum_f w_f d_f(i,j)}{\sum_f w_f}$.
+      <br><strong>Mahalanobis</strong> (BFR): $d(x,c) = \sqrt{\sum_i \left(\frac{x_i-c_i}{\sigma_i}\right)^2}$.
+    </div>
+
+    <h3>8.3. Hierarchical clustering</h3>
+    <ul>
+      <li><strong>Agglomerative</strong> (AGNES, từ dưới lên: liên tục gộp 2 cụm gần nhất) vs. <strong>Divisive</strong> (DIANA, từ trên xuống). Không cần k nhưng cần điều kiện dừng; kết quả là <em>dendrogram</em>.</li>
+      <li>Biểu diễn cụm: không gian Euclid ⇒ <strong>centroid</strong> (trung bình); phi Euclid ⇒ <strong>clustroid/medoid</strong> (điểm “gần” các điểm khác nhất: max nhỏ nhất, trung bình nhỏ nhất hoặc tổng bình phương nhỏ nhất).</li>
+      <li>Khoảng cách cụm: centroid–centroid; <strong>single link</strong> (min khoảng cách hai điểm – nhược điểm: <em>chaining effect</em>); complete link; theo độ “cohesion” (đường kính, khoảng cách trung bình, mật độ).</li>
+      <li>Độ phức tạp: ngây thơ $O(N^3)$; dùng priority queue $O(N^2\log N)$ – vẫn quá đắt cho dữ liệu lớn.</li>
+    </ul>
+
+    <h3>8.4. K-means &amp; chọn k</h3>
+    <ol>
+      <li>Chọn k, khởi tạo k centroid (ví dụ một điểm ngẫu nhiên rồi k−1 điểm xa nhất).</li>
+      <li>Gán mỗi điểm vào centroid gần nhất.</li>
+      <li>Cập nhật centroid = trung bình các điểm của cụm.</li>
+      <li>Lặp 2–3 đến khi hội tụ (điểm không đổi cụm).</li>
+    </ol>
+    <ul>
+      <li>Độ phức tạp $O(tkn)$. <strong>Luôn hội tụ</strong> (hàm mục tiêu SSE giảm mỗi vòng, số phân hoạch hữu hạn) nhưng thường tới <em>tối ưu cục bộ</em>. Nhược: cần mean xác định, phải chọn k, nhạy nhiễu/ngoại lai, không tìm được cụm không lồi.</li>
+      <li><strong>Elbow:</strong> khoảng cách trung bình tới centroid giảm nhanh đến k đúng rồi giảm chậm.</li>
+      <li><strong>Silhouette:</strong> $a(i) = \frac{1}{|C_i|-1}\sum_{j\in C_i, j\ne i} d(i,j)$, $b(i) = \min_{C_j\ne C_i}\frac1{|C_j|}\sum_{j\in C_j} d(i,j)$,
+        $s(i) = \frac{b(i)-a(i)}{\max\{a(i), b(i)\}}\in[-1,1]$ (s = 0 nếu cụm 1 điểm); score = trung bình s(i), gần 1 là tốt.</li>
+      <li><strong>Bisecting K-means:</strong> bắt đầu 1 cụm; chọn cụm lớn nhất/SSE lớn nhất, tách bằng K-means (k = 2); lặp đến khi đủ k cụm.</li>
+    </ul>
+
+    <h3>8.5. BFR (Bradley–Fayyad–Reina)</h3>
+    <ul>
+      <li>Biến thể K-means cho dữ liệu cực lớn trên đĩa. Giả định: cụm <strong>phân phối chuẩn</strong> quanh centroid, các trục cố định (ellipse song song trục). Bộ nhớ O(số cụm), không O(dữ liệu).</li>
+      <li>3 tập: <strong>Discard set (DS)</strong> – đủ gần centroid, được tóm tắt rồi bỏ; <strong>Compression set (CS)</strong> – nhóm điểm gần nhau nhưng không gần centroid nào, được tóm tắt; <strong>Retained set (RS)</strong> – điểm cô lập.</li>
+      <li>Tóm tắt mỗi cụm bằng <strong>N, SUM, SUMSQ</strong> (2d + 1 số): centroid $= SUM_i/N$; phương sai $= SUMSQ_i/N - (SUM_i/N)^2$.</li>
+      <li>Điểm được nhận vào cụm nếu Mahalanobis &lt; ngưỡng (ví dụ $3\sqrt d$; với phân phối chuẩn, 68% điểm có MD ≤ $\sqrt d$, 95% ≤ $2\sqrt d$). Hai CS gộp nếu phương sai gộp dưới ngưỡng.</li>
+    </ul>
+
+    <h3>8.6. CURE (Clustering Using REpresentatives)</h3>
+    <ul>
+      <li>Khắc phục BFR/K-means: cho phép cụm <strong>hình dạng bất kỳ</strong>, dùng nhiều điểm đại diện; vẫn giả định khoảng cách Euclid.</li>
+      <li>Pass 1: lấy mẫu vừa RAM → gom cụm phân cấp → với mỗi cụm chọn các điểm phân tán nhất, <strong>dịch 20% về phía centroid</strong> làm đại diện.</li>
+      <li>Pass 2: duyệt toàn bộ dữ liệu, gán mỗi điểm vào cụm có điểm đại diện gần nhất. Nếu chỉ có 1 đại diện ⇒ giống K-means.</li>
+    </ul>
+
+    <h3>8.7. Phân cụm phân tán &amp; deep clustering</h3>
+    <ul>
+      <li><strong>MapReduce-KMeans:</strong> Map gán điểm vào centroid gần nhất; shuffle theo cụm; Reduce tính centroid mới; lặp. Khả mở tuyến tính nhưng cần k, kém với cụm phức tạp.</li>
+      <li><strong>DBDC:</strong> DBSCAN cục bộ trên từng partition → đại diện → gom toàn cục; phát hiện cụm bất kỳ, không cần k, nhưng nhạy tham số mật độ.</li>
+      <li><strong>Deep clustering network:</strong> autoencoder + K-means; $L = L_r + \lambda L_c$, $L_r = \|X - X'\|_F^2$, $L_c = \|Z - CS^T\|_F^2$.</li>
+    </ul>
+    <div class="cta"><a class="btn primary" href="chuong/ch8.html">Làm bài tập Chương 8 →</a></div>
+  </details>
+
+  <!-- ================= CHƯƠNG 9 ================= -->
+  <details class="card chapter" id="ch9">
+    <summary><span class="num">9</span><h2>Graph computing – Community detection</h2><span class="chip">Lecture</span></summary>
+
+    <h3>9.1. Bài toán</h3>
+    <ul>
+      <li>Mạng thường tổ chức thành module/cộng đồng: cụm liên kết dày. Ứng dụng: phim–diễn viên, vòng tròn bạn bè Twitter/Facebook.</li>
+      <li>Giả định đồ thị vừa RAM (200 triệu node, 2 tỷ cạnh ≈ 16 GB) nhưng quá lớn cho thuật toán hơn tuyến tính ⇒ cần thuật toán có thời gian tỉ lệ với <em>kích thước cụm</em>.</li>
+      <li>Cụm tốt: tối đa liên kết trong cụm, tối thiểu liên kết giữa các cụm.</li>
+    </ul>
+    <div class="box formula"><strong>Cut &amp; Conductance</strong>
+      $$cut(A) = \sum_{i\in A, j\notin A} w_{ij}\qquad vol(A) = \sum_{i\in A} d_i\qquad \phi(A) = \frac{|\{(i,j)\in E: i\in A, j\notin A\}|}{\min(vol(A),\ 2m - vol(A))}$$
+      $vol(A) = 2\cdot\#\text{cạnh trong }A + \#\text{cạnh ra khỏi }A$. Cut score chỉ xét kết nối ngoài (dễ suy biến – cắt một node lẻ); <em>conductance</em> cho phân hoạch cân bằng hơn. φ nhỏ ⇒ cụm tốt.
+    </div>
+
+    <h3>9.2. Personalized PageRank (PPR) &amp; Sweep</h3>
+    <ol>
+      <li>Chọn seed node s.</li>
+      <li>Chạy PPR với teleport set = {s} (random walk bị “nhốt” trong cụm tốt chứa s).</li>
+      <li>Sắp xếp node theo điểm PPR giảm dần.</li>
+      <li><strong>Sweep:</strong> với mỗi i tính $\phi(A_i)$, $A_i = \{u_1,\dots,u_i\}$; cực tiểu địa phương của φ ⇒ cụm tốt.</li>
+    </ol>
+    <div class="box formula">
+      Sweep tuyến tính: $vol(A_{i+1}) = vol(A_i) + d_{i+1}$; $cut(A_{i+1}) = cut(A_i) + d_{i+1} - 2\cdot\#(\text{cạnh từ } u_{i+1} \text{ tới } A_i)$.
+      <br>Power method cho PPR: $r^{(t+1)} = \beta M r^{(t)} + (1-\beta)a$, $a = [0\dots1\dots0]^T$ (1 tại s) – nhưng mỗi vòng chạm toàn đồ thị.
+    </div>
+    <div class="box formula"><strong>Approximate PPR (PageRank-Nibble, Andersen–Chung–Lang ’07)</strong>
+      Lazy random walk (ở lại với xác suất ½). Duy trì $r$ (ước lượng) và $q$ (residual). Khởi tạo $r = 0$, $q = a$. Khi $q_u/d_u \ge \varepsilon$ thì <strong>push(u)</strong>:
+      $$r_u \leftarrow r_u + (1-\beta)q_u;\qquad q_u \leftarrow \tfrac12\beta q_u;\qquad q_v \leftarrow q_v + \tfrac12\beta\frac{q_u}{d_u}\ \ \forall v\sim u$$
+      ε càng nhỏ ⇒ random walk lan càng xa, phát hiện cụm lớn/xa hơn. Thời gian chạy tỉ lệ $1/(\varepsilon(1-\beta))$, không phụ thuộc kích thước đồ thị.
+    </div>
+
+    <h3>9.3. Modularity</h3>
+    <div class="box formula">
+      $$Q \propto \sum_{s\in S}\big[(\#\text{cạnh trong nhóm } s) - (\#\text{cạnh kỳ vọng trong } s)\big]\qquad Q(G,S) = \frac{1}{2m}\sum_{s\in S}\sum_{i\in s}\sum_{j\in s}\left(A_{ij} - \frac{k_ik_j}{2m}\right)$$
+      Null model = <em>configuration model</em> (giữ bậc, nối ngẫu nhiên): số cạnh kỳ vọng giữa i, j là $k_ik_j/2m$. $Q\in[-1,1]$; Q &gt; 0 nếu số cạnh trong nhóm vượt kỳ vọng; <strong>Q ≈ 0,3–0,7</strong> ⇒ cấu trúc cộng đồng rõ. Phát hiện cộng đồng = tối đa hoá Q (ví dụ thuật toán Louvain).
+      <br>Dạng tương đương: $Q = \sum_s\left[\frac{e_s}{m} - \left(\frac{vol(s)}{2m}\right)^2\right]$.
+    </div>
+
+    <h3>9.4. Xây dựng k-NN graph</h3>
+    <ul>
+      <li>k-NN graph: đồ thị có hướng, cạnh từ v tới K đối tượng giống nhất (cosine, $\ell_2$, $\ell_1$…). Brute force $O(n^2)$.</li>
+      <li><strong>NN-Descent</strong> (Dong, Charikar, Li ’11): khởi tạo K láng giềng ngẫu nhiên; lặp cải thiện với ý tưởng “<em>láng giềng của láng giềng cũng có thể là láng giềng của tôi</em>”. $B[v]$ = K-NN hiện tại, $R[v] = \{u \mid v\in B[u]\}$ (reverse), $B^*[v] = B[v]\cup R[v]$; với mỗi $u\in B^*[v]$, so v với $B^*[u]$ và cập nhật (B[v] là heap, cập nhật $O(\log K)$). Chi phí thực nghiệm ≈ $O(n^{1.14})$, phù hợp MapReduce.</li>
+    </ul>
+    <div class="cta"><a class="btn primary" href="chuong/ch9.html">Làm bài tập Chương 9 →</a></div>
+  </details>
+
+  <!-- ================= CHƯƠNG 10 ================= -->
+  <details class="card chapter" id="ch10">
+    <summary><span class="num">10</span><h2>Big data visualization &amp; Review</h2><span class="chip">Lecture</span></summary>
+
+    <h3>10.1. Trực quan hoá là gì, vì sao?</h3>
+    <ul>
+      <li>“Sử dụng biểu diễn trực quan, tương tác, có máy tính hỗ trợ của dữ liệu trừu tượng để <strong>khuếch đại nhận thức</strong>” (Card, Mackinlay, Shneiderman 1999). Information continuum: data → information → knowledge → wisdom.</li>
+      <li>Lý do: tìm mẫu (đếm số 3 trong văn bản – tô màu giúp thấy ngay; <em>Law of Proximity</em>: gom nhóm theo độ gần; kênh thị giác tiền chú ý – màu, hình dạng, kích thước, vị trí), xem dữ liệu trong ngữ cảnh, kể chuyện, thu hút, truyền đạt, tóm tắt, tính toán bằng đồ thị, mở rộng trí nhớ, truyền cảm hứng.</li>
+      <li>Khi đồ thị “đập vào mắt”: không đọc tuyến tính; thấy trước cái nổi bật; chỉ thấy vài phần tử một lúc; tìm ý nghĩa và liên kết; dựa vào quy ước, ẩn dụ.</li>
+      <li>Dữ liệu định lượng (đo được, close-ended) vs. định tính (mô tả, open-ended). Thông tin khái niệm vs. dữ liệu; mục đích <em>declarative</em> (khẳng định) vs. <em>exploratory</em> (khám phá).</li>
+    </ul>
+
+    <h3>10.2. Nguyên tắc của Tufte</h3>
+    <ol>
+      <li><strong>Biểu đồ phải kể một câu chuyện:</strong> rõ ràng tự thân, cho phép so sánh có ý nghĩa, mang lại insight vượt văn bản.</li>
+      <li><strong>Toàn vẹn đồ hoạ (graphical integrity):</strong> không “nói dối”.
+        $$\text{Lie Factor} = \frac{\text{độ lớn hiệu ứng trong đồ hoạ}}{\text{độ lớn hiệu ứng trong dữ liệu}} \approx 1\quad(&gt;1: \text{phóng đại},\ &lt;1: \text{giảm nhẹ})$$</li>
+      <li><strong>Tối thiểu độ phức tạp:</strong> càng đơn giản càng tốt; đôi khi <em>bảng</em> tốt hơn biểu đồ (ít điểm dữ liệu; box score).
+        $$\text{Data-ink ratio} = \frac{\text{mực dành cho dữ liệu}}{\text{tổng mực in}} \to 1$$
+        “Xoá mực bất cứ khi nào có thể”. <strong>Chartjunk</strong>: rác trang trí (moiré, lưới đậm, 3D) – data-ink ratio thấp ⇒ chartjunk cao. <strong>Không dùng 3D</strong> (làm méo số liệu, thêm chi tiết thừa).</li>
+    </ol>
+
+    <h3>10.3. Phân loại &amp; kỹ thuật cho Big Data</h3>
+    <ul>
+      <li>Theo kiểu dữ liệu: 1D số/thứ tự, 2D, đa chiều, có cấu trúc (cây, đồ thị), phi cấu trúc (văn bản), địa lý, không gian–thời gian. Mô hình tham chiếu: Data → (transform) → Visual structure → (view) → Views, với tương tác của người dùng ở mỗi bước.</li>
+      <li>Thách thức: nén hàng triệu/tỷ bản ghi vào ~2 triệu pixel (1600×1200); tránh chồng lấn, cắt nhau; render thời gian thực với tương tác; tránh quá tải thông tin.</li>
+      <li>Kỹ thuật: (1) <strong>Pixel-oriented</strong> – mỗi giá trị một pixel; (2) <strong>Aggregation &amp; Level of Detail</strong> – cây tổng hợp bottom-up/top-down; (3) <strong>Distortion</strong> (fisheye, focus+context); (4) <strong>Clutter reduction</strong> (sampling, filtering, edge bundling…); <strong>Query-based visualization</strong>.</li>
+      <li>Công cụ: Power BI (BI), Tableau (biểu đồ tương tác), Qlik Sense (AI), Klipfolio (dashboard tuỳ biến), Looker, Zoho Analytics, Domo. Infographic: Piktochart.</li>
+    </ul>
+
+    <h3>10.4. Ôn tập tổng hợp</h3>
+    <div class="box tip"><strong>Sơ đồ toàn môn</strong>
+      Big Data (5V) → lưu trữ/xử lý phân tán (HDFS, MapReduce, Spark) → các thuật toán khai phá dữ liệu lớn: tìm item tương tự (Shingling–MinHash–LSH), giảm chiều (PCA, SVD, CUR, autoencoder), luồng dữ liệu (sampling, Bloom, Count-Min, FM), phân tích liên kết (PageRank), gợi ý (content-based, CF, latent factor), phân cụm (hierarchical, K-means, BFR, CURE), đồ thị (PPR, conductance, modularity, k-NN graph) → trực quan hoá.
+    </div>
+    <div class="cta"><a class="btn primary" href="chuong/ch10.html">Làm bài tập Chương 10 (ôn tập tổng hợp) →</a></div>
+  </details>
+
+  <!-- ================= BẢNG CÔNG THỨC ================= -->
+  <section class="card" id="bang-cong-thuc">
+    <h2>Bảng công thức nhanh</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Chủ đề</th><th>Công thức</th></tr>
+      <tr><td>Jaccard</td><td>$\frac{|A\cap B|}{|A\cup B|}$; MinHash: $\Pr[h(A)=h(B)] = J(A,B)$</td></tr>
+      <tr><td>LSH b băng × r hàng</td><td>$1-(1-t^r)^b$; ngưỡng $s\approx(1/b)^{1/r}$</td></tr>
+      <tr><td>AND / OR</td><td>$(p_1^r, p_2^r)$ / $(1-(1-p_1)^b, 1-(1-p_2)^b)$</td></tr>
+      <tr><td>Random hyperplane</td><td>$\Pr[h(x)=h(y)] = 1-\theta/\pi$</td></tr>
+      <tr><td>LSH Euclid</td><td>$h(v) = \lfloor (a\cdot v + b)/w\rfloor$</td></tr>
+      <tr><td>Trị riêng</td><td>$\det(M-\lambda I)=0$, $Me=\lambda e$, $\|e\|=1$</td></tr>
+      <tr><td>SVD</td><td>$A = U\Sigma V^T$, năng lượng $\sum\sigma_i^2$ (giữ 80–90%), $q_{concept} = qV$</td></tr>
+      <tr><td>CUR</td><td>$P(j) = \sum_i a_{ij}^2/\|A\|_F^2$; $U = W^+$</td></tr>
+      <tr><td>Bloom filter</td><td>$P(\text{FP}) \approx (1-e^{-kn/m})^k$</td></tr>
+      <tr><td>Flajolet–Martin</td><td>$\hat m = 2^R$</td></tr>
+      <tr><td>Reservoir</td><td>giữ phần tử thứ n với xác suất $s/n$</td></tr>
+      <tr><td>PageRank</td><td>$r = \beta M r + (1-\beta)\frac{1}{N}\mathbf 1$</td></tr>
+      <tr><td>Chi phí block-stripe</td><td>$|M|(1+\varepsilon) + (k+1)|r|$</td></tr>
+      <tr><td>Cosine</td><td>$\frac{x\cdot y}{\|x\|\|y\|}$; Pearson = cosine sau khi trừ trung bình</td></tr>
+      <tr><td>Dự đoán item-item</td><td>$r_{xi} = \frac{\sum_j s_{ij}r_{xj}}{\sum_j s_{ij}}$</td></tr>
+      <tr><td>Baseline / Latent</td><td>$\hat r_{xi} = \mu + b_x + b_i + q_i\cdot p_x$</td></tr>
+      <tr><td>RMSE</td><td>$\sqrt{\frac1{|R|}\sum(\hat r - r)^2}$</td></tr>
+      <tr><td>BFR</td><td>centroid $SUM/N$; var $SUMSQ/N - (SUM/N)^2$</td></tr>
+      <tr><td>Mahalanobis</td><td>$\sqrt{\sum((x_i-c_i)/\sigma_i)^2}$</td></tr>
+      <tr><td>Silhouette</td><td>$s(i) = \frac{b(i)-a(i)}{\max(a(i),b(i))}$</td></tr>
+      <tr><td>Conductance</td><td>$\phi(A) = \frac{cut(A)}{\min(vol(A), 2m-vol(A))}$</td></tr>
+      <tr><td>Modularity</td><td>$Q = \frac1{2m}\sum_{s}\sum_{i,j\in s}(A_{ij} - \frac{k_ik_j}{2m})$</td></tr>
+      <tr><td>Lie factor / Data-ink</td><td>hiệu ứng đồ hoạ / hiệu ứng dữ liệu ≈ 1; data-ink/tổng mực → 1</td></tr>
+    </table></div>
+  </section>
+
+  <footer>Tài liệu ôn tập tự soạn từ slide môn Big Data · Mở các trang chương để luyện tập.</footer>
+</main>
+</div>
+</body>
+</html>

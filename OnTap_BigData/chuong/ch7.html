@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 7 – Bài tập</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../index.html#ch7">📖 Lý thuyết</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="container">
+  <section class="card hero">
+    <h1>Chương 7. Recommender systems</h1>
+    <p class="muted">Utility matrix, content-based (TF-IDF, user profile, cosine), collaborative filtering (user-user, item-item), đánh giá (RMSE, Spearman), baseline &amp; latent factor. Bài tập 1 lấy từ file <code>7. Recommender systems- BT.xlsx</code>.</p>
+  </section>
+  <div id="app"></div>
+  <div class="pager">
+    <a class="btn" href="ch6.html">← Chương 6</a>
+    <a class="btn primary" href="ch8.html">Chương 8 →</a>
+  </div>
+</div>
+
+<div id="data" data-id="ch7" hidden>
+  <div class="mcq" data-answer="C">
+    <div class="stem">Vấn đề “cold start” trong hệ gợi ý là:</div>
+    <ol class="choices"><li>Server khởi động chậm</li><li>Utility matrix quá dày</li><li>Item mới chưa có rating và user mới chưa có lịch sử</li><li>Rating có giá trị âm</li></ol>
+    <div class="why">Cold start: new items have no ratings; new users have no history.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Ưu điểm nào thuộc về phương pháp <strong>content-based</strong>?</div>
+    <ol class="choices"><li>Gợi ý được item mới/ít phổ biến và giải thích được lý do gợi ý</li><li>Không cần chọn đặc trưng</li><li>Tận dụng đánh giá của user khác</li><li>Tránh được overspecialization</li></ol>
+    <div class="why">Content-based: không cần dữ liệu user khác, không có first-rater problem, gợi ý cho user có gu riêng, giải thích bằng đặc trưng. Nhược: khó chọn đặc trưng, overspecialization, không dùng đánh giá của người khác.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Trong TF-IDF, $IDF_i = \log(N/n_i)$ với $n_i$ là:</div>
+    <ol class="choices"><li>Số lần term i xuất hiện trong tài liệu j</li><li>Tổng số tài liệu</li><li>Số term trong tài liệu dài nhất</li><li>Số tài liệu có chứa term i</li></ol>
+    <div class="why">Term hiếm (ít tài liệu chứa) có IDF cao ⇒ quan trọng hơn trong profile.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Nhược điểm của cosine similarity (chưa chuẩn hoá) khi so sánh vector rating của hai user:</div>
+    <ol class="choices"><li>Bỏ qua giá trị rating</li><li>Coi rating bị thiếu như rating 0 (“không thích”)</li><li>Không tính được với số thực</li><li>Luôn cho kết quả âm</li></ol>
+    <div class="why">Jaccard bỏ qua giá trị rating; cosine coi giá trị thiếu là 0 – tức “ghét”. Giải pháp: trừ trung bình của hàng (centered cosine / Pearson).</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Pearson correlation giữa user x và y được tính trên:</div>
+    <ol class="choices"><li>Mọi item trong hệ thống</li><li>Item chỉ x đánh giá</li><li>Tập $S_{xy}$ các item cả x và y đều đã đánh giá, sau khi trừ rating trung bình của mỗi user</li><li>Các item có rating cao nhất</li></ol>
+    <div class="why">$sim(x,y) = \frac{\sum_{s\in S_{xy}}(r_{xs}-\bar r_x)(r_{ys}-\bar r_y)}{\sqrt{\sum(r_{xs}-\bar r_x)^2}\sqrt{\sum(r_{ys}-\bar r_y)^2}}$.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Vì sao item-item CF thường tốt hơn user-user CF trong thực tế?</div>
+    <ol class="choices"><li>Item “đơn giản” hơn, còn user có nhiều sở thích khác nhau</li><li>Item luôn có nhiều rating hơn user</li><li>Item-item không cần độ đo tương tự</li><li>User-user không dự đoán được rating</li></ol>
+    <div class="why">“Items are simpler, users have multiple tastes.”</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Vấn đề nào <strong>không</strong> phải nhược điểm của collaborative filtering?</div>
+    <ol class="choices"><li>Cold start</li><li>Sparsity</li><li>Popularity bias</li><li>Phải trích chọn đặc trưng cho từng loại item</li></ol>
+    <div class="why">CF làm việc với mọi loại item, <em>không cần feature selection</em>. Nhược: cold start, sparsity, first rater, popularity bias.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Mean rating μ = 3,7. User x chấm thấp hơn trung bình 1 sao ($b_x = -1$), phim Star Wars cao hơn trung bình 0,5 ($b_i = +0{,}5$). Baseline dự đoán là:</div>
+    <ol class="choices"><li>4,2</li><li>3,2</li><li>2,2</li><li>3,7</li></ol>
+    <div class="why">$b_{xi} = \mu + b_x + b_i = 3{,}7 - 1 + 0{,}5 = 3{,}2$.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Tại sao không áp dụng trực tiếp SVD cổ điển cho utility matrix Netflix?</div>
+    <ol class="choices"><li>SVD quá chính xác</li><li>Ma trận không vuông</li><li>SVD không xác định khi có giá trị thiếu (coi thiếu là 0 sẽ sai); cần tối thiểu SSE chỉ trên rating đã biết</li><li>SVD chỉ dùng cho ảnh</li></ol>
+    <div class="why">Tìm P, Q: $\min\sum_{(i,x)\in R}(r_{xi} - q_i\cdot p_x)^2$ (+ regularization), không yêu cầu cột trực giao/đơn vị; giải bằng (stochastic) gradient descent.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="stem">Khi tăng số latent factor k, SSE trên tập test bắt đầu tăng. Hiện tượng và cách khắc phục:</div>
+    <ol class="choices"><li>Overfitting – thêm regularization $\lambda(\sum\|p_x\|^2 + \sum\|q_i\|^2)$</li><li>Underfitting – tăng k hơn nữa</li><li>Cold start – dùng content-based</li><li>Popularity bias – xoá item phổ biến</li></ol>
+    <div class="why">Quá nhiều tham số tự do ⇒ mô hình khớp nhiễu. Regularization “cho mô hình giàu khi có đủ dữ liệu, co mạnh khi dữ liệu thưa”.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="stem">Mô hình dự đoán đầy đủ (latent factor + biases) là:</div>
+    <ol class="choices"><li>$\hat r_{xi} = q_i\cdot p_x$</li><li>$\hat r_{xi} = \mu + b_x + b_i + q_i\cdot p_x$</li><li>$\hat r_{xi} = \mu\cdot b_x\cdot b_i$</li><li>$\hat r_{xi} = \cos(x,i)$</li></ol>
+    <div class="why">Overall mean + bias user + bias movie + tương tác user–movie. RMSE Netflix: latent factors 0,90 → + biases 0,89.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="stem">Tiêu chí đánh giá chính của Netflix Prize là:</div>
+    <ol class="choices"><li>Precision at top 10</li><li>Coverage</li><li>Spearman</li><li>RMSE</li></ol>
+    <div class="why">Netflix RMSE = 0,9514; giải $1 triệu cho cải thiện 10% (Grand Prize 0,8563).</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="stem">Phương pháp hybrid xử lý vấn đề “item mới” và “user mới” bằng cách:</div>
+    <ol class="choices"><li>Bỏ qua item mới</li><li>Chỉ dùng CF</li><li>Thêm item profile (content-based) cho item mới và dữ liệu nhân khẩu học cho user mới</li><li>Tăng số user tương tự k</li></ol>
+    <div class="why">Hybrid: kết hợp nhiều recommender; content-based cho new item problem, demographics cho new user problem.</div>
+  </div>
+
+  <!-- ===== TỰ LUẬN ===== -->
+  <div class="ex" data-title="Content-based: bài tập máy tính (BT.xlsx)" data-tag="BT.xlsx">
+    <div class="stem">
+      <div class="table-wrap"><table>
+        <tr><th>Feature</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+        <tr><td>Processor speed</td><td>3</td><td>2,5</td><td>2,8</td><td>2</td><td>2,9</td></tr>
+        <tr><td>Disk size</td><td>500</td><td>320</td><td>640</td><td>350</td><td>580</td></tr>
+        <tr><td>Main-memory size</td><td>6</td><td>4</td><td>6</td><td>4</td><td>6</td></tr>
+        <tr><td>Rating of user x</td><td>4</td><td>2</td><td>5</td><td>?</td><td>?</td></tr>
+      </table></div>
+      (a) Tính user profile (trung bình có trọng số theo rating của các máy user thích, A và C) trên dữ liệu gốc; tính cos(D, x), cos(E, x). (b) Chuẩn hoá z-score từng đặc trưng (độ lệch chuẩn mẫu), chuẩn hoá rating bằng cách trừ trung bình, tính lại profile và cosine. User có thích D, E không?</div>
+    <ul class="checks">
+      <li data-ans="577.78" data-tol="0.001">(a) Thành phần Disk của profile</li>
+      <li data-ans="-0.886" data-tol="0.01">(b) cos(D, x) sau chuẩn hoá</li>
+      <li data-ans="0.979" data-tol="0.01">(b) cos(E, x) sau chuẩn hoá</li>
+    </ul>
+    <div class="sol">
+      <p><strong>(a) Dữ liệu gốc.</strong> Profile = (4·A + 5·C)/9:</p>
+      <ul>
+        <li>speed = (4·3 + 5·2,8)/9 = 26/9 = 2,89</li>
+        <li>disk = (4·500 + 5·640)/9 = 5200/9 = 577,78</li>
+        <li>RAM = (4·6 + 5·6)/9 = 6</li>
+      </ul>
+      <p>$\|x\| = \sqrt{2{,}89^2 + 577{,}78^2 + 6^2} \approx 577{,}82$; $\|D\| = \sqrt{4 + 122500 + 16} \approx 350{,}03$; $\|E\| \approx 580{,}04$.</p>
+      <p>$D\cdot x = 2\cdot2{,}89 + 350\cdot577{,}78 + 4\cdot6 \approx 202.252$ ⇒ cos(D, x) ≈ 0,999999; tương tự cos(E, x) ≈ 0,999999.</p>
+      <p>⇒ Cả hai ≈ 1: vô nghĩa vì <strong>disk size có thang đo quá lớn</strong>, lấn át các đặc trưng khác. Cần chuẩn hoá.</p>
+      <p><strong>(b) Chuẩn hoá z-score</strong> (mean, stdev mẫu): speed: μ = 2,64, s = 0,4037; disk: μ = 478, s = 140,07; RAM: μ = 5,2, s = 1,0954.</p>
+      <div class="table-wrap"><table>
+        <tr><th>z</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+        <tr><td>speed</td><td>0,892</td><td>−0,347</td><td>0,396</td><td>−1,585</td><td>0,644</td></tr>
+        <tr><td>disk</td><td>0,157</td><td>−1,128</td><td>1,157</td><td>−0,914</td><td>0,728</td></tr>
+        <tr><td>RAM</td><td>0,730</td><td>−1,095</td><td>0,730</td><td>−1,095</td><td>0,730</td></tr>
+      </table></div>
+      <p>Rating trung bình = 11/3 = 3,667 ⇒ rating chuẩn hoá: A = +0,333; B = −1,667; C = +1,333. Profile (dùng các máy được đánh giá dương A, C):</p>
+      <p>$x = \dfrac{0{,}333\cdot z_A + 1{,}333\cdot z_C}{0{,}333 + 1{,}333} = (0{,}495;\ 0{,}957;\ 0{,}730)$.</p>
+      <p>$\|x\| = 1{,}301$; $\|z_D\| = 2{,}133$; $\|z_E\| = 1{,}218$.</p>
+      <p>$z_D\cdot x = -0{,}785 - 0{,}874 - 0{,}800 = -2{,}459$ ⇒ cos(D, x) = −2,459/(2,118·1,301) ≈ <strong>−0,886</strong>.</p>
+      <p>$z_E\cdot x = 0{,}319 + 0{,}697 + 0{,}533 = 1{,}549$ ⇒ cos(E, x) = 1,549/(1,218·1,301) ≈ <strong>0,979</strong>.</p>
+      <p>⇒ User x <strong>thích E</strong> (cấu hình mạnh giống A, C) và <strong>không thích D</strong>.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="User profile từ đặc trưng số (slide 20)">
+    <div class="stem">Item 1: (2, 10), rating 3; Item 2: (3, 12), rating 4; Item 3: (4, 20), rating 1. Tính user profile bằng trung bình có trọng số rating của các item user thích (rating ≥ 3).</div>
+    <ul class="checks">
+      <li data-ans="2.57" data-tol="0.005">Feature 1</li>
+      <li data-ans="11.14" data-tol="0.005">Feature 2</li>
+    </ul>
+    <div class="sol">
+      <p>Item thích: 1 (rating 3) và 2 (rating 4), tổng trọng số 7.</p>
+      <p>Feature 1 = (3·2 + 4·3)/7 = 18/7 = <strong>2,57</strong>; Feature 2 = (3·10 + 4·12)/7 = 78/7 = <strong>11,14</strong>.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Độ tương tự giữa các user">
+    <div class="stem">Ratings (thang 1–5, trống = chưa đánh giá) trên 7 phim HP1, HP2, HP3, TW, SW1, SW2, SW3:
+      <div class="table-wrap"><table>
+        <tr><th></th><th>HP1</th><th>HP2</th><th>HP3</th><th>TW</th><th>SW1</th><th>SW2</th><th>SW3</th></tr>
+        <tr><th>A</th><td>4</td><td></td><td></td><td>5</td><td>1</td><td></td><td></td></tr>
+        <tr><th>B</th><td>5</td><td>5</td><td>4</td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>C</th><td></td><td></td><td></td><td>2</td><td>4</td><td>5</td><td></td></tr>
+      </table></div>
+      Tính sim(A,B) và sim(A,C) theo (a) Jaccard, (b) cosine (thiếu = 0), (c) centered cosine.</div>
+    <ul class="checks">
+      <li data-ans="0.38" data-tol="0.02">(b) cos(A,B)</li>
+      <li data-ans="0.092" data-tol="0.05">(c) centered sim(A,B)</li>
+      <li data-ans="-0.559" data-tol="0.01">(c) centered sim(A,C)</li>
+    </ul>
+    <div class="sol">
+      <p>(a) Jaccard: A = {HP1, TW, SW1}, B = {HP1, HP2, HP3} ⇒ 1/5; A, C chung {TW, SW1}, hợp 4 phim ⇒ 2/4. ⇒ sim(A,B) &lt; sim(A,C) – <em>sai trực giác</em> (A thích HP1 như B, nhưng ghét SW1 mà C thích).</p>
+      <p>(b) Cosine: $\cos(A,B) = \frac{4\cdot5}{\sqrt{42}\sqrt{66}} = 0{,}380$; $\cos(A,C) = \frac{5\cdot2 + 1\cdot4}{\sqrt{42}\sqrt{45}} = 0{,}322$ ⇒ đúng thứ tự nhưng chênh lệch nhỏ (slide ghi 0,386).</p>
+      <p>(c) Trừ trung bình: A (avg 10/3): HP1 2/3, TW 5/3, SW1 −7/3. B (avg 14/3): 1/3, 1/3, −2/3. C (avg 11/3): TW −5/3, SW1 1/3, SW2 4/3.</p>
+      <p>$sim(A,B) = \frac{(2/3)(1/3)}{\|A\|\|B\|} = 0{,}092$; $sim(A,C) = \frac{(5/3)(-5/3) + (-7/3)(1/3)}{\|A\|\|C\|} = -0{,}559$ ⇒ A giống B hơn hẳn C – <strong>đúng trực giác</strong>.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Item-item collaborative filtering">
+    <div class="stem">Utility matrix 6 phim × 12 user (dòng = phim):
+      <div class="table-wrap"><table>
+        <tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+        <tr><th>m1</th><td>1</td><td></td><td>3</td><td></td><td>?</td><td>5</td><td></td><td></td><td>5</td><td></td><td>4</td><td></td></tr>
+        <tr><th>m2</th><td></td><td></td><td>5</td><td>4</td><td></td><td></td><td>4</td><td></td><td></td><td>2</td><td>1</td><td>3</td></tr>
+        <tr><th>m3</th><td>2</td><td>4</td><td></td><td>1</td><td>2</td><td></td><td>3</td><td></td><td>4</td><td>3</td><td>5</td><td></td></tr>
+        <tr><th>m4</th><td></td><td>2</td><td>4</td><td></td><td>5</td><td></td><td></td><td>4</td><td></td><td></td><td>2</td><td></td></tr>
+        <tr><th>m5</th><td></td><td></td><td>4</td><td>3</td><td>4</td><td>2</td><td></td><td></td><td></td><td></td><td>2</td><td>5</td></tr>
+        <tr><th>m6</th><td>1</td><td></td><td>3</td><td></td><td>3</td><td></td><td></td><td>2</td><td></td><td></td><td>4</td><td></td></tr>
+      </table></div>
+      Dùng centered cosine (Pearson) và k = 2 láng giềng, dự đoán rating của user 5 cho phim 1.</div>
+    <ul class="checks">
+      <li data-ans="0.41" data-tol="0.03">sim(m1, m3)</li>
+      <li data-ans="0.59" data-tol="0.03">sim(m1, m6)</li>
+      <li data-ans="2.6" data-tol="0.02">$\hat r_{1,5}$</li>
+    </ul>
+    <div class="sol">
+      <p>Trung bình: m1 = 18/5 = 3,6; m3 = 3; m6 = 2,6. Trừ trung bình (thiếu = 0).</p>
+      <p>Ví dụ sim(m1, m3): m1 centered: u1 −2,6; u3 −0,6; u6 1,4; u9 1,4; u11 0,4. m3 centered: u1 −1; u2 1; u4 −2; u5 −1; u7 0; u9 1; u10 0; u11 2.</p>
+      <p>Tích vô hướng = (−2,6)(−1) + (1,4)(1) + (0,4)(2) = 4,8; $\|m_1\| = \sqrt{11{,}2} = 3{,}347$, $\|m_3\| = \sqrt{12} = 3{,}464$ ⇒ sim = 4,8/11,59 = <strong>0,41</strong>.</p>
+      <p>Tương tự: sim(1,2) = −0,18; sim(1,4) = −0,10; sim(1,5) = −0,31; sim(1,6) = <strong>0,59</strong>.</p>
+      <p>User 5 đã đánh giá m3 (2), m4 (5), m5 (4), m6 (3). Hai láng giềng có sim dương lớn nhất: m6 (0,59), m3 (0,41).</p>
+      <p>$\hat r_{1,5} = \dfrac{0{,}41\cdot2 + 0{,}59\cdot3}{0{,}41 + 0{,}59} = \dfrac{2{,}59}{1{,}00} \approx$ <strong>2,6</strong>.</p>
+    </div>
+  </div>
+
+  <div class="ex" data-title="Latent factor, baseline & đánh giá">
+    <div class="stem">(a) μ = 3,7; $b_x = -1$; $b_i = 0{,}5$; $q_i = [1{,}2;\ -0{,}5]$, $p_x = [0{,}8;\ 0{,}4]$. Tính $\hat r_{xi} = \mu + b_x + b_i + q_i\cdot p_x$. (b) Dự đoán [4; 3,5; 2; 5; 1], thực tế [5; 3; 2; 4; 2]: tính RMSE. (c) Hệ thống xếp hạng 5 phim là (1,2,3,4,5), user xếp (2,1,3,5,4): tính hệ số Spearman. (d) TF-IDF: N = 1000 tài liệu, term xuất hiện trong 10 tài liệu; trong tài liệu j term xuất hiện 5 lần, term phổ biến nhất của j xuất hiện 10 lần. Tính $w_{ij}$ (log cơ số 2).</div>
+    <ul class="checks">
+      <li data-ans="3.96" data-tol="0.002">(a) $\hat r_{xi}$</li>
+      <li data-ans="0.806" data-tol="0.005">(b) RMSE</li>
+      <li data-ans="0.8" data-tol="0.005">(c) Spearman</li>
+      <li data-ans="3.32" data-tol="0.01">(d) TF-IDF</li>
+    </ul>
+    <div class="sol">
+      <p>(a) $q_i\cdot p_x = 1{,}2\cdot0{,}8 + (-0{,}5)\cdot0{,}4 = 0{,}96 - 0{,}2 = 0{,}76$ ⇒ $\hat r = 3{,}7 - 1 + 0{,}5 + 0{,}76 =$ <strong>3,96</strong>.</p>
+      <p>(b) Sai số: −1; 0,5; 0; 1; −1 ⇒ bình phương: 1; 0,25; 0; 1; 1 ⇒ tổng 3,25 ⇒ RMSE = $\sqrt{3{,}25/5} = \sqrt{0{,}65} =$ <strong>0,806</strong>.</p>
+      <p>(c) $d = (-1, 1, 0, -1, 1)$, $\sum d^2 = 4$ ⇒ $\rho = 1 - \frac{6\cdot4}{5(25-1)} = 1 - 0{,}2 =$ <strong>0,8</strong>.</p>
+      <p>(d) $TF = 5/10 = 0{,}5$; $IDF = \log_2(1000/10) = \log_2 100 = 6{,}644$ ⇒ $w = 3{,}32$.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
