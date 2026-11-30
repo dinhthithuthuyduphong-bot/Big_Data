@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lý thuyết Chương 4</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../chuong/ch4.html">📝 Bài tập</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-title">Chương 4 – Mục lục</div><nav data-auto-toc></nav></aside>
+<main class="lt">
+
+<section class="card hero">
+  <h1>Chương 4. Dimensionality reduction</h1>
+  <p><strong>Mục tiêu:</strong> hiểu vì sao giảm chiều, làm được PCA bằng tay (trị riêng, vector riêng, chiếu), hiểu SVD qua ví dụ users–movies (U, Σ, V nghĩa là gì, giữ bao nhiêu σ, truy vấn trong không gian concept), CUR, và ý tưởng autoencoder.</p>
+</section>
+
+<section class="card">
+  <h2>1. Vì sao phải giảm chiều?</h2>
+  <p><strong>Lời nguyền số chiều (curse of dimensionality):</strong> khi số đặc trưng tăng, “thể tích” không gian tăng theo hàm mũ ⇒ dữ liệu trở nên <em>thưa</em>; nhiều đặc trưng thừa/nhiễu; mô hình phức tạp, tốn kém, dễ overfitting; khó phân cụm (khoảng cách giữa các điểm gần như bằng nhau); không vẽ ra được để nhìn.</p>
+  <div class="callout idea"><span class="ct">💡 Ý tưởng chính</span>
+    Dữ liệu thật thường nằm <em>trên hoặc gần</em> một không gian con có số chiều thấp hơn nhiều. Tìm các “trục” của không gian con đó rồi biểu diễn mỗi điểm bằng toạ độ trên các trục ấy.
+    <br>Ví dụ: điểm 2D nằm gần một đường thẳng ⇒ thay vì 2 toạ độ (x, y), chỉ cần 1 toạ độ là vị trí trên đường thẳng; sai số nhỏ vì điểm không nằm <em>đúng</em> trên đường.
+  </div>
+  <p>Lợi ích: phát hiện tương quan/chủ đề ẩn (các từ hay đi cùng nhau), loại đặc trưng dư thừa và nhiễu, dễ trực quan hoá và diễn giải, lưu trữ – xử lý nhanh hơn.</p>
+  <h3>Hạng (rank) của ma trận</h3>
+  <p>Rank = số hàng (hay cột) <strong>độc lập tuyến tính</strong>. Ma trận hạng r có thể viết bằng r vector cơ sở ⇒ thực chất chỉ “r chiều”.</p>
+  <div class="callout ex"><span class="ct">📘 Ví dụ</span>
+    $A = \begin{bmatrix}1&amp;2&amp;1\\-2&amp;-3&amp;1\\3&amp;5&amp;0\end{bmatrix}$: hàng 1 = hàng 2 + hàng 3 ⇒ rank = 2. Chọn cơ sở [1 2 1] và [−2 −3 1] ⇒ toạ độ mới của 3 hàng: [1 0], [0 1], [1 −1]… (mỗi hàng chỉ cần 2 số).
+    <br>Ma trận $\begin{bmatrix}1&amp;2\\2&amp;4\\3&amp;6\end{bmatrix}$: cột 2 = 2 × cột 1 ⇒ rank 1 ⇒ giảm về 1 chiều <em>không mất thông tin</em>.
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Kiến thức nền: phương sai, hiệp phương sai, trị riêng</h2>
+  <h3>2.1. Phương sai và hiệp phương sai</h3>
+  $$s^2 = \frac{\sum_{i=1}^n (X_i - \bar X)^2}{n-1}\qquad \operatorname{cov}(X,Y) = \frac{\sum_{i=1}^n (X_i-\bar X)(Y_i-\bar Y)}{n-1}$$
+  <ul>
+    <li>Phương sai = độ “trải rộng” của dữ liệu quanh trung bình theo <em>một</em> chiều.</li>
+    <li>Hiệp phương sai đo hai biến <em>cùng biến đổi</em> thế nào: &gt; 0 cùng tăng cùng giảm; &lt; 0 ngược chiều; = 0 không tương quan tuyến tính. Với d biến ta có <strong>ma trận hiệp phương sai</strong> d × d.</li>
+  </ul>
+  <h3>2.2. Trị riêng và vector riêng</h3>
+  <div class="callout def">
+    Vector e ≠ 0 là <strong>vector riêng</strong> của ma trận vuông M ứng với <strong>trị riêng</strong> λ nếu $Me = \lambda e$ – tức là nhân M vào e <em>không đổi hướng</em> e, chỉ co giãn λ lần.
+    <br>Cách tìm: $Me = \lambda e \iff (M - \lambda I)e = 0$ có nghiệm khác 0 $\iff \det(M - \lambda I) = 0$.
+    <br>Quy ước: e là <strong>vector đơn vị</strong> ($\sum e_i^2 = 1$), thành phần đầu dương – vì ce cũng là vector riêng, chuẩn hoá giúp chỉ giữ <em>hướng</em>.
+  </div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ từng bước: $M = \begin{bmatrix}3&amp;2\\2&amp;6\end{bmatrix}$</span>
+    <ol class="steps">
+      <li>$\det\begin{bmatrix}3-\lambda&amp;2\\2&amp;6-\lambda\end{bmatrix} = (3-\lambda)(6-\lambda) - 4 = \lambda^2 - 9\lambda + 14 = 0$ ⇒ $\lambda = 7$ hoặc $\lambda = 2$.</li>
+      <li>λ = 7: $3x + 2y = 7x$ ⇒ $y = 2x$ ⇒ e = (1, 2); chuẩn hoá chia $\sqrt{1^2+2^2} = \sqrt5$ ⇒ $e_1 = (1/\sqrt5,\ 2/\sqrt5) \approx (0{,}447;\ 0{,}894)$.</li>
+      <li>λ = 2: $3x + 2y = 2x$ ⇒ $x = -2y$ ⇒ $e_2 = (2/\sqrt5,\ -1/\sqrt5)$. Kiểm tra: $e_1 \cdot e_2 = 0$ (trực giao – luôn đúng với ma trận đối xứng).</li>
+    </ol>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. PCA – Principal Component Analysis</h2>
+  <div class="callout idea"><span class="ct">💡 Trực giác</span>
+    Tìm hướng mà dữ liệu <strong>trải rộng nhất</strong> (phương sai lớn nhất) – gọi là <strong>PC1</strong>. Sau đó tìm hướng trải rộng nhất còn lại và <em>vuông góc</em> với PC1 – <strong>PC2</strong>; cứ thế tiếp. Thường chỉ vài PC đầu đã chứa phần lớn sự biến thiên ⇒ bỏ các PC sau.
+    <br>Các PC là <strong>tổ hợp tuyến tính</strong> của đặc trưng gốc (không phải “chọn đặc trưng gốc có phương sai lớn nhất”). Các PC <em>không tương quan</em> với nhau.
+  </div>
+  <p>Toán học: các PC chính là <strong>vector riêng</strong> của ma trận hiệp phương sai (hoặc $M^TM$ nếu dữ liệu đã trừ trung bình); trị riêng = lượng phương sai theo hướng đó. Trị riêng lớn nhất ⇒ PC1.</p>
+  <h3>Các bước PCA</h3>
+  <ol class="steps">
+    <li>Tính $M^TM$ (hoặc ma trận hiệp phương sai). M là m mẫu × n đặc trưng ⇒ $M^TM$ là n × n.</li>
+    <li>Giải $\det(M^TM - \lambda I) = 0$, tìm các trị riêng, sắp giảm dần.</li>
+    <li>Tìm vector riêng đơn vị cho từng trị riêng ⇒ ma trận E (mỗi cột là một vector riêng; E là một <em>phép quay</em>).</li>
+    <li>Giữ k cột đầu $E_k$; toạ độ mới = $M E_k$ (m × k).</li>
+  </ol>
+  <div class="callout ex"><span class="ct">📘 Ví dụ (slide 20): $M = \begin{bmatrix}1&amp;2\\2&amp;1\\3&amp;4\\4&amp;3\end{bmatrix}$</span>
+    <ol class="steps">
+      <li>$M^TM = \begin{bmatrix}1+4+9+16 &amp; 2+2+12+12\\ 28 &amp; 4+1+16+9\end{bmatrix} = \begin{bmatrix}30&amp;28\\28&amp;30\end{bmatrix}$.</li>
+      <li>$(30-\lambda)^2 - 28^2 = 0$ ⇒ $30 - \lambda = \pm 28$ ⇒ $\lambda_1 = 58$, $\lambda_2 = 2$.</li>
+      <li>$e_1 = (1/\sqrt2,\ 1/\sqrt2)$, $e_2 = (-1/\sqrt2,\ 1/\sqrt2)$.</li>
+      <li>Chiếu lên $e_1$ (1 chiều): $Me_1 = (3/\sqrt2,\ 3/\sqrt2,\ 7/\sqrt2,\ 7/\sqrt2) \approx (2{,}12;\ 2{,}12;\ 4{,}95;\ 4{,}95)$. PC1 giữ $58/60 \approx 96{,}7\%$ phương sai.</li>
+    </ol>
+  </div>
+  <h3>Power iteration – tìm vector riêng lớn nhất cho ma trận lớn</h3>
+  <ol class="steps">
+    <li>Chọn $x_0$ bất kỳ (ví dụ toàn 1).</li>
+    <li>Lặp $x_{k+1} = \dfrac{M x_k}{\|M x_k\|}$ (chuẩn Frobenius = căn tổng bình phương).</li>
+    <li>Dừng khi $\|x_{k+1} - x_k\| &lt; \varepsilon$. Khi đó x ≈ vector riêng chính, $\lambda_1 = x^T M x$.</li>
+    <li>Muốn cặp thứ hai: “trừ” thành phần vừa tìm $M^* = M - \lambda_1 x x^T$ rồi lặp lại trên $M^*$.</li>
+  </ol>
+  <div class="callout ex"><span class="ct">📘 Ví dụ</span>$M = \begin{bmatrix}3&amp;2\\2&amp;6\end{bmatrix}$, $x_0 = (1,1)$: $Mx_0 = (5, 8)$, chuẩn $\sqrt{89} = 9{,}43$ ⇒ $x_1 = (0{,}530;\ 0{,}848)$ → $x_2 = (0{,}471;\ 0{,}882)$ → $x_3 = (0{,}454;\ 0{,}891)$ → … → (0,447; 0,894); $\lambda_1 \approx 7$.</div>
+</section>
+
+<section class="card">
+  <h2>4. SVD – Singular Value Decomposition</h2>
+  <div class="callout def">
+    Mọi ma trận thực A (m × n) đều phân tích được:
+    $$A_{m\times n} = U_{m\times r}\ \Sigma_{r\times r}\ V^T_{r\times n} = \sigma_1 u_1 v_1^T + \sigma_2 u_2 v_2^T + \dots$$
+    <ul>
+      <li>r = rank(A). U: các <em>vector kỳ dị trái</em>; V: các <em>vector kỳ dị phải</em>; Σ: đường chéo các <em>giá trị kỳ dị</em> $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$.</li>
+      <li>Cột của U và V trực chuẩn: $U^TU = I$, $V^TV = I$. Phân tích luôn tồn tại (và duy nhất, với σ sắp giảm dần).</li>
+      <li>Mỗi số hạng $\sigma_i u_i v_i^T$ là một ma trận hạng 1; vì $u_i, v_i$ có độ dài 1, <strong>$\sigma_i$ quyết định “độ lớn” của thành phần</strong>.</li>
+    </ul>
+  </div>
+  <h3>4.1. Hiểu SVD qua ví dụ users–movies</h3>
+  <p>A: 7 user (hàng) × 5 phim (cột): Matrix, Alien, Serenity (sci-fi), Casablanca, Amelie (romance).</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Matrix</th><th>Alien</th><th>Serenity</th><th>Casablanca</th><th>Amelie</th></tr>
+    <tr><td>u1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>u2</td><td>3</td><td>3</td><td>3</td><td>0</td><td>0</td></tr>
+    <tr><td>u3</td><td>4</td><td>4</td><td>4</td><td>0</td><td>0</td></tr><tr><td>u4</td><td>5</td><td>5</td><td>5</td><td>0</td><td>0</td></tr>
+    <tr><td>u5</td><td>0</td><td>2</td><td>0</td><td>4</td><td>4</td></tr><tr><td>u6</td><td>0</td><td>0</td><td>0</td><td>5</td><td>5</td></tr>
+    <tr><td>u7</td><td>0</td><td>1</td><td>0</td><td>2</td><td>2</td></tr>
+  </table></div>
+  <p>SVD cho $\sigma = (12{,}4;\ 9{,}5;\ 1{,}3)$. Diễn giải:</p>
+  <dl class="kv">
+    <dt>“Concept”</dt><dd>Mỗi cặp $(u_i, \sigma_i, v_i)$ là một <em>khái niệm ẩn</em> (latent factor): ở đây concept 1 = “Sci-fi”, concept 2 = “Romance”, concept 3 = nhiễu nhỏ.</dd>
+    <dt>U</dt><dd>Ma trận <strong>user-to-concept</strong>: u1–u4 có trọng số lớn ở cột Sci-fi, u5–u7 lớn ở cột Romance.</dd>
+    <dt>Σ</dt><dd><strong>Sức mạnh</strong> mỗi concept: Sci-fi 12,4 &gt; Romance 9,5 ≫ 1,3.</dd>
+    <dt>V</dt><dd>Ma trận <strong>movie-to-concept</strong>: hàng đầu của $V^T$ ≈ (0,56; 0,59; 0,56; 0,09; 0,09) – 3 phim sci-fi nặng ở concept 1.</dd>
+    <dt>UΣ</dt><dd>Toạ độ của mỗi user trên các trục concept (ví dụ u4 ≈ 8,43 trên trục Sci-fi).</dd>
+  </dl>
+  <h3>4.2. Giảm chiều bằng SVD</h3>
+  <ol class="steps">
+    <li>Đặt các σ <strong>nhỏ nhất</strong> bằng 0 (ở đây σ₃ = 1,3), tương đương bỏ cột tương ứng của U, V.</li>
+    <li>Nhân lại $B = U S V^T$ ⇒ B gần A (các số chỉ lệch chút ít, ví dụ 1 → 0,92).</li>
+  </ol>
+  <div class="callout def"><span class="ct">⭐ Định lý (xấp xỉ hạng thấp tốt nhất)</span>
+    Giữ k giá trị kỳ dị lớn nhất cho ma trận B hạng k là <strong>xấp xỉ tốt nhất</strong> của A theo chuẩn Frobenius:
+    $$B = \arg\min_{rank(B) = k}\|A - B\|_F,\qquad \|A - B\|_F = \sqrt{\textstyle\sum_{ij}(A_{ij} - B_{ij})^2} = \sqrt{\textstyle\sum_{i&gt;k}\sigma_i^2}$$
+    Vì sao bỏ σ nhỏ? $\|A-B\|_F^2 = \sum_i(\sigma_i - s_i)^2$ ⇒ muốn tối thiểu thì giữ nguyên các σ lớn, chỉ đặt 0 cho σ nhỏ. Nếu các σ bị bỏ đều bằng 0 ⇒ tái tạo <strong>chính xác</strong>.
+  </div>
+  <div class="callout ex"><span class="ct">📘 Giữ bao nhiêu σ? – quy tắc 80–90% năng lượng</span>
+    Năng lượng = $\sum_i \sigma_i^2$. Giữ k nhỏ nhất sao cho $\frac{\sum_{i\le k}\sigma_i^2}{\sum_i\sigma_i^2} \ge 80\text{–}90\%$.
+    <br>σ = [10, 6, 3, 1]: bình phương 100, 36, 9, 1 (tổng 146). k = 1: 68,5%; <strong>k = 2: 93,2%</strong> ⇒ chọn k = 2.
+  </div>
+  <div class="callout warn"><span class="ct">⚠️ Chọn k để dự đoán</span>Training error luôn giảm khi k tăng. Nếu mục tiêu là dự đoán, chọn k theo <strong>validation error</strong> nhỏ nhất – k quá lớn sẽ overfitting (Quiz: chọn rank 40 với validation 0,23, không chọn 80).</div>
+  <h3>4.3. Liên hệ với trị riêng</h3>
+  $$A^TA = V\Sigma U^T U\Sigma V^T = V\Sigma^2V^T,\qquad AA^T = U\Sigma^2U^T$$
+  <p>⇒ V là vector riêng của $A^TA$, U là vector riêng của $AA^T$, $\sigma_i^2$ là trị riêng. Đây cũng là cách tính SVD bằng tay. Độ phức tạp: $O(nm^2)$ hoặc $O(n^2m)$ (lấy cái nhỏ hơn); nhanh hơn nếu chỉ cần vài σ đầu hoặc ma trận thưa.</p>
+  <h3>4.4. Truy vấn trong không gian concept</h3>
+  <ol class="steps">
+    <li>User mới q (vector rating theo phim) ⇒ <strong>chiếu vào concept</strong>: $q_{concept} = qV$.</li>
+    <li>So sánh với user khác bằng cosine trong không gian concept.</li>
+    <li>Muốn dự đoán rating: <strong>chiếu ngược</strong> $q' = qVV^T$.</li>
+  </ol>
+  <div class="callout ex"><span class="ct">📘 Ví dụ</span>
+    $q = (5, 0, 0, 0, 0)$ (chỉ xem Matrix) ⇒ $qV \approx (2{,}8;\ 0{,}6)$. User d xem Alien, Serenity $d = (0, 4, 5, 0, 0)$ ⇒ $dV \approx (5{,}2;\ 0{,}4)$. q và d <em>không có phim chung</em> nhưng trong không gian concept đều nghiêng mạnh về Sci-fi ⇒ tương tự nhau. Đây là sức mạnh của SVD cho gợi ý (Chương 7).
+  </div>
+  <div class="callout warn"><span class="ct">Nhược điểm SVD</span>Khó diễn giải (vector kỳ dị là tổ hợp của <em>mọi</em> cột); vector kỳ dị <strong>dày đặc</strong> dù A thưa ⇒ tốn bộ nhớ.</div>
+</section>
+
+<section class="card">
+  <h2>5. CUR decomposition</h2>
+  <p>Ý tưởng: thay vì vector kỳ dị “trừu tượng”, dùng <strong>cột thật (C)</strong> và <strong>hàng thật (R)</strong> của A: $A \approx C\cdot U\cdot R$, sao cho $\|A - CUR\|_F$ nhỏ.</p>
+  <ol class="steps">
+    <li><strong>Chọn cột:</strong> lấy mẫu ngẫu nhiên <em>có hoàn lại</em> c cột, cột j được chọn với xác suất $P(j) = \dfrac{\sum_i a_{ij}^2}{\|A\|_F^2}$ (cột “nặng” dễ được chọn). Cột được chọn chia cho $\sqrt{c\cdot P(j)}$.</li>
+    <li><strong>Chọn hàng:</strong> tương tự với xác suất theo bình phương chuẩn hàng ⇒ R.</li>
+    <li><strong>Tính U:</strong> W = giao của các cột và hàng đã chọn. SVD của $W = XZY^T$ ⇒ $U = W^+ = YZ^+X^T$ (giả nghịch đảo: $Z^+_{ii} = 1/Z_{ii}$ nếu $Z_{ii} \ne 0$, ngược lại 0). Nếu W khả nghịch thì $W^+ = W^{-1}$.</li>
+  </ol>
+  <div class="callout ex"><span class="ct">📘 Ví dụ xác suất chọn cột</span>Ma trận users–movies (bản rank 2): $\|A\|_F^2 = 243$. Mỗi cột sci-fi có tổng bình phương 1+9+16+25 = 51 ⇒ P = 51/243 = 0,21; mỗi cột romance 16+25+4 = 45 ⇒ P = 0,185.</div>
+  <div class="grid2">
+    <div class="callout sum"><span class="ct">Ưu</span>Dễ diễn giải (cơ sở là cột/hàng thật); <strong>thưa</strong> nếu A thưa. Lý thuyết: chọn $O(k\log k/\varepsilon^2)$ cột/hàng thì với xác suất 98% lỗi CUR ≤ (2+ε)·lỗi SVD. Thực tế: chọn ~4k cột/hàng cho xấp xỉ hạng k.</div>
+    <div class="callout warn"><span class="ct">Nhược</span>Có thể chọn <strong>trùng</strong> cột/hàng (cột chuẩn lớn bị chọn nhiều lần) ⇒ bỏ bản trùng và nhân cột còn lại với căn số lần trùng. Lỗi lớn hơn SVD một chút.</div>
+  </div>
+  <p><strong>So sánh bộ nhớ:</strong> SVD – U, V lớn và dày đặc; CUR – C, R lớn nhưng thưa, U nhỏ (dày). Thực nghiệm DBLP (428K tác giả × 3659 hội nghị): CUR nhanh hơn, ít bộ nhớ hơn nhiều, độ chính xác chấp nhận được.</p>
+</section>
+
+<section class="card">
+  <h2>6. Phương pháp phi tuyến: Isomap và Autoencoder</h2>
+  <p>PCA/SVD chỉ tìm được không gian con <strong>tuyến tính</strong>. Nếu dữ liệu nằm trên một mặt cong (manifold), cần phương pháp phi tuyến.</p>
+  <p><strong>Isomap:</strong> xây đồ thị kề giữa các điểm gần nhau → khoảng cách <em>geodesic</em> = đường đi ngắn nhất trên đồ thị (đi “dọc” mặt cong) → áp dụng PCA/SVD lên ma trận khoảng cách đó.</p>
+  <h3>Autoencoder</h3>
+  <p>Mạng nơ-ron học <strong>không giám sát</strong> (đúng hơn: tự giám sát – đầu vào chính là đáp án): ép mạng sao chép đầu vào ra đầu ra qua một lớp ẩn hẹp ⇒ lớp hẹp buộc phải học biểu diễn nén.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 520 150" role="img" aria-label="Autoencoder">
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M30 20h60v110H30z"/><path d="M110 20l90 35v40l-90 35z"/><path d="M215 55h60v40h-60z"/><path d="M290 55l90-35v110l-90-35z"/><path d="M400 20h60v110h-60z"/>
+      </g>
+      <g font-size="13" fill="currentColor" text-anchor="middle">
+        <text x="60" y="80">x</text><text x="150" y="80">Encoder</text><text x="245" y="80">z</text><text x="340" y="80">Decoder</text><text x="430" y="80">x′</text>
+        <text x="60" y="146" font-size="11">x ∈ ℝⁿ</text><text x="245" y="120" font-size="11">latent, m ≪ n</text><text x="430" y="146" font-size="11">tái tạo</text>
+      </g>
+    </svg>
+    <figcaption>Encoder nén x thành z; decoder dựng lại x′; huấn luyện để x′ ≈ x</figcaption>
+  </figure>
+  $$\text{Encoder: } z = f(x) = \sigma(Wx + b)\qquad\text{Decoder: } x' = g(z) = \sigma(W'z + b')\qquad\text{Loss} = \|x - x'\|^2$$
+  <ul>
+    <li><strong>Sequence autoencoder:</strong> encoder/decoder là RNN, LSTM hoặc GRU ⇒ nén cả một <em>chuỗi có độ dài thay đổi</em> thành vector cố định, mô hình hoá được thứ tự thời gian (time series, giọng nói, văn bản). Có thể thêm attention.</li>
+    <li><strong>Ứng dụng:</strong> khử nhiễu/nén ảnh, phát hiện bất thường (lỗi tái tạo cao ⇒ bất thường, ví dụ gian lận), dự báo chuỗi thời gian, trích đặc trưng cho phân lớp.</li>
+    <li><strong>Ưu:</strong> phi tuyến, kiến trúc linh hoạt, tự học đặc trưng, khử nhiễu. <strong>Nhược:</strong> tốn tính toán, nhạy siêu tham số, khó diễn giải, cần nhiều dữ liệu.</li>
+  </ul>
+  <div class="callout idea"><span class="ct">💡 Chọn phương pháp nào?</span>Không có phương pháp “luôn tốt nhất”. Quan hệ tuyến tính, cần tối ưu và nhanh ⇒ PCA/SVD. Cần diễn giải, ma trận thưa ⇒ CUR. Quan hệ phi tuyến ⇒ autoencoder/Isomap. Có phụ thuộc thời gian ⇒ sequence autoencoder.</div>
+</section>
+
+<section class="card">
+  <h2>7. Tóm tắt &amp; tự kiểm tra</h2>
+  <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
+    PCA = vector riêng của $M^TM$/hiệp phương sai, PC1 có phương sai lớn nhất, chiếu $ME_k$. Power iteration: $x \leftarrow Mx/\|Mx\|$. SVD: $A = U\Sigma V^T$; U user-concept, V item-concept, Σ sức mạnh; bỏ σ nhỏ cho xấp xỉ hạng k tốt nhất (Frobenius); giữ 80–90% năng lượng $\sum\sigma^2$; truy vấn $qV$. CUR: cột/hàng thật, xác suất ∝ bình phương chuẩn, $U = W^+$. Autoencoder: phi tuyến, LSTM/GRU cho chuỗi.
+  </div>
+  <details class="qa"><summary>σ = [9, 0, 0]. Xấp xỉ hạng 1 có lỗi bao nhiêu?</summary>0 – vì rank(A) = 1, các σ bị bỏ đều bằng 0.</details>
+  <details class="qa"><summary>Trị riêng của $A^TA$ là 25 và 4. Các giá trị kỳ dị của A?</summary>σ = √25 = 5 và √4 = 2.</details>
+  <details class="qa"><summary>Vì sao CUR “thưa” còn SVD thì không?</summary>C và R là cột/hàng thật của A nên giữ nguyên các số 0; vector kỳ dị là tổ hợp tuyến tính của mọi cột nên thường khác 0 ở mọi vị trí.</details>
+  <details class="qa"><summary>Ma trận 2 cột có cột 2 = 3 × cột 1. Trị riêng nhỏ của $M^TM$ bằng bao nhiêu?</summary>0 (rank 1).</details>
+  <div class="btn-row"><a class="btn" href="ch3.html">← Lý thuyết Chương 3</a><a class="btn primary" href="../chuong/ch4.html">📝 Làm bài tập Chương 4</a><a class="btn" href="ch5.html">Lý thuyết Chương 5 →</a></div>
+</section>
+</main>
+</div>
+</body>
+</html>

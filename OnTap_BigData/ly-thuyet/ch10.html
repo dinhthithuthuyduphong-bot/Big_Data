@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lý thuyết Chương 10</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../chuong/ch10.html">📝 Bài tập</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-title">Chương 10 – Mục lục</div><nav data-auto-toc></nav></aside>
+<main class="lt">
+
+<section class="card hero">
+  <h1>Chương 10. Big data visualization &amp; Review</h1>
+  <p><strong>Mục tiêu:</strong> hiểu vì sao cần trực quan hoá, 3 nguyên tắc của Tufte (tính được Lie Factor, data-ink ratio), các kỹ thuật trực quan cho dữ liệu cực lớn; và hệ thống lại toàn bộ môn học.</p>
+</section>
+
+<section class="card">
+  <h2>1. Trực quan hoá là gì và để làm gì?</h2>
+  <ul>
+    <li>Oxford: hành động hình thành một <em>hình ảnh trong đầu</em> về thứ không hiện diện trước mắt.</li>
+    <li>Card, Mackinlay &amp; Shneiderman (1999): “sử dụng các <strong>biểu diễn trực quan, tương tác, có máy tính hỗ trợ</strong> của dữ liệu trừu tượng để <strong>khuếch đại nhận thức</strong>”.</li>
+    <li>Chuỗi thông tin (information continuum): dữ liệu → thông tin → tri thức → hiểu biết. “Một bức tranh bằng ngàn lời nói”; trực quan giúp lập luận và ra quyết định (ví dụ tóm tắt các hãng bay ở Mỹ).</li>
+  </ul>
+  <h3>Vì sao trực quan hoá hiệu quả?</h3>
+  <div class="callout ex"><span class="ct">📘 Thử nghiệm “đếm số 3”</span>Đếm số chữ số 3 trong một khối số dày đặc rất chậm. Nếu tô đậm/đổi màu các số 3, ta thấy ngay lập tức – vì mắt xử lý một số <strong>kênh thị giác tiền chú ý (pre-attentive)</strong> như màu sắc, kích thước, hình dạng, hướng, vị trí <em>trước khi</em> ta tập trung suy nghĩ.</div>
+  <ul>
+    <li><strong>Law of Proximity</strong> (Gestalt): ta tự nhóm các phần tử ở gần nhau ⇒ dễ thấy cụm.</li>
+    <li>Lý do khác: thấy dữ liệu trong ngữ cảnh, tìm mẫu, kể chuyện, thu hút chú ý, truyền đạt, tóm tắt và diễn giải, tính toán bằng đồ hoạ, mở rộng trí nhớ, truyền cảm hứng.</li>
+  </ul>
+  <h3>Khi biểu đồ “đập vào mắt”</h3>
+  <ul>
+    <li>Không đọc theo thứ tự tuyến tính ⇒ thiết kế theo không gian, từ phần trực quan ra ngoài.</li>
+    <li>Thấy trước cái nổi bật ⇒ cái nổi bật phải phục vụ ý chính.</li>
+    <li>Chỉ thấy được vài phần tử cùng lúc ⇒ vẽ càng ít phần tử càng tốt.</li>
+    <li>Luôn tìm ý nghĩa và liên kết ⇒ liên hệ các phần tử có ý nghĩa.</li>
+    <li>Dựa vào quy ước, ẩn dụ ⇒ tôn trọng quy ước quen thuộc (đỏ = xấu/nóng, trục thời gian từ trái sang phải…).</li>
+  </ul>
+  <h3>Bạn muốn tạo loại trực quan nào?</h3>
+  <dl class="kv">
+    <dt>Dữ liệu</dt><dd><strong>Định lượng</strong> (đo được, close-ended) vs <strong>định tính</strong> (mô tả, quan sát, phỏng vấn – open-ended). Thông tin <em>khái niệm</em> (qualitative) vs <em>dựa trên dữ liệu</em> (quantitative).</dd>
+    <dt>Mục đích</dt><dd><strong>Declarative</strong> – đưa ra một khẳng định (báo cáo, thuyết trình) vs <strong>exploratory</strong> – khám phá tìm ý tưởng mới.</dd>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>2. Ba nguyên tắc của Tufte</h2>
+  <h3>Nguyên tắc 1 – Biểu đồ phải kể một câu chuyện</h3>
+  <ul><li>Rõ ràng tự thân (không cần đọc văn bản mới hiểu).</li><li>Cho phép so sánh có ý nghĩa.</li><li>Mang lại hiểu biết vượt văn bản. “Nếu số liệu nhàm chán, bạn đã chọn sai số liệu.”</li></ul>
+  <h3>Nguyên tắc 2 – Toàn vẹn đồ hoạ (graphical integrity): không “nói dối”</h3>
+  <div class="callout def"><span class="ct">Lie Factor</span>
+    $$\text{Lie Factor} = \frac{\text{độ lớn hiệu ứng thể hiện trong đồ hoạ}}{\text{độ lớn hiệu ứng trong dữ liệu}},\qquad \text{hiệu ứng} = \frac{|\text{mới} - \text{cũ}|}{\text{cũ}}$$
+    Nên ≈ 1. &gt; 1: <strong>phóng đại</strong>; &lt; 1: <strong>giảm nhẹ</strong>.
+  </div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ kinh điển</span>Tiêu chuẩn tiết kiệm xăng tăng từ 18 lên 27,5 mpg: hiệu ứng dữ liệu = 9,5/18 = 53%. Hình vẽ: đường dài từ 0,6 lên 5,3 inch: hiệu ứng = 4,7/0,6 = 783%. Lie Factor = 783/53 ≈ <strong>14,8</strong> – phóng đại gần 15 lần.</div>
+  <p>Nguyên nhân hay gặp: trục không bắt đầu từ 0, dùng diện tích/thể tích (hình 2D/3D) để biểu diễn đại lượng 1 chiều, phối cảnh 3D.</p>
+  <h3>Nguyên tắc 3 – Tối thiểu độ phức tạp đồ hoạ</h3>
+  <div class="callout def"><span class="ct">Data-ink ratio</span>
+    $$\text{Data-ink ratio} = \frac{\text{mực dùng để thể hiện dữ liệu}}{\text{tổng mực in của biểu đồ}}\ \to 1$$
+    “<strong>Xoá mực bất cứ khi nào có thể</strong>” – bỏ những gì không mang thông tin.
+  </div>
+  <ul>
+    <li><strong>Chartjunk</strong>: rác trang trí không thêm hiểu biết, làm phân tán câu chuyện – hiệu ứng moiré (sọc gây ảo giác chuyển động), lưới đậm, hình nền, 3D. Data-ink ratio thấp ⇒ chartjunk cao.</li>
+    <li><strong>Quy tắc vàng: không dùng 3D</strong> – vừa làm méo số (vi phạm integrity), vừa thêm phần tử thừa như tường, sàn (vi phạm complexity).</li>
+    <li><strong>Đôi khi bảng tốt hơn biểu đồ</strong>: khi chỉ có vài số liệu, hoặc người đọc cần giá trị chính xác. Ví dụ “box score” thể thao: rất nhiều thông tin trong không gian nhỏ – hiệu quả vì người đọc đã quen dữ liệu.</li>
+  </ul>
+  <div class="callout ex"><span class="ct">📘 Tính data-ink ratio</span>Biểu đồ dùng 100 đơn vị mực, trong đó chỉ 30 đơn vị vẽ các cột dữ liệu (còn lại: nền, lưới, hiệu ứng 3D, khung) ⇒ ratio = 0,3 ⇒ cần lược bỏ.</div>
+</section>
+
+<section class="card">
+  <h2>3. Trực quan hoá Big Data</h2>
+  <h3>Phân loại theo kiểu dữ liệu</h3>
+  <p>1D số (histogram, box plot), 1D thứ tự, 2D (scatter, bản đồ nhiệt), đa chiều (parallel coordinates, scatter matrix), có cấu trúc (cây, đồ thị/mạng), phi cấu trúc (văn bản: word cloud), địa lý (bản đồ), không gian – thời gian (bản đồ động).</p>
+  <h3>Mô hình tham chiếu trực quan &amp; phân tích</h3>
+  <p>Dữ liệu thô → (biến đổi dữ liệu) → bảng dữ liệu → (ánh xạ trực quan) → cấu trúc trực quan → (biến đổi khung nhìn) → khung nhìn; người dùng <em>tương tác</em> ở mọi bước. Phát triển công cụ mới cần kiến thức nhiều lĩnh vực (đồ hoạ, HCI, nhận thức, khai phá dữ liệu, hệ thống).</p>
+  <h3>Thách thức</h3>
+  <div class="callout warn"><span class="ct">⚠️ Vấn đề cốt lõi</span>Phải “nén” hàng triệu – hàng tỷ bản ghi vào màn hình chỉ ~2 triệu pixel (1600 × 1200). Kéo theo: tránh lộn xộn (chồng lấn, cạnh cắt nhau); render thời gian thực mà vẫn tương tác mượt; người dùng không bị quá tải khi thông tin quá nhiều.</div>
+  <h3>Kỹ thuật</h3>
+  <dl class="kv">
+    <dt>(1) Pixel-oriented</dt><dd>Mỗi giá trị dữ liệu = một pixel tô màu ⇒ tận dụng tối đa số pixel.</dd>
+    <dt>(2) Aggregation &amp; Level of Detail</dt><dd>Xây <strong>cây tổng hợp</strong> (bottom-up hoặc top-down): ở mức xa chỉ hiển thị tổng (ví dụ theo quốc gia), phóng to mới hiện chi tiết (tỉnh → quận → điểm).</dd>
+    <dt>(3) Distortion</dt><dd>Phóng to vùng đang quan tâm, thu nhỏ vùng xung quanh (fisheye, focus + context) – vừa thấy chi tiết vừa giữ ngữ cảnh.</dd>
+    <dt>(4) Clutter reduction</dt><dd>Giảm rối: lấy mẫu, lọc, gom cạnh (edge bundling), độ trong suốt…</dd>
+    <dt>Query-based</dt><dd>Chỉ hiển thị kết quả của truy vấn người dùng thay vì toàn bộ dữ liệu.</dd>
+  </dl>
+  <h3>Công cụ</h3>
+  <p>Microsoft Power BI (BI), Tableau (biểu đồ tương tác), Qlik Sense (AI), Klipfolio (dashboard tuỳ biến), Looker (nhiều tuỳ chọn trực quan), Zoho Analytics, Domo (ứng dụng tuỳ biến). Infographic: Piktochart.</p>
+</section>
+
+<section class="card">
+  <h2>4. Ôn tập toàn môn – bức tranh tổng thể</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Chương</th><th class="l">Câu hỏi cốt lõi</th><th class="l">Công cụ / công thức phải nhớ</th></tr>
+    <tr><td>1</td><td class="l">Big Data là gì, vì sao khó?</td><td class="l">5V; value chain; mang tính toán đến dữ liệu</td></tr>
+    <tr><td>2</td><td class="l">Xử lý song song trên cluster thế nào?</td><td class="l">map/reduce/combiner/partition; HDFS 3 replica; distributive; Spark RDD, lazy, lineage</td></tr>
+    <tr><td>3</td><td class="l">Tìm cặp giống nhau trong N lớn?</td><td class="l">Jaccard; shingle; $\Pr[h=h] = J$; $1-(1-t^r)^b$; AND/OR</td></tr>
+    <tr><td>4</td><td class="l">Giảm số chiều?</td><td class="l">$\det(M-\lambda I)=0$; $A = U\Sigma V^T$; năng lượng 80–90%; $qV$; CUR; autoencoder</td></tr>
+    <tr><td>5</td><td class="l">Xử lý dữ liệu đến liên tục?</td><td class="l">Kafka, semantics; window; reservoir $s/n$; Bloom $(1-e^{-kn/m})^k$; Count-Min; FM $2^R$</td></tr>
+    <tr><td>6</td><td class="l">Trang nào quan trọng?</td><td class="l">$r = \beta Mr + (1-\beta)/N$; dead end, spider trap; block-stripe</td></tr>
+    <tr><td>7</td><td class="l">Gợi ý gì cho người dùng?</td><td class="l">TF-IDF, cosine; Pearson; item-item; RMSE; $\mu + b_x + b_i + q_i\cdot p_x$</td></tr>
+    <tr><td>8</td><td class="l">Gom nhóm dữ liệu?</td><td class="l">Khoảng cách các kiểu biến; single link; K-means; silhouette; BFR; CURE</td></tr>
+    <tr><td>9</td><td class="l">Tìm cộng đồng trong đồ thị?</td><td class="l">Conductance; PPR + sweep; push; modularity; NN-Descent</td></tr>
+    <tr><td>10</td><td class="l">Trình bày kết quả?</td><td class="l">Tufte: story, Lie Factor ≈ 1, data-ink → 1; LOD, pixel, distortion</td></tr>
+  </table></div>
+  <div class="callout idea"><span class="ct">💡 Các mối liên hệ hay được hỏi</span>
+    <ul>
+      <li>PageRank (Ch.6) ↔ vector riêng (Ch.4) ↔ Personalized PageRank tìm cụm (Ch.9).</li>
+      <li>SVD (Ch.4) ↔ latent factor trong gợi ý (Ch.7).</li>
+      <li>LSH (Ch.3), clustering (Ch.8), giảm chiều (Ch.4) dùng để tăng tốc CF (Ch.7).</li>
+      <li>MapReduce/Spark (Ch.2) là nền chạy K-means, PageRank, MinHash ở quy mô lớn.</li>
+      <li>Thuật toán luồng (Ch.5) = phiên bản “một lượt, bộ nhớ nhỏ” của đếm, lấy mẫu, kiểm tra thành viên.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card">
+  <h2>5. Tự kiểm tra</h2>
+  <details class="qa"><summary>Dữ liệu tăng 20% nhưng cột trong biểu đồ cao gấp đôi. Lie Factor?</summary>Hiệu ứng đồ hoạ 100% / hiệu ứng dữ liệu 20% = 5.</details>
+  <details class="qa"><summary>Chỉ có 4 con số cần so sánh chính xác – vẽ biểu đồ hay dùng bảng?</summary>Bảng thường tốt hơn.</details>
+  <details class="qa"><summary>Kỹ thuật nào cho phép phóng to một khu vực mà vẫn thấy toàn cảnh?</summary>Distortion (fisheye / focus + context).</details>
+  <details class="qa"><summary>Vì sao 3D vi phạm cả nguyên tắc 2 và 3?</summary>Méo số liệu (Lie Factor ≠ 1) và thêm phần tử không phải dữ liệu (giảm data-ink ratio).</details>
+  <div class="btn-row"><a class="btn" href="ch9.html">← Lý thuyết Chương 9</a><a class="btn primary" href="../chuong/ch10.html">📝 Làm bài tập Chương 10</a><a class="btn" href="../index.html">Trang chủ ↑</a></div>
+</section>
+</main>
+</div>
+</body>
+</html>

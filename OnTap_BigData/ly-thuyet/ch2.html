@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lý thuyết Chương 2</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../chuong/ch2.html">📝 Bài tập</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-title">Chương 2 – Mục lục</div><nav data-auto-toc></nav></aside>
+<main class="lt">
+
+<section class="card hero">
+  <h1>Chương 2. MapReduce (Hadoop) &amp; Spark</h1>
+  <p><strong>Mục tiêu:</strong> hiểu cách “chia việc cho nghìn máy” bằng MapReduce, cách HDFS lưu file trên nhiều máy, cách viết thuật toán theo kiểu Map/Reduce (word count, max, trung bình, bạn chung…), vì sao MapReduce chậm với thuật toán nhiều bước và Spark khắc phục ra sao.</p>
+</section>
+
+<section class="card">
+  <h2>1. Ý tưởng MapReduce</h2>
+  <div class="callout idea"><span class="ct">💡 Ví dụ máy đếm xu (trong slide)</span>
+    Bạn có một bao xu lẫn lộn và muốn biết mỗi loại mệnh giá có bao nhiêu xu.
+    <ul>
+      <li><strong>Map</strong> = nhiều người cùng lúc, mỗi người bốc một nắm và <em>phân loại</em> xu theo mệnh giá (gắn “nhãn” = mệnh giá).</li>
+      <li><strong>Shuffle</strong> = gom tất cả xu cùng mệnh giá về cùng một chỗ.</li>
+      <li><strong>Reduce</strong> = mỗi người phụ trách một mệnh giá và <em>đếm</em> – các người đếm làm song song.</li>
+    </ul>
+  </div>
+  <p>Lập trình viên chỉ viết <strong>hai hàm</strong>, phần còn lại do framework lo:</p>
+  <div class="callout def">
+    $$\text{map}(k_1, v_1) \rightarrow \text{danh sách } \langle k_2, v_2\rangle \qquad\qquad \text{reduce}(k_2, [v_2, v_2, \dots]) \rightarrow \text{danh sách } \langle k_3, v_3\rangle$$
+    <ul>
+      <li><strong>map</strong> nhận một bản ghi đầu vào (ví dụ: khoá = số dòng, giá trị = nội dung dòng) và phát ra 0, 1 hay nhiều cặp (khoá trung gian, giá trị).</li>
+      <li>Framework <strong>gom nhóm theo khoá</strong>: <em>mọi giá trị cùng khoá đều đi đến cùng một reducer</em>.</li>
+      <li><strong>reduce</strong> nhận một khoá và <em>danh sách tất cả giá trị</em> của khoá đó, rồi tính ra kết quả.</li>
+    </ul>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 700 250" role="img" aria-label="Luồng MapReduce word count">
+      <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g font-size="12" fill="currentColor">
+        <text x="40" y="16" font-weight="700">Input split</text><text x="190" y="16" font-weight="700">Map</text><text x="360" y="16" font-weight="700">Shuffle / Sort</text><text x="560" y="16" font-weight="700">Reduce</text>
+        <g fill="none" stroke="currentColor">
+          <rect x="5" y="30" width="140" height="50" rx="6"/><rect x="5" y="100" width="140" height="50" rx="6"/><rect x="5" y="170" width="140" height="50" rx="6"/>
+          <rect x="165" y="30" width="140" height="50" rx="6"/><rect x="165" y="100" width="140" height="50" rx="6"/><rect x="165" y="170" width="140" height="50" rx="6"/>
+          <rect x="345" y="25" width="150" height="200" rx="6"/>
+          <rect x="535" y="30" width="150" height="190" rx="6"/>
+        </g>
+        <text x="15" y="60">Deer Beer River</text><text x="15" y="130">Car Car River</text><text x="15" y="200">Deer Car Beer</text>
+        <text x="172" y="50">(Deer,1) (Beer,1)</text><text x="172" y="68">(River,1)</text>
+        <text x="172" y="120">(Car,1) (Car,1)</text><text x="172" y="138">(River,1)</text>
+        <text x="172" y="190">(Deer,1) (Car,1)</text><text x="172" y="208">(Beer,1)</text>
+        <text x="355" y="70">Beer → [1, 1]</text><text x="355" y="105">Car → [1, 1, 1]</text><text x="355" y="140">Deer → [1, 1]</text><text x="355" y="175">River → [1, 1]</text>
+        <text x="550" y="70">(Beer, 2)</text><text x="550" y="105">(Car, 3)</text><text x="550" y="140">(Deer, 2)</text><text x="550" y="175">(River, 2)</text>
+        <g stroke="currentColor" stroke-width="1.5" marker-end="url(#m2)"><path d="M145 55h18M145 125h18M145 195h18M305 125h38M495 125h38"/></g>
+      </g>
+    </svg>
+    <figcaption>Word count: Map phát (từ, 1) → Shuffle gom theo từ → Reduce cộng lại</figcaption>
+  </figure>
+<pre><code>map(key = số dòng, value = nội dung dòng):
+    for w in value.split():
+        emit(w, 1)
+
+reduce(key = từ w, values = [1, 1, ...]):
+    emit(w, sum(values))</code></pre>
+</section>
+
+<section class="card">
+  <h2>2. Framework lo những gì? (Runtime)</h2>
+  <ul>
+    <li><strong>Lập lịch (scheduling):</strong> giao task map/reduce cho các worker.</li>
+    <li><strong>“Phân phối dữ liệu”:</strong> <em>đưa tiến trình đến chỗ dữ liệu</em> – chạy map trên chính máy đang giữ block dữ liệu (đúng ý tưởng Chương 1).</li>
+    <li><strong>Đồng bộ:</strong> gom (gather), sắp xếp (sort), xáo trộn (shuffle) dữ liệu trung gian.</li>
+    <li><strong>Lỗi &amp; sự cố:</strong> phát hiện worker chết và chạy lại task đó trên máy khác.</li>
+    <li>Tất cả chạy trên một <strong>hệ thống file phân tán</strong> (GFS/HDFS).</li>
+  </ul>
+  <h3>Đồng bộ và thứ tự</h3>
+  <ul>
+    <li>Có <strong>barrier</strong> giữa pha map và reduce: reduce chỉ bắt đầu tính khi mọi map xong (nhưng dữ liệu trung gian có thể được copy dần khi từng mapper xong).</li>
+    <li>Khoá đến <strong>mỗi reducer</strong> theo thứ tự đã sắp xếp; nhưng <strong>giữa các reducer</strong> không có thứ tự chung.</li>
+  </ul>
+  <h3>Hai hàm “phụ” thường gặp</h3>
+  <dl class="kv">
+    <dt>partition(k₂, n)</dt><dd>Quyết định khoá k₂ đi tới reducer nào trong n reducer. Mặc định: $\text{hash}(k_2) \bmod n$. Mục đích: chia không gian khoá để các reducer chạy song song.</dd>
+    <dt>combine(k₂, v₂)</dt><dd>“Mini-reducer” chạy ngay trên máy map, trong bộ nhớ, sau pha map. Mục đích: gộp bớt cặp trung gian để <em>giảm lưu lượng mạng</em>.</dd>
+  </dl>
+  <h3>Lập trình viên KHÔNG biết/không kiểm soát</h3>
+  <p>Mapper/reducer chạy ở máy nào; khi nào bắt đầu/kết thúc; mapper xử lý phần input nào; reducer xử lý khoá nào. ⇒ Thuật toán phải đúng bất kể các điều trên. Đổi lại, lập trình viên không phải lo race condition, khoá (lock)… – MapReduce <em>tách “làm gì” khỏi “làm thế nào”</em>.</p>
+  <p>Ba nghĩa của từ “MapReduce”: (1) mô hình lập trình, (2) framework thực thi (runtime), (3) một bản cài đặt cụ thể (Google – C++; <strong>Hadoop</strong> – Java, mã nguồn mở Apache, dùng ở Yahoo, Facebook, Twitter, LinkedIn, Netflix…).</p>
+</section>
+
+<section class="card">
+  <h2>3. Hadoop và HDFS</h2>
+  <p><strong>Hadoop</strong> = hệ thống phân tán, khả mở, chịu lỗi cho Big Data, gồm 2 phần lõi: <strong>xử lý phân tán</strong> (MapReduce – lập trình viên không lo lập lịch, đồng bộ; lỗi node/task được xử lý tự động) và <strong>lưu trữ phân tán HDFS</strong>. Ý tưởng mượn từ Google File System và Google MapReduce.</p>
+  <div class="callout ex"><span class="ct">Hadoop vs HPC</span>
+    Hadoop: tác vụ <em>nhiều dữ liệu</em> (data-intensive), thường tính toán nhẹ. HPC (siêu máy tính, đo bằng FLOPS): tác vụ <em>nặng tính toán</em> (CPU-intensive), dữ liệu thường “nhỏ”.
+  </div>
+  <h3>HDFS lưu file thế nào?</h3>
+  <ol class="steps">
+    <li>File được <strong>cắt thành các block</strong> (khối lớn, ví dụ 64/128 MB).</li>
+    <li>Mỗi block được lưu trên nhiều máy; mỗi bản sao gọi là một <strong>replica</strong>. Mặc định <strong>3 bản</strong>.</li>
+    <li>Chính sách đặt bản sao: <strong>bản 1</strong> trên máy cục bộ (máy đang ghi); <strong>bản 2</strong> trên một <em>rack khác</em>; <strong>bản 3</strong> cùng rack với bản 2 (khác máy). ⇒ Hỏng cả một rack vẫn còn dữ liệu, mà không tốn quá nhiều băng thông liên rack.</li>
+  </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 620 200" role="img" aria-label="Kiến trúc HDFS">
+      <g font-size="13" fill="currentColor">
+        <rect x="230" y="10" width="160" height="50" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="310" y="33" text-anchor="middle" font-weight="700">NameNode</text><text x="310" y="50" text-anchor="middle" font-size="11">metadata: file → block → máy</text>
+        <g fill="none" stroke="currentColor"><rect x="10" y="120" width="130" height="70" rx="8"/><rect x="170" y="120" width="130" height="70" rx="8"/><rect x="330" y="120" width="130" height="70" rx="8"/><rect x="480" y="120" width="130" height="70" rx="8"/></g>
+        <text x="75" y="140" text-anchor="middle">DataNode 1</text><text x="235" y="140" text-anchor="middle">DataNode 2</text><text x="395" y="140" text-anchor="middle">DataNode 3</text><text x="545" y="140" text-anchor="middle">DataNode 4</text>
+        <text x="75" y="170" text-anchor="middle">B1  B2</text><text x="235" y="170" text-anchor="middle">B1  B3</text><text x="395" y="170" text-anchor="middle">B1  B2</text><text x="545" y="170" text-anchor="middle">B2  B3  B3</text>
+        <g stroke="currentColor" stroke-dasharray="4 3"><path d="M310 60L75 120M310 60L235 120M310 60L395 120M310 60L545 120"/></g>
+      </g>
+    </svg>
+    <figcaption>NameNode giữ “mục lục”; DataNode giữ dữ liệu thật; mỗi block có 3 bản sao</figcaption>
+  </figure>
+  <dl class="kv">
+    <dt>NameNode</dt><dd>“Trái tim” của HDFS: quản lý <strong>metadata</strong> – file gồm những block nào, block nằm ở DataNode nào. Không chứa dữ liệu thật.</dd>
+    <dt>DataNode</dt><dd>Lưu dữ liệu thật; thường có rất nhiều DataNode. Client đọc/ghi <em>trực tiếp</em> với DataNode (sau khi hỏi NameNode vị trí).</dd>
+  </dl>
+  <p><strong>Đặc điểm:</strong> chịu lỗi (nhân bản), khả mở (đọc/ghi trực tiếp với DataNode nên băng thông tăng theo số máy), thêm dung lượng = thêm DataNode rồi cân bằng lại, là nền cho HBase, MapReduce. Thiết kế cho <strong>ghi một lần – đọc nhiều lần</strong> trên file lớn; <strong>không</strong> phù hợp truy cập độ trễ thấp.</p>
+</section>
+
+<section class="card">
+  <h2>4. Combiner – gộp cục bộ để giảm mạng</h2>
+  <p>Trong word count, một mapper đọc “Car Car Car” sẽ gửi qua mạng 3 cặp (Car,1). Nếu gộp ngay tại máy map thành (Car,3) thì chỉ gửi 1 cặp.</p>
+  <div class="callout sum"><span class="ct">Lợi ích của combiner</span>Giảm bộ nhớ/đĩa cho output của map và <strong>giảm lưu lượng mạng</strong> khi shuffle.</div>
+  <ul>
+    <li><strong>Có bỏ reducer được không?</strong> Không – combiner chỉ gộp trong <em>một</em> mapper; các cặp cùng khoá từ <em>nhiều</em> mapper vẫn cần reducer gộp.</li>
+    <li><strong>Viết combiner thế nào?</strong> Với word count: giống hệt reducer.</li>
+    <li>Combiner là <strong>tối ưu tuỳ chọn</strong>: framework có thể chạy nó 0, 1 hoặc nhiều lần ⇒ <em>không được làm thay đổi kết quả</em>.</li>
+  </ul>
+  <h3>Khi nào dùng reducer làm combiner được?</h3>
+  <p>Khi phép tính có tính <strong>phân phối (distributive)</strong> – tính trên từng phần rồi gộp lại vẫn ra kết quả đúng:</p>
+  <div class="grid2">
+    <div class="callout sum"><span class="ct">Distributive ✔</span>Min, Max, Sum, Count, TopK. Ví dụ max(max(100,90), max(80)) = 100 = max(100,90,80).</div>
+    <div class="callout warn"><span class="ct">Không distributive ✘</span>Mean (trung bình), Median, Rank.</div>
+  </div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ: vì sao trung bình sai khi dùng combiner?</span>
+    Nhiệt độ 2007: mapper 1 có 100, 90; mapper 2 có 80. Trung bình thật = (100+90+80)/3 = <strong>90</strong>.
+    <ul>
+      <li>Nếu combiner tính trung bình: mapper 1 → 95, mapper 2 → 80; reducer: (95+80)/2 = <strong>87,5</strong> ✘ (mất thông tin “95 là trung bình của 2 số”).</li>
+      <li><strong>Sửa:</strong> mang theo cặp &lt;tổng, số lượng&gt;: mapper 1 → &lt;190, 2&gt;, mapper 2 → &lt;80, 1&gt;; reducer cộng: &lt;270, 3&gt; ⇒ 270/3 = <strong>90</strong> ✔. Cộng tổng và cộng đếm đều là phép distributive.</li>
+    </ul>
+  </div>
+  <h3>In-mapper combining</h3>
+  <p>Thay vì dùng combiner riêng, mapper tự giữ một bảng băm (từ → số đếm) <em>qua nhiều lần gọi map</em> và chỉ phát ra kết quả ở cuối. <strong>Ưu:</strong> nhanh hơn (không tạo/ghi rồi đọc lại các cặp trung gian). <strong>Nhược:</strong> phải tự quản lý bộ nhớ (bảng băm có thể quá lớn), dễ có lỗi phụ thuộc thứ tự.</p>
+  <div class="callout warn"><span class="ct">⚠️ Lưu ý cài đặt</span>Đừng tạo object không cần thiết (tạo object và thu gom rác đều tốn); đừng buffer quá nhiều object (heap giới hạn trên máy thường – chạy được với dữ liệu nhỏ nhưng không scale).</div>
+</section>
+
+<section class="card">
+  <h2>5. Các mẫu thiết kế thuật toán MapReduce</h2>
+  <h3>5.1. Max nhiệt độ theo năm</h3>
+  <p>Input: (200707,100), (200706,90), (200508,90), (200607,100), (200708,80), (200606,80).</p>
+<pre><code>map:    for t in tuples: emit(year(t), temp(t))     # (2007,100), (2007,90), ...
+reduce: emit(year, max(values))                     # combiner = reducer</code></pre>
+  <p>Shuffle: 2005 → [90]; 2006 → [100, 80]; 2007 → [100, 80] (sau combiner). Kết quả: (2005,90), (2006,100), (2007,100).</p>
+  <h3>5.2. Sắp xếp từ theo tần suất / Top-K</h3>
+  <ul>
+    <li>Sắp xếp trong reducer chỉ đúng <em>trong</em> reducer đó. Có nhiều reducer ⇒ <strong>2 vòng MapReduce</strong>: vòng 1 đếm từ; vòng 2 đảo cặp thành (count, word) để framework <em>sắp xếp theo khoá</em> trong pha shuffle/sort.</li>
+    <li>Top-K hiệu quả hơn: mỗi reducer ở vòng 1 chỉ xuất <strong>top-K cục bộ</strong>. Đúng vì top-K toàn cục chắc chắn nằm trong top-K cục bộ của reducer chứa nó.</li>
+  </ul>
+  <h3>5.3. Phân phối độ dài từ</h3>
+<pre><code>map:    for w in words(doc): emit(len(w), w)
+reduce: emit(length, size_of(values))</code></pre>
+  <h3>5.4. Chỉ mục ngược + PageRank</h3>
+<pre><code>map(page_id, &lt;text, rank&gt;): for w in text: emit(w, &lt;page_id, rank&gt;)
+reduce(w, pages):           emit(w, sort(pages, by rank, giảm dần))</code></pre>
+  <h3>5.5. Bạn chung (common friends)</h3>
+  <p>Input: A → B,C,D; B → A,C,D; C → A,B; D → A,B.</p>
+  <ul>
+    <li><strong>Map:</strong> với mỗi bạn f của người p, phát (cặp <em>đã sắp thứ tự</em> (p,f), danh sách bạn của p). Ví dụ từ A: (A,B)→{B,C,D}, (A,C)→{B,C,D}, (A,D)→{B,C,D}.</li>
+    <li>Sắp thứ tự cặp để (A,B) và (B,A) trở thành cùng một khoá ⇒ hai danh sách bạn gặp nhau ở cùng reducer.</li>
+    <li><strong>Reduce:</strong> giao hai danh sách: (A,B) → {B,C,D} ∩ {A,C,D} = {C,D}.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>6. Hạn chế của MapReduce</h2>
+  <ul>
+    <li>Ứng dụng thật cần <strong>nhiều vòng</strong> MapReduce (Google indexing 21 bước; truy vấn phân tích 2–5 bước; thuật toán lặp như PageRank hàng chục bước) ⇒ mã rối (21 bước = 21 cặp lớp mapper/reducer).</li>
+    <li>Sau mỗi vòng, dữ liệu trung gian phải <strong>ghi xuống HDFS</strong> (ghi đĩa + nhân bản 3 lần) rồi vòng sau đọc lên lại ⇒ rất chậm.</li>
+    <li>Vòng sau phải đợi vòng trước xong hoàn toàn.</li>
+    <li>Chỉ đọc từ DFS; trong khi dữ liệu có thể nằm trong CSDL SQL hoặc đến dạng luồng.</li>
+  </ul>
+  <div class="callout idea"><span class="ct">💡 Tóm lại</span>Hai vấn đề: <strong>khó lập trình</strong> và <strong>nút thắt hiệu năng</strong> (I/O giữa các bước). ⇒ Spark.</div>
+</section>
+
+<section class="card">
+  <h2>7. Apache Spark</h2>
+  <ul>
+    <li>Chương trình = chuỗi <strong>transformation</strong> và <strong>action</strong> xếp thành đồ thị có hướng không chu trình (<strong>DAG</strong>) tuỳ ý – không bị ép vào khuôn 2 bước map/reduce.</li>
+    <li><strong>Giữ kết quả trung gian trong bộ nhớ (RAM)</strong> ⇒ nhanh hơn nhiều, nhất là thuật toán lặp.</li>
+    <li>Hệ sinh thái: Spark Core + Spark SQL, Spark Streaming, MLlib (học máy), GraphX (đồ thị); ngôn ngữ Scala, Python, Java, R.</li>
+    <li>Số liệu: sắp xếp 100 TB – Hadoop 2100 máy, 72 phút (2013); Spark 207 máy, 23 phút (2014). WordCount: 3 dòng Spark so với 50+ dòng Java MapReduce.</li>
+  </ul>
+  <h3>Kiến trúc</h3>
+  <ol class="steps">
+    <li><strong>Driver program</strong> (chương trình chính của bạn) tạo <code>SparkContext</code> – “trái tim” điều phối mọi thứ.</li>
+    <li>SparkContext kết nối <strong>cluster manager</strong>, nơi cấp phát worker node.</li>
+    <li>Mỗi worker chạy một hay nhiều <strong>executor</strong> (mỗi executor là một tiến trình JVM), executor kết nối ngược về driver.</li>
+    <li>Driver biến chương trình thành các <strong>task</strong> và gửi cho executor. Executor chạy task và <strong>giữ cache dữ liệu</strong> trong RAM; executor sống suốt thời gian ứng dụng ⇒ khởi động task rất nhanh (khác MapReduce mỗi task là một tiến trình mới).</li>
+  </ol>
+  <h3>RDD – Resilient Distributed Dataset</h3>
+  <p>Hãy hình dung RDD như một “bảng” khổng lồ được chia thành nhiều <em>phần (partition)</em> nằm trên nhiều máy. Tạo RDD từ: file HDFS/S3/HBase/Cassandra, nguồn streaming, song song hoá một collection, hoặc <em>kết quả của transformation khác</em>.</p>
+  <dl class="kv">
+    <dt>Immutable</dt><dd>Không sửa được. Muốn “sửa” thì tạo RDD mới từ RDD cũ.</dd>
+    <dt>Typed</dt><dd>Có cấu trúc (cặp key-value, bộ trường…).</dd>
+    <dt>Ordered</dt><dd>Phần tử sắp xếp được (ví dụ theo key) ⇒ hỗ trợ các phép kiểu reduce.</dd>
+    <dt>Partitioned</dt><dd>Chia phần trên nhiều máy; mặc định theo $\text{hash}(key) \bmod$ số máy.</dd>
+  </dl>
+  <h3>Transformation vs Action</h3>
+  <div class="table-wrap"><table>
+    <tr><th></th><th class="l">Transformation</th><th class="l">Action</th></tr>
+    <tr><td>Kết quả</td><td class="l">Một RDD mới</td><td class="l">Một giá trị (về driver) hoặc ghi ra ngoài</td></tr>
+    <tr><td>Khi nào chạy</td><td class="l"><strong>Lazy</strong> – chỉ ghi nhận, chưa tính</td><td class="l">Kích hoạt tính toán toàn bộ chuỗi transformation cần thiết</td></tr>
+    <tr><td>Ví dụ</td><td class="l">map, filter, flatMap, groupByKey, reduceByKey, sortByKey, join, cogroup, union, cartesian</td><td class="l">count, collect, reduce, first, take(n), takeSample, saveAsTextFile</td></tr>
+  </table></div>
+  <div class="callout ex"><span class="ct">📘 Đi từng bước ví dụ Log mining</span>
+<pre><code>lines    = spark.textFile("hdfs://...")                 # transformation (chưa đọc gì)
+errors   = lines.filter(lambda s: s.startswith("ERROR"))  # transformation
+messages = errors.map(lambda s: s.split("\t")[2])       # transformation
+messages.cache()                                         # đánh dấu: giữ trong RAM
+messages.filter(lambda s: "mysql" in s).count()          # ACTION 1
+messages.filter(lambda s: "php" in s).count()            # ACTION 2</code></pre>
+    <ol class="steps">
+      <li>Ba dòng đầu: Spark chỉ ghi lại “công thức” (lineage), chưa đọc HDFS.</li>
+      <li>Action 1: driver gửi task tới các worker; mỗi worker đọc block HDFS của mình, lọc, tách, <em>lưu messages vào cache</em>, đếm rồi gửi kết quả về driver.</li>
+      <li>Action 2: worker xử lý <strong>trực tiếp từ cache</strong> – không đọc lại HDFS ⇒ rất nhanh (Wikipedia 60 GB: 0,5 s từ RAM so với 20 s từ đĩa).</li>
+    </ol>
+  </div>
+  <h3>Chịu lỗi bằng lineage</h3>
+  <p>Driver nhớ mỗi RDD được tạo ra từ chuỗi transformation nào (ví dụ: HDFS file → filter → map). Nếu một partition bị mất (máy chết), Spark <strong>tính lại đúng partition đó</strong> từ dữ liệu gốc theo công thức – không cần lưu nhiều bản sao dữ liệu trung gian như MapReduce.</p>
+<pre><code># WordCount bằng PySpark
+counts = (sc.textFile("hdfs://...")
+            .flatMap(lambda line: line.split())
+            .map(lambda w: (w, 1))
+            .reduceByKey(lambda a, b: a + b))
+counts.saveAsTextFile("hdfs://.../out")   # action</code></pre>
+</section>
+
+<section class="card">
+  <h2>8. Tóm tắt &amp; tự kiểm tra</h2>
+  <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
+    MapReduce: viết map và reduce; framework lo lập lịch, đưa tính toán đến dữ liệu, shuffle/sort, chịu lỗi. HDFS: block + 3 replica, NameNode (metadata) + DataNode (dữ liệu), ghi một lần đọc nhiều lần. Combiner giảm mạng, chỉ dùng reducer làm combiner khi phép tính distributive (trung bình ⇒ dùng &lt;sum, count&gt;). MapReduce chậm cho thuật toán nhiều bước vì ghi HDFS giữa các bước ⇒ Spark: RDD trong RAM, transformation lazy, action kích hoạt, lineage để chịu lỗi.
+  </div>
+  <details class="qa"><summary>Vì sao không bỏ reducer khi đã có combiner?</summary>Combiner chỉ gộp cặp trong cùng một mapper; cặp cùng khoá ở các mapper khác nhau phải được gộp tại reducer.</details>
+  <details class="qa"><summary>Median có dùng reducer làm combiner được không?</summary>Không – trung vị của các trung vị con không bằng trung vị chung; median không distributive.</details>
+  <details class="qa"><summary>NameNode chết thì sao? DataNode chết thì sao?</summary>NameNode giữ metadata nên là điểm quan trọng nhất (cần dự phòng). DataNode chết: dữ liệu vẫn còn trên 2 replica khác, hệ thống tạo lại replica.</details>
+  <details class="qa"><summary>reduceByKey là transformation hay action?</summary>Transformation (trả về RDD mới, lazy).</details>
+  <div class="btn-row"><a class="btn" href="ch1.html">← Lý thuyết Chương 1</a><a class="btn primary" href="../chuong/ch2.html">📝 Làm bài tập Chương 2</a><a class="btn" href="ch3.html">Lý thuyết Chương 3 →</a></div>
+</section>
+</main>
+</div>
+</body>
+</html>

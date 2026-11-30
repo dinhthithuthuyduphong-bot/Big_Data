@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lý thuyết Chương 7</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../chuong/ch7.html">📝 Bài tập</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-title">Chương 7 – Mục lục</div><nav data-auto-toc></nav></aside>
+<main class="lt">
+
+<section class="card hero">
+  <h1>Chương 7. Recommender systems</h1>
+  <p><strong>Mục tiêu:</strong> hiểu utility matrix và các vấn đề (thưa, cold start); làm được content-based (item profile, user profile, cosine – có chuẩn hoá), collaborative filtering (Jaccard/cosine/Pearson, user-user, item-item), đánh giá bằng RMSE; hiểu baseline, interpolation weights và latent factor model (Netflix Prize).</p>
+</section>
+
+<section class="card">
+  <h2>1. Bài toán gợi ý</h2>
+  <p>Cửa hàng truyền thống có kệ hàng giới hạn ⇒ chỉ bày sản phẩm phổ biến. Web gần như không giới hạn ⇒ từ <strong>khan hiếm sang dồi dào</strong>: vô số sản phẩm “đuôi dài” (<strong>long tail</strong>) – mỗi cái bán ít nhưng tổng cộng rất lớn. Nhiều lựa chọn ⇒ cần bộ lọc tốt (ví dụ “Touching the Void” thành bestseller nhờ Amazon gợi ý kèm “Into Thin Air”).</p>
+  <p>Các loại gợi ý: biên tập thủ công (danh sách yêu thích, “phải xem”); tổng hợp đơn giản (Top 10, phổ biến nhất, mới tải lên); <strong>cá nhân hoá</strong> cho từng người (Amazon, Netflix) – nội dung chương này.</p>
+  <h3>Mô hình hình thức</h3>
+  <ul>
+    <li>X = tập khách hàng, S = tập sản phẩm, <strong>hàm tiện ích</strong> $u: X\times S \to R$, R = tập rating có thứ tự (0–5 sao, số thực [0,1]…).</li>
+    <li><strong>Utility matrix</strong>: hàng = user, cột = item, ô = rating. Hầu hết ô <strong>trống</strong> (thưa).</li>
+  </ul>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Avatar</th><th>LOTR</th><th>Matrix</th><th>Pirates</th></tr>
+    <tr><td>Alice</td><td>1</td><td></td><td>0,2</td><td></td></tr>
+    <tr><td>Bob</td><td></td><td>0,5</td><td></td><td>0,3</td></tr>
+    <tr><td>Carol</td><td>0,2</td><td></td><td>1</td><td></td></tr>
+    <tr><td>David</td><td></td><td></td><td></td><td>0,4</td></tr>
+  </table></div>
+  <h3>Ba vấn đề chính</h3>
+  <ol class="steps">
+    <li><strong>Thu thập rating:</strong> <em>explicit</em> – hỏi người dùng chấm điểm (ít ai chịu làm); <em>implicit</em> – suy từ hành vi (mua ⇒ thích; nhưng khó biết “không thích”).</li>
+    <li><strong>Ngoại suy rating chưa biết</strong> – chủ yếu quan tâm ô có rating <em>cao</em> (ta muốn biết bạn thích gì, không phải ghét gì). Khó vì ma trận thưa và <strong>cold start</strong>: item mới chưa có rating, user mới chưa có lịch sử.</li>
+    <li><strong>Đánh giá</strong> phương pháp.</li>
+  </ol>
+  <p>Ba hướng tiếp cận: <strong>Content-based</strong>, <strong>Collaborative filtering</strong>, <strong>Latent factor</strong>.</p>
+</section>
+
+<section class="card">
+  <h2>2. Content-based – dựa trên nội dung</h2>
+  <div class="callout idea"><span class="ct">💡 Ý tưởng</span>Gợi ý cho user x những item <strong>giống</strong> các item x đã đánh giá cao. Ví dụ: phim cùng diễn viên, đạo diễn, thể loại; trang web/tin tức có nội dung tương tự.</div>
+  <h3>2.1. Item profile</h3>
+  <p>Mỗi item = một vector đặc trưng (phim: diễn viên, đạo diễn, thể loại…; văn bản: các từ quan trọng). Chọn từ quan trọng bằng <strong>TF-IDF</strong> (term ≈ đặc trưng, document ≈ item):</p>
+  $$TF_{ij} = \frac{f_{ij}}{\max_k f_{kj}}\qquad IDF_i = \log\frac{N}{n_i}\qquad w_{ij} = TF_{ij}\times IDF_i$$
+  <p>$f_{ij}$: số lần term i xuất hiện trong tài liệu j; $n_i$: số tài liệu chứa term i; N: tổng số tài liệu. Term xuất hiện nhiều trong tài liệu này (TF cao) nhưng hiếm ở tài liệu khác (IDF cao) ⇒ đặc trưng tốt. Profile tài liệu = các từ có TF-IDF cao nhất.</p>
+  <div class="callout ex"><span class="ct">📘 Ví dụ</span>N = 1000, term có trong 10 tài liệu; trong tài liệu j term xuất hiện 5 lần, term nhiều nhất của j xuất hiện 10 lần ⇒ TF = 0,5; IDF = $\log_2 100 = 6{,}64$ ⇒ w = 3,32.</div>
+  <h3>2.2. User profile</h3>
+  <ul>
+    <li><strong>Trung bình (có trọng số)</strong> các item profile mà user đã đánh giá.</li>
+    <li><strong>Chuẩn hoá trọng số</strong>: trừ rating trung bình của user ⇒ item đánh giá dưới trung bình góp phần <em>âm</em>.</li>
+  </ul>
+  <div class="callout ex"><span class="ct">📘 Ví dụ 1 (boolean)</span>User thích 5 phim: 3 phim có diễn viên A, 2 phim có diễn viên B ⇒ profile: A = 3/5 = 0,6; B = 2/5 = 0,4.</div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ 2 (chuẩn hoá theo rating)</span>User chấm các phim có actor A: 3 và 5; các phim có actor B: 1, 2, 4. Trung bình mọi rating của user = 3. Trừ trung bình: A → 0, 2; B → −2, −1, 1. Profile: A = (0 + 2)/2 = <strong>1</strong>; B = (−2 − 1 + 1)/3 = <strong>−2/3</strong> ⇒ thích A, hơi không thích B.</div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ 3 (đặc trưng số)</span>Item 1 (2, 10) rating 3; item 2 (3, 12) rating 4; item 3 (4, 20) rating 1. Lấy trung bình có trọng số rating của item user thích (1 và 2): F1 = (3·2 + 4·3)/7 = 2,57; F2 = (3·10 + 4·12)/7 = 11,14.</div>
+  <h3>2.3. Dự đoán</h3>
+  $$u(x, i) = \cos(x, i) = \frac{x\cdot i}{\|x\|\,\|i\|}$$
+  <div class="callout warn"><span class="ct">⚠️ Phải chuẩn hoá đặc trưng khi thang đo khác nhau</span>
+    Bài máy tính (file BT.xlsx): tốc độ ~2–3 GHz, ổ đĩa ~300–640 GB, RAM 4–6 GB. Không chuẩn hoá ⇒ “disk” lấn át, mọi cosine ≈ 1 (vô nghĩa). Chuẩn hoá z-score từng đặc trưng $z = (x - \mu)/\sigma$ và trừ trung bình rating ⇒ cos(D, x) ≈ −0,89 (không thích), cos(E, x) ≈ 0,98 (thích). Xem lời giải đầy đủ ở trang bài tập.
+  </div>
+  <div class="grid2">
+    <div class="callout sum"><span class="ct">Ưu điểm</span>Không cần dữ liệu user khác; không bị cold-start <em>item</em>/sparsity; gợi ý được cho người có gu riêng; gợi ý được item mới, ít phổ biến (không có “first-rater problem”); <strong>giải thích được</strong> (“vì bạn thích phim có diễn viên A”).</div>
+    <div class="callout warn"><span class="ct">Nhược điểm</span>Khó tìm đặc trưng phù hợp (ảnh, phim, nhạc); user mới chưa có profile; <strong>overspecialization</strong> – chỉ gợi ý quanh sở thích cũ, người có nhiều sở thích bị bỏ sót; không tận dụng đánh giá chất lượng của người khác.</div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Collaborative filtering (CF) – lọc cộng tác</h2>
+  <div class="callout idea"><span class="ct">💡 Ý tưởng user-user</span>Tìm tập N những user có rating <strong>giống</strong> user x; ước lượng rating của x từ rating của họ. “Người giống bạn thích món này, nên chắc bạn cũng thích.”</div>
+  <h3>3.1. Đo độ giống nhau giữa hai user</h3>
+  <p>Ví dụ (7 phim: HP1, HP2, HP3, TW, SW1, SW2, SW3): A = (4, _, _, 5, 1, _, _), B = (5, 5, 4, _, _, _, _), C = (_, _, _, 2, 4, 5, _). Trực giác: A giống B (cùng thích HP1) hơn C (A ghét SW1 mà C thích).</p>
+  <div class="table-wrap"><table>
+    <tr><th>Độ đo</th><th class="l">Cách tính</th><th>sim(A,B)</th><th>sim(A,C)</th><th class="l">Nhận xét</th></tr>
+    <tr><td>Jaccard</td><td class="l">Tập phim đã chấm, bỏ qua giá trị</td><td>1/5</td><td>2/4</td><td class="l">✘ Sai thứ tự – bỏ qua giá trị rating</td></tr>
+    <tr><td>Cosine</td><td class="l">Ô trống = 0</td><td>0,38</td><td>0,32</td><td class="l">Đúng thứ tự nhưng sát nhau – coi ô trống là “ghét”</td></tr>
+    <tr><td>Centered cosine / Pearson</td><td class="l">Trừ trung bình mỗi user rồi cosine</td><td>0,09</td><td>−0,56</td><td class="l">✔ Rõ ràng: 0 = “không biết”, âm = ghét, dương = thích</td></tr>
+  </table></div>
+  <div class="callout def"><span class="ct">Pearson correlation</span>
+    $$sim(x, y) = \frac{\sum_{s\in S_{xy}}(r_{xs} - \bar r_x)(r_{ys} - \bar r_y)}{\sqrt{\sum_{s\in S_{xy}}(r_{xs}-\bar r_x)^2}\ \sqrt{\sum_{s\in S_{xy}}(r_{ys}-\bar r_y)^2}}$$
+    $S_{xy}$ = các item cả x và y đều đã chấm; $\bar r_x$ = rating trung bình của x.
+  </div>
+  <div class="callout ex"><span class="ct">📘 Tính centered cosine A–B từng bước</span>
+    <ol class="steps">
+      <li>Trung bình: A = (4+5+1)/3 = 10/3; B = (5+5+4)/3 = 14/3.</li>
+      <li>Trừ trung bình: A: HP1 = 2/3, TW = 5/3, SW1 = −7/3. B: HP1 = 1/3, HP2 = 1/3, HP3 = −2/3.</li>
+      <li>Tích vô hướng (chỉ HP1 chung): (2/3)(1/3) = 2/9 ≈ 0,222.</li>
+      <li>$\|A\| = \sqrt{4/9 + 25/9 + 49/9} = \sqrt{78}/3 \approx 2{,}944$; $\|B\| = \sqrt{6}/3 \approx 0{,}816$.</li>
+      <li>sim = 0,222/(2,944 · 0,816) ≈ <strong>0,092</strong>.</li>
+    </ol>
+  </div>
+  <h3>3.2. Dự đoán rating</h3>
+  <p>N = k user giống x nhất <em>đã chấm item i</em>:</p>
+  $$\text{Trung bình: } r_{xi} = \frac1k\sum_{y\in N} r_{yi}\qquad\text{Trung bình có trọng số: } r_{xi} = \frac{\sum_{y\in N} s_{xy}\, r_{yi}}{\sum_{y\in N} s_{xy}}$$
+  <h3>3.3. Item-item CF</h3>
+  <p>Đảo vai: với item i, tìm các item tương tự <em>mà user x đã chấm</em>, rồi dự đoán từ rating của x trên các item đó:</p>
+  $$r_{xi} = \frac{\sum_{j\in N(i;x)} s_{ij}\, r_{xj}}{\sum_{j\in N(i;x)} s_{ij}}$$
+  <div class="callout ex"><span class="ct">📘 Ví dụ slide: dự đoán rating của user 5 cho phim 1 (k = 2)</span>
+    <ol class="steps">
+      <li>Tính Pearson giữa phim 1 và các phim khác (mỗi phim là một hàng, trừ trung bình hàng): sim(1,2) = −0,18; sim(1,3) = <strong>0,41</strong>; sim(1,4) = −0,10; sim(1,5) = −0,31; sim(1,6) = <strong>0,59</strong>.</li>
+      <li>User 5 đã chấm phim 3 (2 điểm), 4, 5, 6 (3 điểm). Chọn 2 láng giềng giống nhất: phim 6 và phim 3.</li>
+      <li>$r_{1,5} = \dfrac{0{,}41\cdot2 + 0{,}59\cdot3}{0{,}41 + 0{,}59} = \dfrac{0{,}82 + 1{,}77}{1} = 2{,}6$.</li>
+    </ol>
+  </div>
+  <p><strong>Vì sao item-item thường tốt hơn user-user?</strong> Item “đơn giản” (một bộ phim thuộc một thể loại rõ ràng), còn user có nhiều sở thích khác nhau ⇒ độ tương tự giữa item ổn định hơn.</p>
+  <div class="grid2">
+    <div class="callout sum"><span class="ct">Ưu điểm CF</span>Dùng được cho <strong>mọi loại item</strong>; <strong>không cần chọn đặc trưng</strong>.</div>
+    <div class="callout warn"><span class="ct">Nhược điểm CF</span><strong>Cold start</strong> (cần đủ user); <strong>sparsity</strong> (khó tìm user chấm cùng item); <strong>first rater</strong> (item mới/hiếm chưa ai chấm thì không gợi ý được); <strong>popularity bias</strong> (khó gợi ý cho người gu độc, hay gợi ý đồ phổ biến).</div>
+  </div>
+  <p><strong>Hybrid:</strong> kết hợp nhiều recommender; thêm content-based (item profile) cho item mới, dữ liệu nhân khẩu học cho user mới.</p>
+  <p><strong>Độ phức tạp:</strong> tìm k user giống nhất tốn $O(|X|)$ mỗi lần ⇒ quá đắt lúc chạy; tiền tính toán ngây thơ $O(k\cdot|X|)$. Tăng tốc bằng kiến thức đã học: LSH (Ch.3), clustering (Ch.8), giảm chiều (Ch.4).</p>
+</section>
+
+<section class="card">
+  <h2>4. Đánh giá hệ gợi ý</h2>
+  <p>Che bớt một phần rating đã biết làm <em>tập test</em>, dự đoán rồi so với giá trị thật.</p>
+  $$RMSE = \sqrt{\frac{1}{|R|}\sum_{(x,i)\in R}(\hat r_{xi} - r_{xi})^2}$$
+  <div class="callout ex"><span class="ct">📘 Ví dụ</span>Dự đoán (4; 3,5; 2; 5; 1), thật (5; 3; 2; 4; 2) ⇒ sai số bình phương 1; 0,25; 0; 1; 1 ⇒ RMSE = $\sqrt{3{,}25/5} = 0{,}806$.</div>
+  <ul>
+    <li><strong>Precision at top 10:</strong> % item trong top 10 gợi ý mà user thật sự thích.</li>
+    <li><strong>Rank correlation (Spearman):</strong> $\rho = 1 - \frac{6\sum d_i^2}{n(n^2-1)}$ giữa xếp hạng của hệ thống và của user ($d_i$: chênh lệch hạng).</li>
+    <li>Mô hình 0/1: <strong>coverage</strong> (số user/item dự đoán được), <strong>precision</strong>, <strong>ROC</strong> (đánh đổi FP/FN).</li>
+  </ul>
+  <div class="callout warn"><span class="ct">⚠️ Lưu ý</span>RMSE thấp chưa chắc gợi ý tốt: ta chỉ quan tâm dự đoán đúng cho rating <em>cao</em>; mô hình có thể đúng trung bình nhưng sai ở item quan trọng.</div>
+  <p><strong>Netflix Prize:</strong> 100 triệu rating, 480.000 user, 17.770 phim (2000–2005); test là vài rating cuối của mỗi user; tiêu chí RMSE; Netflix đạt 0,9514; giải $1 triệu cho cải thiện 10%.</p>
+</section>
+
+<section class="card">
+  <h2>5. Mô hình hoá hiệu ứng toàn cục và cục bộ</h2>
+  <div class="callout def"><span class="ct">Baseline</span>
+    $$b_{xi} = \mu + b_x + b_i$$
+    μ = rating trung bình toàn hệ; $b_x$ = (trung bình của user x) − μ (user khó tính hay dễ tính); $b_i$ = (trung bình của item i) − μ (phim hay hay dở).
+  </div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ Joe và The Sixth Sense</span>
+    <strong>Toàn cục:</strong> μ = 3,7; Sixth Sense cao hơn trung bình 0,5; Joe chấm thấp hơn trung bình 0,2 ⇒ baseline = 3,7 + 0,5 − 0,2 = <strong>4</strong>.
+    <br><strong>Cục bộ (CF):</strong> Joe không thích phim liên quan “Signs” (thấp hơn kỳ vọng 1 sao) ⇒ dự đoán cuối = 4 − 1 = <strong>3</strong>.
+  </div>
+  <h3>CF kết hợp baseline</h3>
+  $$\hat r_{xi} = b_{xi} + \frac{\sum_{j\in N(i;x)} s_{ij}(r_{xj} - b_{xj})}{\sum_{j\in N(i;x)} s_{ij}}$$
+  <p>Vấn đề: độ đo tương tự $s_{ij}$ “tuỳ tiện”; xét từng cặp bỏ qua tương tác giữa nhiều item; trung bình có trọng số là ràng buộc cứng.</p>
+  <h3>Interpolation weights – học trọng số từ dữ liệu</h3>
+  $$\hat r_{xi} = b_{xi} + \sum_{j\in N(i;x)} w_{ij}\,(r_{xj} - b_{xj})$$
+  <ul>
+    <li>Dùng <strong>tổng có trọng số</strong> (không cần $\sum w_{ij} = 1$); $w_{ij}$ mô tả quan hệ giữa phim i và j, <em>không phụ thuộc user</em>.</li>
+    <li>Tìm w tối thiểu sai số trên tập train: $J(w) = \sum_{(x,i)\in R}\big(\hat r_{xi} - r_{xi}\big)^2$.</li>
+    <li><strong>Gradient descent:</strong> lặp $w \leftarrow w - \eta\nabla_w J$ đến khi $|w_{new} - w_{old}| &lt; \varepsilon$, với $\frac{\partial J}{\partial w_{ij}} = 2\sum_{x,i}\Big(b_{xi} + \sum_k w_{ik}(r_{xk}-b_{xk}) - r_{xi}\Big)(r_{xj} - b_{xj})$.</li>
+  </ul>
+  <p>Kết quả RMSE: CF cơ bản 0,94 → CF + biases + learned weights 0,91.</p>
+</section>
+
+<section class="card">
+  <h2>6. Latent factor model</h2>
+  <div class="callout idea"><span class="ct">💡 Trực giác</span>
+    Mỗi phim và mỗi user được mô tả bằng vài “yếu tố ẩn” (ví dụ: nghiêm túc ↔ hài hước, dành cho nam ↔ nữ). Phim nằm ở một điểm trong không gian yếu tố, user cũng vậy. User thích phim “gần hướng” với mình ⇒ rating ≈ tích vô hướng.
+  </div>
+  $$R \approx Q\cdot P^T,\qquad \hat r_{xi} = q_i\cdot p_x = \sum_f q_{if}\,p_{xf}$$
+  <p>$q_i$ = hàng i của Q (item × factors), $p_x$ = cột x của $P^T$ (factors × users). Liên hệ SVD (Ch.4): A = R, Q = U, $P^T = \Sigma V^T$.</p>
+  <div class="callout warn"><span class="ct">⚠️ Vì sao không dùng SVD trực tiếp?</span>SVD tối thiểu sai số trên <em>mọi</em> ô, nghĩa là coi ô trống là 0 – sai với utility matrix (trống = chưa biết). Hơn nữa SVD không xác định khi thiếu giá trị. ⇒ Tìm P, Q tối thiểu sai số <strong>chỉ trên rating đã biết</strong>, không cần cột trực giao/đơn vị:
+  $$\min_{P,Q}\sum_{(i,x)\in R}(r_{xi} - q_i\cdot p_x)^2$$</div>
+  <h3>Overfitting và regularization</h3>
+  <p>Muốn nhiều factor k để bắt nhiều tín hiệu, nhưng khi k lớn (ví dụ k &gt; 2 trong slide) SSE trên test bắt đầu <em>tăng</em>: mô hình có quá nhiều tham số tự do nên khớp cả nhiễu. Giải pháp – thêm phạt độ dài vector:</p>
+  $$\min_{P,Q}\sum_{(x,i)\in R}(r_{xi} - q_i\cdot p_x)^2 + \lambda\Big[\sum_x\|p_x\|^2 + \sum_i\|q_i\|^2\Big]$$
+  <p>“Sai số” + λ·“độ dài”. Ý nghĩa: user/item có nhiều dữ liệu thì được phép có vector “giàu”; ít dữ liệu thì bị co về gần 0 (dự đoán gần trung bình). Ta không quan tâm giá trị hàm mục tiêu mà quan tâm P, Q đạt cực tiểu.</p>
+  <h3>Thêm bias – mô hình đầy đủ</h3>
+  $$\hat r_{xi} = \underbrace{\mu}_{\text{trung bình}} + \underbrace{b_x}_{\text{bias user}} + \underbrace{b_i}_{\text{bias phim}} + \underbrace{q_i\cdot p_x}_{\text{tương tác}}$$
+  <div class="callout ex"><span class="ct">📘 Ví dụ</span>μ = 3,7; bạn khó tính $b_x = -1$; Star Wars $b_i = +0{,}5$ ⇒ phần baseline 3,2. Nếu $q_i = (1{,}2;\ -0{,}5)$, $p_x = (0{,}8;\ 0{,}4)$ thì tương tác = 0,96 − 0,2 = 0,76 ⇒ dự đoán 3,96.</div>
+  <p>Mọi tham số ($b_x, b_i, q_i, p_x$) học bằng <strong>stochastic gradient descent</strong> với regularization.</p>
+  <div class="table-wrap"><table>
+    <tr><th class="l">Phương pháp</th><th>RMSE Netflix</th></tr>
+    <tr><td class="l">Global average</td><td>1,1296</td></tr><tr><td class="l">User average</td><td>1,0651</td></tr><tr><td class="l">Movie average</td><td>1,0533</td></tr>
+    <tr><td class="l">Netflix (Cinematch)</td><td>0,9514</td></tr><tr><td class="l">Basic CF</td><td>0,94</td></tr><tr><td class="l">CF++ (biases + learned weights)</td><td>0,91</td></tr>
+    <tr><td class="l">Latent factors</td><td>0,90</td></tr><tr><td class="l">Latent factors + biases</td><td>0,89</td></tr><tr><td class="l">Grand Prize</td><td>0,8563</td></tr>
+  </table></div>
+  <p>Ứng dụng mở rộng: lấp dữ liệu ảnh vệ tinh bị mây che (mỗi ảnh là một hàng, ô bị mây = ô trống, phân rã P, Q với k yếu tố); recommender dựa trên đồ thị/GNN (HybridGCN, knowledge graph).</p>
+</section>
+
+<section class="card">
+  <h2>7. Tóm tắt &amp; tự kiểm tra</h2>
+  <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
+    Utility matrix thưa, cold start. Content-based: TF-IDF → item profile, user profile = trung bình (chuẩn hoá) item đã chấm, dự đoán bằng cosine; chuẩn hoá đặc trưng khác thang đo. CF: Jaccard ✘, cosine (trống = 0), Pearson/centered ✔; user-user, item-item $\sum s r/\sum s$. RMSE. Baseline $\mu + b_x + b_i$; interpolation weights học bằng GD. Latent factor $q_i\cdot p_x$ chỉ trên rating đã biết + regularization λ; đầy đủ $\mu + b_x + b_i + q_i\cdot p_x$ học bằng SGD.
+  </div>
+  <details class="qa"><summary>Một cửa hàng mới mở, chưa có rating – nên dùng phương pháp nào?</summary>Content-based (hoặc hybrid với dữ liệu nhân khẩu học) vì CF và latent factor cần nhiều rating.</details>
+  <details class="qa"><summary>Centered cosine = 0 nghĩa là gì?</summary>Không có thông tin cho thấy giống hay khác (ví dụ không có item chung có độ lệch khác 0).</details>
+  <details class="qa"><summary>Tăng λ thì mô hình thay đổi thế nào?</summary>Vector bị co mạnh hơn ⇒ mô hình đơn giản hơn, giảm overfitting; λ quá lớn ⇒ underfitting (dự đoán gần baseline).</details>
+  <details class="qa"><summary>Overspecialization là nhược điểm của phương pháp nào?</summary>Content-based – chỉ gợi ý item giống những gì user đã thích.</details>
+  <div class="btn-row"><a class="btn" href="ch6.html">← Lý thuyết Chương 6</a><a class="btn primary" href="../chuong/ch7.html">📝 Làm bài tập Chương 7</a><a class="btn" href="ch8.html">Lý thuyết Chương 8 →</a></div>
+</section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lý thuyết Chương 5</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../chuong/ch5.html">📝 Bài tập</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-title">Chương 5 – Mục lục</div><nav data-auto-toc></nav></aside>
+<main class="lt">
+
+<section class="card hero">
+  <h1>Chương 5. Data streaming</h1>
+  <p><strong>Mục tiêu:</strong> hiểu kiến trúc hệ thống xử lý luồng (thu thập → hàng đợi → phân tích → lưu trữ), Kafka và 3 kiểu đảm bảo giao nhận, cửa sổ thời gian, và 4 thuật toán kinh điển trên luồng: lấy mẫu, Bloom filter, Count-Min sketch, Flajolet–Martin. Cuối cùng là Edge/Fog/Cloud.</p>
+</section>
+
+<section class="card">
+  <h2>1. Dữ liệu luồng là gì?</h2>
+  <p>Dữ liệu đến <strong>liên tục, không có điểm kết thúc</strong> (click, cảm biến, giao dịch, log…). Ta không thể “lưu hết rồi mới xử lý”: phải xử lý <em>khi dữ liệu đang chảy qua</em>, với bộ nhớ giới hạn.</p>
+  <h3>Phân loại hệ thời gian thực</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Loại</th><th class="l">Ví dụ</th><th>Độ trễ</th><th class="l">Nếu trễ thì sao?</th></tr>
+    <tr><td><strong>Hard</strong></td><td class="l">Máy tạo nhịp tim, phanh ABS</td><td>µs – ms</td><td class="l">Không chấp nhận: hỏng toàn hệ thống, nguy hiểm tính mạng</td></tr>
+    <tr><td><strong>Soft</strong></td><td class="l">Đặt vé máy bay, báo giá chứng khoán, VoIP</td><td>ms – s</td><td class="l">Chịu được ít, không nguy hiểm</td></tr>
+    <tr><td><strong>Near</strong></td><td class="l">Skype video, nhà thông minh</td><td>s – phút</td><td class="l">Chịu được nhiều</td></tr>
+  </table></div>
+  <p>Data streaming (phân tích luồng dữ liệu lớn) thường thuộc loại <em>soft/near real-time</em>.</p>
+</section>
+
+<section class="card">
+  <h2>2. Kiến trúc hệ thống streaming</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 700 200" role="img" aria-label="Kiến trúc streaming">
+      <defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g font-size="12" fill="currentColor" text-anchor="middle">
+        <g fill="none" stroke="currentColor"><rect x="5" y="70" width="95" height="50" rx="8"/><rect x="125" y="70" width="105" height="50" rx="8"/><rect x="255" y="70" width="115" height="50" rx="8"/><rect x="395" y="70" width="105" height="50" rx="8"/><rect x="525" y="15" width="165" height="45" rx="8"/><rect x="525" y="130" width="165" height="45" rx="8"/></g>
+        <text x="52" y="99">Data source</text><text x="177" y="92">Collection</text><text x="177" y="108">tier</text><text x="312" y="92">Message</text><text x="312" y="108">queuing tier</text><text x="447" y="92">Analysis</text><text x="447" y="108">tier</text>
+        <text x="607" y="35">In-memory store</text><text x="607" y="50" font-size="11">→ Data access tier</text><text x="607" y="157">Long-term store</text>
+        <g stroke="currentColor" stroke-width="1.5" marker-end="url(#m5)"><path d="M100 95h23M230 95h23M370 95h23M500 85l23-35M500 105l23 35"/></g>
+      </g>
+    </svg>
+    <figcaption>Dữ liệu đi qua: thu thập → hàng đợi thông điệp → phân tích → lưu trữ / truy cập</figcaption>
+  </figure>
+  <dl class="kv">
+    <dt>Collection tier</dt><dd>Nhận dữ liệu từ nguồn (thiết bị, web, app).</dd>
+    <dt>Message queuing tier</dt><dd>Hàng đợi (Kafka…) đứng giữa để <strong>tách</strong> bên gửi và bên xử lý.</dd>
+    <dt>Analysis tier</dt><dd>Chạy thuật toán trên luồng (Spark Streaming, Storm, Flink, Samza).</dd>
+    <dt>In-memory store</dt><dd>Lưu kết quả vừa phân tích để truy cập nhanh (đôi khi cần “quay lại” lấy dữ liệu vừa phân tích).</dd>
+    <dt>Long-term store</dt><dd>Lưu lâu dài để phân tích sau (batch).</dd>
+  </dl>
+  <h3>2.1. Các mẫu thu thập dữ liệu (ingestion patterns)</h3>
+  <dl class="kv">
+    <dt>Request / response</dt><dd>Client gửi yêu cầu, chờ trả lời. Có 3 biến thể: đồng bộ (client đứng chờ), half-async, full-async (cả hai bên không chặn).</dd>
+    <dt>Request / acknowledge</dt><dd>Server chỉ trả về một <em>xác nhận</em> (thường là một mã định danh duy nhất) để dùng cho các lần gọi sau. Ví dụ: lần đầu khách vào web nhận mã, các lần sau gửi kèm mã khi gọi dịch vụ dự đoán.</dd>
+    <dt>Publish / subscribe</dt><dd>Bên phát đăng thông điệp lên <em>topic</em>, mọi bên đăng ký topic đều nhận.</dd>
+    <dt>One-way</dt><dd>“Bắn rồi quên” (fire and forget): không cần phản hồi, thậm chí không biết server có nhận được không. Ví dụ cảm biến môi trường, server gửi số liệu cho hệ giám sát, thẻ RFID.</dd>
+    <dt>Stream</dt><dd>Đảo vai: hệ thống thu thập <em>chủ động kết nối</em> tới nguồn; một yêu cầu ⇒ một luồng dữ liệu liên tục trả về.</dd>
+  </dl>
+  <h3>2.2. Hàng đợi: Producer – Broker – Consumer</h3>
+  <p><strong>Producer</strong> gửi thông điệp cho <strong>broker</strong>; broker đặt vào hàng đợi; <strong>consumer</strong> đọc từ broker.</p>
+  <div class="callout idea"><span class="ct">💡 Vì sao cần hàng đợi ở giữa?</span>
+    Nếu producer gửi nhanh hơn consumer xử lý mà nối thẳng nhau: (A) lúc đầu ổn → (B) <strong>backpressure</strong> (áp lực tồn đọng) tăng dần → (C) “đường ống vỡ”, dữ liệu rơi mất vĩnh viễn. Hàng đợi làm “bể chứa” cách ly hai bên.
+  </div>
+  <p>Hai mô hình: <strong>Point-to-Point</strong> (queue – mỗi thông điệp chỉ một receiver nhận) và <strong>Publish/Subscribe</strong> (topic – nhiều subscriber cùng nhận).</p>
+</section>
+
+<section class="card">
+  <h2>3. Kafka và đảm bảo giao nhận</h2>
+  <p><strong>Kafka</strong> = “hệ thống publish-subscribe được thiết kế lại như một <em>distributed commit log</em>” – nhanh, khả mở, bền vững, phân tán.</p>
+  <dl class="kv">
+    <dt>Topic</dt><dd>Kênh/chủ đề chứa thông điệp cùng loại.</dd>
+    <dt>Partition</dt><dd>Topic chia thành nhiều phần để song song hoá; mỗi partition là một log chỉ ghi thêm.</dd>
+    <dt>Offset</dt><dd>Số thứ tự của thông điệp trong partition – consumer nhớ offset để biết đã đọc tới đâu.</dd>
+    <dt>Broker / Cluster</dt><dd>Máy chủ Kafka / tập các broker.</dd>
+    <dt>Replica</dt><dd>Bản sao partition trên broker khác để chịu lỗi.</dd>
+    <dt>ZooKeeper</dt><dd>Dịch vụ tập trung lưu cấu hình, trạng thái broker/topic/partition và thông báo thay đổi cho Kafka (theo slide: Kafka không chạy được nếu thiếu ZooKeeper).</dd>
+  </dl>
+  <h3>Ba kiểu đảm bảo giao nhận (delivery semantics)</h3>
+  <p>Mấu chốt: consumer <strong>commit offset</strong> (báo “đã xử lý tới đây”) <em>trước</em> hay <em>sau</em> khi xử lý?</p>
+  <div class="table-wrap"><table>
+    <tr><th>Kiểu</th><th class="l">Cách làm</th><th class="l">Hệ quả</th></tr>
+    <tr><td><strong>At most once</strong><br>(tối đa 1 lần)</td><td class="l">Commit offset <em>ngay khi nhận</em>, rồi mới xử lý</td><td class="l">Xử lý lỗi ⇒ thông điệp đó <strong>mất</strong> (không đọc lại). Không bao giờ trùng.</td></tr>
+    <tr><td><strong>At least once</strong><br>(ít nhất 1 lần) – ưu tiên</td><td class="l">Xử lý xong <em>rồi mới commit</em></td><td class="l">Không mất; nhưng nếu lỗi sau khi xử lý mà chưa commit ⇒ đọc lại ⇒ <strong>xử lý trùng</strong> (gửi 2 email…). Lỗi lặp mãi có thể gây vòng lặp vô hạn.</td></tr>
+    <tr><td><strong>Exactly once</strong><br>(đúng 1 lần)</td><td class="l">Kafka Streams API; hoặc tự cài: lưu metadata (offset của thông điệp cuối), không gửi lại mù quáng mà kiểm tra broker, phát hiện &amp; bỏ trùng</td><td class="l">Không mất, không trùng – khó và tốn nhất.</td></tr>
+  </table></div>
+  <div class="callout idea"><span class="ct">💡 Mẹo dùng at-least-once an toàn</span>Làm cho xử lý <strong>idempotent</strong>: xử lý 2 lần cho cùng kết quả như 1 lần (ví dụ “đặt trạng thái = ĐÃ GIAO” thay vì “cộng thêm 1”).</div>
+</section>
+
+<section class="card">
+  <h2>4. Phân tích dữ liệu luồng</h2>
+  <div class="table-wrap"><table>
+    <tr><th></th><th class="l">DBMS truyền thống (RDBMS, Hadoop, HBase…)</th><th class="l">Hệ streaming</th></tr>
+    <tr><td>Dữ liệu</td><td class="l">Nằm yên (at rest), ta truy vấn nó</td><td class="l">Đang chảy (in-flight), dữ liệu đi qua truy vấn</td></tr>
+    <tr><td>Truy vấn</td><td class="l">Một lần (one-time), kiểu <strong>pull</strong>: hỏi – trả lời – quên</td><td class="l"><strong>Liên tục</strong> (continuous): đăng ký một lần, kết quả được <strong>push</strong> đều đặn</td></tr>
+    <tr><td>Khi hệ thống ngừng</td><td class="l">Dữ liệu không đổi; truy vấn đang chạy bị quên, người dùng phải chạy lại</td><td class="l">Nguồn vẫn sinh dữ liệu ⇒ phải “đuổi kịp” sau khi chạy lại; truy vấn đã đăng ký thường tiếp tục như chưa từng dừng</td></tr>
+  </table></div>
+  <p><strong>Ad-hoc query</strong>: hỏi một lần (“max đến giờ là bao nhiêu?”). <strong>Continuous query</strong>: hỏi mãi (“cứ 5 phút báo max, vượt ngưỡng thì cảnh báo”).</p>
+  <h3>Các ràng buộc khi xử lý luồng</h3>
+  <dl class="kv">
+    <dt>One-pass</dt><dd>Chỉ có <em>một lần</em> nhìn thấy dữ liệu (không lưu lại) – nhiều thuật toán khai phá cần lặp nhiều lần không dùng được.</dd>
+    <dt>Concept drift</dt><dd>Tính chất thống kê của dữ liệu thay đổi theo thời gian ⇒ mô hình dự đoán cũ kém đi.</dd>
+    <dt>Resource constraints</dt><dd>Lúc cao điểm không xử lý kịp ⇒ phải bỏ bớt tuple (<strong>load shedding</strong>).</dd>
+    <dt>Domain constraints</dt><dd>Dữ liệu quá lớn gây khó khăn riêng cho từng lĩnh vực.</dd>
+  </dl>
+  <h3>Stream time và event time</h3>
+  <p><strong>Event time</strong> $T_{event}(e)$: lúc sự kiện thật sự xảy ra. <strong>Stream time</strong> $T_{stream}(e)$: lúc sự kiện vào hệ thống. Luôn có $T_{stream} &gt; T_{event}$ và <strong>time skew</strong> $= T_{stream}(e) - T_{event}(e)$ (ví dụ cảm biến mất mạng, gửi bù sau).</p>
+  <h3>Cửa sổ (window)</h3>
+  <p>Luồng vô hạn nên ta chỉ tính trên một “cửa sổ” dữ liệu. Hai chính sách: <strong>trigger policy</strong> – khi nào chạy tính toán; <strong>eviction policy</strong> – khi nào đẩy phần tử ra khỏi cửa sổ. Cả hai dựa trên <em>thời gian</em> hoặc <em>số lượng</em>.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 620 170" role="img" aria-label="Sliding và tumbling window">
+      <g font-size="12" fill="currentColor">
+        <text x="5" y="20" font-weight="700">Sliding (dài 10′, trượt 5′)</text>
+        <path d="M5 70h600" stroke="currentColor"/>
+        <g fill="none" stroke="#2952cc" stroke-width="2"><rect x="20" y="35" width="200" height="25" rx="4"/><rect x="120" y="45" width="200" height="25" rx="4"/><rect x="220" y="35" width="200" height="25" rx="4"/></g>
+        <text x="5" y="105" font-weight="700">Tumbling (10′)</text>
+        <path d="M5 150h600" stroke="currentColor"/>
+        <g fill="none" stroke="#0f8a7e" stroke-width="2"><rect x="20" y="118" width="200" height="25" rx="4"/><rect x="220" y="118" width="200" height="25" rx="4"/><rect x="420" y="118" width="180" height="25" rx="4"/></g>
+        <text x="450" y="55" font-size="11">cửa sổ chồng lấn</text><text x="440" y="110" font-size="11">không chồng lấn</text>
+      </g>
+    </svg>
+    <figcaption>Sliding window chồng lấn nhau; tumbling window nối tiếp không chồng lấn</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Sliding window:</strong> theo thời gian. <em>Window length</em> = eviction (giữ dữ liệu bao lâu); <em>sliding interval</em> = trigger (bao lâu tính một lần). Mỗi sự kiện thuộc length/interval cửa sổ.</li>
+    <li><strong>Tumbling window:</strong> eviction khi cửa sổ <em>đầy</em> (xoá sạch); trigger theo <em>số lượng</em> (count-based, ví dụ mỗi 100 phần tử) hoặc <em>thời gian</em> (temporal). Mỗi sự kiện thuộc đúng 1 cửa sổ.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>5. Thuật toán trên luồng</h2>
+  <p>Bốn câu hỏi kinh điển, mỗi câu một thuật toán: <strong>lấy mẫu</strong> (sampling), <strong>đã từng xuất hiện chưa?</strong> (membership – Bloom filter), <strong>xuất hiện bao nhiêu lần?</strong> (frequency – Count-Min), <strong>có bao nhiêu phần tử khác nhau?</strong> (counting distinct – Flajolet–Martin).</p>
+
+  <h3>5.1. Sampling</h3>
+  <ul>
+    <li><strong>Tỉ lệ cố định</strong> (ví dụ 1/10): băm <em>khoá</em> (ví dụ user id) vào 10 bucket, chỉ giữ bucket 0. Băm theo khoá (không chọn ngẫu nhiên từng tuple) để giữ <em>toàn bộ</em> dữ liệu của các user được chọn ⇒ thống kê theo user mới đúng.</li>
+    <li><strong>Kích thước cố định s – Reservoir sampling:</strong></li>
+  </ul>
+  <div class="callout def"><span class="ct">Reservoir sampling</span>
+    <ol class="steps">
+      <li>Giữ nguyên s phần tử đầu tiên.</li>
+      <li>Phần tử thứ n (n &gt; s) đến: giữ nó với xác suất $s/n$, ngược lại bỏ.</li>
+      <li>Nếu giữ: thay một phần tử <em>chọn ngẫu nhiên đều</em> trong mẫu.</li>
+    </ol>
+    Kết quả: sau n phần tử, <strong>mỗi phần tử đã thấy đều nằm trong mẫu với xác suất $s/n$</strong> (mẫu ngẫu nhiên đều).
+  </div>
+  <div class="callout idea"><span class="ct">💡 Vì sao đúng? (quy nạp)</span>
+    Giả sử sau n−1 phần tử, mỗi phần tử có xác suất $\frac{s}{n-1}$. Phần tử thứ n vào mẫu với xác suất $\frac sn$ ✔. Một phần tử cũ <em>bị đẩy ra</em> khi phần tử mới được giữ <em>và</em> chọn trúng nó: $\frac sn\cdot\frac1s = \frac1n$ ⇒ ở lại với xác suất $\frac{s}{n-1}\cdot\left(1-\frac1n\right) = \frac{s}{n-1}\cdot\frac{n-1}{n} = \frac sn$ ✔.
+  </div>
+
+  <h3>5.2. Membership – Bloom filter</h3>
+  <div class="callout def">
+    Mảng m bit (ban đầu toàn 0) + k hàm băm độc lập.
+    <ul>
+      <li><strong>Thêm x:</strong> đặt bit $h_1(x), \dots, h_k(x)$ thành 1.</li>
+      <li><strong>Kiểm tra z:</strong> “có” nếu <em>tất cả</em> bit $h_i(z)$ đều là 1 (phép AND); chỉ cần 1 bit là 0 ⇒ chắc chắn “không”.</li>
+    </ul>
+    ⇒ <strong>Không có false negative</strong> (đã thêm thì luôn “có”), <strong>có thể có false positive</strong> (các bit tình cờ được phần tử khác bật).
+  </div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ nhỏ</span>m = 10 bit, k = 2, $h_1(x) = x \bmod 10$, $h_2(x) = (3x) \bmod 10$. Thêm 7: bật bit 7 và 1. Thêm 12: bật bit 2 và 6. Kiểm tra 22: $h_1 = 2$ (1), $h_2 = 6$ (1) ⇒ trả lời “có” – nhưng 22 chưa từng được thêm ⇒ <strong>false positive</strong>. Kiểm tra 5: bit 5 = 0 ⇒ “không” (chắc chắn đúng).</div>
+  <div class="callout def"><span class="ct">Công thức xác suất (mô hình “ném phi tiêu”)</span>
+    Ném y phi tiêu ngẫu nhiên vào x mục tiêu ⇒ P(một mục tiêu không bị trúng) $= (1-\frac1x)^y \approx e^{-y/x}$.
+    <br>n phần tử, k hàm, m bit ⇒ y = kn phi tiêu, x = m mục tiêu:
+    $$P(\text{bit} = 0) \approx e^{-kn/m},\qquad P(\text{false positive}) \approx \left(1 - e^{-kn/m}\right)^k$$
+    Ví dụ lọc spam: 1 tỷ email hợp lệ, 8 tỷ bit. k = 1: $1 - e^{-1/8} = 0{,}1175$. k = 2: $(1 - e^{-1/4})^2 = 0{,}2212^2 \approx 0{,}0489$ ⇒ tốt hơn. k tối ưu ≈ $\frac mn\ln 2$.
+  </div>
+
+  <h3>5.3. Frequency – Count-Min sketch</h3>
+  <div class="callout def">
+    Bảng w hàng × m cột bộ đếm ($m \ll$ số phần tử khác nhau), mỗi hàng một hàm băm (độc lập từng đôi).
+    <ul>
+      <li><strong>Count:</strong> phần tử x đến ⇒ ở mỗi hàng j, tăng ô $h_j(x)$ thêm 1.</li>
+      <li><strong>Min:</strong> ước lượng tần suất x = $\min_j \text{count}[j][h_j(x)]$.</li>
+    </ul>
+    Mỗi ô ≥ tần suất thật (va chạm chỉ <em>cộng thêm</em>) ⇒ <strong>không bao giờ đếm thiếu, có thể đếm dư</strong>; lấy min để giảm phần dư. Ví dụ thực nghiệm: bảng 8 × 128 cho sai số tương đối ~1,5% với xác suất 99,6%.
+  </div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ</span>2 hàng × 3 cột; $h_1$: a→0, b→1, c→0; $h_2$: a→2, b→2, c→1. Luồng a, b, a, c, a, b (thật: a = 3, b = 2, c = 1). Hàng 1: [4, 2, 0]; hàng 2: [0, 1, 5]. Ước lượng a = min(4, 5) = 4 (dư 1); b = min(2, 5) = 2; c = min(4, 1) = 1.</div>
+  <p>Loại truy vấn: <em>point query</em> (tần suất một phần tử), <em>range query</em> (tổng tần suất trong khoảng), <em>inner product query</em> (kích thước phép join giữa hai sketch – ví dụ “sản phẩm nào được xem sau khi quảng cáo hiển thị?”).</p>
+
+  <h3>5.4. Counting distinct – Flajolet–Martin</h3>
+  <div class="callout idea"><span class="ct">💡 Trực giác</span>
+    Tung đồng xu: muốn thấy dãy 4 mặt sấp liên tiếp (xác suất $1/16$), bạn cần tung khoảng 16 lần. Tương tự, băm mỗi phần tử thành chuỗi bit ngẫu nhiên; xác suất giá trị băm <em>kết thúc bằng ít nhất r số 0</em> là $2^{-r}$. Nếu đã thấy một giá trị có r số 0 ở cuối ⇒ có lẽ đã có khoảng $2^r$ phần tử <strong>khác nhau</strong> (phần tử trùng cho cùng giá trị băm nên không “tăng cơ hội”).
+  </div>
+  <div class="callout def">
+    <ol class="steps">
+      <li>Với mỗi phần tử a: tính h(a) dạng bit; <strong>tail length</strong> = số bit 0 ở cuối.</li>
+      <li>R = tail length lớn nhất đã thấy.</li>
+      <li>Ước lượng số phần tử phân biệt $\approx 2^R$ (hiệu chỉnh: $2^R/\varphi$, $\varphi \approx 0{,}77351$).</li>
+    </ol>
+    Với m phần tử phân biệt, P(không phần tử nào có tail ≥ r) $= (1 - 2^{-r})^m \approx e^{-m2^{-r}}$: nếu $m \gg 2^r$ thì xác suất này ≈ 0 (chắc chắn thấy), nếu $m \ll 2^r$ thì ≈ 1 (khó thấy) ⇒ $2^R$ thường cùng cỡ với m.
+  </div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ</span>Luồng 3, 1, 4, 1, 5, 9, 2, 6, 5; $h(x) = (3x+7) \bmod 32$ ⇒ 16, 10, 19, 10, 22, 2, 13, 25, 22. 16 = 10000 có tail 4 (lớn nhất) ⇒ R = 4 ⇒ ước lượng $2^4 = 16$ (thật là 7). Một hàm băm dao động rất lớn ⇒ thực tế dùng nhiều hàm, gom nhóm, lấy trung vị của trung bình; các thuật toán hiện đại: LogLog, <strong>HyperLogLog</strong>, HyperLogLog++ (dựa trên bit-pattern), MinCount, Bar-Yossef (dựa trên thống kê thứ tự – giá trị nhỏ nhất).</div>
+</section>
+
+<section class="card">
+  <h2>6. Edge, Fog và Cloud computing</h2>
+  <div class="table-wrap"><table>
+    <tr><th></th><th class="l">Edge</th><th class="l">Fog</th><th class="l">Cloud</th></tr>
+    <tr><td>Vị trí</td><td class="l">Sát thiết bị (trên thiết bị, gateway)</td><td class="l">Lớp giữa edge và cloud</td><td class="l">Trung tâm dữ liệu xa</td></tr>
+    <tr><td>Độ trễ</td><td class="l">Thấp nhất, phản hồi tức thì</td><td class="l">Thấp</td><td class="l">Cao nhất</td></tr>
+    <tr><td>Năng lực</td><td class="l">Tính toán, lưu trữ hạn chế</td><td class="l">Vừa phải, có thể chia sẻ tài nguyên</td><td class="l">Rất mạnh, mở rộng linh hoạt</td></tr>
+    <tr><td>Cấu trúc</td><td class="l">Phi tập trung, các node làm việc <em>độc lập</em></td><td class="l">Phi tập trung, các node <em>kết nối thành mạng</em>, phân phối lại tải</td><td class="l">Tập trung</td></tr>
+    <tr><td>Phù hợp</td><td class="l">Xử lý ngay tại chỗ</td><td class="l">Lọc, phân tích thời gian thực; chỉ gửi dữ liệu quan trọng lên cloud</td><td class="l">Big data analytics, lưu trữ dài hạn, phân tích lịch sử</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Edge node</strong> gửi <em>mọi</em> dữ liệu thu được (không phân biệt quan trọng). <strong>Fog node</strong> nhận dữ liệu, giữ lại/xoá phần không quan trọng và chuyển phần quan trọng lên cloud ⇒ tiết kiệm dung lượng cloud và băng thông.</li>
+    <li>Lợi ích của fog: đặt xử lý đúng chỗ, tối ưu độ trễ, tiết kiệm băng thông, thu thập và bảo mật dữ liệu. Mô hình: sensors – actuators – fog node nhiều tầng – cloud.</li>
+    <li><strong>Cloudlet:</strong> data center nhỏ, “di động hoá” ở rìa Internet – tầng giữa trong kiến trúc 3 tầng <em>mobile device – cloudlet – cloud</em>, phục vụ ứng dụng di động nặng, cần độ trễ thấp.</li>
+    <li>Ví dụ trong slide: tưới tiêu thông minh (cảm biến độ ẩm/nhiệt → gateway → node thu thập → phân tích in-stream và batch → bơm), xe buýt thông minh. Giải pháp nhỏ như <strong>ThingsBoard</strong> (thu thập nhiều giao thức, rule engine, hàng đợi) không cần Kafka + Spark.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>7. Tóm tắt &amp; tự kiểm tra</h2>
+  <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
+    Kiến trúc: collection → message queue (Kafka: topic, partition, offset, broker, ZooKeeper) → analysis → in-memory/long-term store. Semantics: at-most-once (commit trước, có thể mất), at-least-once (commit sau, có thể trùng), exactly-once (Streams API). Window: sliding (chồng lấn) vs tumbling (không chồng lấn); trigger vs eviction. Thuật toán: reservoir ($s/n$), Bloom ($(1-e^{-kn/m})^k$, không FN), Count-Min (min, không đếm thiếu), FM ($2^R$). Edge – Fog – Cloud.
+  </div>
+  <details class="qa"><summary>Ứng dụng gửi email xác nhận đơn hàng, chọn at-most-once hay at-least-once?</summary>At-least-once (không được mất email) + chống trùng bằng idempotent (đánh dấu đơn đã gửi email).</details>
+  <details class="qa"><summary>Bloom filter trả lời “không có” – có thể sai không?</summary>Không. Chỉ câu trả lời “có” mới có thể sai (false positive).</details>
+  <details class="qa"><summary>Count-Min ước lượng 10 cho phần tử x. Tần suất thật có thể là 12 không?</summary>Không – Count-Min không bao giờ đếm thiếu, nên thật ≤ 10.</details>
+  <details class="qa"><summary>Sliding window dài 1 giờ, trượt 15 phút: mỗi sự kiện được tính trong bao nhiêu cửa sổ?</summary>60/15 = 4 cửa sổ.</details>
+  <div class="btn-row"><a class="btn" href="ch4.html">← Lý thuyết Chương 4</a><a class="btn primary" href="../chuong/ch5.html">📝 Làm bài tập Chương 5</a><a class="btn" href="ch6.html">Lý thuyết Chương 6 →</a></div>
+</section>
+</main>
+</div>
+</body>
+</html>

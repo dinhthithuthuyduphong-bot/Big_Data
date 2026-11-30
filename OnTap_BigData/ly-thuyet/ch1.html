@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lý thuyết Chương 1</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../chuong/ch1.html">📝 Bài tập</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-title">Chương 1 – Mục lục</div><nav data-auto-toc></nav></aside>
+<main class="lt">
+
+<section class="card hero">
+  <h1>Chương 1. Giới thiệu Big Data</h1>
+  <p><strong>Học xong chương này bạn cần trả lời được:</strong> Big Data là gì? Vì sao dữ liệu “lớn” lại khó xử lý? 5 chữ V nghĩa là gì? Dữ liệu đi qua những giai đoạn nào để tạo ra giá trị? Và ý tưởng cốt lõi để xử lý dữ liệu lớn là gì?</p>
+</section>
+
+<section class="card">
+  <h2>1. Big Data là gì?</h2>
+  <p>Slide đưa ra hai định nghĩa. Đọc kỹ sẽ thấy cả hai <strong>không dùng con số cố định</strong> (không nói “trên 1 TB mới là Big Data”):</p>
+  <ul>
+    <li>“Dữ liệu quá lớn và quá phức tạp để có thể xử lý hiệu quả bằng công nghệ cơ sở dữ liệu truyền thống mà phần lớn tổ chức đang dùng.”</li>
+    <li>“Dữ liệu có <em>quy mô, độ đa dạng và độ phức tạp</em> đòi hỏi <em>kiến trúc, kỹ thuật, thuật toán và phương pháp phân tích mới</em> để quản lý và rút ra giá trị, tri thức ẩn bên trong.”</li>
+  </ul>
+  <div class="callout idea"><span class="ct">💡 Hiểu đơn giản</span>
+    Dữ liệu được gọi là “Big” khi <strong>cách làm cũ không còn chạy nổi</strong>: một máy tính không chứa hết, một CSDL quan hệ không truy vấn kịp, hoặc dữ liệu quá lộn xộn để đưa vào bảng. Lúc đó ta phải đổi cách làm (phân tán, song song, thuật toán xấp xỉ…) – và đó chính là nội dung cả môn học.
+  </div>
+  <h3>Dữ liệu lớn đến từ đâu?</h3>
+  <ul>
+    <li><strong>Khoa học:</strong> máy gia tốc hạt LHC của CERN tạo ~15 PB/năm; dự án Earthscope thu 67 TB dữ liệu địa chất.</li>
+    <li><strong>Con người trên mạng:</strong> hơn 12 TB tweet mỗi ngày, hàng tỷ người dùng Web, hàng tỷ điện thoại có camera.</li>
+    <li><strong>Máy móc:</strong> 25+ TB log mỗi ngày, hàng chục tỷ thẻ RFID, hàng trăm triệu thiết bị GPS, công tơ điện thông minh, cảm biến IoT, thành phố thông minh.</li>
+  </ul>
+  <p>Ba “làn sóng” công nghệ: <strong>PC – Internet</strong> (~1 tỷ người dùng) → <strong>Mobile – Cloud</strong> (~2,5 tỷ smartphone) → <strong>IoT – Big Data – AI</strong> (~100 tỷ cảm biến). Càng về sau, dữ liệu sinh ra <em>tự động</em> bởi máy móc càng chiếm ưu thế.</p>
+</section>
+
+<section class="card">
+  <h2>2. Năm chữ V của Big Data</h2>
+  <p>Đây là phần hay hỏi nhất. Mẹo: với mỗi chữ V, hãy nhớ <em>một câu hỏi</em> và <em>một ví dụ</em>.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Chữ V</th><th class="l">Câu hỏi nó trả lời</th><th class="l">Ý nghĩa</th><th class="l">Ví dụ</th></tr>
+    <tr><td><strong>Volume</strong><br>Khối lượng</td><td class="l">Nhiều đến mức nào?</td><td class="l">Lượng dữ liệu (TB, PB, EB…) vượt khả năng lưu trữ/xử lý của một máy.</td><td class="l">LHC 15 PB/năm.</td></tr>
+    <tr><td><strong>Variety</strong><br>Đa dạng</td><td class="l">Có bao nhiêu kiểu?</td><td class="l">Nhiều định dạng: bảng, văn bản, XML/JSON, ảnh, âm thanh, video, chuỗi thời gian, đồ thị, RDF… ⇒ <em>khó tích hợp</em>.</td><td class="l">“Single Customer View”: ghép dữ liệu ngân hàng, mạng xã hội, lịch sử mua, game… của cùng một khách.</td></tr>
+    <tr><td><strong>Velocity</strong><br>Tốc độ</td><td class="l">Đến nhanh cỡ nào, cần trả lời nhanh cỡ nào?</td><td class="l">Dữ liệu sinh ra liên tục và phải phân tích gần như ngay lập tức. Quyết định trễ = mất cơ hội.</td><td class="l">Gửi khuyến mãi cho cửa hàng ngay cạnh vị trí bạn đang đứng; cảm biến sức khoẻ báo động bất thường.</td></tr>
+    <tr><td><strong>Veracity</strong><br>Độ tin cậy</td><td class="l">Dữ liệu có đúng không?</td><td class="l">Chất lượng dữ liệu: nhiễu, thiếu, trùng lặp, mâu thuẫn, tin giả.</td><td class="l">Cảm biến hỏng gửi giá trị vô lý; đánh giá sản phẩm giả.</td></tr>
+    <tr><td><strong>Value</strong><br>Giá trị</td><td class="l">Dùng nó để làm gì?</td><td class="l">Biến dữ liệu thành lợi thế kinh doanh – mục tiêu cuối cùng.</td><td class="l">Ví dụ kẹo mút bên dưới.</td></tr>
+  </table></div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ kẹo mút: từ dữ liệu đến giá trị</span>
+    <ol class="steps">
+      <li><strong>Problem:</strong> doanh số kẹo mút đang giảm.</li>
+      <li><strong>Data:</strong> toàn bộ dữ liệu bán hàng theo khách, vùng, thời gian…</li>
+      <li><strong>Information</strong> (dữ liệu đã được tổng hợp, có ý nghĩa): kẹo do người <em>trên 25 tuổi</em> mua, nhưng người ăn là trẻ <em>dưới 10 tuổi</em>.</li>
+      <li><strong>Knowledge</strong> (hiểu được nguyên nhân): các bà mẹ tin rằng “kẹo mút = sâu răng”.</li>
+      <li><strong>Value</strong> (hành động tạo lợi ích): nhờ nha sĩ quảng cáo kẹo mút ⇒ mẹ yên tâm mua.</li>
+    </ol>
+  </div>
+  <div class="callout warn"><span class="ct">⚠️ Dễ nhầm</span>
+    <ul>
+      <li>“Nhiều định dạng” là <strong>Variety</strong>, không phải Volume.</li>
+      <li>“Cần xử lý ngay / thời gian thực” là <strong>Velocity</strong>.</li>
+      <li>“Dữ liệu sai, nhiễu” là <strong>Veracity</strong>, không phải Value.</li>
+    </ul>
+  </div>
+  <h3>Vì sao khó?</h3>
+  <ul>
+    <li>Bạn cần <em>nhiều dữ liệu hơn những gì đang có</em> trong kho dữ liệu (log, Twitter, blog, khảo sát…).</li>
+    <li>Bạn phải <em>đặt đúng câu hỏi</em> – “dữ liệu tự nó im lặng” (data alone is silent).</li>
+    <li>Bạn cần công nghệ và tổ chức giúp tập trung vào việc đặt câu hỏi đúng.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>3. Ba góc nhìn về Big Data</h2>
+  <h3>3.1. Góc nhìn triết học – “kinh nghiệm” hay “trí tuệ”?</h3>
+  <ul>
+    <li><strong>Khoa học truyền thống (logic – trí tuệ):</strong> hiểu bài toán → xây mô hình/thuật toán → trả lời câu hỏi bằng mô hình.</li>
+    <li><strong>Khoa học mới (thống kê – kinh nghiệm):</strong> thu thập dữ liệu → trả lời câu hỏi bằng dữ liệu (“người khác đã làm gì?”).</li>
+  </ul>
+  <div class="callout def"><span class="ct">Mô hình khoa học thứ 4 (Data Science, 4th paradigm)</span>
+    <ol class="steps">
+      <li>Thu thập dữ liệu (Collect data).</li>
+      <li>Sinh giả thuyết (Generate hypotheses).</li>
+      <li>Kiểm định giả thuyết (Validate hypotheses).</li>
+      <li>Quay lại bước 1 hoặc 2.</li>
+    </ol>
+    <strong>Tốt</strong> vì tự động hoá được (ít phụ thuộc suy nghĩ chủ quan, ít lỗi). <strong>Dở</strong> vì khi không có “đáp án đúng” (ground truth) thì rất khó gỡ lỗi.
+  </div>
+  <p><strong>Nhiều dữ liệu hơn có “thông minh” hơn không?</strong></p>
+  <div class="grid2">
+    <div class="callout sum"><span class="ct">Có</span>Chịu được lỗi (lỗi nhỏ bị “pha loãng”), phát hiện được <em>long tail</em> và các trường hợp hiếm, machine learning chạy tốt hơn.</div>
+    <div class="callout warn"><span class="ct">Nhưng</span>Nhiều dữ liệu cũng nhiều lỗi (ví dụ cùng một khái niệm nhưng mỗi nguồn hiểu một kiểu), đủ dữ liệu thì “chứng minh” được bất cứ điều gì, và <strong>vẫn cần con người đặt đúng câu hỏi</strong>.</div>
+  </div>
+  <h3>3.2. Góc nhìn kinh doanh – “trả tiền bằng dữ liệu”</h3>
+  <ul>
+    <li><strong>Facebook, Google, Twitter:</strong> bạn dùng dịch vụ miễn phí và “trả” bằng dữ liệu của mình; họ bán quảng cáo dựa trên dữ liệu đó (bạn trả tiền gián tiếp qua nhà quảng cáo).</li>
+    <li><strong>Amazon:</strong> bạn vừa trả tiền vừa cho dữ liệu; Amazon dùng dữ liệu để cải thiện dịch vụ (gợi ý sản phẩm – Chương 7).</li>
+    <li><strong>Ẩn dụ Databank:</strong> ngân hàng giữ tiền của bạn và cho tiền “sinh lời”; tương tự, databank giữ dữ liệu của bạn và cho dữ liệu “sinh lời” (lãi hoặc dịch vụ tốt hơn).</li>
+  </ul>
+  <h3>3.3. Góc nhìn kỹ thuật – “thu hết, hỏi sau”</h3>
+  <ul>
+    <li>Thu thập <strong>tất cả</strong> dữ liệu: càng nhiều càng có ý nghĩa thống kê; giữ hết <em>rẻ hơn</em> việc ngồi quyết định nên giữ cái gì.</li>
+    <li>Khi nào có câu hỏi thì mới chạy thí nghiệm trên dữ liệu.</li>
+    <li>Ngược hẳn hệ thống thông tin truyền thống: thiết kế từ đầu xem lưu dữ liệu gì và vì sao (kiểu mô hình thác nước – waterfall).</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>4. Chuỗi giá trị Big Data</h2>
+  <p>Dữ liệu đi qua 4 giai đoạn: <strong>Generation → Acquisition → Storage → Analysis</strong>.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 640 90" role="img" aria-label="Chuỗi giá trị">
+      <g font-size="15" text-anchor="middle" fill="currentColor">
+        <rect x="5" y="20" width="135" height="50" rx="10" fill="none" stroke="currentColor"/><text x="72" y="50">Generation</text>
+        <rect x="170" y="20" width="135" height="50" rx="10" fill="none" stroke="currentColor"/><text x="237" y="50">Acquisition</text>
+        <rect x="335" y="20" width="135" height="50" rx="10" fill="none" stroke="currentColor"/><text x="402" y="50">Storage</text>
+        <rect x="500" y="20" width="135" height="50" rx="10" fill="none" stroke="currentColor"/><text x="567" y="50">Analysis</text>
+        <path d="M140 45h28M305 45h28M470 45h28" stroke="currentColor" stroke-width="2" marker-end="url(#a1)"/>
+      </g>
+      <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    </svg>
+    <figcaption>Bốn giai đoạn của chuỗi giá trị Big Data</figcaption>
+  </figure>
+  <dl class="kv">
+    <dt>Generation<br>(sinh dữ liệu)</dt>
+    <dd><strong>Passive recording</strong> – ghi nhận thụ động, dữ liệu có cấu trúc (giao dịch ngân hàng, hoá đơn, hồ sơ chính phủ).<br>
+        <strong>Active generation</strong> – người dùng chủ động tạo, bán/phi cấu trúc (bài đăng, bình luận mạng xã hội).<br>
+        <strong>Automatic production</strong> – máy tự sinh, gắn vị trí/ngữ cảnh, di động (cảm biến, thiết bị IoT).</dd>
+    <dt>Acquisition<br>(thu nhận)</dt>
+    <dd><strong>Collection</strong>: <em>pull</em> – hệ thống tự đi lấy (web crawler); <em>push</em> – nguồn tự đẩy về (camera giám sát, click stream).<br>
+        <strong>Transmission</strong>: truyền về data center qua đường truyền dung lượng cao.<br>
+        <strong>Preprocessing</strong>: tích hợp, làm sạch, loại bỏ dư thừa.</dd>
+    <dt>Storage<br>(lưu trữ)</dt>
+    <dd><strong>Hạ tầng</strong>: HDD, SSD; kiến trúc mạng DAS, NAS, SAN.<br>
+        <strong>Quản lý dữ liệu</strong>: hệ file phân tán (HDFS), key-value (Memcached), cột (Cassandra), tài liệu (MongoDB).<br>
+        <strong>Mô hình lập trình</strong>: MapReduce, stream processing, graph processing.</dd>
+    <dt>Analysis<br>(phân tích)</dt>
+    <dd><strong>Mục tiêu</strong>: <em>descriptive</em> (chuyện gì đã xảy ra), <em>predictive</em> (chuyện gì sẽ xảy ra), <em>prescriptive</em> (nên làm gì).<br>
+        <strong>Phương pháp</strong>: thống kê, data/text/graph mining, phân cụm, phân lớp, hồi quy, luật kết hợp. Mỗi lĩnh vực cần kỹ thuật riêng.</dd>
+  </dl>
+  <div class="callout idea"><span class="ct">💡 Các chương sau nằm ở đâu?</span>
+    Storage &amp; mô hình lập trình: Chương 2 (HDFS, MapReduce, Spark), Chương 5 (streaming). Analysis: Chương 3, 4, 6, 7, 8, 9. Trình bày kết quả: Chương 10.
+  </div>
+</section>
+
+<section class="card">
+  <h2>5. Thách thức và ý tưởng “mang tính toán đến dữ liệu”</h2>
+  <p>Hai nhóm thách thức: <strong>công nghệ &amp; hạ tầng</strong> (cần kiến trúc, mô hình lập trình mới) và <strong>quản lý &amp; phân tích dữ liệu</strong> (khoa học dữ liệu).</p>
+  <h3>Nút thắt cổ chai (bottleneck)</h3>
+  <p>CPU xử lý dữ liệu, ổ đĩa lưu dữ liệu ⇒ phải <em>chuyển dữ liệu từ đĩa đến CPU</em>, và bước này chậm nhất.</p>
+  <div class="callout ex"><span class="ct">📘 Tính thử</span>
+    10 tỷ trang web × 20 KB = 200 TB. Ổ HDD đọc 150 MB/s ⇒ $\dfrac{200\cdot10^{12}}{150\cdot10^6} \approx 1{,}33\cdot10^6$ giây ≈ <strong>15 ngày</strong> chỉ để <em>đọc</em>, chưa xử lý gì. Nếu chia cho 1000 máy, mỗi máy đọc 1/1000 dữ liệu trên đĩa của chính nó ⇒ ~22 phút.
+  </div>
+  <div class="callout sum"><span class="ct">✅ Giải pháp</span>
+    <strong>Chuyển năng lực xử lý đến chỗ dữ liệu</strong> (thay vì chuyển dữ liệu đến chỗ xử lý): chia dữ liệu ra nhiều đĩa phân tán, mỗi đĩa giữ một phần, các máy xử lý <em>song song</em> phần dữ liệu nằm trên đĩa của mình. Đây chính là ý tưởng của Hadoop/HDFS/MapReduce ở Chương 2.
+  </div>
+</section>
+
+<section class="card">
+  <h2>6. Tóm tắt &amp; tự kiểm tra</h2>
+  <div class="callout sum"><span class="ct">📌 Tóm tắt 1 phút</span>
+    Big Data = dữ liệu mà cách cũ không xử lý nổi. 5V: Volume, Variety, Velocity, Veracity, Value. Ba góc nhìn: triết học (dữ liệu thay mô hình), kinh doanh (trả bằng dữ liệu), kỹ thuật (thu hết, hỏi sau). Chuỗi giá trị: Generation → Acquisition → Storage → Analysis. Nút thắt là I/O ⇒ mang tính toán đến dữ liệu, xử lý song song.
+  </div>
+  <details class="qa"><summary>Hệ thống chấm điểm tín dụng phải kết hợp bảng giao dịch, ảnh CMND và lịch sử mạng xã hội – chữ V nào nổi bật?</summary>Variety – nhiều kiểu dữ liệu khác nhau cần tích hợp.</details>
+  <details class="qa"><summary>Web crawler thuộc giai đoạn nào của chuỗi giá trị?</summary>Acquisition – Collection kiểu pull-based.</details>
+  <details class="qa"><summary>Vì sao “thêm CPU mạnh hơn” không giải quyết được bài toán đọc 200 TB?</summary>Vì nút thắt là tốc độ đọc đĩa / truyền dữ liệu, không phải CPU. Phải chia dữ liệu ra nhiều đĩa và đọc song song.</details>
+  <details class="qa"><summary>Prescriptive analytics khác predictive analytics thế nào?</summary>Predictive dự đoán điều gì sẽ xảy ra; prescriptive đề xuất nên làm gì (hành động tối ưu).</details>
+  <div class="btn-row"><a class="btn primary" href="../chuong/ch1.html">📝 Làm bài tập Chương 1</a><a class="btn" href="ch2.html">Lý thuyết Chương 2 →</a></div>
+</section>
+</main>
+</div>
+</body>
+</html>

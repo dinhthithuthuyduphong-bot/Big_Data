@@ -47,6 +47,20 @@
   }
   window.BD = { renderMath, store };
 
+  // ---------- Mục lục tự động từ các h2 của trang lý thuyết ----------
+  function buildAutoToc() {
+    const nav = document.querySelector('nav[data-auto-toc]');
+    if (!nav) return;
+    const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    document.querySelectorAll('main h2').forEach((h, i) => {
+      if (!h.id) h.id = 's' + (i + 1) + '-' + slug(h.textContent).slice(0, 40);
+      const a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      nav.appendChild(a);
+    });
+  }
+
   // ---------- Mục lục: tô sáng mục đang xem ----------
   function setupScrollSpy() {
     const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
@@ -299,6 +313,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     setupThemeButton();
+    buildAutoToc();
     setupScrollSpy();
     setupExpand();
     const data = window.CHAPTER || readData();

@@ -42,18 +42,19 @@
   <section class="card hero" id="tong-quan">
     <h1>Ôn tập môn Big Data</h1>
     <p>Trang này tóm tắt <strong>lý thuyết và công thức</strong> trong slide của 10 chương. Mỗi chương có một trang con riêng với <strong>câu hỏi trắc nghiệm</strong> và <strong>bài tập tự luận</strong>. Làm xong, bấm <strong>OK</strong> để hiện đáp án và lời giải chi tiết.</p>
+    <p>📖 <strong>Mới:</strong> mỗi chương có thêm <strong>trang lý thuyết chi tiết</strong> giải thích từng bước, có ví dụ tính tay, hình minh hoạ và câu hỏi tự kiểm tra – bấm vào ô chương bên dưới. Phần tóm tắt trên trang này dùng để ôn nhanh.</p>
     <p class="muted">Nguồn: slide bài giảng (Thoại Nam – HPC Lab; TS. Lê Thanh Vân), Quiz LMS chương 4 &amp; 8, file bài tập <code>4. Dimensionality reduction- BT.xlsx</code>, <code>7. Recommender systems- BT.xlsx</code>.</p>
     <div class="chap-grid">
-      <a href="chuong/ch1.html"><span class="num">1</span><span>Giới thiệu Big Data<small>Trắc nghiệm · Tự luận</small></span></a>
-      <a href="chuong/ch2.html"><span class="num">2</span><span>MapReduce &amp; Spark<small>Trắc nghiệm · Tự luận</small></span></a>
-      <a href="chuong/ch3.html"><span class="num">3</span><span>Finding similar items<small>Trắc nghiệm · Tự luận</small></span></a>
-      <a href="chuong/ch4.html"><span class="num">4</span><span>Dimensionality reduction<small>Trắc nghiệm · Tự luận</small></span></a>
-      <a href="chuong/ch5.html"><span class="num">5</span><span>Data streaming<small>Trắc nghiệm · Tự luận</small></span></a>
-      <a href="chuong/ch6.html"><span class="num">6</span><span>PageRank<small>Trắc nghiệm · Tự luận</small></span></a>
-      <a href="chuong/ch7.html"><span class="num">7</span><span>Recommender systems<small>Trắc nghiệm · Tự luận</small></span></a>
-      <a href="chuong/ch8.html"><span class="num">8</span><span>Clustering<small>Trắc nghiệm · Tự luận</small></span></a>
-      <a href="chuong/ch9.html"><span class="num">9</span><span>Graph computing<small>Trắc nghiệm · Tự luận</small></span></a>
-      <a href="chuong/ch10.html"><span class="num">10</span><span>Visualization &amp; Review<small>Trắc nghiệm · Tự luận</small></span></a>
+      <a href="ly-thuyet/ch1.html"><span class="num">1</span><span>Giới thiệu Big Data<small>Lý thuyết chi tiết →</small></span></a>
+      <a href="ly-thuyet/ch2.html"><span class="num">2</span><span>MapReduce &amp; Spark<small>Lý thuyết chi tiết →</small></span></a>
+      <a href="ly-thuyet/ch3.html"><span class="num">3</span><span>Finding similar items<small>Lý thuyết chi tiết →</small></span></a>
+      <a href="ly-thuyet/ch4.html"><span class="num">4</span><span>Dimensionality reduction<small>Lý thuyết chi tiết →</small></span></a>
+      <a href="ly-thuyet/ch5.html"><span class="num">5</span><span>Data streaming<small>Lý thuyết chi tiết →</small></span></a>
+      <a href="ly-thuyet/ch6.html"><span class="num">6</span><span>PageRank<small>Lý thuyết chi tiết →</small></span></a>
+      <a href="ly-thuyet/ch7.html"><span class="num">7</span><span>Recommender systems<small>Lý thuyết chi tiết →</small></span></a>
+      <a href="ly-thuyet/ch8.html"><span class="num">8</span><span>Clustering<small>Lý thuyết chi tiết →</small></span></a>
+      <a href="ly-thuyet/ch9.html"><span class="num">9</span><span>Graph computing<small>Lý thuyết chi tiết →</small></span></a>
+      <a href="ly-thuyet/ch10.html"><span class="num">10</span><span>Visualization &amp; Review<small>Lý thuyết chi tiết →</small></span></a>
     </div>
   </section>
 
@@ -101,7 +102,7 @@
       <li>Thách thức: hạ tầng (kiến trúc, mô hình lập trình mới) và quản lý/phân tích dữ liệu (data science).</li>
       <li><strong>Nút thắt:</strong> truyền dữ liệu từ đĩa đến bộ xử lý. <strong>Giải pháp:</strong> <em>mang tính toán đến dữ liệu</em> – dữ liệu chia ra nhiều đĩa phân tán, xử lý song song từng phần.</li>
     </ul>
-    <div class="cta"><a class="btn primary" href="chuong/ch1.html">Làm bài tập Chương 1 →</a></div>
+    <div class="cta"><a class="btn" href="ly-thuyet/ch1.html">📖 Đọc lý thuyết chi tiết (dễ hiểu hơn)</a><a class="btn primary" href="chuong/ch1.html">Làm bài tập Chương 1 →</a></div>
   </details>
 
   <!-- ================= CHƯƠNG 2 ================= -->
@@ -173,7 +174,7 @@ counts = (sc.textFile("hdfs://...")
             .map(lambda w: (w, 1))
             .reduceByKey(lambda a, b: a + b))
 counts.saveAsTextFile("hdfs://.../out")</code></pre>
-    <div class="cta"><a class="btn primary" href="chuong/ch2.html">Làm bài tập Chương 2 →</a></div>
+    <div class="cta"><a class="btn" href="ly-thuyet/ch2.html">📖 Đọc lý thuyết chi tiết (dễ hiểu hơn)</a><a class="btn primary" href="chuong/ch2.html">Làm bài tập Chương 2 →</a></div>
   </details>
 
   <!-- ================= CHƯƠNG 3 ================= -->
@@ -234,7 +235,7 @@ counts.saveAsTextFile("hdfs://.../out")</code></pre>
       <li><strong>Độ tương tự rất cao (J ≥ 90%):</strong> biểu diễn chuỗi, lọc theo độ dài (tập giống nhau có kích thước gần bằng), prefix indexing, dùng thông tin vị trí, vị trí + độ dài.</li>
       <li>Ứng dụng LSH: phát hiện đạo văn/trùng lặp, mirror website, gom tin tức, ảnh/âm thanh, sinh học, recommender, ML…</li>
     </ul>
-    <div class="cta"><a class="btn primary" href="chuong/ch3.html">Làm bài tập Chương 3 →</a></div>
+    <div class="cta"><a class="btn" href="ly-thuyet/ch3.html">📖 Đọc lý thuyết chi tiết (dễ hiểu hơn)</a><a class="btn primary" href="chuong/ch3.html">Làm bài tập Chương 3 →</a></div>
   </details>
 
   <!-- ================= CHƯƠNG 4 ================= -->
@@ -308,7 +309,7 @@ counts.saveAsTextFile("hdfs://.../out")</code></pre>
       <li>Ưu: phi tuyến, kiến trúc linh hoạt, tự học đặc trưng, khử nhiễu. Nhược: tốn tính toán, nhạy siêu tham số, khó diễn giải, cần nhiều dữ liệu. Phát hiện bất thường: lỗi tái tạo cao ⇒ bất thường.</li>
       <li>Nguyên tắc chọn: không có phương pháp “luôn tốt nhất” – phụ thuộc dữ liệu (quan hệ phi tuyến? phụ thuộc thời gian ⇒ mô hình chuỗi).</li>
     </ul>
-    <div class="cta"><a class="btn primary" href="chuong/ch4.html">Làm bài tập Chương 4 →</a></div>
+    <div class="cta"><a class="btn" href="ly-thuyet/ch4.html">📖 Đọc lý thuyết chi tiết (dễ hiểu hơn)</a><a class="btn primary" href="chuong/ch4.html">Làm bài tập Chương 4 →</a></div>
   </details>
 
   <!-- ================= CHƯƠNG 5 ================= -->
@@ -370,7 +371,7 @@ counts.saveAsTextFile("hdfs://.../out")</code></pre>
       <li><strong>Cloud:</strong> tập trung, mạnh, khả mở – phân tích big data, lưu trữ dài hạn; độ trễ và chi phí băng thông cao nhất.</li>
       <li><strong>Cloudlet:</strong> data center nhỏ ở rìa Internet, tầng giữa của mobile – cloudlet – cloud. Ví dụ: tưới tiêu thông minh, xe buýt thông minh. ThingsBoard: giải pháp quy mô nhỏ (không cần Kafka + Spark).</li>
     </ul>
-    <div class="cta"><a class="btn primary" href="chuong/ch5.html">Làm bài tập Chương 5 →</a></div>
+    <div class="cta"><a class="btn" href="ly-thuyet/ch5.html">📖 Đọc lý thuyết chi tiết (dễ hiểu hơn)</a><a class="btn primary" href="chuong/ch5.html">Làm bài tập Chương 5 →</a></div>
   </details>
 
   <!-- ================= CHƯƠNG 6 ================= -->
@@ -413,7 +414,7 @@ counts.saveAsTextFile("hdfs://.../out")</code></pre>
       <li><strong>Block-stripe</strong> (chia M thành stripe theo khối đích): $|M|(1+\varepsilon) + (k+1)|r|$.</li>
       <li>Hạn chế PageRank: đo độ phổ biến chung (⇒ Topic-Specific PageRank), một thước đo duy nhất (⇒ Hubs &amp; Authorities), dễ bị link spam (⇒ TrustRank).</li>
     </ul>
-    <div class="cta"><a class="btn primary" href="chuong/ch6.html">Làm bài tập Chương 6 →</a></div>
+    <div class="cta"><a class="btn" href="ly-thuyet/ch6.html">📖 Đọc lý thuyết chi tiết (dễ hiểu hơn)</a><a class="btn primary" href="chuong/ch6.html">Làm bài tập Chương 6 →</a></div>
   </details>
 
   <!-- ================= CHƯƠNG 7 ================= -->
@@ -476,7 +477,7 @@ counts.saveAsTextFile("hdfs://.../out")</code></pre>
       <li>RMSE: Global avg 1,1296; User avg 1,0651; Movie avg 1,0533; Netflix 0,9514; CF 0,94; CF++ 0,91; Latent factors 0,90; +Biases 0,89; Grand prize 0,8563.</li>
       <li>Ứng dụng khác: lấp dữ liệu ảnh vệ tinh bị mây che; recommender dựa trên đồ thị/GNN (HybridGCN).</li>
     </ul>
-    <div class="cta"><a class="btn primary" href="chuong/ch7.html">Làm bài tập Chương 7 →</a></div>
+    <div class="cta"><a class="btn" href="ly-thuyet/ch7.html">📖 Đọc lý thuyết chi tiết (dễ hiểu hơn)</a><a class="btn primary" href="chuong/ch7.html">Làm bài tập Chương 7 →</a></div>
   </details>
 
   <!-- ================= CHƯƠNG 8 ================= -->
@@ -546,7 +547,7 @@ counts.saveAsTextFile("hdfs://.../out")</code></pre>
       <li><strong>DBDC:</strong> DBSCAN cục bộ trên từng partition → đại diện → gom toàn cục; phát hiện cụm bất kỳ, không cần k, nhưng nhạy tham số mật độ.</li>
       <li><strong>Deep clustering network:</strong> autoencoder + K-means; $L = L_r + \lambda L_c$, $L_r = \|X - X'\|_F^2$, $L_c = \|Z - CS^T\|_F^2$.</li>
     </ul>
-    <div class="cta"><a class="btn primary" href="chuong/ch8.html">Làm bài tập Chương 8 →</a></div>
+    <div class="cta"><a class="btn" href="ly-thuyet/ch8.html">📖 Đọc lý thuyết chi tiết (dễ hiểu hơn)</a><a class="btn primary" href="chuong/ch8.html">Làm bài tập Chương 8 →</a></div>
   </details>
 
   <!-- ================= CHƯƠNG 9 ================= -->
@@ -593,7 +594,7 @@ counts.saveAsTextFile("hdfs://.../out")</code></pre>
       <li>k-NN graph: đồ thị có hướng, cạnh từ v tới K đối tượng giống nhất (cosine, $\ell_2$, $\ell_1$…). Brute force $O(n^2)$.</li>
       <li><strong>NN-Descent</strong> (Dong, Charikar, Li ’11): khởi tạo K láng giềng ngẫu nhiên; lặp cải thiện với ý tưởng “<em>láng giềng của láng giềng cũng có thể là láng giềng của tôi</em>”. $B[v]$ = K-NN hiện tại, $R[v] = \{u \mid v\in B[u]\}$ (reverse), $B^*[v] = B[v]\cup R[v]$; với mỗi $u\in B^*[v]$, so v với $B^*[u]$ và cập nhật (B[v] là heap, cập nhật $O(\log K)$). Chi phí thực nghiệm ≈ $O(n^{1.14})$, phù hợp MapReduce.</li>
     </ul>
-    <div class="cta"><a class="btn primary" href="chuong/ch9.html">Làm bài tập Chương 9 →</a></div>
+    <div class="cta"><a class="btn" href="ly-thuyet/ch9.html">📖 Đọc lý thuyết chi tiết (dễ hiểu hơn)</a><a class="btn primary" href="chuong/ch9.html">Làm bài tập Chương 9 →</a></div>
   </details>
 
   <!-- ================= CHƯƠNG 10 ================= -->
@@ -630,7 +631,7 @@ counts.saveAsTextFile("hdfs://.../out")</code></pre>
     <div class="box tip"><strong>Sơ đồ toàn môn</strong>
       Big Data (5V) → lưu trữ/xử lý phân tán (HDFS, MapReduce, Spark) → các thuật toán khai phá dữ liệu lớn: tìm item tương tự (Shingling–MinHash–LSH), giảm chiều (PCA, SVD, CUR, autoencoder), luồng dữ liệu (sampling, Bloom, Count-Min, FM), phân tích liên kết (PageRank), gợi ý (content-based, CF, latent factor), phân cụm (hierarchical, K-means, BFR, CURE), đồ thị (PPR, conductance, modularity, k-NN graph) → trực quan hoá.
     </div>
-    <div class="cta"><a class="btn primary" href="chuong/ch10.html">Làm bài tập Chương 10 (ôn tập tổng hợp) →</a></div>
+    <div class="cta"><a class="btn" href="ly-thuyet/ch10.html">📖 Đọc lý thuyết chi tiết (dễ hiểu hơn)</a><a class="btn primary" href="chuong/ch10.html">Làm bài tập Chương 10 (ôn tập tổng hợp) →</a></div>
   </details>
 
   <!-- ================= BẢNG CÔNG THỨC ================= -->

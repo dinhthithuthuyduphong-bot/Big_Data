@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lý thuyết Chương 6</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../chuong/ch6.html">📝 Bài tập</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-title">Chương 6 – Mục lục</div><nav data-auto-toc></nav></aside>
+<main class="lt">
+
+<section class="card hero">
+  <h1>Chương 6. PageRank</h1>
+  <p><strong>Mục tiêu:</strong> hiểu PageRank như “phiếu bầu” và như “người lướt web ngẫu nhiên”, lập được phương trình flow và ma trận M, chạy power iteration bằng tay, hiểu dead end / spider trap và vì sao teleport giải quyết, tính Google matrix, và biết cách tính PageRank khi đồ thị không vừa bộ nhớ.</p>
+</section>
+
+<section class="card">
+  <h2>1. Bài toán: trang nào quan trọng?</h2>
+  <p>Web là một <strong>đồ thị có hướng</strong>: mỗi trang là một đỉnh, mỗi liên kết là một cạnh. Thử nghiệm đầu tiên để tổ chức Web là danh mục do con người biên soạn (Yahoo, DMOZ); sau đó là tìm kiếm – nhưng Web khổng lồ và đầy trang rác, không đáng tin. Hai thách thức: (1) tin nguồn nào? – trang đáng tin thường trỏ tới nhau; (2) câu trả lời “tốt nhất” cho “newspaper” là gì? – trang hiểu về báo thường trỏ tới nhiều tờ báo.</p>
+  <div class="callout idea"><span class="ct">💡 Liên kết là phiếu bầu</span>
+    Trang quan trọng nếu có nhiều <strong>in-link</strong> (liên kết trỏ đến). Nhưng không phải phiếu nào cũng bằng nhau: <strong>phiếu từ trang quan trọng có giá trị hơn</strong>. ⇒ Định nghĩa <em>đệ quy</em>: trang quan trọng là trang được nhiều trang quan trọng trỏ đến.
+  </div>
+  <p>Ứng dụng của phân tích liên kết không chỉ cho Web: mạng xã hội, mạng trích dẫn khoa học, mạng truyền thông, blog chính trị…</p>
+</section>
+
+<section class="card">
+  <h2>2. Mô hình “dòng chảy” (flow)</h2>
+  <ul>
+    <li>Trang i có độ quan trọng $r_i$ và $d_i$ out-link ⇒ <strong>chia đều</strong>: mỗi link mang $r_i/d_i$ phiếu.</li>
+    <li>Độ quan trọng của trang j = tổng phiếu trên các in-link của nó:</li>
+  </ul>
+  $$\boxed{r_j = \sum_{i \to j}\frac{r_i}{d_i}}$$
+  <figure class="fig">
+    <svg viewBox="0 0 360 210" role="img" aria-label="Đồ thị y a m">
+      <defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="180" cy="45" r="24"/><circle cx="70" cy="165" r="24"/><circle cx="290" cy="165" r="24"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#m6)">
+        <path d="M162 62L90 146"/><path d="M80 142L152 66"/>
+        <path d="M94 170L264 170"/><path d="M266 158L96 158"/>
+        <path d="M160 30c-30-30 10-45 25-30"/>
+      </g>
+      <g font-size="16" fill="currentColor" text-anchor="middle" font-weight="700"><text x="180" y="51">y</text><text x="70" y="171">a</text><text x="290" y="171">m</text></g>
+      <g font-size="12" fill="currentColor"><text x="85" y="95">y/2</text><text x="130" y="120">a/2</text><text x="170" y="150">a/2</text><text x="170" y="188">m</text><text x="200" y="20">y/2</text></g>
+    </svg>
+    <figcaption>y → y, a; a → y, m; m → a</figcaption>
+  </figure>
+  <div class="callout ex"><span class="ct">📘 Ví dụ y, a, m</span>
+    y có 2 out-link (y, a); a có 2 (y, m); m có 1 (a).
+    $$r_y = \frac{r_y}{2} + \frac{r_a}{2},\qquad r_a = \frac{r_y}{2} + r_m,\qquad r_m = \frac{r_a}{2}$$
+    3 phương trình nhưng không có hằng số ⇒ vô số nghiệm tỉ lệ nhau. Thêm ràng buộc $r_y + r_a + r_m = 1$:
+    <ol class="steps"><li>Phương trình 1 ⇒ $r_y/2 = r_a/2$ ⇒ $r_y = r_a$.</li><li>Phương trình 3 ⇒ $r_m = r_a/2$.</li><li>$r_a + r_a + r_a/2 = 1$ ⇒ $r_a = 2/5$ ⇒ $r_y = 2/5$, $r_m = 1/5$.</li></ol>
+    Khử Gauss ổn với ví dụ nhỏ, nhưng không dùng được với hàng tỷ trang ⇒ cần cách khác.
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Dạng ma trận và power iteration</h2>
+  <div class="callout def"><span class="ct">Ma trận ngẫu nhiên theo cột (column stochastic) M</span>
+    Nếu $i \to j$ thì $M_{ji} = 1/d_i$, ngược lại 0. <em>Cột i</em> = cách trang i chia phiếu ⇒ mỗi cột tổng bằng 1. Vector hạng r có $\sum_i r_i = 1$. Phương trình flow trở thành:
+    $$r = M\cdot r$$
+  </div>
+  <div class="callout ex"><span class="ct">📘 M cho ví dụ y, a, m</span>
+    $$M = \begin{array}{c|ccc} &amp; y &amp; a &amp; m\\\hline y &amp; 1/2 &amp; 1/2 &amp; 0\\ a &amp; 1/2 &amp; 0 &amp; 1\\ m &amp; 0 &amp; 1/2 &amp; 0\end{array}$$
+    Đọc theo cột: y chia ½ cho y, ½ cho a; a chia ½ cho y, ½ cho m; m cho hết cho a.
+  </div>
+  <p><strong>Ý nghĩa đại số:</strong> $r = Mr$ nghĩa là r là <strong>vector riêng</strong> của M ứng với trị riêng 1. Vì M stochastic theo cột, không âm, trị riêng lớn nhất của M là 1 ⇒ r là <em>vector riêng chính</em>.</p>
+  <h3>Power iteration</h3>
+  <ol class="steps">
+    <li>Khởi tạo $r^{(0)} = (1/N, \dots, 1/N)$.</li>
+    <li>Lặp $r^{(t+1)} = M\cdot r^{(t)}$.</li>
+    <li>Dừng khi $\|r^{(t+1)} - r^{(t)}\|_1 = \sum_i |r^{(t+1)}_i - r^{(t)}_i| &lt; \varepsilon$. Khoảng 50 vòng là đủ.</li>
+  </ol>
+  <div class="callout ex"><span class="ct">📘 Chạy tay</span>
+    $r^{(0)} = (1/3, 1/3, 1/3)$
+    <br>$r^{(1)}$: $r_y = \frac12\cdot\frac13 + \frac12\cdot\frac13 = \frac13$; $r_a = \frac12\cdot\frac13 + 1\cdot\frac13 = \frac12$; $r_m = \frac12\cdot\frac13 = \frac16$ ⇒ (1/3, 1/2, 1/6)
+    <br>$r^{(2)} = (5/12,\ 1/3,\ 1/4)$, $r^{(3)} = (3/8,\ 11/24,\ 1/6)$, … → <strong>(2/5, 2/5, 1/5)</strong>.
+  </div>
+  <h3>Trực giác random surfer</h3>
+  <p>Một người lướt web bắt đầu ở trang ngẫu nhiên, mỗi bước bấm ngẫu nhiên một out-link. $r^{(t)}$ = phân phối xác suất người đó đang ở mỗi trang sau t bước; $r^{(t+1)} = Mr^{(t)}$. PageRank = <strong>phân phối dừng (stationary distribution)</strong> – xác suất về lâu dài đang ở mỗi trang. Lý thuyết chuỗi Markov: nếu đồ thị thoả một số điều kiện thì phân phối dừng là <em>duy nhất</em> và luôn đạt được bất kể khởi tạo.</p>
+</section>
+
+<section class="card">
+  <h2>4. Ba câu hỏi: hội tụ không? đúng ý không? hợp lý không?</h2>
+  <div class="grid2">
+    <div class="callout warn"><span class="ct">Không hội tụ</span>a → b, b → a. Từ (1, 0): (0, 1), (1, 0), (0, 1)… dao động mãi (đồ thị tuần hoàn).</div>
+    <div class="callout warn"><span class="ct">Hội tụ về 0</span>a → b, b không có out-link. Từ (1, 0): (0, 1), (0, 0) – mọi thứ biến mất.</div>
+  </div>
+  <h3>Hai vấn đề thực tế</h3>
+  <dl class="kv">
+    <dt>Dead end</dt><dd>Trang <strong>không có out-link</strong>. Người lướt “không có đường đi” ⇒ độ quan trọng <strong>rò rỉ</strong> ra ngoài, tổng r giảm dần về 0. Cột của dead end toàn 0 ⇒ M <em>không còn</em> stochastic theo cột ⇒ giả thiết toán học bị phá vỡ. <strong>Đây là vấn đề thật.</strong></dd>
+    <dt>Spider trap</dt><dd>Nhóm trang mà <strong>mọi out-link đều nằm trong nhóm</strong> (ví dụ m → m). Người lướt bị kẹt; trap dần <strong>hút hết</strong> độ quan trọng. Về toán không sai (M vẫn stochastic) nhưng kết quả không như mong muốn.</dd>
+  </dl>
+  <div class="callout ex"><span class="ct">📘 Spider trap: m → m</span>Với y → y, a; a → y, m; m → m, power iteration cho (1/3,1/3,1/3) → (2/6, 1/6, 3/6) → (3/12, 2/12, 7/12) → … → (0, 0, 1): m chiếm hết.</div>
+</section>
+
+<section class="card">
+  <h2>5. Giải pháp của Google: Teleport</h2>
+  <div class="callout def"><span class="ct">Random surfer có teleport</span>
+    Ở mỗi bước: với xác suất <strong>β</strong> bấm một link ngẫu nhiên; với xác suất <strong>1 − β</strong> nhảy (teleport) tới một trang ngẫu nhiên bất kỳ. Thường β = 0,8 – 0,9 (trung bình ~5 bước nhảy một lần).
+    <br>Riêng ở <strong>dead end</strong>: luôn teleport (xác suất 1) ⇒ thay cột 0 bằng cột toàn $1/N$.
+  </div>
+  <ul>
+    <li><strong>Spider trap:</strong> sau vài bước sẽ teleport ra ngoài ⇒ không bị kẹt mãi.</li>
+    <li><strong>Dead end:</strong> sửa cột ⇒ M lại stochastic theo cột.</li>
+    <li>Teleport còn làm đồ thị “liên thông và không tuần hoàn” ⇒ power iteration hội tụ về nghiệm duy nhất.</li>
+  </ul>
+  <div class="callout def"><span class="ct">⭐ Công thức PageRank (Brin – Page, 1998)</span>
+    $$r_j = \sum_{i\to j}\beta\,\frac{r_i}{d_i} + (1-\beta)\frac1N$$
+    Dạng ma trận – <strong>Google matrix</strong>:
+    $$A = \beta M + (1-\beta)\left[\frac1N\right]_{N\times N},\qquad r = A\cdot r$$
+    (giả sử M đã xử lý dead end). Power iteration vẫn dùng được.
+  </div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ β = 0,8 với spider trap m → m</span>
+    $$A = 0{,}8\begin{bmatrix}1/2&amp;1/2&amp;0\\1/2&amp;0&amp;0\\0&amp;1/2&amp;1\end{bmatrix} + 0{,}2\begin{bmatrix}1/3&amp;1/3&amp;1/3\\1/3&amp;1/3&amp;1/3\\1/3&amp;1/3&amp;1/3\end{bmatrix} = \begin{bmatrix}7/15&amp;7/15&amp;1/15\\7/15&amp;1/15&amp;1/15\\1/15&amp;7/15&amp;13/15\end{bmatrix}$$
+    Cách tính một ô: $A_{yy} = 0{,}8\cdot\frac12 + 0{,}2\cdot\frac13 = 0{,}4 + 0{,}0667 = \frac{7}{15}$; $A_{ay}$ tương tự; $A_{my} = 0 + \frac{1}{15}$.
+    <br>Lặp từ (1/3,1/3,1/3): (0,33; 0,20; 0,46) → (0,28; 0,20; 0,52) → (0,26; 0,18; 0,56) → … → <strong>(7/33, 5/33, 21/33)</strong>. m vẫn cao nhất nhưng không còn chiếm 100%.
+  </div>
+</section>
+
+<section class="card">
+  <h2>6. Tính PageRank cho Web thật</h2>
+  <h3>6.1. Vấn đề bộ nhớ</h3>
+  <p>N = 1 tỷ trang, mỗi số 4 byte: hai vector $r^{old}, r^{new}$ ≈ 2 tỷ số ≈ 8 GB (được). Nhưng A là ma trận <strong>dày đặc</strong> (mọi ô ≥ (1−β)/N) với $N^2 = 10^{18}$ ô ⇒ không thể lưu.</p>
+  <div class="callout def"><span class="ct">Sắp xếp lại phương trình</span>
+    $$r = \beta M r + \left[\frac{1-\beta}{N}\right]_N$$
+    M thưa (~10 link/trang) ⇒ chỉ lưu M thưa, rồi cộng thêm hằng số $(1-\beta)/N$ vào mọi phần tử.
+    <br>Nếu M còn dead end (không sửa cột): tính $r'^{new} = \beta M r^{old}$, rồi “bù rò rỉ”: $r^{new}_j = r'^{new}_j + \frac{1-S}{N}$ với $S = \sum_j r'^{new}_j$.
+  </div>
+  <h3>6.2. Mã hoá ma trận thưa</h3>
+  <div class="table-wrap"><table><tr><th>source</th><th>degree</th><th class="l">destinations</th></tr><tr><td>0</td><td>3</td><td class="l">1, 5, 7</td></tr><tr><td>1</td><td>5</td><td class="l">17, 64, 113, 117, 245</td></tr><tr><td>2</td><td>2</td><td class="l">13, 23</td></tr></table></div>
+  <p>Dung lượng ∝ số link: 10 link/trang × 4 byte × 1 tỷ ≈ <strong>40 GB</strong> – không vừa RAM nhưng vừa đĩa.</p>
+  <h3>6.3. Ba thuật toán cập nhật</h3>
+  <dl class="kv">
+    <dt>Basic update</dt><dd>Giả sử $r^{new}$ vừa RAM; $r^{old}$ và M trên đĩa. Khởi tạo $r^{new}_j = (1-\beta)/N$. Với mỗi trang i (đọc i, $d_i$, các đích, $r^{old}_i$): với mỗi đích j, $r^{new}_j \mathrel{+}= \beta\, r^{old}_i/d_i$. <strong>Chi phí/vòng: $2|r| + |M|$</strong> (đọc $r^{old}$, M; ghi $r^{new}$).</dd>
+    <dt>Block-based</dt><dd>$r^{new}$ không vừa RAM ⇒ chia thành k khối, mỗi khối quét lại toàn bộ M và $r^{old}$ (giống nested-loop join). <strong>Chi phí: $k(|M| + |r|) + |r| = k|M| + (k+1)|r|$</strong>. Tệ vì M lớn hơn r 10–20 lần mà phải đọc k lần.</dd>
+    <dt>Block-stripe</dt><dd>Chia M thành k <strong>stripe</strong>: stripe thứ t chỉ chứa các cạnh có đích thuộc khối t của $r^{new}$. Mỗi khối chỉ đọc stripe của nó. <strong>Chi phí: $|M|(1+\varepsilon) + (k+1)|r|$</strong> (ε: overhead lặp lại source/degree ở nhiều stripe).</dd>
+  </dl>
+  <div class="callout ex"><span class="ct">📘 So sánh</span>|r| = 4 GB, |M| = 40 GB, k = 4, ε = 0,1: basic 48 GB; block-based 4·40 + 5·4 = 180 GB; block-stripe 44 + 20 = 64 GB mỗi vòng.</div>
+</section>
+
+<section class="card">
+  <h2>7. Hạn chế của PageRank</h2>
+  <div class="table-wrap"><table>
+    <tr><th class="l">Hạn chế</th><th class="l">Giải pháp</th></tr>
+    <tr><td class="l">Chỉ đo độ phổ biến <em>chung</em>, bất lợi cho trang chuyên sâu một chủ đề</td><td class="l">Topic-Specific (Personalized) PageRank – teleport chỉ tới trang thuộc chủ đề (dùng lại ở Chương 9)</td></tr>
+    <tr><td class="l">Chỉ một thước đo quan trọng</td><td class="l">Hubs-and-Authorities (HITS)</td></tr>
+    <tr><td class="l">Dễ bị <strong>link spam</strong> (tạo cấu trúc liên kết giả để đẩy hạng)</td><td class="l">TrustRank</td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>8. Tóm tắt &amp; tự kiểm tra</h2>
+  <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
+    $r_j = \sum_{i\to j} r_i/d_i$ ⇔ $r = Mr$ (M stochastic theo cột, $M_{ji} = 1/d_i$); r là vector riêng chính (λ = 1); power iteration từ $1/N$. Dead end làm rò rỉ (luôn teleport), spider trap hút hết (teleport với 1−β). Google: $r = \beta Mr + (1-\beta)/N$. Tính lớn: M thưa, basic $2|r|+|M|$, block $k|M|+(k+1)|r|$, block-stripe $|M|(1+\varepsilon)+(k+1)|r|$.
+  </div>
+  <details class="qa"><summary>Trang có 4 out-link và PageRank 0,2. Mỗi trang đích nhận bao nhiêu (không teleport)?</summary>0,2/4 = 0,05. Có teleport β = 0,8 thì nhận 0,8 · 0,05 = 0,04 qua link.</details>
+  <details class="qa"><summary>Với N = 4, β = 0,8, một trang không có in-link nào có PageRank bao nhiêu?</summary>Chỉ nhận từ teleport: (1 − 0,8)/4 = 0,05.</details>
+  <details class="qa"><summary>Spider trap có làm M hết stochastic không?</summary>Không – mỗi cột vẫn tổng 1. Chỉ dead end mới làm cột tổng 0.</details>
+  <details class="qa"><summary>Vì sao block-based update kém?</summary>Phải đọc toàn bộ M (rất lớn) k lần mỗi vòng.</details>
+  <div class="btn-row"><a class="btn" href="ch5.html">← Lý thuyết Chương 5</a><a class="btn primary" href="../chuong/ch6.html">📝 Làm bài tập Chương 6</a><a class="btn" href="ch7.html">Lý thuyết Chương 7 →</a></div>
+</section>
+</main>
+</div>
+</body>
+</html>

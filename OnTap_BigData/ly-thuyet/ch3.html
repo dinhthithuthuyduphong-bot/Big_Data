@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lý thuyết Chương 3</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../chuong/ch3.html">📝 Bài tập</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-title">Chương 3 – Mục lục</div><nav data-auto-toc></nav></aside>
+<main class="lt">
+
+<section class="card hero">
+  <h1>Chương 3. Finding similar items</h1>
+  <p><strong>Bài toán:</strong> có hàng triệu/tỷ đối tượng (tài liệu, ảnh, khách hàng…), tìm các cặp <em>giống nhau</em>. <strong>Mục tiêu chương:</strong> hiểu 3 bước Shingling → Min-Hashing → LSH, tính được Jaccard, chữ ký min-hash, xác suất trong LSH, và biết LSH cho cosine/Euclid.</p>
+</section>
+
+<section class="card">
+  <h2>1. Vì sao cần thuật toán đặc biệt?</h2>
+  <p>Cho N điểm dữ liệu và hàm khoảng cách $d$. Muốn tìm mọi cặp có $d(x_i, x_j) \le s$.</p>
+  <div class="callout ex"><span class="ct">📘 So sánh ngây thơ tốn bao lâu?</span>
+    N = 1 triệu tài liệu ⇒ số cặp $\frac{N(N-1)}{2} \approx 5\cdot10^{11}$. Với $10^6$ phép so sánh/giây và ~$10^5$ giây/ngày ⇒ ≈ <strong>5 ngày</strong>. N = 10 triệu ⇒ hơn 1 năm (số cặp tăng theo $N^2$).
+  </div>
+  <div class="callout idea"><span class="ct">💡 Ý tưởng</span>
+    <strong>Lượt 1:</strong> băm (hash) các tài liệu vào bucket sao cho tài liệu <em>giống nhau</em> có xác suất cao rơi vào <em>cùng bucket</em>. <strong>Lượt 2:</strong> chỉ so sánh các tài liệu cùng bucket (gọi là <em>cặp ứng viên – candidate pairs</em>). ⇒ Từ $O(N^2)$ xuống xấp xỉ $O(N)$.
+  </div>
+  <p>Ứng dụng: phát hiện trang web sao chép/mirror, đạo văn, gom tin tức cùng sự kiện, ảnh giống nhau (scene completion), khách hàng mua sản phẩm giống nhau, người dùng truy cập website giống nhau…</p>
+</section>
+
+<section class="card">
+  <h2>2. Các độ đo khoảng cách</h2>
+  <h3>2.1. Jaccard – dùng cho tập hợp (quan trọng nhất chương này)</h3>
+  $$sim(C_1, C_2) = \frac{|C_1 \cap C_2|}{|C_1 \cup C_2|},\qquad d(C_1, C_2) = 1 - sim(C_1, C_2)$$
+  <div class="callout ex"><span class="ct">📘 Ví dụ</span>
+    $C_1 = \{a, c, d, e\}$, $C_2 = \{a, d, e\}$ dưới dạng bit vector (thứ tự a b c d e): $C_1 = 10111$, $C_2 = 10011$.
+    Giao = AND = 10011 ⇒ 3 phần tử. Hợp = OR = 10111 ⇒ 4 phần tử. $sim = 3/4$, $d = 1/4$.
+  </div>
+  <h3>2.2. Các độ đo khác</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Độ đo</th><th>Công thức</th><th class="l">Dùng khi</th></tr>
+    <tr><td>Euclid</td><td>$\sqrt{\sum (p_i - q_i)^2}$</td><td class="l">Khoảng cách “thẳng”, k-NN, phân cụm ít chiều</td></tr>
+    <tr><td>Manhattan</td><td>$\sum |p_i - q_i|$</td><td class="l">Di chuyển theo lưới, ít nhạy ngoại lai</td></tr>
+    <tr><td>Minkowski</td><td>$(\sum |p_i - q_i|^p)^{1/p}$</td><td class="l">Tổng quát: p = 1 Manhattan, p = 2 Euclid</td></tr>
+    <tr><td>Cosine</td><td>$\cos\theta = \frac{A\cdot B}{\|A\|\|B\|}$</td><td class="l">Văn bản, dữ liệu nhiều chiều – quan tâm <em>hướng</em></td></tr>
+    <tr><td>Hamming</td><td>số vị trí khác nhau</td><td class="l">Chuỗi bit, biến phân loại, phát hiện lỗi</td></tr>
+    <tr><td>Chebyshev</td><td>$\max_i |p_i - q_i|$</td><td class="l">Nước đi quân vua, kho bãi</td></tr>
+    <tr><td>Sørensen–Dice</td><td>$\frac{2|A\cap B|}{|A|+|B|}$</td><td class="l">Như Jaccard nhưng coi trọng phần chung hơn; phân đoạn ảnh</td></tr>
+    <tr><td>Haversine</td><td>$2r\arcsin\sqrt{\sin^2\frac{\Delta\varphi}{2} + \cos\varphi_1\cos\varphi_2\sin^2\frac{\Delta\lambda}{2}}$</td><td class="l">Khoảng cách trên mặt cầu (GPS)</td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>3. Bước 1 – Shingling: biến tài liệu thành tập hợp</h2>
+  <p><strong>k-shingle (k-gram)</strong> = một chuỗi k ký tự (hoặc k từ) liên tiếp xuất hiện trong tài liệu. Tài liệu được đại diện bởi <strong>tập</strong> các k-shingle của nó.</p>
+  <div class="callout ex"><span class="ct">📘 Ví dụ</span>
+    D = “abcdabd”, k = 2. Trượt cửa sổ độ dài 2: ab, bc, cd, da, ab, bd.
+    <ul><li><strong>Tập</strong> (bỏ trùng): {ab, bc, cd, da, bd}.</li><li><strong>Bag/multiset</strong> (giữ trùng): {ab, bc, cd, da, ab, bd}.</li></ul>
+  </div>
+  <ul>
+    <li><strong>Vì sao không dùng tập các từ?</strong> Vì mất thứ tự từ. Shingle giữ được một phần thứ tự ⇒ hai tài liệu có nhiều shingle chung thì văn bản giống nhau, kể cả khi các đoạn bị đảo vị trí.</li>
+    <li><strong>Chọn k:</strong> k quá nhỏ ⇒ shingle nào cũng xuất hiện ở hầu hết tài liệu ⇒ mọi tài liệu đều “giống nhau”. Quy tắc: <strong>k = 5</strong> cho tài liệu ngắn (email), <strong>k = 10</strong> cho tài liệu dài.</li>
+    <li><strong>Khoảng trắng:</strong> có thể giữ hoặc bỏ; ví dụ bỏ khoảng trắng thì “touch down” và “touchdown” cho cùng shingle.</li>
+    <li><strong>Nén shingle:</strong> băm mỗi shingle (dài k byte) thành số 4 byte. Đôi khi hai shingle khác nhau trùng mã băm (hiếm).</li>
+  </ul>
+  <h3>Ma trận đặc trưng (characteristic matrix)</h3>
+  <p>Hàng = shingle (phần tử), cột = tài liệu (tập), ô = 1 nếu tài liệu chứa shingle. Ma trận rất <strong>thưa</strong> và chỉ là “tưởng tượng” – không thật sự lưu. Jaccard của hai cột = (số hàng cả hai đều 1)/(số hàng ít nhất một bên là 1).</p>
+</section>
+
+<section class="card">
+  <h2>4. Bước 2 – Min-Hashing: nén tập thành chữ ký ngắn</h2>
+  <p>Tập shingle rất lớn. Ta muốn mỗi tài liệu chỉ còn một <strong>chữ ký (signature)</strong> khoảng 100 số, sao cho <em>so chữ ký ≈ so Jaccard</em>.</p>
+  <h3>4.1. Định nghĩa min-hash</h3>
+  <ol class="steps">
+    <li>Hoán vị ngẫu nhiên $\pi$ thứ tự các hàng.</li>
+    <li>$h_\pi(C)$ = chỉ số của <strong>hàng đầu tiên</strong> (theo thứ tự đã hoán vị) mà cột C có giá trị 1.</li>
+    <li>Làm với nhiều hoán vị (ví dụ 100) ⇒ mỗi cột có 100 giá trị = chữ ký. Xếp lại thành <strong>ma trận chữ ký M</strong> (hàng = hàm băm, cột = tài liệu).</li>
+  </ol>
+  <div class="callout def"><span class="ct">⭐ Tính chất Min-Hash</span>
+    $$\Pr[h_\pi(C_1) = h_\pi(C_2)] = sim_{Jaccard}(C_1, C_2)$$
+  </div>
+  <div class="callout idea"><span class="ct">💡 Vì sao lại đúng? (giải thích bằng 4 loại hàng)</span>
+    Xét hai cột C₁, C₂. Mỗi hàng thuộc một trong 4 loại: <strong>A</strong> = (1,1), <strong>B</strong> = (1,0), <strong>C</strong> = (0,1), <strong>D</strong> = (0,0). Gọi a, b, c là số hàng loại A, B, C. Khi đó $sim = \frac{a}{a+b+c}$.
+    <br>Đi từ trên xuống theo thứ tự hoán vị, bỏ qua các hàng loại D (cả hai đều 0). Hàng <em>đầu tiên không phải D</em> sẽ quyết định:
+    <ul><li>Nếu là loại A ⇒ cả hai cột cùng có 1 ở đó ⇒ hai min-hash <strong>bằng nhau</strong>.</li><li>Nếu là loại B hoặc C ⇒ một cột có 1, cột kia chưa ⇒ <strong>khác nhau</strong>.</li></ul>
+    Hoán vị ngẫu nhiên nên hàng đó là loại A với xác suất $\frac{a}{a+b+c}$ = Jaccard. ∎
+  </div>
+  <p>Hệ quả: <strong>độ tương tự của hai chữ ký</strong> = tỉ lệ vị trí trùng nhau; kỳ vọng của nó đúng bằng Jaccard. Càng nhiều hàm băm, ước lượng càng chính xác.</p>
+
+  <h3>4.2. Cài đặt thực tế: dùng hàm băm thay cho hoán vị</h3>
+  <p>Hoán vị hàng tỷ hàng là không khả thi. Thay mỗi hoán vị bằng một hàm băm $h_i$ (ví dụ $h(x) = (ax+b) \bmod p$): thứ tự các giá trị $h_i(\text{hàng})$ đóng vai trò hoán vị.</p>
+  <div class="callout def"><span class="ct">Thuật toán một lượt (one-pass)</span>
+    Khởi tạo $SIG(i, C) = \infty$ cho mọi hàm i, cột C. Duyệt lần lượt từng hàng r:
+    <ol><li>Tính $h_1(r), h_2(r), \dots$</li><li>Với mỗi cột C có giá trị 1 ở hàng r: $SIG(i, C) \leftarrow \min(SIG(i, C), h_i(r))$.</li></ol>
+  </div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ từng bước</span>
+    Ma trận 5 hàng × 4 tập; $h_1(x) = (x+1) \bmod 5$, $h_2(x) = (3x+1) \bmod 5$.
+    <div class="table-wrap"><table>
+      <tr><th>Hàng</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>$h_1$</th><th>$h_2$</th></tr>
+      <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>2</td><td>4</td></tr>
+      <tr><td>2</td><td>0</td><td>1</td><td>0</td><td>1</td><td>3</td><td>2</td></tr>
+      <tr><td>3</td><td>1</td><td>0</td><td>1</td><td>1</td><td>4</td><td>0</td></tr>
+      <tr><td>4</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>3</td></tr>
+    </table></div>
+    Cập nhật chữ ký (hàng trên: $h_1$, hàng dưới: $h_2$; ∞ = chưa có):
+    <div class="table-wrap"><table>
+      <tr><th>Sau hàng</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th class="l">Giải thích</th></tr>
+      <tr><td>0</td><td>1 / 1</td><td>∞ / ∞</td><td>∞ / ∞</td><td>1 / 1</td><td class="l">S1, S4 có 1 ⇒ nhận (1, 1)</td></tr>
+      <tr><td>1</td><td>1 / 1</td><td>∞ / ∞</td><td>2 / 4</td><td>1 / 1</td><td class="l">S3 nhận (2, 4)</td></tr>
+      <tr><td>2</td><td>1 / 1</td><td>3 / 2</td><td>2 / 4</td><td>1 / 1</td><td class="l">S2 nhận (3, 2); S4: min(1,3)=1, min(1,2)=1</td></tr>
+      <tr><td>3</td><td>1 / 0</td><td>3 / 2</td><td>2 / 0</td><td>1 / 0</td><td class="l">$h = (4, 0)$: hàng $h_2$ của S1, S3, S4 giảm về 0</td></tr>
+      <tr><td>4</td><td><strong>1 / 0</strong></td><td><strong>3 / 2</strong></td><td><strong>0 / 0</strong></td><td><strong>1 / 0</strong></td><td class="l">S3: min(2, 0) = 0</td></tr>
+    </table></div>
+    So sánh: chữ ký S1 = S4 = (1, 0) ⇒ ước lượng sim = 1; Jaccard thật S1–S4 = |{0,3}|/|{0,2,3}| = 2/3. Chỉ 2 hàm băm nên sai số lớn – thực tế dùng ~100 hàm.
+  </div>
+</section>
+
+<section class="card">
+  <h2>5. Bước 3 – Locality-Sensitive Hashing (LSH)</h2>
+  <p>Đã có chữ ký ngắn, nhưng so mọi cặp chữ ký vẫn là $O(N^2)$. LSH giúp <strong>chỉ sinh ra các cặp có khả năng giống</strong>.</p>
+  <h3>5.1. Kỹ thuật chia băng (banding)</h3>
+  <ol class="steps">
+    <li>Chia ma trận chữ ký M (n hàng) thành <strong>b băng</strong>, mỗi băng <strong>r hàng</strong> ($n = b\cdot r$).</li>
+    <li>Với mỗi băng: băm đoạn r số của mỗi cột vào một bảng băm có rất nhiều bucket.</li>
+    <li>Hai cột là <strong>cặp ứng viên</strong> nếu chúng rơi vào cùng bucket ở <strong>ít nhất một băng</strong> (giả sử đủ nhiều bucket thì “cùng bucket” ≈ “giống hệt nhau trong băng đó”).</li>
+    <li>Kiểm tra lại các cặp ứng viên bằng chữ ký đầy đủ hoặc tài liệu gốc.</li>
+  </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 520 200" role="img" aria-label="Chia băng ma trận chữ ký">
+      <g font-size="13" fill="currentColor">
+        <g fill="none" stroke="currentColor"><rect x="60" y="10" width="260" height="180"/><path d="M60 70h260M60 130h260" stroke-dasharray="5 3"/></g>
+        <text x="20" y="45">băng 1</text><text x="20" y="105">băng 2</text><text x="20" y="165">băng 3</text>
+        <text x="190" y="105" text-anchor="middle">mỗi băng r hàng</text>
+        <text x="80" y="35">C1</text><text x="130" y="35">C2</text><text x="180" y="35">C3</text><text x="230" y="35">…</text>
+        <path d="M320 40h50" stroke="currentColor" marker-end="url(#m3)"/>
+        <g fill="none" stroke="currentColor"><rect x="380" y="15" width="40" height="22"/><rect x="420" y="15" width="40" height="22"/><rect x="460" y="15" width="40" height="22"/></g>
+        <text x="385" y="55" font-size="11">bảng băm cho băng 1</text>
+        <text x="330" y="150" font-size="12">cùng bucket ≥ 1 băng ⇒ ứng viên</text>
+      </g>
+      <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    </svg>
+    <figcaption>Ma trận chữ ký được chia thành b băng × r hàng; mỗi băng băm riêng</figcaption>
+  </figure>
+
+  <h3>5.2. Phân tích xác suất (phải thuộc)</h3>
+  <p>Cho hai tài liệu có độ tương tự Jaccard $t$. Mỗi hàng chữ ký trùng nhau với xác suất $t$ (tính chất min-hash), các hàng độc lập:</p>
+  <div class="callout def">
+    <ul>
+      <li>Mọi hàng trong <em>một băng</em> trùng: $t^r$</li>
+      <li>Một băng có ít nhất một hàng khác: $1 - t^r$</li>
+      <li><em>Không băng nào</em> trùng hoàn toàn: $(1 - t^r)^b$</li>
+      <li><strong>Là cặp ứng viên</strong> (ít nhất 1 băng trùng): $\boxed{1 - (1 - t^r)^b}$</li>
+    </ul>
+    Ngưỡng (điểm đường cong dốc nhất): $s \approx (1/b)^{1/r}$.
+  </div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ slide: 100.000 tài liệu, chữ ký 100 số, b = 20, r = 5, muốn tìm cặp ≥ 80%</span>
+    <ul>
+      <li><strong>Cặp giống 80%:</strong> $0{,}8^5 = 0{,}328$; không băng nào trùng: $(1-0{,}328)^{20} = 0{,}00035$ ⇒ chỉ bỏ sót ~1/3000 cặp (false negative), tìm được 99,965%.</li>
+      <li><strong>Cặp giống 30%:</strong> $0{,}3^5 = 0{,}00243$; thành ứng viên: $1 - (1-0{,}00243)^{20} = 0{,}0474$ ⇒ ~4,74% cặp không giống bị đưa vào kiểm tra (false positive) – chỉ tốn thời gian, không sai kết quả cuối.</li>
+    </ul>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 560 270" role="img" aria-label="Đường cong S">
+      <g fill="none" stroke="currentColor"><path d="M40 230H545M40 230V20"/></g>
+      <polyline fill="none" stroke="#2952cc" stroke-width="3" points="40,230.0 65,230.0 90,230.0 115,229.7 140,228.7 165,226.1 190,220.5 215,210.0 240,192.8 265,167.8 290,136.0 315,101.2 340,69.6 365,47.0 390,35.0 415,30.9 440,30.1 465,30.0 490,30.0 515,30.0 540,30.0"/>
+      <path d="M314 230V25" stroke="currentColor" stroke-dasharray="4 4"/>
+      <g font-size="12" fill="currentColor">
+        <text x="300" y="250">s ≈ 0,55</text><text x="30" y="250">0</text><text x="535" y="250">1</text>
+        <text x="420" y="265">độ tương tự t</text><text x="10" y="35">1</text>
+        <text x="50" y="60">P(ứng viên)</text>
+        <text x="80" y="200">vùng FP nhỏ</text><text x="400" y="80">gần như chắc chắn là ứng viên</text>
+      </g>
+    </svg>
+    <figcaption>Đường cong S của $1-(1-t^5)^{20}$: dưới ngưỡng gần 0, trên ngưỡng gần 1</figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <tr><th>t</th><td>0,2</td><td>0,3</td><td>0,4</td><td>0,5</td><td>0,6</td><td>0,7</td><td>0,8</td></tr>
+    <tr><th>$1-(1-t^5)^{20}$</th><td>0,006</td><td>0,047</td><td>0,186</td><td>0,470</td><td>0,802</td><td>0,975</td><td>0,9996</td></tr>
+  </table></div>
+  <div class="callout warn"><span class="ct">⚖️ Đánh đổi khi chọn b, r (giữ n = b·r)</span>
+    <ul>
+      <li><strong>Nhiều băng hơn (b ↑, r ↓):</strong> dễ trùng ⇒ đường S dịch trái ⇒ FP ↑, FN ↓.</li>
+      <li><strong>Ít băng hơn (b ↓, r ↑):</strong> khó trùng ⇒ đường S dịch phải ⇒ FP ↓, FN ↑. Ví dụ slide: 15 băng × 5 hàng thì FP giảm nhưng FN tăng.</li>
+      <li>FP chỉ tốn thêm thời gian kiểm tra; FN là <em>bỏ sót vĩnh viễn</em>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card">
+  <h2>6. Họ hàm nhạy cục bộ (LS families) và AND/OR</h2>
+  <p>Tổng quát hoá banding cho mọi độ đo khoảng cách.</p>
+  <div class="callout def"><span class="ct">Định nghĩa $(d_1, d_2, p_1, p_2)$-sensitive ($d_1 &lt; d_2$, $p_1 &gt; p_2$)</span>
+    Họ H được gọi là $(d_1, d_2, p_1, p_2)$-sensitive nếu với mọi x, y và h chọn ngẫu nhiên từ H:
+    <ul><li>Gần: $d(x,y) \le d_1 \Rightarrow \Pr[h(x) = h(y)] \ge p_1$</li><li>Xa: $d(x,y) \ge d_2 \Rightarrow \Pr[h(x) = h(y)] \le p_2$</li></ul>
+    Ví dụ Min-Hash với khoảng cách Jaccard: $\Pr[h(x)=h(y)] = 1 - d(x,y)$ ⇒ là họ $(d_1, d_2, 1-d_1, 1-d_2)$-sensitive; ví dụ $(1/3, 2/3, 2/3, 1/3)$.
+  </div>
+  <div class="grid2">
+    <div class="callout ex"><span class="ct">AND (r hàm) – như “các hàng trong một băng”</span>
+      h(x) = h(y) khi <em>mọi</em> $h_i$ bằng nhau ⇒ $(d_1, d_2, p_1^r, p_2^r)$. Mọi xác suất giảm ⇒ <strong>giảm FP</strong> (tốt) nhưng cũng giảm $p_1$ (xấu, tăng FN).</div>
+    <div class="callout ex"><span class="ct">OR (b hàm) – như “nhiều băng”</span>
+      h(x) = h(y) khi <em>ít nhất một</em> $h_i$ bằng nhau ⇒ $(d_1, d_2, 1-(1-p_1)^b, 1-(1-p_2)^b)$. Mọi xác suất tăng ⇒ <strong>giảm FN</strong> (tốt) nhưng tăng $p_2$ (xấu).</div>
+  </div>
+  <p><strong>Kết hợp:</strong> AND r rồi OR b ⇒ $1-(1-p^r)^b$ (chính là banding). Ví dụ r = b = 4 biến họ (0,2; 0,8; 0,8; 0,2) thành (0,2; 0,8; <strong>0,8785</strong>; <strong>0,0064</strong>): xác suất cho cặp gần tăng, cho cặp xa giảm mạnh. Có thể xen kẽ nhiều tầng AND/OR.</p>
+</section>
+
+<section class="card">
+  <h2>7. LSH cho khoảng cách cosine và Euclid</h2>
+  <h3>7.1. Cosine – Random hyperplanes</h3>
+  <p>Khoảng cách cosine = góc $\theta$ giữa hai vector (0 đến π, hoặc chia π để về 0..1). Chọn vector ngẫu nhiên r (pháp tuyến của một siêu phẳng qua gốc):</p>
+  $$h_r(v) = \begin{cases}1 & r\cdot v \ge 0\\ 0 & r\cdot v &lt; 0\end{cases}\qquad\Pr[h_r(x) = h_r(y)] = 1 - \frac{\theta}{\pi}$$
+  <div class="callout idea"><span class="ct">💡 Trực giác</span>Siêu phẳng ngẫu nhiên “cắt ngang” giữa hai vector với xác suất $\theta/\pi$ (góc càng lớn càng dễ bị cắt). Không bị cắt ⇒ hai vector cùng phía ⇒ cùng hash. Họ này là $(d_1, d_2, 1-d_1/\pi, 1-d_2/\pi)$-sensitive.</div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ</span>$r = [0{,}5; -0{,}2]$: $v_1 = [1,1]$ ⇒ $r\cdot v_1 = 0{,}3$ ⇒ 1; $v_2 = [1; 0{,}9]$ ⇒ 0,32 ⇒ 1; $v_3 = [-1,-1]$ ⇒ −0,3 ⇒ 0. ⇒ $v_1, v_2$ cùng bucket.</div>
+  <h3>7.2. Euclid – chiếu lên đường thẳng ngẫu nhiên</h3>
+  $$h_{a,b}(v) = \left\lfloor\frac{a\cdot v + b}{w}\right\rfloor,\quad a \sim \mathcal N(0,1),\ b \in [0, w),\ w = \text{độ rộng bucket}$$
+  <p>Chiếu mọi điểm lên một đường thẳng ngẫu nhiên, chia đường thẳng thành các đoạn dài w; mỗi đoạn là một bucket. Hai điểm gần nhau thường rơi cùng đoạn; hai điểm xa hiếm khi cùng đoạn. “Không may” có thể xảy ra: điểm gần nằm ngay hai bên ranh giới (unlucky quantization), hoặc điểm xa nhưng chiếu xuống lại gần nhau (unlucky projection) – vì vậy cần nhiều hàm + AND/OR. Nếu khoảng cách $d \ll w$ thì xác suất cùng bucket ít nhất $1 - d/w$.</p>
+  <h3>7.3. Độ tương tự rất cao (J ≥ 90%)</h3>
+  <p>MinHash + LSH kém hiệu quả (cần quá nhiều hàm, quá nhiều băng gây FP). Kỹ thuật thay thế: biểu diễn tập thành chuỗi; <strong>lọc theo độ dài</strong> (hai tập rất giống thì kích thước gần bằng nhau – chỉ so chuỗi có độ dài tương tự); <strong>prefix indexing</strong> (chỉ đánh chỉ mục phần đầu chuỗi); dùng <strong>vị trí</strong> ký tự; kết hợp <strong>vị trí + độ dài phần còn lại</strong>.</p>
+</section>
+
+<section class="card">
+  <h2>8. Tóm tắt &amp; tự kiểm tra</h2>
+  <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
+    <ol><li><strong>Shingling:</strong> tài liệu → tập k-shingle (k = 5 ngắn, 10 dài), có thể băm shingle.</li>
+    <li><strong>Min-Hashing:</strong> tập → chữ ký; $\Pr[h(C_1)=h(C_2)] = J(C_1,C_2)$; dùng hàm băm thay hoán vị, thuật toán một lượt lấy min.</li>
+    <li><strong>LSH:</strong> b băng × r hàng; ứng viên nếu trùng ≥ 1 băng; $P = 1-(1-t^r)^b$; ngưỡng $(1/b)^{1/r}$.</li>
+    <li>Họ $(d_1,d_2,p_1,p_2)$; AND ⇒ $p^r$; OR ⇒ $1-(1-p)^b$. Cosine: random hyperplanes ($1-\theta/\pi$); Euclid: $\lfloor(a\cdot v+b)/w\rfloor$.</li></ol>
+  </div>
+  <details class="qa"><summary>Hai tài liệu có Jaccard 0,6. Dùng 1 hàm min-hash, xác suất chữ ký trùng?</summary>0,6 – đúng bằng Jaccard.</details>
+  <details class="qa"><summary>b = 10, r = 5, t = 0,5: xác suất thành ứng viên?</summary>$0{,}5^5 = 0{,}03125$; $1-(0{,}96875)^{10} \approx 0{,}272$.</details>
+  <details class="qa"><summary>Muốn giảm false negative mà không đổi tổng số hàng chữ ký, nên tăng b hay r?</summary>Tăng b (giảm r): nhiều băng ngắn hơn ⇒ dễ trùng ít nhất một băng.</details>
+  <details class="qa"><summary>Vì sao chọn k = 1 cho shingle là tệ?</summary>Mọi tài liệu đều chứa gần đủ các ký tự ⇒ Jaccard của mọi cặp đều cao, không phân biệt được.</details>
+  <div class="btn-row"><a class="btn" href="ch2.html">← Lý thuyết Chương 2</a><a class="btn primary" href="../chuong/ch3.html">📝 Làm bài tập Chương 3</a><a class="btn" href="ch4.html">Lý thuyết Chương 4 →</a></div>
+</section>
+</main>
+</div>
+</body>
+</html>

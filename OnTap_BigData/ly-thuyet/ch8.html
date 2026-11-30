@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lý thuyết Chương 8</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../chuong/ch8.html">📝 Bài tập</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-title">Chương 8 – Mục lục</div><nav data-auto-toc></nav></aside>
+<main class="lt">
+
+<section class="card hero">
+  <h1>Chương 8. Clustering</h1>
+  <p><strong>Mục tiêu:</strong> tính được khoảng cách cho mọi kiểu dữ liệu (số, nhị phân, danh nghĩa, thứ tự, hỗn hợp); chạy tay hierarchical clustering (single link, dendrogram) và K-means; chọn k bằng elbow/silhouette; hiểu BFR (DS/CS/RS, N–SUM–SUMSQ, Mahalanobis) và CURE cho dữ liệu lớn.</p>
+</section>
+
+<section class="card">
+  <h2>1. Phân cụm là gì và vì sao khó?</h2>
+  <p><strong>Cụm (cluster)</strong>: tập đối tượng giống nhau bên trong cụm, khác các đối tượng ở cụm khác; “giống” được đo bằng hàm khoảng cách (Euclid, cosine, Jaccard, edit distance…). Phân cụm là <strong>học không giám sát</strong> – không có nhãn lớp cho trước.</p>
+  <p>Ứng dụng: công cụ độc lập để hiểu phân phối dữ liệu, hoặc bước tiền xử lý (ví dụ: phân cụm khách hàng viễn thông rồi dự đoán chi tiêu theo cụm; phân loại 2 tỷ thiên thể SDSS trong 7 chiều; nhóm CD nhạc theo tập khách mua – mỗi khách là một chiều; nhóm tài liệu theo chủ đề; GPS xe buýt).</p>
+  <div class="callout warn"><span class="ct">⚠️ Vì sao khó?</span>Phân cụm 2 chiều, ít dữ liệu thì dễ (nhìn là thấy). Nhưng ứng dụng thật có hàng chục đến hàng chục nghìn chiều; trong không gian nhiều chiều, <strong>hầu hết các cặp điểm có khoảng cách gần bằng nhau</strong> ⇒ khái niệm “gần” mất ý nghĩa.</div>
+  <h3>Cấu trúc dữ liệu</h3>
+  <dl class="kv"><dt>Data matrix</dt><dd>n đối tượng × p thuộc tính (“hai mode”).</dd><dt>Dissimilarity matrix</dt><dd>n × n, ô d(i, j) = khoảng cách giữa i và j; tam giác dưới, đường chéo 0 (“một mode”).</dd></dl>
+</section>
+
+<section class="card">
+  <h2>2. Đo khoảng cách cho từng kiểu dữ liệu</h2>
+  <h3>2.1. Chuẩn hoá dữ liệu số</h3>
+  <p>Thuộc tính khác thang đo (tuổi 0–100, thu nhập 0–100.000) ⇒ thuộc tính lớn lấn át. Phải chuẩn hoá:</p>
+  <dl class="kv">
+    <dt>Min-max</dt><dd>$v' = \dfrac{v - \min}{\max - \min}(new\_max - new\_min) + new\_min$. Ví dụ 73.000 trong [12.000; 98.000] → [0,1]: 61.000/86.000 = 0,709.</dd>
+    <dt>Z-score</dt><dd>$v' = (v - \mu)/\sigma$. Ví dụ μ = 54.000, σ = 16.000: (73.000 − 54.000)/16.000 = 1,1875.</dd>
+    <dt>Decimal scaling</dt><dd>$v' = v/10^j$, j nhỏ nhất sao cho $\max|v'| &lt; 1$.</dd>
+    <dt>Mean absolute deviation</dt><dd>$s_f = \frac1n\sum|x_{if} - m_f|$ (ít nhạy ngoại lai hơn độ lệch chuẩn), $z_{if} = (x_{if} - m_f)/s_f$.</dd>
+  </dl>
+  <h3>2.2. Khoảng cách Minkowski</h3>
+  $$d(i, j) = \Big(\sum_f |x_{if} - x_{jf}|^q\Big)^{1/q}\qquad q = 1: \text{Manhattan},\quad q = 2: \text{Euclid}$$
+  <p>Tính chất <em>metric</em>: $d \ge 0$; $d(i,i) = 0$; $d(i,j) = d(j,i)$; bất đẳng thức tam giác $d(i,j) \le d(i,k) + d(k,j)$.</p>
+  <p><strong>Cosine</strong> khi hướng quan trọng hơn độ lớn (A(1,2,3), B(2,4,6) có cosine = 1). <strong>Mahalanobis</strong> chuẩn hoá từng chiều theo độ lệch chuẩn (xem BFR).</p>
+  <h3>2.3. Biến nhị phân</h3>
+  <p>Bảng 2×2 cho đối tượng i, j: <strong>a</strong> = số thuộc tính cả hai là 1; <strong>b</strong> = i là 1, j là 0; <strong>c</strong> = i là 0, j là 1; <strong>d</strong> = cả hai là 0.</p>
+  <dl class="kv">
+    <dt>Đối xứng</dt><dd>(0 và 1 quan trọng như nhau, ví dụ giới tính): <strong>simple matching</strong> $d = \dfrac{b + c}{a + b + c + d}$.</dd>
+    <dt>Bất đối xứng</dt><dd>(chỉ giá trị 1 có ý nghĩa, ví dụ “dương tính”; hai người cùng âm tính không có nghĩa là giống nhau): <strong>Jaccard</strong> $d = \dfrac{b + c}{a + b + c}$ – bỏ d.</dd>
+  </dl>
+  <div class="callout ex"><span class="ct">📘 Jack và Mary</span>Fever, Cough, Test1–4 (Y/P = 1, N = 0): Jack = [1,0,1,0,0,0], Mary = [1,0,1,0,1,0]. a = 2 (Fever, Test1), b = 0, c = 1 (Test3) ⇒ d = 1/3 = 0,33.</div>
+  <h3>2.4. Biến danh nghĩa, thứ tự, hỗn hợp</h3>
+  <dl class="kv">
+    <dt>Nominal</dt><dd>(màu: đỏ, vàng, xanh…) $d = \dfrac{p - m}{p}$, m = số thuộc tính trùng, p = tổng số thuộc tính. Hoặc mã hoá one-hot thành nhiều biến nhị phân.</dd>
+    <dt>Ordinal</dt><dd>(thứ hạng: kém &lt; khá &lt; tốt) thay bằng hạng $r \in \{1..M\}$ rồi đưa về [0,1]: $z = \dfrac{r - 1}{M - 1}$; sau đó tính như biến số.</dd>
+    <dt>Hỗn hợp</dt><dd>$d(i,j) = \dfrac{\sum_f w_f\, d_f(i,j)}{\sum_f w_f}$: nhị phân/nominal: $d_f$ = 0 nếu giống, 1 nếu khác; số: khoảng cách chuẩn hoá $|x_i - x_j|/(\max - \min)$; ordinal: dùng z.</dd>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>3. Hierarchical clustering</h2>
+  <dl class="kv">
+    <dt>Agglomerative<br>(AGNES)</dt><dd>Từ dưới lên: mỗi điểm là một cụm; <strong>liên tục gộp hai cụm gần nhất</strong> đến khi còn một cụm.</dd>
+    <dt>Divisive<br>(DIANA)</dt><dd>Từ trên xuống: một cụm lớn, liên tục tách đến khi mỗi điểm một cụm.</dd>
+  </dl>
+  <p>Không cần biết trước k nhưng cần điều kiện dừng; kết quả là <strong>dendrogram</strong> (cây gộp) – cắt ngang ở độ cao nào thì được số cụm tương ứng.</p>
+  <h3>Ba câu hỏi phải trả lời</h3>
+  <ol class="steps">
+    <li><strong>Biểu diễn cụm nhiều điểm thế nào?</strong> Không gian Euclid: <em>centroid</em> = trung bình các điểm. Không gian phi Euclid (không lấy trung bình được, ví dụ chuỗi): <em>clustroid/medoid</em> = điểm “gần” các điểm khác nhất (tổng/trung bình/max khoảng cách nhỏ nhất, hoặc tổng bình phương nhỏ nhất).</li>
+    <li><strong>Đo độ gần giữa hai cụm?</strong> Khoảng cách giữa centroid/clustroid; <strong>single link</strong> = khoảng cách <em>nhỏ nhất</em> giữa hai điểm thuộc hai cụm; complete link = lớn nhất; hoặc gộp cặp có cụm hợp “gắn kết” nhất (đường kính nhỏ, khoảng cách trung bình nhỏ, mật độ cao).</li>
+    <li><strong>Khi nào dừng?</strong> Đủ số cụm, hoặc lần gộp tiếp theo tạo cụm kém gắn kết.</li>
+  </ol>
+  <div class="callout ex"><span class="ct">📘 Single link từng bước (slide 76)</span>
+    d(A,B) = 1, d(A,C) = 4, d(A,D) = 5, d(B,C) = 2, d(B,D) = 6, d(C,D) = 3.
+    <ol class="steps">
+      <li>Nhỏ nhất: d(A,B) = 1 ⇒ gộp {A,B} ở độ cao 1. Cập nhật: d({A,B},C) = min(4, 2) = 2; d({A,B},D) = min(5, 6) = 5.</li>
+      <li>Nhỏ nhất: d({A,B},C) = 2 ⇒ gộp {A,B,C} ở độ cao 2. d({A,B,C},D) = min(5, 6, 3) = 3.</li>
+      <li>Gộp tất cả ở độ cao 3.</li>
+    </ol>
+<pre><code>  3 ┤           ┌───────┐
+  2 ┤     ┌─────┴─┐     │
+  1 ┤   ┌─┴─┐     │     │
+    └───A───B─────C─────D</code></pre>
+  </div>
+  <div class="callout warn"><span class="ct">⚠️ Nhược điểm</span><strong>Single link</strong> dễ bị <strong>chaining effect</strong>: một chuỗi điểm mỏng nối hai cụm khác nhau thành một. Độ phức tạp: ngây thơ $O(N^3)$; dùng hàng đợi ưu tiên còn $O(N^2\log N)$ – vẫn quá đắt cho dữ liệu không vừa bộ nhớ.</div>
+</section>
+
+<section class="card">
+  <h2>4. K-means</h2>
+  <ol class="steps">
+    <li>Chọn k. Khởi tạo k centroid – ví dụ chọn 1 điểm ngẫu nhiên, rồi k−1 điểm lần lượt <em>xa nhất</em> các điểm đã chọn.</li>
+    <li><strong>Gán:</strong> mỗi điểm vào cụm có centroid gần nhất.</li>
+    <li><strong>Cập nhật:</strong> centroid mới = trung bình các điểm trong cụm.</li>
+    <li>Lặp bước 2–3 đến khi <strong>hội tụ</strong>: không điểm nào đổi cụm, centroid ổn định.</li>
+  </ol>
+  <div class="callout ex"><span class="ct">📘 Ví dụ (Quiz)</span>A(1,1), B(2,1), C(4,3), D(5,4); C1 = (1,1), C2 = (5,4).
+    <br>Gán: B: d(B,C1) = 1 &lt; d(B,C2) = $\sqrt{18}$ = 4,24 ⇒ cụm 1; C: d(C,C1) = $\sqrt{13}$ = 3,61 &gt; d(C,C2) = $\sqrt2$ = 1,41 ⇒ cụm 2. ⇒ {A,B}, {C,D}.
+    <br>Cập nhật: C1 = (1,5; 1), C2 = (4,5; 3,5). Gán lại: không đổi ⇒ hội tụ.</div>
+  <dl class="kv">
+    <dt>Hàm mục tiêu</dt><dd>SSE = $\sum_{\text{cụm}}\sum_{x\in\text{cụm}}\|x - c\|^2$. Bước gán và bước cập nhật đều <em>không làm tăng</em> SSE; số cách phân hoạch hữu hạn ⇒ <strong>K-means luôn hội tụ</strong>, nhưng thường chỉ tới <strong>tối ưu cục bộ</strong> (phụ thuộc khởi tạo).</dd>
+    <dt>Độ phức tạp</dt><dd>$O(tkn)$: t vòng lặp, k cụm, n điểm; thường t, k ≪ n ⇒ khá hiệu quả.</dd>
+    <dt>Nhược điểm</dt><dd>Cần định nghĩa được trung bình (dữ liệu phân loại thì sao?); phải chọn k trước; nhạy nhiễu/ngoại lai (trung bình bị kéo lệch); chỉ tìm được cụm <strong>lồi</strong>, không tìm được cụm hình dạng phức tạp.</dd>
+  </dl>
+  <h3>Chọn k</h3>
+  <ul>
+    <li><strong>Elbow:</strong> chạy với k = 1, 2, 3… và vẽ khoảng cách trung bình tới centroid. Khoảng cách giảm nhanh cho đến k “đúng”, sau đó giảm rất chậm ⇒ chọn tại “khuỷu tay”. k quá ít: nhiều khoảng cách dài; k quá nhiều: cải thiện không đáng kể.</li>
+    <li><strong>Silhouette:</strong> với điểm i:
+      $$a(i) = \frac{1}{|C_i| - 1}\sum_{j\in C_i, j\ne i} d(i,j),\quad b(i) = \min_{C_j \ne C_i}\frac{1}{|C_j|}\sum_{j\in C_j} d(i,j),\quad s(i) = \frac{b(i) - a(i)}{\max\{a(i), b(i)\}}$$
+      a = độ xa trung bình tới cụm mình; b = độ xa trung bình tới cụm <em>gần nhất</em> khác. $s \in [-1, 1]$: gần 1 ⇒ đúng cụm; ≈ 0 ⇒ nằm biên; &lt; 0 ⇒ có lẽ sai cụm. Cụm một điểm: s = 0. Điểm tổng = trung bình s(i); chọn k có điểm cao nhất.</li>
+  </ul>
+  <div class="callout ex"><span class="ct">📘 Silhouette 1 chiều</span>Cụm 1 = {1, 2, 3}, cụm 2 = {8, 9}. Điểm 1: a = (1 + 2)/2 = 1,5; b = (7 + 8)/2 = 7,5 ⇒ s = 6/7,5 = 0,8. Tương tự các điểm khác ⇒ trung bình ≈ 0,81 (rất tốt).</div>
+  <h3>Bisecting K-means</h3>
+  <p>Lai giữa divisive và K-means: bắt đầu với một cụm chứa tất cả; chọn cụm lớn nhất / SSE lớn nhất; tách đôi bằng K-means với k = 2; lặp đến khi đủ k cụm lá.</p>
+</section>
+
+<section class="card">
+  <h2>5. BFR – K-means cho dữ liệu cực lớn trên đĩa</h2>
+  <div class="callout idea"><span class="ct">💡 Ý tưởng</span>Không thể giữ mọi điểm trong RAM. Đọc dữ liệu từng “mẻ” vừa bộ nhớ; điểm nào đã chắc chắn thuộc cụm nào thì <strong>chỉ lưu vài con số thống kê</strong> rồi bỏ điểm đi ⇒ bộ nhớ $O(\text{số cụm})$ thay vì $O(\text{số điểm})$.</div>
+  <p><strong>Giả định:</strong> Euclid; mỗi cụm có <strong>phân phối chuẩn</strong> quanh centroid; độ lệch chuẩn mỗi chiều có thể khác nhau nhưng các trục cố định ⇒ cụm là ellipse <em>song song trục toạ độ</em> (không xoay).</p>
+  <h3>Ba tập điểm</h3>
+  <dl class="kv">
+    <dt>DS – Discard set</dt><dd>Điểm đủ gần một centroid ⇒ cập nhật thống kê của cụm rồi <em>bỏ</em> điểm.</dd>
+    <dt>CS – Compression set</dt><dd>Nhóm điểm gần nhau nhưng không gần centroid nào (mini-cluster) ⇒ tóm tắt bằng thống kê, <em>chưa gán</em> vào cụm.</dd>
+    <dt>RS – Retained set</dt><dd>Điểm cô lập, giữ nguyên trong RAM chờ xử lý sau.</dd>
+  </dl>
+  <h3>Tóm tắt một cụm bằng 2d + 1 số</h3>
+  <div class="callout def">
+    <strong>N</strong> (số điểm), <strong>SUM</strong> (vector d chiều: tổng toạ độ từng chiều), <strong>SUMSQ</strong> (vector d chiều: tổng bình phương từng chiều).
+    $$\text{centroid}_i = \frac{SUM_i}{N},\qquad \text{var}_i = \frac{SUMSQ_i}{N} - \left(\frac{SUM_i}{N}\right)^2,\qquad \sigma_i = \sqrt{\text{var}_i}$$
+    Thêm điểm/gộp cụm chỉ cần <em>cộng</em> N, SUM, SUMSQ. (Nếu bỏ giả định “song song trục” thì phải lưu cả ma trận hiệp phương sai d × d – quá lớn.)
+  </div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ</span>Điểm (4,10), (6,12), (5,8): N = 3; SUM = (15, 30); SUMSQ = (77, 308). Centroid = (5, 10); var = (77/3 − 25; 308/3 − 100) = (0,667; 2,667).</div>
+  <h3>Xử lý mỗi mẻ dữ liệu</h3>
+  <ol class="steps">
+    <li>Điểm đủ gần centroid của một cụm ⇒ thêm vào DS của cụm đó.</li>
+    <li>Các điểm còn lại + RS cũ: chạy một thuật toán phân cụm trong bộ nhớ ⇒ cụm mới vào CS, điểm lẻ vào RS.</li>
+    <li>Cập nhật N, SUM, SUMSQ của các cụm DS.</li>
+    <li>Xem xét gộp các CS với nhau.</li>
+    <li>Mẻ cuối: gộp mọi CS và RS vào cụm gần nhất.</li>
+  </ol>
+  <h3>“Đủ gần” là bao nhiêu? – Khoảng cách Mahalanobis</h3>
+  $$d(x, c) = \sqrt{\sum_{i=1}^d\left(\frac{x_i - c_i}{\sigma_i}\right)^2}$$
+  <p>Chuẩn hoá chênh lệch mỗi chiều bằng độ lệch chuẩn của cụm theo chiều đó ⇒ xử lý được cụm trải rộng khác nhau theo từng chiều (Euclid không làm được). Nếu x cách centroid đúng 1σ ở mọi chiều thì $d = \sqrt d$. Với phân phối chuẩn: ~68% điểm có MD ≤ $\sqrt d$, ~95% ≤ $2\sqrt d$. <strong>Quy tắc:</strong> nhận x vào cụm nếu MD &lt; ngưỡng (ví dụ $3\sqrt d$).</p>
+  <div class="callout ex"><span class="ct">📘 Tiếp ví dụ</span>x = (7, 10): $y = ((7-5)/0{,}816;\ 0) = (2{,}449;\ 0)$ ⇒ MD = 2,449 &lt; $3\sqrt2$ = 4,24 ⇒ nhận vào cụm.</div>
+  <p><strong>Gộp hai CS?</strong> Tính phương sai của cụm gộp (cộng N, SUM, SUMSQ rồi áp công thức) – gộp nếu dưới ngưỡng.</p>
+</section>
+
+<section class="card">
+  <h2>6. CURE – cụm hình dạng bất kỳ</h2>
+  <p>BFR/K-means giả định cụm chuẩn, trục cố định ⇒ ellipse nghiêng hoặc cụm cong (hình chữ S, vành khuyên) không xử lý được. <strong>CURE (Clustering Using REpresentatives)</strong>: vẫn dùng Euclid nhưng cho phép cụm <strong>mọi hình dạng</strong>, mỗi cụm được đại diện bởi <strong>nhiều điểm</strong> thay vì một centroid.</p>
+  <h3>Lượt 1 (trên mẫu)</h3>
+  <ol class="steps">
+    <li>Lấy mẫu ngẫu nhiên vừa bộ nhớ.</li>
+    <li>Phân cụm phân cấp mẫu này (gộp các điểm/cụm gần nhau) ⇒ cụm ban đầu.</li>
+    <li>Mỗi cụm: chọn một số điểm <strong>phân tán nhất</strong> có thể, rồi <strong>dịch mỗi điểm 20% về phía centroid</strong> ⇒ điểm đại diện. (Dịch vào trong để giảm ảnh hưởng ngoại lai ở biên.)</li>
+  </ol>
+  <h3>Lượt 2 (toàn bộ dữ liệu)</h3>
+  <p>Quét lại toàn bộ; mỗi điểm p được gán vào cụm có <strong>điểm đại diện gần p nhất</strong>.</p>
+  <div class="callout ex"><span class="ct">📘 Dịch 20%</span>Điểm biên (0, 0), centroid (5, 5): đại diện = (0,0) + 0,2·((5,5) − (0,0)) = (1, 1).</div>
+  <div class="callout idea"><span class="ct">💡 Ghi nhớ</span>Nhiều đại diện ⇒ mô tả được <strong>hình học</strong> của cụm. Nếu chỉ dùng 1 đại diện ⇒ CURE gần giống K-means.</div>
+</section>
+
+<section class="card">
+  <h2>7. Phân cụm phân tán và deep clustering</h2>
+  <dl class="kv">
+    <dt>MapReduce K-Means</dt><dd>Map: mỗi node gán điểm của mình vào centroid gần nhất, phát (cụm, điểm); Shuffle: gom theo cụm; Reduce: tính centroid mới; lặp đến hội tụ. ✓ Khả mở tuyến tính. ✗ Cần k, kém với cụm phức tạp.</dd>
+    <dt>DBDC</dt><dd>(Density-Based Distributed Clustering) Chạy DBSCAN trên từng partition → rút đại diện từng cụm cục bộ → phân cụm đại diện ở mức toàn cục → kết hợp. ✓ Cụm mọi hình dạng, không cần k. ✗ Nhạy tham số mật độ/khoảng cách, khó với mật độ thay đổi.</dd>
+    <dt>Deep clustering</dt><dd>Autoencoder + K-means: học biểu diễn Z và cụm đồng thời. $L = L_r + \lambda L_c$, $L_r = \|X - X'\|_F^2$ (tái tạo), $L_c = \|Z - CS^T\|_F^2$ (phân cụm; C: centroid, S: ma trận gán 0/1, mỗi điểm thuộc đúng 1 cụm). Tối ưu luân phiên mạng và cụm.</dd>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>8. Tóm tắt &amp; tự kiểm tra</h2>
+  <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
+    Chuẩn hoá (min-max, z-score). Nhị phân đối xứng $(b+c)/(a+b+c+d)$, bất đối xứng $(b+c)/(a+b+c)$; nominal $(p-m)/p$; ordinal $(r-1)/(M-1)$; hỗn hợp = trung bình có trọng số. Hierarchical: single link (chaining), $O(N^2\log N)$. K-means: luôn hội tụ, tối ưu cục bộ, $O(tkn)$, cụm lồi; elbow, silhouette. BFR: cụm chuẩn trục cố định, DS/CS/RS, N–SUM–SUMSQ, Mahalanobis &lt; $3\sqrt d$. CURE: nhiều đại diện dịch 20% về tâm, cụm bất kỳ, 2 lượt.
+  </div>
+  <details class="qa"><summary>Vì sao K-means không dùng trực tiếp cho dữ liệu toàn chuỗi ký tự?</summary>Không định nghĩa được “trung bình” của các chuỗi ⇒ dùng clustroid/medoid (K-medoids) hoặc hierarchical.</details>
+  <details class="qa"><summary>Cụm BFR có N = 4, SUM = (8), SUMSQ = (20). Phương sai?</summary>20/4 − (8/4)² = 5 − 4 = 1.</details>
+  <details class="qa"><summary>s(i) = −0,4 nói lên điều gì?</summary>a(i) &gt; b(i): điểm gần cụm khác hơn cụm của nó ⇒ có lẽ bị gán sai.</details>
+  <details class="qa"><summary>Thuật toán nào cho cụm cong trên dữ liệu lớn: BFR hay CURE?</summary>CURE.</details>
+  <div class="btn-row"><a class="btn" href="ch7.html">← Lý thuyết Chương 7</a><a class="btn primary" href="../chuong/ch8.html">📝 Làm bài tập Chương 8</a><a class="btn" href="ch9.html">Lý thuyết Chương 9 →</a></div>
+</section>
+</main>
+</div>
+</body>
+</html>

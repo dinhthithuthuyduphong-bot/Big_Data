@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lý thuyết Chương 9</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="../chuong/ch9.html">📝 Bài tập</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-title">Chương 9 – Mục lục</div><nav data-auto-toc></nav></aside>
+<main class="lt">
+
+<section class="card hero">
+  <h1>Chương 9. Graph computing – Community detection</h1>
+  <p><strong>Mục tiêu:</strong> biết thế nào là một cộng đồng “tốt” (cut, volume, conductance); hiểu thuật toán tìm cụm quanh một seed bằng Personalized PageRank + sweep, cách tính PPR xấp xỉ bằng thao tác push; tính modularity; và cách xây k-NN graph nhanh bằng NN-Descent.</p>
+</section>
+
+<section class="card">
+  <h2>1. Cộng đồng trong mạng</h2>
+  <p>Mạng thường tổ chức thành <strong>module / cụm / cộng đồng</strong>: nhóm đỉnh liên kết <em>dày đặc</em> với nhau, thưa thớt với bên ngoài. Ví dụ: cụm phim – diễn viên, vòng bạn bè (circles) trên Facebook/Twitter.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 420 170" role="img" aria-label="Hai cộng đồng">
+      <g stroke="currentColor" stroke-width="1.5">
+        <path d="M60 40L140 40L100 110Z" fill="none"/><path d="M280 40L360 40L320 110Z" fill="none"/>
+        <path d="M100 110L320 110" stroke="#c0362c" stroke-width="2.5" stroke-dasharray="6 4"/>
+      </g>
+      <g fill="#2952cc"><circle cx="60" cy="40" r="11"/><circle cx="140" cy="40" r="11"/><circle cx="100" cy="110" r="11"/></g>
+      <g fill="#0f8a7e"><circle cx="280" cy="40" r="11"/><circle cx="360" cy="40" r="11"/><circle cx="320" cy="110" r="11"/></g>
+      <g font-size="12" fill="#fff" text-anchor="middle"><text x="60" y="44">1</text><text x="140" y="44">2</text><text x="100" y="114">3</text><text x="280" y="44">5</text><text x="360" y="44">6</text><text x="320" y="114">4</text></g>
+      <g font-size="12" fill="currentColor" text-anchor="middle"><text x="100" y="150">nhóm A</text><text x="320" y="150">nhóm B</text><text x="210" y="100">cạnh cắt</text></g>
+    </svg>
+    <figcaption>Hai tam giác nối bằng một cạnh: cách chia tự nhiên A = {1,2,3}, B = {4,5,6}</figcaption>
+  </figure>
+  <p><strong>Bối cảnh:</strong> đồ thị lớn nhưng vừa RAM (200 triệu đỉnh, 2 tỷ cạnh ≈ 16 GB), song quá lớn để chạy thuật toán chậm hơn tuyến tính ⇒ muốn thuật toán có thời gian tỉ lệ với <strong>kích thước cụm</strong>, không phải kích thước đồ thị.</p>
+</section>
+
+<section class="card">
+  <h2>2. Thế nào là một cụm tốt?</h2>
+  <p>Cụm tốt: <strong>nhiều cạnh bên trong</strong>, <strong>ít cạnh đi ra ngoài</strong>. Bài toán chia đôi: chia tập đỉnh thành A và B.</p>
+  <dl class="kv">
+    <dt>Cut</dt><dd>$cut(A) = \sum_{i\in A, j\notin A} w_{ij}$ – số (trọng số) cạnh có đúng một đầu trong A. Trong hình: cut(A) = 1.</dd>
+    <dt>Volume</dt><dd>$vol(A) = \sum_{i\in A} d_i$ = tổng bậc các đỉnh trong A = 2·(#cạnh trong A) + (#cạnh đi ra khỏi A). Trong hình: vol(A) = 2 + 2 + 3 = 7.</dd>
+  </dl>
+  <div class="callout warn"><span class="ct">⚠️ Vì sao chỉ dùng cut là chưa đủ?</span>Cut chỉ xét kết nối <em>ra ngoài</em>, bỏ qua kết nối bên trong ⇒ dễ <strong>suy biến</strong>: cắt riêng một đỉnh bậc 1 cho cut = 1 rất nhỏ nhưng đó không phải cộng đồng.</div>
+  <div class="callout def"><span class="ct">⭐ Conductance</span>
+    $$\phi(A) = \frac{cut(A)}{\min\big(vol(A),\ 2m - vol(A)\big)}$$
+    m = số cạnh của đồ thị (2m = tổng bậc). Đo “kết nối ra ngoài so với độ dày của nhóm”. <strong>φ càng nhỏ, cụm càng tốt</strong>; cho phân hoạch cân bằng hơn.
+  </div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ</span>Đồ thị hai tam giác: m = 7, 2m = 14. A = {1,2,3}: cut = 1, vol = 7, 14 − 7 = 7 ⇒ φ = 1/7 ≈ 0,143 (tốt). A = {1}: cut = 2, vol = 2 ⇒ φ = 1 (tệ). Slide có ví dụ: φ = 2/4 = 0,5 (kém) và φ = 6/92 = 0,065 (tốt).</div>
+</section>
+
+<section class="card">
+  <h2>3. Tìm cụm quanh một seed: PPR + Sweep</h2>
+  <div class="callout idea"><span class="ct">💡 Ý tưởng</span>Chọn một đỉnh <strong>seed s</strong> mà ta quan tâm. Cho người lướt ngẫu nhiên đi từ s và <em>thường xuyên nhảy về s</em>. Nếu s nằm trong một cụm tốt (ít cạnh ra ngoài), người lướt hầu như bị “nhốt” trong cụm đó ⇒ các đỉnh trong cụm có xác suất ghé thăm cao.</div>
+  <h3>3.1. Personalized PageRank (PPR)</h3>
+  <p>Giống PageRank (Chương 6) nhưng <strong>teleport set = {s}</strong>: thay vì nhảy tới trang ngẫu nhiên, luôn nhảy về s.</p>
+  $$r^{(t+1)} = \beta M r^{(t)} + (1-\beta)\,a,\qquad a = [0\ \dots\ 0\ 1\ 0\ \dots\ 0]^T\ (\text{1 tại vị trí } s)$$
+  <h3>3.2. Thuật toán</h3>
+  <ol class="steps">
+    <li>Chọn seed s.</li>
+    <li>Chạy PPR với teleport = {s}.</li>
+    <li>Sắp xếp các đỉnh theo điểm PPR giảm dần: $u_1, u_2, \dots$</li>
+    <li><strong>Sweep:</strong> với mỗi i, xét $A_i = \{u_1, \dots, u_i\}$ và tính $\phi(A_i)$. Các <strong>cực tiểu địa phương</strong> của đường cong φ ứng với cụm tốt.</li>
+  </ol>
+  <div class="callout def"><span class="ct">Tính sweep trong thời gian tuyến tính</span>
+    Giữ bảng băm các đỉnh đã thuộc $A_i$. Khi thêm $u_{i+1}$ (bậc $d_{i+1}$):
+    $$vol(A_{i+1}) = vol(A_i) + d_{i+1},\qquad cut(A_{i+1}) = cut(A_i) + d_{i+1} - 2\cdot\#(\text{cạnh từ } u_{i+1} \text{ tới } A_i)$$
+    Giải thích: mọi cạnh của $u_{i+1}$ thoạt đầu tính là cạnh cắt (+$d_{i+1}$); nhưng cạnh nối $u_{i+1}$ với $A_i$ vốn đã được tính là cạnh cắt (từ phía $A_i$), nay thành cạnh bên trong ⇒ trừ 2 lần mỗi cạnh như vậy.
+  </div>
+  <div class="callout ex"><span class="ct">📘 Sweep trên đồ thị hai tam giác, thứ tự 1, 2, 3, 4, 5</span>
+    <div class="table-wrap"><table>
+      <tr><th>i</th><th>thêm</th><th>cạnh tới $A_{i-1}$</th><th>vol</th><th>cut</th><th>φ</th></tr>
+      <tr><td>1</td><td>1</td><td>0</td><td>2</td><td>2</td><td>1</td></tr>
+      <tr><td>2</td><td>2</td><td>1</td><td>4</td><td>2 + 2 − 2 = 2</td><td>0,5</td></tr>
+      <tr><td>3</td><td>3</td><td>2</td><td>7</td><td>2 + 3 − 4 = 1</td><td><strong>0,143</strong></td></tr>
+      <tr><td>4</td><td>4</td><td>1</td><td>10</td><td>1 + 3 − 2 = 2</td><td>2/4 = 0,5</td></tr>
+      <tr><td>5</td><td>5</td><td>1</td><td>12</td><td>2 + 2 − 2 = 2</td><td>2/2 = 1</td></tr>
+    </table></div>
+    Cực tiểu tại i = 3 ⇒ cụm {1, 2, 3}.
+  </div>
+</section>
+
+<section class="card">
+  <h2>4. Tính PPR xấp xỉ bằng thao tác “push”</h2>
+  <p>Power iteration mỗi vòng phải chạm <em>mọi</em> đỉnh ⇒ không “cục bộ”. <strong>Approximate PageRank / PageRank-Nibble</strong> (Andersen, Chung, Lang 2007) chỉ chạm vùng quanh seed: <code>ApproxPageRank(s, β, ε)</code>.</p>
+  <dl class="kv">
+    <dt>r</dt><dd>Ước lượng PPR hiện tại (ban đầu 0).</dd>
+    <dt>q</dt><dd><strong>Residual</strong> – phần PageRank “chưa phân phát” (ban đầu q = a: toàn bộ ở seed).</dd>
+    <dt>Lazy walk</dt><dd>Mỗi bước ở lại chỗ cũ với xác suất ½, đi sang hàng xóm ngẫu nhiên với xác suất ½.</dd>
+  </dl>
+  <div class="callout def"><span class="ct">push(u) – thực hiện khi $q_u/d_u \ge \varepsilon$</span>
+    $$r_u \leftarrow r_u + (1-\beta)\,q_u\qquad q_u \leftarrow \tfrac12\beta\,q_u\qquad q_v \leftarrow q_v + \tfrac12\beta\,\frac{q_u}{d_u}\ \ \text{với mọi hàng xóm } v$$
+    (dùng $q_u$ <em>trước</em> khi cập nhật). Lặp push đến khi mọi đỉnh có $q_u/d_u &lt; \varepsilon$.
+  </div>
+  <div class="callout idea"><span class="ct">💡 Trực giác</span>$q_u$ lớn nghĩa là ta đang <em>đánh giá thấp</em> u. Ta chuyển phần $(1-\beta)q_u$ vào $r_u$ (phần “teleport về”), giữ lại $\frac12\beta q_u$ (lazy: ở lại), và chia đều $\frac12\beta q_u$ cho các hàng xóm. Tổng r + q luôn bảo toàn. ε càng nhỏ ⇒ lan càng xa ⇒ tìm được cụm lớn/xa hơn (nhưng tốn thời gian hơn).</div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ: đường a – b – c, seed a, β = 0,5</span>
+    Ban đầu r = (0, 0, 0), q = (1, 0, 0).
+    <ol class="steps">
+      <li>push(a), $q_a = 1$, $d_a = 1$: $r_a = 0{,}5$; $q_a = 0{,}25$; $q_b = 0{,}25$. ⇒ r = (0,5; 0; 0), q = (0,25; 0,25; 0).</li>
+      <li>push(b), $q_b = 0{,}25$, $d_b = 2$: $r_b = 0{,}125$; $q_b = \frac12\cdot0{,}5\cdot0{,}25 = 0{,}0625$; mỗi hàng xóm (a và c) nhận $\frac12\cdot0{,}5\cdot\frac{0{,}25}{2} = 0{,}03125$ ⇒ $q_a = 0{,}28125$, $q_c = 0{,}03125$.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="card">
+  <h2>5. Modularity – đánh giá cả một phân hoạch</h2>
+  <div class="callout idea"><span class="ct">💡 Ý tưởng</span>Một nhóm là cộng đồng nếu số cạnh bên trong <strong>nhiều hơn mức kỳ vọng</strong> khi nối cạnh ngẫu nhiên.
+  $$Q \propto \sum_{s\in S}\big[(\#\text{cạnh trong nhóm } s) - (\#\text{cạnh kỳ vọng trong nhóm } s)\big]$$</div>
+  <h3>Null model: configuration model</h3>
+  <p>Tạo đồ thị ngẫu nhiên <em>giữ nguyên bậc</em> mọi đỉnh: cắt mỗi cạnh thành 2 “nửa cạnh” (tổng 2m nửa), rồi nối ngẫu nhiên. Đỉnh i có $k_i$ nửa cạnh, mỗi nửa nối với một nửa của j với xác suất $k_j/2m$ ⇒ số cạnh kỳ vọng giữa i và j là $\dfrac{k_ik_j}{2m}$.</p>
+  <div class="callout def"><span class="ct">⭐ Modularity</span>
+    $$Q(G, S) = \frac{1}{2m}\sum_{s\in S}\sum_{i\in s}\sum_{j\in s}\left(A_{ij} - \frac{k_ik_j}{2m}\right)$$
+    $A_{ij} = 1$ nếu có cạnh i–j. Dạng tính nhanh: $Q = \sum_{s}\left[\dfrac{e_s}{m} - \left(\dfrac{vol(s)}{2m}\right)^2\right]$ ($e_s$ = số cạnh trong nhóm s).
+    <ul><li>$Q \in [-1, 1]$; dương khi số cạnh trong nhóm vượt kỳ vọng.</li><li><strong>Q khoảng 0,3–0,7</strong> ⇒ cấu trúc cộng đồng rõ rệt.</li><li>Phát hiện cộng đồng = tìm phân hoạch <strong>cực đại hoá Q</strong> (ví dụ thuật toán Louvain).</li></ul>
+  </div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ hai tam giác</span>m = 7. Mỗi nhóm: $e_s = 3$, vol = 7 ⇒ $Q = 2\left[\frac37 - \left(\frac{7}{14}\right)^2\right] = 2(0{,}429 - 0{,}25) = 0{,}357$ ⇒ có cấu trúc cộng đồng. Gộp tất cả một nhóm: $Q = 7/7 - 1^2 = 0$.</div>
+</section>
+
+<section class="card">
+  <h2>6. Xây dựng k-NN graph</h2>
+  <p><strong>k-NN graph:</strong> đồ thị có hướng, mỗi đỉnh v có cạnh tới K đối tượng <em>giống v nhất</em> theo một độ đo (cosine, $\ell_2$, $\ell_1$…). Dùng cho tìm kiếm tương tự, gợi ý, phân cụm trên đồ thị. Brute force so mọi cặp: $O(n^2)$ – chỉ dùng được cho dữ liệu nhỏ.</p>
+  <h3>NN-Descent (Dong, Charikar, Li 2011)</h3>
+  <div class="callout idea"><span class="ct">💡 Nguyên lý</span>“<strong>Láng giềng của láng giềng cũng có thể là láng giềng của tôi.</strong>” Bắt đầu từ danh sách ngẫu nhiên, liên tục cải thiện bằng cách xét láng giềng của láng giềng.</div>
+  <dl class="kv">
+    <dt>B[v]</dt><dd>K láng giềng gần nhất <em>hiện tại</em> của v (lưu dạng heap, cập nhật $O(\log K)$).</dd>
+    <dt>R[v]</dt><dd><strong>Reverse</strong> K-NN: $\{u \mid v \in B[u]\}$ – những đỉnh coi v là láng giềng.</dd>
+    <dt>B*[v]</dt><dd>Láng giềng tổng quát = $B[v] \cup R[v]$.</dd>
+  </dl>
+  <ol class="steps">
+    <li>Khởi tạo: mỗi v chọn K đỉnh ngẫu nhiên làm B[v].</li>
+    <li>Với mỗi v, mỗi $u \in B^*[v]$: so v với mọi đỉnh trong $B^*[u]$ (ứng viên).</li>
+    <li>Nếu ứng viên giống v hơn láng giềng kém nhất trong B[v] ⇒ thay vào, tăng bộ đếm cập nhật c.</li>
+    <li>Lặp đến khi c = 0 (không còn cập nhật).</li>
+  </ol>
+  <p>Chi phí thực nghiệm ≈ $O(n^{1.14})$; phù hợp chạy phân tán (MapReduce).</p>
+  <div class="callout ex"><span class="ct">📘 Ví dụ K = 2</span>B[a] = {b, c}, B[b] = {a, d}, B[c] = {d, e}. R[a] = {b}, R[c] = {a, d, e}… B*[a] = {b, c}; B*[b] = {a, d}; B*[c] = {a, d, e} ⇒ ứng viên mới cho a: {d, e}.</div>
+</section>
+
+<section class="card">
+  <h2>7. Tóm tắt &amp; tự kiểm tra</h2>
+  <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
+    Cụm tốt: nhiều cạnh trong, ít cạnh ra. cut, vol = tổng bậc, conductance $\phi = cut/\min(vol, 2m - vol)$ – nhỏ là tốt. Seed s → PPR (teleport về s) → sắp xếp → sweep, cực tiểu φ; cập nhật cut/vol tuyến tính. PPR xấp xỉ: push khi $q_u/d_u \ge \varepsilon$. Modularity $Q = \frac1{2m}\sum(A_{ij} - k_ik_j/2m)$, 0,3–0,7 là rõ. NN-Descent: láng giềng của láng giềng, $O(n^{1.14})$.
+  </div>
+  <details class="qa"><summary>vol(A) = 10, cut(A) = 2, m = 20. φ(A)?</summary>min(10, 40 − 10) = 10 ⇒ φ = 0,2.</details>
+  <details class="qa"><summary>Q âm nghĩa là gì?</summary>Số cạnh trong các nhóm còn ít hơn kỳ vọng ngẫu nhiên ⇒ phân hoạch tệ.</details>
+  <details class="qa"><summary>Muốn PPR xấp xỉ khám phá cụm lớn hơn, chỉnh ε thế nào?</summary>Giảm ε.</details>
+  <div class="btn-row"><a class="btn" href="ch8.html">← Lý thuyết Chương 8</a><a class="btn primary" href="../chuong/ch9.html">📝 Làm bài tập Chương 9</a><a class="btn" href="ch10.html">Lý thuyết Chương 10 →</a></div>
+</section>
+</main>
+</div>
+</body>
+</html>
