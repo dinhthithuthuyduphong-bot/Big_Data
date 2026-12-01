@@ -113,7 +113,7 @@
     <li><strong>Elbow:</strong> chạy với k = 1, 2, 3… và vẽ khoảng cách trung bình tới centroid. Khoảng cách giảm nhanh cho đến k “đúng”, sau đó giảm rất chậm ⇒ chọn tại “khuỷu tay”. k quá ít: nhiều khoảng cách dài; k quá nhiều: cải thiện không đáng kể.</li>
     <li><strong>Silhouette:</strong> với điểm i:
       $$a(i) = \frac{1}{|C_i| - 1}\sum_{j\in C_i, j\ne i} d(i,j),\quad b(i) = \min_{C_j \ne C_i}\frac{1}{|C_j|}\sum_{j\in C_j} d(i,j),\quad s(i) = \frac{b(i) - a(i)}{\max\{a(i), b(i)\}}$$
-      a = độ xa trung bình tới cụm mình; b = độ xa trung bình tới cụm <em>gần nhất</em> khác. $s \in [-1, 1]$: gần 1 ⇒ đúng cụm; ≈ 0 ⇒ nằm biên; &lt; 0 ⇒ có lẽ sai cụm. Cụm một điểm: s = 0. Điểm tổng = trung bình s(i); chọn k có điểm cao nhất.</li>
+      a = độ xa trung bình tới cụm mình; b = độ xa trung bình tới cụm <em>gần nhất</em> khác. $s \in [-1, 1]$: gần 1 ⇒ đúng cụm; ≈ 0 ⇒ nằm biên; &lt; 0 ⇒ có lẽ sai cụm. Cụm một điểm: s = 0 (slide ghi “$s(i)=0$ if $|C_i| = 0$” – nhiều khả năng là lỗi đánh máy của $|C_i| = 1$, vì công thức chính chỉ dùng khi $|C_i| &gt; 1$). Điểm tổng = trung bình s(i); chọn k có điểm cao nhất.</li>
   </ul>
   <div class="callout ex"><span class="ct">📘 Silhouette 1 chiều</span>Cụm 1 = {1, 2, 3}, cụm 2 = {8, 9}. Điểm 1: a = (1 + 2)/2 = 1,5; b = (7 + 8)/2 = 7,5 ⇒ s = 6/7,5 = 0,8. Tương tự các điểm khác ⇒ trung bình ≈ 0,81 (rất tốt).</div>
   <h3>Bisecting K-means</h3>

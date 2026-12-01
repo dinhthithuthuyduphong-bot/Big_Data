@@ -31,7 +31,7 @@
   <ul>
     <li>Oxford: hành động hình thành một <em>hình ảnh trong đầu</em> về thứ không hiện diện trước mắt.</li>
     <li>Card, Mackinlay &amp; Shneiderman (1999): “sử dụng các <strong>biểu diễn trực quan, tương tác, có máy tính hỗ trợ</strong> của dữ liệu trừu tượng để <strong>khuếch đại nhận thức</strong>”.</li>
-    <li>Chuỗi thông tin (information continuum): dữ liệu → thông tin → tri thức → hiểu biết. “Một bức tranh bằng ngàn lời nói”; trực quan giúp lập luận và ra quyết định (ví dụ tóm tắt các hãng bay ở Mỹ).</li>
+    <li>Chuỗi thông tin (information continuum, slide 8): <strong>Data → Information → Knowledge → Insight → Wisdom</strong>. “Một bức tranh bằng ngàn lời nói”; trực quan giúp lập luận và ra quyết định (ví dụ tóm tắt các hãng bay ở Mỹ).</li>
   </ul>
   <h3>Vì sao trực quan hoá hiệu quả?</h3>
   <div class="callout ex"><span class="ct">📘 Thử nghiệm “đếm số 3”</span>Đếm số chữ số 3 trong một khối số dày đặc rất chậm. Nếu tô đậm/đổi màu các số 3, ta thấy ngay lập tức – vì mắt xử lý một số <strong>kênh thị giác tiền chú ý (pre-attentive)</strong> như màu sắc, kích thước, hình dạng, hướng, vị trí <em>trước khi</em> ta tập trung suy nghĩ.</div>
@@ -63,7 +63,7 @@
     $$\text{Lie Factor} = \frac{\text{độ lớn hiệu ứng thể hiện trong đồ hoạ}}{\text{độ lớn hiệu ứng trong dữ liệu}},\qquad \text{hiệu ứng} = \frac{|\text{mới} - \text{cũ}|}{\text{cũ}}$$
     Nên ≈ 1. &gt; 1: <strong>phóng đại</strong>; &lt; 1: <strong>giảm nhẹ</strong>.
   </div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ kinh điển</span>Tiêu chuẩn tiết kiệm xăng tăng từ 18 lên 27,5 mpg: hiệu ứng dữ liệu = 9,5/18 = 53%. Hình vẽ: đường dài từ 0,6 lên 5,3 inch: hiệu ứng = 4,7/0,6 = 783%. Lie Factor = 783/53 ≈ <strong>14,8</strong> – phóng đại gần 15 lần.</div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ kinh điển (từ sách của Tufte, không có trong slide)</span>Tiêu chuẩn tiết kiệm xăng tăng từ 18 lên 27,5 mpg: hiệu ứng dữ liệu = 9,5/18 = 53%. Hình vẽ: đường dài từ 0,6 lên 5,3 inch: hiệu ứng = 4,7/0,6 = 783%. Lie Factor = 783/53 ≈ <strong>14,8</strong> – phóng đại gần 15 lần.</div>
   <p>Nguyên nhân hay gặp: trục không bắt đầu từ 0, dùng diện tích/thể tích (hình 2D/3D) để biểu diễn đại lượng 1 chiều, phối cảnh 3D.</p>
   <h3>Nguyên tắc 3 – Tối thiểu độ phức tạp đồ hoạ</h3>
   <div class="callout def"><span class="ct">Data-ink ratio</span>
@@ -81,18 +81,18 @@
 <section class="card">
   <h2>3. Trực quan hoá Big Data</h2>
   <h3>Phân loại theo kiểu dữ liệu</h3>
-  <p>1D số (histogram, box plot), 1D thứ tự, 2D (scatter, bản đồ nhiệt), đa chiều (parallel coordinates, scatter matrix), có cấu trúc (cây, đồ thị/mạng), phi cấu trúc (văn bản: word cloud), địa lý (bản đồ), không gian – thời gian (bản đồ động).</p>
+  <p>Slide 47 phân loại: <strong>1D, 2D, 3D, Multi-D, Temporal, Tree, Graph</strong>. Các slide ví dụ sau đó: 1D số, 1D thứ tự, 2D, đa chiều, dữ liệu có cấu trúc, phi cấu trúc, địa lý, không gian – thời gian.</p>
   <h3>Mô hình tham chiếu trực quan &amp; phân tích</h3>
-  <p>Dữ liệu thô → (biến đổi dữ liệu) → bảng dữ liệu → (ánh xạ trực quan) → cấu trúc trực quan → (biến đổi khung nhìn) → khung nhìn; người dùng <em>tương tác</em> ở mọi bước. Phát triển công cụ mới cần kiến thức nhiều lĩnh vực (đồ hoạ, HCI, nhận thức, khai phá dữ liệu, hệ thống).</p>
+  <p>Theo slide 46: <strong>Raw Data</strong> →(<em>Data Mining</em>)→ <strong>Abstract Data</strong> →(<em>filtering</em>, <em>Encoding and Layout</em>)→ <strong>Visual Form</strong> →(<em>Rendering</em>)→ <strong>View</strong>; người dùng quan sát View và phản hồi ngược lại các bước trước. <em>Query-based visualization</em> (slide 72) thêm tầng truy vấn: View gửi <em>Data Query</em> qua REST API và Query Engine xuống cơ sở dữ liệu, chỉ lấy dữ liệu cần hiển thị. Phát triển công cụ mới cần kiến thức nhiều lĩnh vực (đồ hoạ, HCI, nhận thức, khai phá dữ liệu, hệ thống).</p>
   <h3>Thách thức</h3>
   <div class="callout warn"><span class="ct">⚠️ Vấn đề cốt lõi</span>Phải “nén” hàng triệu – hàng tỷ bản ghi vào màn hình chỉ ~2 triệu pixel (1600 × 1200). Kéo theo: tránh lộn xộn (chồng lấn, cạnh cắt nhau); render thời gian thực mà vẫn tương tác mượt; người dùng không bị quá tải khi thông tin quá nhiều.</div>
   <h3>Kỹ thuật</h3>
   <dl class="kv">
     <dt>(1) Pixel-oriented</dt><dd>Mỗi giá trị dữ liệu = một pixel tô màu ⇒ tận dụng tối đa số pixel.</dd>
     <dt>(2) Aggregation &amp; Level of Detail</dt><dd>Xây <strong>cây tổng hợp</strong> (bottom-up hoặc top-down): ở mức xa chỉ hiển thị tổng (ví dụ theo quốc gia), phóng to mới hiện chi tiết (tỉnh → quận → điểm).</dd>
-    <dt>(3) Distortion</dt><dd>Phóng to vùng đang quan tâm, thu nhỏ vùng xung quanh (fisheye, focus + context) – vừa thấy chi tiết vừa giữ ngữ cảnh.</dd>
-    <dt>(4) Clutter reduction</dt><dd>Giảm rối: lấy mẫu, lọc, gom cạnh (edge bundling), độ trong suốt…</dd>
-    <dt>Query-based</dt><dd>Chỉ hiển thị kết quả của truy vấn người dùng thay vì toàn bộ dữ liệu.</dd>
+    <dt>(3) Distortion</dt><dd>Biến dạng có chủ đích để vùng quan trọng được hiển thị rõ. Slide 67 minh hoạ: thu nhỏ bản đồ cho màn hình điện thoại bằng <em>significance-aware grid</em> / <em>adaptive grid</em> (vùng quan trọng giữ kích thước, vùng ít quan trọng bị co) thay vì co đều (uniform scaling). (Kỹ thuật cùng họ: fisheye, focus + context – bổ sung ngoài slide.)</dd>
+    <dt>(4) Clutter reduction</dt><dd>Giảm rối. Slide 70 minh hoạ <strong>edge bundling</strong> (gom các cạnh đi cùng hướng thành bó) cho đồ thị đường bay; các cách khác như lấy mẫu, lọc, độ trong suốt là bổ sung.</dd>
+    <dt>Query-based</dt><dd>Chỉ truy vấn và hiển thị phần dữ liệu người dùng cần (qua REST API + query engine) thay vì nạp toàn bộ.</dd>
   </dl>
   <h3>Công cụ</h3>
   <p>Microsoft Power BI (BI), Tableau (biểu đồ tương tác), Qlik Sense (AI), Klipfolio (dashboard tuỳ biến), Looker (nhiều tuỳ chọn trực quan), Zoho Analytics, Domo (ứng dụng tuỳ biến). Infographic: Piktochart.</p>
@@ -106,7 +106,7 @@
     <tr><td>2</td><td class="l">Xử lý song song trên cluster thế nào?</td><td class="l">map/reduce/combiner/partition; HDFS 3 replica; distributive; Spark RDD, lazy, lineage</td></tr>
     <tr><td>3</td><td class="l">Tìm cặp giống nhau trong N lớn?</td><td class="l">Jaccard; shingle; $\Pr[h=h] = J$; $1-(1-t^r)^b$; AND/OR</td></tr>
     <tr><td>4</td><td class="l">Giảm số chiều?</td><td class="l">$\det(M-\lambda I)=0$; $A = U\Sigma V^T$; năng lượng 80–90%; $qV$; CUR; autoencoder</td></tr>
-    <tr><td>5</td><td class="l">Xử lý dữ liệu đến liên tục?</td><td class="l">Kafka, semantics; window; reservoir $s/n$; Bloom $(1-e^{-kn/m})^k$; Count-Min; FM $2^R$</td></tr>
+    <tr><td>5</td><td class="l">Xử lý dữ liệu đến liên tục?</td><td class="l">Kafka, semantics; window; reservoir $s/n$; Bloom $(1-e^{-km/n})^k$; Count-Min; FM $2^R$</td></tr>
     <tr><td>6</td><td class="l">Trang nào quan trọng?</td><td class="l">$r = \beta Mr + (1-\beta)/N$; dead end, spider trap; block-stripe</td></tr>
     <tr><td>7</td><td class="l">Gợi ý gì cho người dùng?</td><td class="l">TF-IDF, cosine; Pearson; item-item; RMSE; $\mu + b_x + b_i + q_i\cdot p_x$</td></tr>
     <tr><td>8</td><td class="l">Gom nhóm dữ liệu?</td><td class="l">Khoảng cách các kiểu biến; single link; K-means; silhouette; BFR; CURE</td></tr>
@@ -128,7 +128,7 @@
   <h2>5. Tự kiểm tra</h2>
   <details class="qa"><summary>Dữ liệu tăng 20% nhưng cột trong biểu đồ cao gấp đôi. Lie Factor?</summary>Hiệu ứng đồ hoạ 100% / hiệu ứng dữ liệu 20% = 5.</details>
   <details class="qa"><summary>Chỉ có 4 con số cần so sánh chính xác – vẽ biểu đồ hay dùng bảng?</summary>Bảng thường tốt hơn.</details>
-  <details class="qa"><summary>Kỹ thuật nào cho phép phóng to một khu vực mà vẫn thấy toàn cảnh?</summary>Distortion (fisheye / focus + context).</details>
+  <details class="qa"><summary>Kỹ thuật nào cho phép phóng to một khu vực mà vẫn thấy toàn cảnh?</summary>Distortion (ví dụ co bản đồ theo lưới có trọng số như slide 67).</details>
   <details class="qa"><summary>Vì sao 3D vi phạm cả nguyên tắc 2 và 3?</summary>Méo số liệu (Lie Factor ≠ 1) và thêm phần tử không phải dữ liệu (giảm data-ink ratio).</details>
   <div class="btn-row"><a class="btn" href="ch9.html">← Lý thuyết Chương 9</a><a class="btn primary" href="../chuong/ch10.html">📝 Làm bài tập Chương 10</a><a class="btn" href="../index.html">Trang chủ ↑</a></div>
 </section>

@@ -161,19 +161,20 @@
 
   <h3>5.2. Membership – Bloom filter</h3>
   <div class="callout def">
-    Mảng m bit (ban đầu toàn 0) + k hàm băm độc lập.
+    Mảng <strong>n bit</strong> (ban đầu toàn 0) + k hàm băm độc lập; tập S có <strong>m phần tử</strong> (ký hiệu theo slide 46).
     <ul>
       <li><strong>Thêm x:</strong> đặt bit $h_1(x), \dots, h_k(x)$ thành 1.</li>
       <li><strong>Kiểm tra z:</strong> “có” nếu <em>tất cả</em> bit $h_i(z)$ đều là 1 (phép AND); chỉ cần 1 bit là 0 ⇒ chắc chắn “không”.</li>
     </ul>
     ⇒ <strong>Không có false negative</strong> (đã thêm thì luôn “có”), <strong>có thể có false positive</strong> (các bit tình cờ được phần tử khác bật).
   </div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ nhỏ</span>m = 10 bit, k = 2, $h_1(x) = x \bmod 10$, $h_2(x) = (3x) \bmod 10$. Thêm 7: bật bit 7 và 1. Thêm 12: bật bit 2 và 6. Kiểm tra 22: $h_1 = 2$ (1), $h_2 = 6$ (1) ⇒ trả lời “có” – nhưng 22 chưa từng được thêm ⇒ <strong>false positive</strong>. Kiểm tra 5: bit 5 = 0 ⇒ “không” (chắc chắn đúng).</div>
+  <div class="callout ex"><span class="ct">📘 Ví dụ nhỏ</span>Mảng 10 bit, k = 2, $h_1(x) = x \bmod 10$, $h_2(x) = (3x) \bmod 10$. Thêm 7: bật bit 7 và 1. Thêm 12: bật bit 2 và 6. Kiểm tra 22: $h_1 = 2$ (1), $h_2 = 6$ (1) ⇒ trả lời “có” – nhưng 22 chưa từng được thêm ⇒ <strong>false positive</strong>. Kiểm tra 5: bit 5 = 0 ⇒ “không” (chắc chắn đúng).</div>
   <div class="callout def"><span class="ct">Công thức xác suất (mô hình “ném phi tiêu”)</span>
     Ném y phi tiêu ngẫu nhiên vào x mục tiêu ⇒ P(một mục tiêu không bị trúng) $= (1-\frac1x)^y \approx e^{-y/x}$.
-    <br>n phần tử, k hàm, m bit ⇒ y = kn phi tiêu, x = m mục tiêu:
-    $$P(\text{bit} = 0) \approx e^{-kn/m},\qquad P(\text{false positive}) \approx \left(1 - e^{-kn/m}\right)^k$$
-    Ví dụ lọc spam: 1 tỷ email hợp lệ, 8 tỷ bit. k = 1: $1 - e^{-1/8} = 0{,}1175$. k = 2: $(1 - e^{-1/4})^2 = 0{,}2212^2 \approx 0{,}0489$ ⇒ tốt hơn. k tối ưu ≈ $\frac mn\ln 2$.
+    <br>Theo slide 46: S có <strong>m</strong> phần tử, mảng <strong>n</strong> bit, k hàm băm ⇒ số phi tiêu y = km, số mục tiêu x = n:
+    $$P(\text{bit} = 0) \approx e^{-km/n},\qquad P(\text{bit} = 1) \approx 1 - e^{-km/n},\qquad P(\text{false positive}) \approx \left(1 - e^{-km/n}\right)^k$$
+    Slide khuyên chọn <strong>k ≤ n/m</strong> để tỉ lệ bit 0 còn lớn (k = n/m thì $P(\text{bit}=0) = e^{-1} \approx 37\%$).
+    Ví dụ lọc spam: 1 tỷ email hợp lệ, 8 tỷ bit. k = 1: $1 - e^{-1/8} = 0{,}1175$. k = 2: $(1 - e^{-1/4})^2 = 0{,}2212^2 \approx 0{,}0489$ ⇒ tốt hơn (slide 47 ghi 0,0493 – sai số làm tròn; tính chính xác là 0,0489). <em>Bổ sung ngoài slide:</em> k tối ưu ≈ $\frac nm\ln 2$.
   </div>
 
   <h3>5.3. Frequency – Count-Min sketch</h3>
@@ -224,7 +225,7 @@
 <section class="card">
   <h2>7. Tóm tắt &amp; tự kiểm tra</h2>
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
-    Kiến trúc: collection → message queue (Kafka: topic, partition, offset, broker, ZooKeeper) → analysis → in-memory/long-term store. Semantics: at-most-once (commit trước, có thể mất), at-least-once (commit sau, có thể trùng), exactly-once (Streams API). Window: sliding (chồng lấn) vs tumbling (không chồng lấn); trigger vs eviction. Thuật toán: reservoir ($s/n$), Bloom ($(1-e^{-kn/m})^k$, không FN), Count-Min (min, không đếm thiếu), FM ($2^R$). Edge – Fog – Cloud.
+    Kiến trúc: collection → message queue (Kafka: topic, partition, offset, broker, ZooKeeper) → analysis → in-memory/long-term store. Semantics: at-most-once (commit trước, có thể mất), at-least-once (commit sau, có thể trùng), exactly-once (Streams API). Window: sliding (chồng lấn) vs tumbling (không chồng lấn); trigger vs eviction. Thuật toán: reservoir ($s/n$), Bloom ($(1-e^{-km/n})^k$ – m phần tử, n bit; không FN), Count-Min (min, không đếm thiếu), FM ($2^R$). Edge – Fog – Cloud.
   </div>
   <details class="qa"><summary>Ứng dụng gửi email xác nhận đơn hàng, chọn at-most-once hay at-least-once?</summary>At-least-once (không được mất email) + chống trùng bằng idempotent (đánh dấu đơn đã gửi email).</details>
   <details class="qa"><summary>Bloom filter trả lời “không có” – có thể sai không?</summary>Không. Chỉ câu trả lời “có” mới có thể sai (false positive).</details>

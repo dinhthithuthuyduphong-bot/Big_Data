@@ -107,7 +107,7 @@ reduce(key = từ w, values = [1, 1, ...]):
   </div>
   <h3>HDFS lưu file thế nào?</h3>
   <ol class="steps">
-    <li>File được <strong>cắt thành các block</strong> (khối lớn, ví dụ 64/128 MB).</li>
+    <li>File được <strong>cắt thành các block</strong> (khối lớn; slide không nêu kích thước – trong Hadoop thực tế mặc định 64 MB ở bản 1.x, 128 MB từ bản 2.x).</li>
     <li>Mỗi block được lưu trên nhiều máy; mỗi bản sao gọi là một <strong>replica</strong>. Mặc định <strong>3 bản</strong>.</li>
     <li>Chính sách đặt bản sao: <strong>bản 1</strong> trên máy cục bộ (máy đang ghi); <strong>bản 2</strong> trên một <em>rack khác</em>; <strong>bản 3</strong> cùng rack với bản 2 (khác máy). ⇒ Hỏng cả một rack vẫn còn dữ liệu, mà không tốn quá nhiều băng thông liên rack.</li>
   </ol>

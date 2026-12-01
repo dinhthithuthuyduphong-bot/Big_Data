@@ -122,7 +122,7 @@
   <div class="callout def"><span class="ct">⭐ Modularity</span>
     $$Q(G, S) = \frac{1}{2m}\sum_{s\in S}\sum_{i\in s}\sum_{j\in s}\left(A_{ij} - \frac{k_ik_j}{2m}\right)$$
     $A_{ij} = 1$ nếu có cạnh i–j. Dạng tính nhanh: $Q = \sum_{s}\left[\dfrac{e_s}{m} - \left(\dfrac{vol(s)}{2m}\right)^2\right]$ ($e_s$ = số cạnh trong nhóm s).
-    <ul><li>$Q \in [-1, 1]$; dương khi số cạnh trong nhóm vượt kỳ vọng.</li><li><strong>Q khoảng 0,3–0,7</strong> ⇒ cấu trúc cộng đồng rõ rệt.</li><li>Phát hiện cộng đồng = tìm phân hoạch <strong>cực đại hoá Q</strong> (ví dụ thuật toán Louvain).</li></ul>
+    <ul><li>$Q \in [-1, 1]$; dương khi số cạnh trong nhóm vượt kỳ vọng.</li><li><strong>Q khoảng 0,3–0,7</strong> ⇒ cấu trúc cộng đồng rõ rệt.</li><li>Phát hiện cộng đồng = tìm phân hoạch <strong>cực đại hoá Q</strong> (ví dụ thuật toán Louvain – bổ sung ngoài slide).</li></ul>
   </div>
   <div class="callout ex"><span class="ct">📘 Ví dụ hai tam giác</span>m = 7. Mỗi nhóm: $e_s = 3$, vol = 7 ⇒ $Q = 2\left[\frac37 - \left(\frac{7}{14}\right)^2\right] = 2(0{,}429 - 0{,}25) = 0{,}357$ ⇒ có cấu trúc cộng đồng. Gộp tất cả một nhóm: $Q = 7/7 - 1^2 = 0$.</div>
 </section>

@@ -353,9 +353,9 @@ counts.saveAsTextFile("hdfs://.../out")</code></pre>
       Tỉ lệ cố định (ví dụ 1/10: băm khoá vào 10 bucket, giữ 1 bucket). Kích thước cố định – <strong>Reservoir sampling</strong>: giữ s phần tử đầu; phần tử thứ n (n &gt; s) được giữ với xác suất $s/n$, thay một phần tử ngẫu nhiên trong mẫu. Mọi phần tử đều có xác suất $s/n$ nằm trong mẫu.
     </div>
     <div class="box formula"><strong>Membership – Bloom filter</strong>
-      Mảng m bit, k hàm băm. Thêm x: đặt bit $h_i(x) = 1$. Kiểm tra z: thuộc nếu <em>mọi</em> bit $h_i(z)$ đều bằng 1 (có false positive, <em>không có</em> false negative).
-      $$P(\text{bit} = 0) \approx e^{-kn/m},\qquad P(\text{FP}) \approx \left(1-e^{-kn/m}\right)^k$$
-      (n phần tử, m bit). Ví dụ 1 tỷ email, 8 tỷ bit, k = 1: $1-e^{-1/8} = 0{,}1175$; k = 2: $(1-e^{-1/4})^2 \approx 0{,}0489$. Số hàm tối ưu $k = \frac{m}{n}\ln2$.
+      Tập S có m phần tử, mảng n bit, k hàm băm (ký hiệu theo slide). Thêm x: đặt bit $h_i(x) = 1$. Kiểm tra z: thuộc nếu <em>mọi</em> bit $h_i(z)$ đều bằng 1 (có false positive, <em>không có</em> false negative).
+      $$P(\text{bit} = 0) \approx e^{-km/n},\qquad P(\text{FP}) \approx \left(1-e^{-km/n}\right)^k$$
+      (m phần tử, n bit; slide khuyên chọn k ≤ n/m). Ví dụ 1 tỷ email, 8 tỷ bit, k = 1: $1-e^{-1/8} = 0{,}1175$; k = 2: $(1-e^{-1/4})^2 \approx 0{,}0489$ (slide ghi 0,0493 do làm tròn).
     </div>
     <div class="box formula"><strong>Frequency – Count-Min Sketch</strong>
       w mảng (hàng) đếm, mỗi mảng dài m ($m \ll n$), mỗi hàng một hàm băm độc lập từng đôi. <em>Count</em>: tăng ô $h_j(x)$ ở mọi hàng. <em>Min</em>: ước lượng = $\min_j \text{count}[j][h_j(x)]$. <strong>Không bao giờ đếm thiếu, có thể đếm dư.</strong> Hỗ trợ point query, range query, inner product query.
@@ -585,7 +585,7 @@ counts.saveAsTextFile("hdfs://.../out")</code></pre>
     <h3>9.3. Modularity</h3>
     <div class="box formula">
       $$Q \propto \sum_{s\in S}\big[(\#\text{cạnh trong nhóm } s) - (\#\text{cạnh kỳ vọng trong } s)\big]\qquad Q(G,S) = \frac{1}{2m}\sum_{s\in S}\sum_{i\in s}\sum_{j\in s}\left(A_{ij} - \frac{k_ik_j}{2m}\right)$$
-      Null model = <em>configuration model</em> (giữ bậc, nối ngẫu nhiên): số cạnh kỳ vọng giữa i, j là $k_ik_j/2m$. $Q\in[-1,1]$; Q &gt; 0 nếu số cạnh trong nhóm vượt kỳ vọng; <strong>Q ≈ 0,3–0,7</strong> ⇒ cấu trúc cộng đồng rõ. Phát hiện cộng đồng = tối đa hoá Q (ví dụ thuật toán Louvain).
+      Null model = <em>configuration model</em> (giữ bậc, nối ngẫu nhiên): số cạnh kỳ vọng giữa i, j là $k_ik_j/2m$. $Q\in[-1,1]$; Q &gt; 0 nếu số cạnh trong nhóm vượt kỳ vọng; <strong>Q ≈ 0,3–0,7</strong> ⇒ cấu trúc cộng đồng rõ. Phát hiện cộng đồng = tối đa hoá Q (ví dụ thuật toán Louvain – bổ sung ngoài slide).
       <br>Dạng tương đương: $Q = \sum_s\left[\frac{e_s}{m} - \left(\frac{vol(s)}{2m}\right)^2\right]$.
     </div>
 
@@ -603,7 +603,7 @@ counts.saveAsTextFile("hdfs://.../out")</code></pre>
 
     <h3>10.1. Trực quan hoá là gì, vì sao?</h3>
     <ul>
-      <li>“Sử dụng biểu diễn trực quan, tương tác, có máy tính hỗ trợ của dữ liệu trừu tượng để <strong>khuếch đại nhận thức</strong>” (Card, Mackinlay, Shneiderman 1999). Information continuum: data → information → knowledge → wisdom.</li>
+      <li>“Sử dụng biểu diễn trực quan, tương tác, có máy tính hỗ trợ của dữ liệu trừu tượng để <strong>khuếch đại nhận thức</strong>” (Card, Mackinlay, Shneiderman 1999). Information continuum (slide 8): Data → Information → Knowledge → Insight → Wisdom.</li>
       <li>Lý do: tìm mẫu (đếm số 3 trong văn bản – tô màu giúp thấy ngay; <em>Law of Proximity</em>: gom nhóm theo độ gần; kênh thị giác tiền chú ý – màu, hình dạng, kích thước, vị trí), xem dữ liệu trong ngữ cảnh, kể chuyện, thu hút, truyền đạt, tóm tắt, tính toán bằng đồ thị, mở rộng trí nhớ, truyền cảm hứng.</li>
       <li>Khi đồ thị “đập vào mắt”: không đọc tuyến tính; thấy trước cái nổi bật; chỉ thấy vài phần tử một lúc; tìm ý nghĩa và liên kết; dựa vào quy ước, ẩn dụ.</li>
       <li>Dữ liệu định lượng (đo được, close-ended) vs. định tính (mô tả, open-ended). Thông tin khái niệm vs. dữ liệu; mục đích <em>declarative</em> (khẳng định) vs. <em>exploratory</em> (khám phá).</li>
@@ -623,7 +623,7 @@ counts.saveAsTextFile("hdfs://.../out")</code></pre>
     <ul>
       <li>Theo kiểu dữ liệu: 1D số/thứ tự, 2D, đa chiều, có cấu trúc (cây, đồ thị), phi cấu trúc (văn bản), địa lý, không gian–thời gian. Mô hình tham chiếu: Data → (transform) → Visual structure → (view) → Views, với tương tác của người dùng ở mỗi bước.</li>
       <li>Thách thức: nén hàng triệu/tỷ bản ghi vào ~2 triệu pixel (1600×1200); tránh chồng lấn, cắt nhau; render thời gian thực với tương tác; tránh quá tải thông tin.</li>
-      <li>Kỹ thuật: (1) <strong>Pixel-oriented</strong> – mỗi giá trị một pixel; (2) <strong>Aggregation &amp; Level of Detail</strong> – cây tổng hợp bottom-up/top-down; (3) <strong>Distortion</strong> (fisheye, focus+context); (4) <strong>Clutter reduction</strong> (sampling, filtering, edge bundling…); <strong>Query-based visualization</strong>.</li>
+      <li>Kỹ thuật: (1) <strong>Pixel-oriented</strong> – mỗi giá trị một pixel; (2) <strong>Aggregation &amp; Level of Detail</strong> – cây tổng hợp bottom-up/top-down; (3) <strong>Distortion</strong> (co giãn theo lưới có trọng số – significance-aware/adaptive grid); (4) <strong>Clutter reduction</strong> (edge bundling); <strong>Query-based visualization</strong>.</li>
       <li>Công cụ: Power BI (BI), Tableau (biểu đồ tương tác), Qlik Sense (AI), Klipfolio (dashboard tuỳ biến), Looker, Zoho Analytics, Domo. Infographic: Piktochart.</li>
     </ul>
 
@@ -647,7 +647,7 @@ counts.saveAsTextFile("hdfs://.../out")</code></pre>
       <tr><td>Trị riêng</td><td>$\det(M-\lambda I)=0$, $Me=\lambda e$, $\|e\|=1$</td></tr>
       <tr><td>SVD</td><td>$A = U\Sigma V^T$, năng lượng $\sum\sigma_i^2$ (giữ 80–90%), $q_{concept} = qV$</td></tr>
       <tr><td>CUR</td><td>$P(j) = \sum_i a_{ij}^2/\|A\|_F^2$; $U = W^+$</td></tr>
-      <tr><td>Bloom filter</td><td>$P(\text{FP}) \approx (1-e^{-kn/m})^k$</td></tr>
+      <tr><td>Bloom filter</td><td>$P(\text{FP}) \approx (1-e^{-km/n})^k$ (m phần tử, n bit)</td></tr>
       <tr><td>Flajolet–Martin</td><td>$\hat m = 2^R$</td></tr>
       <tr><td>Reservoir</td><td>giữ phần tử thứ n với xác suất $s/n$</td></tr>
       <tr><td>PageRank</td><td>$r = \beta M r + (1-\beta)\frac{1}{N}\mathbf 1$</td></tr>

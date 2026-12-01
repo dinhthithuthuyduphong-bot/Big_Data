@@ -75,7 +75,7 @@
   <div class="mcq" data-answer="B">
     <div class="stem">Kỹ thuật xây cây tổng hợp dữ liệu từ dưới lên hoặc từ trên xuống, cho phép phóng to xem chi tiết, là:</div>
     <ol class="choices"><li>Pixel-oriented</li><li>Aggregation &amp; Level of Detail (LOD)</li><li>Distortion</li><li>Chartjunk</li></ol>
-    <div class="why">Kỹ thuật: (1) pixel-oriented, (2) aggregation &amp; LOD, (3) distortion (fisheye), (4) clutter reduction.</div>
+    <div class="why">Kỹ thuật: (1) pixel-oriented, (2) aggregation &amp; LOD, (3) distortion (co giãn theo lưới có trọng số), (4) clutter reduction (edge bundling).</div>
   </div>
 
   <div class="mcq" data-answer="C">
@@ -138,7 +138,7 @@
     <div class="sol">
       <p>Hiệu ứng dữ liệu = (27,5 − 18)/18 = 0,528 (52,8%).</p>
       <p>Hiệu ứng đồ hoạ = (5,3 − 0,6)/0,6 = 7,83 (783%).</p>
-      <p>Lie Factor = 7,83/0,528 ≈ <strong>14,8</strong> ≫ 1 ⇒ đồ thị phóng đại gần 15 lần, vi phạm nghiêm trọng nguyên tắc graphical integrity (ví dụ kinh điển của Tufte).</p>
+      <p>Lie Factor = 7,83/0,528 ≈ <strong>14,8</strong> ≫ 1 ⇒ đồ thị phóng đại gần 15 lần, vi phạm nghiêm trọng nguyên tắc graphical integrity (ví dụ kinh điển trong sách của Tufte – không có trong slide).</p>
     </div>
   </div>
 
@@ -158,7 +158,7 @@
         <li><strong>Aggregation:</strong> chia bản đồ thành lưới ô (hoặc hexbin/geohash) và khung giờ; dùng Spark (Chương 2) tính tốc độ trung bình, số chuyến mỗi ô ⇒ từ 2 tỷ điểm còn vài trăm nghìn ô.</li>
         <li><strong>Pixel-oriented / heatmap:</strong> mỗi ô ánh xạ thành pixel/màu (thang màu tuần tự cho tốc độ thấp = đỏ).</li>
         <li><strong>Level of Detail:</strong> cây tổng hợp nhiều mức (quận → phường → ô 100 m); khi phóng to mới tải chi tiết.</li>
-        <li><strong>Clutter reduction:</strong> lọc theo ngưỡng, lấy mẫu khi hiển thị điểm thô; <strong>distortion</strong> (fisheye) để xem chi tiết một khu mà vẫn giữ ngữ cảnh.</li>
+        <li><strong>Clutter reduction:</strong> lọc theo ngưỡng, lấy mẫu khi hiển thị điểm thô; <strong>distortion</strong> (phóng to vùng quan trọng, co vùng khác) để xem chi tiết một khu mà vẫn giữ ngữ cảnh.</li>
         <li><strong>Tương tác / query-based:</strong> thanh trượt thời gian (spatio-temporal), truy vấn khu vực; công cụ như Tableau/Power BI hoặc web map.</li>
         <li>Tuân thủ Tufte: một câu chuyện (“điểm nóng giờ cao điểm”), không dùng 3D, chú thích thang màu trung thực.</li>
       </ul>
@@ -177,7 +177,7 @@
     <div class="sol">
       <p>(a) $0{,}7^5 = 0{,}16807$; $1 - (1 - 0{,}16807)^{10} = 1 - 0{,}83193^{10} = 1 - 0{,}1588 \approx$ <strong>0,841</strong>.</p>
       <p>(b) Năng lượng 64, 16, 4, 1 (tổng 85): k = 1: 75,3%; k = 2: 80/85 = 94,1% ⇒ <strong>k = 2</strong>.</p>
-      <p>(c) $kn/m = 2\cdot10^6/10^7 = 0{,}2$ ⇒ $P(\text{bit}=1) = 1 - e^{-0{,}2} = 0{,}1813$ ⇒ FP = $0{,}1813^2 \approx$ <strong>0,0329</strong>.</p>
+      <p>(c) Ký hiệu slide: m = 10⁶ phần tử, n = 10⁷ bit, k = 2 ⇒ $km/n = 2\cdot10^6/10^7 = 0{,}2$ ⇒ $P(\text{bit}=1) = 1 - e^{-0{,}2} = 0{,}1813$ ⇒ FP = $0{,}1813^2 \approx$ <strong>0,0329</strong>.</p>
       <p>(d) Đối xứng ⇒ $r_a = r_b =$ <strong>0,5</strong> (teleport không đổi kết quả nhưng đảm bảo hội tụ, phá tính tuần hoàn).</p>
       <p>(e) $\frac{0+0+1}{\sqrt2\cdot\sqrt2} =$ <strong>0,5</strong>.</p>
     </div>
