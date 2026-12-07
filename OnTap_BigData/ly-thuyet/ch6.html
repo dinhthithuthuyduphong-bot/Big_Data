@@ -25,9 +25,11 @@
   <h1>Chương 6. PageRank</h1>
   <p><strong>Mục tiêu:</strong> hiểu PageRank như “phiếu bầu” và như “người lướt web ngẫu nhiên”, lập được phương trình flow và ma trận M, chạy power iteration bằng tay, hiểu dead end / spider trap và vì sao teleport giải quyết, tính Google matrix, và biết cách tính PageRank khi đồ thị không vừa bộ nhớ.</p>
 </section>
+<!--focus--><section class="card exam-focus"><h2>🎯 Trọng tâm thi (lời thầy)</h2><ul><li>Hiểu cách <strong>truyền năng lượng</strong>: mỗi nút chia đều năng lượng cho out-link; lặp $x_0 \to x_1 \to \dots$ = <strong>Power Iteration</strong>. [B6 00:46–03:55]</li><li><strong>Điều kiện hội tụ</strong>: không biết $x^*$ nên dùng $|x_k - x_{k+1}| &lt; \varepsilon$ – lặp thêm không cải thiện nữa thì dừng. [B6 03:55]</li><li><strong>Dead End và Spider Trap</strong> – có thể ra “cái bẫy”. [B6 07:03]</li><li>Hỏi <strong>ứng dụng của PageRank</strong>; “không hỏi sâu”. [B6 07:03]</li></ul><p class="muted">[B# mm:ss] = bản ghi âm số # (thứ tự 1–8) và mốc thời gian; [PDF tr.N] = PDF ôn tập. Chi tiết: <a href="../gioi-han-thi.html">Giới hạn thi</a> · <a href="../de-thi/de-1.html">Đề thi thử</a></p></section><!--/focus-->
 
 <section class="card">
   <h2>1. Bài toán: trang nào quan trọng?</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-079.jpg" alt="PDF ôn tập – trang 79" loading="lazy"><figcaption>PDF ôn tập – trang 79</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-080.jpg" alt="PDF ôn tập – trang 80" loading="lazy"><figcaption>PDF ôn tập – trang 80</figcaption></figure></div><!--/slides-->
   <p>Web là một <strong>đồ thị có hướng</strong>: mỗi trang là một đỉnh, mỗi liên kết là một cạnh. Thử nghiệm đầu tiên để tổ chức Web là danh mục do con người biên soạn (Yahoo, DMOZ); sau đó là tìm kiếm – nhưng Web khổng lồ và đầy trang rác, không đáng tin. Hai thách thức: (1) tin nguồn nào? – trang đáng tin thường trỏ tới nhau; (2) câu trả lời “tốt nhất” cho “newspaper” là gì? – trang hiểu về báo thường trỏ tới nhiều tờ báo.</p>
   <div class="callout idea"><span class="ct">💡 Liên kết là phiếu bầu</span>
     Trang quan trọng nếu có nhiều <strong>in-link</strong> (liên kết trỏ đến). Nhưng không phải phiếu nào cũng bằng nhau: <strong>phiếu từ trang quan trọng có giá trị hơn</strong>. ⇒ Định nghĩa <em>đệ quy</em>: trang quan trọng là trang được nhiều trang quan trọng trỏ đến.
@@ -37,6 +39,7 @@
 
 <section class="card">
   <h2>2. Mô hình “dòng chảy” (flow)</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-081.jpg" alt="PDF ôn tập – trang 81" loading="lazy"><figcaption>PDF ôn tập – trang 81</figcaption></figure></div><!--/slides-->
   <ul>
     <li>Trang i có độ quan trọng $r_i$ và $d_i$ out-link ⇒ <strong>chia đều</strong>: mỗi link mang $r_i/d_i$ phiếu.</li>
     <li>Độ quan trọng của trang j = tổng phiếu trên các in-link của nó:</li>
@@ -69,6 +72,7 @@
 
 <section class="card">
   <h2>3. Dạng ma trận và power iteration</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-082.jpg" alt="PDF ôn tập – trang 82" loading="lazy"><figcaption>PDF ôn tập – trang 82</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-084.jpg" alt="PDF ôn tập – trang 84" loading="lazy"><figcaption>PDF ôn tập – trang 84</figcaption></figure></div><!--/slides-->
   <div class="callout def"><span class="ct">Ma trận ngẫu nhiên theo cột (column stochastic) M</span>
     Nếu $i \to j$ thì $M_{ji} = 1/d_i$, ngược lại 0. <em>Cột i</em> = cách trang i chia phiếu ⇒ mỗi cột tổng bằng 1. Vector hạng r có $\sum_i r_i = 1$. Phương trình flow trở thành:
     $$r = M\cdot r$$
@@ -95,6 +99,7 @@
 
 <section class="card">
   <h2>4. Ba câu hỏi: hội tụ không? đúng ý không? hợp lý không?</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-085.jpg" alt="PDF ôn tập – trang 85" loading="lazy"><figcaption>PDF ôn tập – trang 85</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch6-35-spidertrap.jpg" alt="Slide bài giảng 6. PageRank – trang 35" loading="lazy"><figcaption>Slide bài giảng 6. PageRank – trang 35</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch6-37-deadend.jpg" alt="Slide bài giảng 6. PageRank – trang 37" loading="lazy"><figcaption>Slide bài giảng 6. PageRank – trang 37</figcaption></figure></div><!--/slides-->
   <div class="grid2">
     <div class="callout warn"><span class="ct">Không hội tụ</span>a → b, b → a. Từ (1, 0): (0, 1), (1, 0), (0, 1)… dao động mãi (đồ thị tuần hoàn).</div>
     <div class="callout warn"><span class="ct">Hội tụ về 0</span>a → b, b không có out-link. Từ (1, 0): (0, 1), (0, 0) – mọi thứ biến mất.</div>
@@ -109,6 +114,7 @@
 
 <section class="card">
   <h2>5. Giải pháp của Google: Teleport</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-086.jpg" alt="PDF ôn tập – trang 86" loading="lazy"><figcaption>PDF ôn tập – trang 86</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-087.jpg" alt="PDF ôn tập – trang 87" loading="lazy"><figcaption>PDF ôn tập – trang 87</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch6-42-teleport.jpg" alt="Slide bài giảng 6. PageRank – trang 42" loading="lazy"><figcaption>Slide bài giảng 6. PageRank – trang 42</figcaption></figure></div><!--/slides-->
   <div class="callout def"><span class="ct">Random surfer có teleport</span>
     Ở mỗi bước: với xác suất <strong>β</strong> bấm một link ngẫu nhiên; với xác suất <strong>1 − β</strong> nhảy (teleport) tới một trang ngẫu nhiên bất kỳ. Thường β = 0,8 – 0,9 (trung bình ~5 bước nhảy một lần).
     <br>Riêng ở <strong>dead end</strong>: luôn teleport (xác suất 1) ⇒ thay cột 0 bằng cột toàn $1/N$.
@@ -133,6 +139,7 @@
 
 <section class="card">
   <h2>6. Tính PageRank cho Web thật</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <h3>6.1. Vấn đề bộ nhớ</h3>
   <p>N = 1 tỷ trang, mỗi số 4 byte: hai vector $r^{old}, r^{new}$ ≈ 2 tỷ số ≈ 8 GB (được). Nhưng A là ma trận <strong>dày đặc</strong> (mọi ô ≥ (1−β)/N) với $N^2 = 10^{18}$ ô ⇒ không thể lưu.</p>
   <div class="callout def"><span class="ct">Sắp xếp lại phương trình</span>
@@ -154,6 +161,7 @@
 
 <section class="card">
   <h2>7. Hạn chế của PageRank</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <div class="table-wrap"><table>
     <tr><th class="l">Hạn chế</th><th class="l">Giải pháp</th></tr>
     <tr><td class="l">Chỉ đo độ phổ biến <em>chung</em>, bất lợi cho trang chuyên sâu một chủ đề</td><td class="l">Topic-Specific (Personalized) PageRank – teleport chỉ tới trang thuộc chủ đề (dùng lại ở Chương 9)</td></tr>
@@ -162,8 +170,20 @@
   </table></div>
 </section>
 
+
+<!--apps--><section class="card apps"><h2>8. Ứng dụng thực tế</h2>
+  <div class="table-wrap"><table>
+   <tr><th class="l">Ứng dụng</th><th class="l">Đồ thị (đỉnh, cạnh)</th><th class="l">PageRank cho biết</th></tr>
+   <tr><td class="l">Xếp hạng trang web trong máy tìm kiếm <em>(slide)</em></td><td class="l">Trang, hyperlink</td><td class="l">Trang quan trọng/đáng tin</td></tr>
+   <tr><td class="l">Mạng trích dẫn khoa học <em>(slide: citation networks)</em></td><td class="l">Bài báo, trích dẫn</td><td class="l">Bài báo có ảnh hưởng</td></tr>
+   <tr><td class="l">Mạng xã hội <em>(slide: social / media networks)</em></td><td class="l">Người dùng, follow</td><td class="l">Người có ảnh hưởng (influencer)</td></tr>
+   <tr><td class="l">Mạng truyền thông / hạ tầng <em>(slide: communication nets)</em></td><td class="l">Router/miền, kết nối</td><td class="l">Nút quan trọng cần bảo vệ</td></tr>
+   <tr><td class="l">Xếp hạng sản phẩm/cửa hàng theo liên kết giới thiệu <em>(gợi ý của người soạn)</em></td><td class="l">Sản phẩm, “mua A rồi mua B”</td><td class="l">Sản phẩm trung tâm</td></tr>
+  </table></div>
+  <div class="callout idea"><span class="ct">💡 Ý tưởng lặp dùng ở nhiều nơi [B6 05:22]</span>Power iteration (PageRank), K-means (gán điểm ↔ tính lại tâm), huấn luyện Machine Learning/Deep Learning đều là: khởi tạo → lặp → dừng khi hai bước liên tiếp gần như không đổi.</div>
+</section><!--/apps-->
 <section class="card">
-  <h2>8. Tóm tắt &amp; tự kiểm tra</h2>
+  <h2>9. Tóm tắt &amp; tự kiểm tra</h2>
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
     $r_j = \sum_{i\to j} r_i/d_i$ ⇔ $r = Mr$ (M stochastic theo cột, $M_{ji} = 1/d_i$); r là vector riêng chính (λ = 1); power iteration từ $1/N$. Dead end làm rò rỉ (luôn teleport), spider trap hút hết (teleport với 1−β). Google: $r = \beta Mr + (1-\beta)/N$. Tính lớn: M thưa, basic $2|r|+|M|$, block $k|M|+(k+1)|r|$, block-stripe $|M|(1+\varepsilon)+(k+1)|r|$.
   </div>

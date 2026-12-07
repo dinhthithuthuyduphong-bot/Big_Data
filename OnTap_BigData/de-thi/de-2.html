@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề thi thử 2</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="de-1.html">← Đề 1</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="container">
+  <section class="card hero">
+    <h1>Đề thi thử số 2 – Big Data</h1>
+    <p><strong>Thời gian 90 phút</strong> · Trắc nghiệm 20 câu (5 điểm) · Tự luận 5 câu (5 điểm). <span class="muted">Cấu trúc theo [PDF ôn tập tr.100] và [B7 03:55].</span></p>
+    <p class="muted">Đề <strong>do người soạn mô phỏng</strong>, không phải đề thật; xem <a href="../gioi-han-thi.html">Giới hạn thi</a>.</p>
+  </section>
+  <div id="exam"></div>
+  <div class="pager"><a class="btn" href="de-1.html">← Đề thi thử 1</a><a class="btn primary" href="../index.html">Trang chủ</a></div>
+</div>
+
+<div id="exam-data" data-id="de2" hidden>
+  <div class="mcq" data-answer="B" data-src="[B1 00:22]">
+    <div class="stem">Theo thầy, vì sao 10 tỷ mẫu dữ liệu chỉ chiếm ~40 GB vẫn là bài toán Big Data?</div>
+    <ol class="choices"><li>Vì 40 GB không vừa ổ cứng</li><li>Vì số mẫu quá lớn khiến giải thuật độ phức tạp $n^2$, $n^3$ không chạy nổi</li><li>Vì dữ liệu luôn phi cấu trúc</li><li>Vì dữ liệu luôn bị sai</li></ol>
+    <div class="why">Volume không chỉ là dung lượng mà còn là <em>số mẫu</em>; với 10 tỷ mẫu, giải thuật $n^2$ “là tiêu rồi”.</div>
+  </div>
+  <div class="mcq" data-answer="D" data-src="PDF tr.7">
+    <div class="stem">Góc nhìn <em>kỹ thuật</em> về Big Data (PDF ôn tập) là:</div>
+    <ol class="choices"><li>Thiết kế trước dữ liệu cần lưu và lý do lưu</li><li>Người dùng trả tiền bằng dữ liệu</li><li>Kinh nghiệm quan trọng hơn trí tuệ</li><li>Thu thập mọi dữ liệu (giữ hết rẻ hơn chọn lọc), quyết định xử lý gì khi có câu hỏi</li></ol>
+    <div class="why">A là cách của hệ thống thông tin truyền thống; B là góc nhìn kinh doanh; C là góc nhìn triết học.</div>
+  </div>
+  <div class="mcq" data-answer="A" data-src="[B2 00:40]">
+    <div class="stem">So sánh tương đồng từng cặp trong N đối tượng có độ phức tạp:</div>
+    <ol class="choices"><li>$O(N^2)$</li><li>$O(N)$</li><li>$O(\log N)$</li><li>$O(1)$</li></ol>
+    <div class="why">Mỗi đối tượng so với N còn lại, có N đối tượng ⇒ $N^2$. LSH giúp tránh việc này.</div>
+  </div>
+  <div class="mcq" data-answer="C" data-src="[B2 07:35]">
+    <div class="stem">Trên đường cong S của LSH, vùng gồm các cặp <em>thật sự giống</em> (trên ngưỡng) nhưng <em>không</em> trở thành ứng viên là:</div>
+    <ol class="choices"><li>True positive</li><li>False positive</li><li>False negative</li><li>True negative</li></ol>
+    <div class="why">Thật là giống mà trả lời “không” ⇒ False Negative. Ngược lại (không giống mà thành ứng viên) là False Positive.</div>
+  </div>
+  <div class="mcq" data-answer="B" data-src="[B2 09:15]; slide bài giảng Ch3">
+    <div class="stem">Muốn “đẩy” đường cong S để ngưỡng dịch đi theo ý muốn, ta làm gì?</div>
+    <ol class="choices"><li>Dùng một hàm hash duy nhất</li><li>Kết hợp nhiều hàm hash bằng AND và OR (chọn r, b)</li><li>Tăng độ dài shingle</li><li>Bỏ bước Min-Hashing</li></ol>
+    <div class="why">AND (r hàm) giảm xác suất, OR (b hàm) tăng xác suất; phối hợp để dời ngưỡng $\approx (1/b)^{1/r}$.</div>
+  </div>
+  <div class="mcq" data-answer="D" data-src="PDF tr.17; [B3 00:50]">
+    <div class="stem">PC1 trong PCA là:</div>
+    <ol class="choices"><li>Đặc trưng gốc có giá trị lớn nhất</li><li>Hướng có phương sai nhỏ nhất</li><li>Một hướng ngẫu nhiên</li><li>Hướng có phương sai lớn nhất (vector riêng ứng trị riêng lớn nhất)</li></ol>
+    <div class="why">PC1: “direction along which there is greatest variation”; PC2 vuông góc PC1.</div>
+  </div>
+  <div class="mcq" data-answer="A" data-src="PDF tr.26; [B3 03:50]">
+    <div class="stem">Trong CUR, hàng [3,4,5] có độ quan trọng 50, hàng [3,0,1] có độ quan trọng 10. Khi lấy mẫu:</div>
+    <ol class="choices"><li>Hàng thứ nhất được chọn thường gấp 5 lần hàng thứ hai</li><li>Hai hàng có xác suất như nhau</li><li>Chỉ chọn hàng thứ nhất</li><li>Hàng thứ hai được chọn nhiều hơn vì thưa hơn</li></ol>
+    <div class="why">Xác suất tỉ lệ với bình phương chuẩn (tổng bình phương phần tử): 50/10 = 5 lần (ví dụ trong PDF tr.26).</div>
+  </div>
+  <div class="mcq" data-answer="C" data-src="PDF tr.30">
+    <div class="stem">Ý tưởng cốt lõi của MapReduce &amp; HDFS là:</div>
+    <ol class="choices"><li>Đưa toàn bộ dữ liệu về một máy mạnh</li><li>Lưu dữ liệu trong RAM của một máy</li><li>Bring computation to data – mang tính toán đến nơi chứa dữ liệu</li><li>Nén dữ liệu trước khi xử lý</li></ol>
+    <div class="why">“Idea: Bring Computation to Data!”</div>
+  </div>
+  <div class="mcq" data-answer="B" data-src="[B4 01:00–04:45]">
+    <div class="stem">Khi thiết kế lời giải MapReduce, thầy khuyên suy nghĩ theo thứ tự nào?</div>
+    <ol class="choices"><li>Viết Map trước rồi xem Reduce nhận được gì</li><li>Nghĩ hàm Reduce trước (cần key và dữ liệu gì), rồi thiết kế Map tạo ra đúng dữ liệu đó</li><li>Viết combiner trước</li><li>Chọn số reducer trước</li></ol>
+    <div class="why">“Mình phải suy nghĩ hàm nào trước? Hàm Reduce.”</div>
+  </div>
+  <div class="mcq" data-answer="D" data-src="PDF tr.34">
+    <div class="stem">Trong word count, output của pha Map với đầu vào “Car Car River” là:</div>
+    <ol class="choices"><li>(Car, 2), (River, 1)</li><li>(Car River, 1)</li><li>(2, Car), (1, River)</li><li>(Car, 1), (Car, 1), (River, 1)</li></ol>
+    <div class="why">Map phát (từ, 1) cho mỗi từ; (Car, 2) là kết quả sau combine/reduce.</div>
+  </div>
+  <div class="mcq" data-answer="A" data-src="PDF tr.45">
+    <div class="stem">Nhược điểm của cosine similarity (chưa chuẩn hoá) khi so sánh vector rating hai user:</div>
+    <ol class="choices"><li>Coi rating bị thiếu như rating “âm/không thích”</li><li>Bỏ qua giá trị rating</li><li>Không tính được với số thực</li><li>Luôn bằng 1</li></ol>
+    <div class="why">Jaccard bỏ qua giá trị rating; cosine coi ô thiếu là 0 (“negative”); Pearson trừ trung bình để khắc phục.</div>
+  </div>
+  <div class="mcq" data-answer="C" data-src="PDF tr.50">
+    <div class="stem">Vì sao item-item CF thường tốt hơn user-user CF trong thực tế?</div>
+    <ol class="choices"><li>Item có nhiều rating hơn user</li><li>User-user không dùng được Pearson</li><li>Item đơn giản hơn, còn user có nhiều sở thích khác nhau</li><li>Item-item không cần ma trận utility</li></ol>
+    <div class="why">“Items are simpler, users have multiple tastes.”</div>
+  </div>
+  <div class="mcq" data-answer="B" data-src="PDF tr.49">
+    <div class="stem">Trong công thức “common practice” $r_{xi} = b_{xi} + \frac{\sum_j s_{ij}(r_{xj} - b_{xj})}{\sum_j s_{ij}}$, baseline $b_{xi}$ bằng:</div>
+    <ol class="choices"><li>$\mu \cdot b_x \cdot b_i$</li><li>$\mu + b_x + b_i$</li><li>Rating trung bình của item i</li><li>$s_{ij}$</li></ol>
+    <div class="why">μ: trung bình toàn bộ; $b_x$: độ lệch của user x; $b_i$: độ lệch của item i.</div>
+  </div>
+  <div class="mcq" data-answer="D" data-src="PDF tr.61">
+    <div class="stem">Chọn k cho K-means theo PDF ôn tập: thử nhiều k và quan sát</div>
+    <ol class="choices"><li>Số điểm trong cụm lớn nhất</li><li>Thời gian chạy</li><li>Số vòng lặp đến hội tụ</li><li>Khoảng cách trung bình tới tâm: giảm nhanh tới k đúng rồi thay đổi ít</li></ol>
+    <div class="why">“Average falls rapidly until right k, then changes little” (phương pháp elbow).</div>
+  </div>
+  <div class="mcq" data-answer="A" data-src="PDF tr.58–59">
+    <div class="stem">Trong hierarchical clustering, “dừng khi đường kính cụm gộp tăng vọt” là ví dụ của:</div>
+    <ol class="choices"><li>Tiêu chí dừng: việc gộp tạo ra cụm tệ</li><li>Cách biểu diễn cụm bằng centroid</li><li>Single-link</li><li>Chọn k bằng elbow</li></ol>
+    <div class="why">PDF tr.59: Stop if merging clusters yields a bad cluster – e.g., diameter suddenly jumps.</div>
+  </div>
+  <div class="mcq" data-answer="C" data-src="PDF tr.68–70">
+    <div class="stem">Muốn lấy mẫu 10% luồng (user, query, time) để trả lời “bao nhiêu phần trăm truy vấn của một user bị lặp”, cách đúng là:</div>
+    <ol class="choices"><li>Với mỗi truy vấn sinh số ngẫu nhiên 0–9, giữ nếu bằng 0</li><li>Giữ 10% truy vấn đầu tiên</li><li>Băm user id vào 10 bucket, giữ toàn bộ truy vấn của các user rơi vào 1 bucket</li><li>Dùng Bloom filter</li></ol>
+    <div class="why">Lấy mẫu từng truy vấn làm sai tỉ lệ trùng lặp (chỉ giữ d/100 cặp trùng); phải lấy mẫu theo <em>user</em> bằng hàm băm khoá.</div>
+  </div>
+  <div class="mcq" data-answer="B" data-src="PDF tr.76–78">
+    <div class="stem">1 tỷ địa chỉ hợp lệ, mảng 8 tỷ bit, 1 hàm hash. Tỉ lệ bit bằng 1 (cũng là xác suất false positive) xấp xỉ:</div>
+    <ol class="choices"><li>0,125</li><li>0,1175</li><li>0,0489</li><li>0,37</li></ol>
+    <div class="why">$1 - e^{-1/8} \approx 0{,}1175$ (hơi nhỏ hơn 1/8). 0,0489 là khi dùng 2 hàm hash.</div>
+  </div>
+  <div class="mcq" data-answer="A" data-src="[B5 16:12]">
+    <div class="stem">Vì sao không thể xoá một phần tử khỏi Bloom filter bằng cách đặt các bit của nó về 0?</div>
+    <ol class="choices"><li>Bit đó có thể đang được dùng chung với phần tử khác ⇒ gây false negative</li><li>Vì mảng bit chỉ đọc</li><li>Vì hàm hash không xác định</li><li>Vì sẽ làm tăng false positive</li></ol>
+    <div class="why">Hai phần tử khác nhau có thể băm vào cùng vị trí; đặt về 0 làm phần tử kia bị coi là “không có”.</div>
+  </div>
+  <div class="mcq" data-answer="D" data-src="PDF tr.82; [B6 00:46]">
+    <div class="stem">Trang i có PageRank 6 và 2 out-link. Mỗi trang đích nhận từ i (mô hình flow, không teleport):</div>
+    <ol class="choices"><li>6</li><li>12</li><li>2</li><li>3</li></ol>
+    <div class="why">Chia đều năng lượng cho out-link: 6/2 = 3 (ví dụ thầy nói trong lớp).</div>
+  </div>
+  <div class="mcq" data-answer="C" data-src="[B7 00:00–01:25]; PDF tr.94">
+    <div class="stem">Vì sao Approximate Personalized PageRank nhanh hơn chạy PageRank bằng power iteration?</div>
+    <ol class="choices"><li>Vì không dùng random walk</li><li>Vì bỏ qua cạnh có hướng</li><li>Vì chỉ xử lý các nút đang có năng lượng (residual) và hàng xóm của chúng, không chạm toàn đồ thị</li><li>Vì β = 1</li></ol>
+    <div class="why">Power method “accesses all nodes of the graph” mỗi vòng; PPR xấp xỉ chỉ push từ nút có $q_u/d_u \ge \varepsilon$.</div>
+  </div>
+
+  <!-- ======== TỰ LUẬN ======== -->
+  <div class="essay" data-src="[B1 10:50] – câu ứng dụng: cho vấn đề, đề xuất lời giải">
+    <div class="stem"><strong>(Ứng dụng – đề xuất giải pháp)</strong> Một sàn thương mại điện tử có 50 triệu khách, 5 triệu sản phẩm. Họ muốn: (1) gợi ý sản phẩm cho từng khách, (2) phát hiện các tin đăng sản phẩm gần như trùng nhau, (3) chia khách thành các nhóm để làm khuyến mãi. Với mỗi yêu cầu, đề xuất kỹ thuật đã học và giải thích ngắn gọn vì sao phù hợp với dữ liệu lớn.</div>
+    <div class="sol">
+      <ol>
+        <li><strong>Gợi ý:</strong> Recommendation System – collaborative filtering (item-item) trên ma trận khách × sản phẩm rất thưa; content-based cho sản phẩm mới (cold start); có thể giảm chiều (SVD/CUR – CUR giữ tính thưa) để tìm “concept” ẩn.</li>
+        <li><strong>Tin đăng trùng:</strong> biến tin đăng thành vector đặc trưng/tập shingle → <strong>MinHash</strong> (chữ ký ngắn, giữ Jaccard) → <strong>LSH</strong> (chỉ so cặp ứng viên, tránh $N^2$); chọn r, b theo ngưỡng giống mong muốn.</li>
+        <li><strong>Nhóm khách:</strong> <strong>K-means</strong> trên đặc trưng mua sắm (chuẩn hoá), chọn k bằng khoảng cách trung bình tới tâm (elbow); chạy song song bằng MapReduce/Spark.</li>
+      </ol>
+    </div>
+    <ul class="rubric">
+      <li data-pt="0.3">Gợi ý: Recommender (CF/content-based) có lý do</li>
+      <li data-pt="0.35">Trùng lặp: MinHash + LSH, nêu tránh được $N^2$</li>
+      <li data-pt="0.35">Nhóm khách: K-means (hoặc clustering phù hợp) có lý do</li>
+    </ul>
+  </div>
+
+  <div class="essay" data-src="[B4 05:20–12:40] (bài tương tự bạn chung, “có thể khó hơn chút xíu”)">
+    <div class="stem"><strong>(MapReduce)</strong> Trên mạng xã hội, mỗi dòng là một người và danh sách bạn: <code>A → B, C</code> · <code>B → A, C, D</code> · <code>C → A, B, D</code> · <code>D → B, C</code>. Với mỗi cặp <strong>chưa là bạn</strong>, ta muốn đếm số bạn chung để gợi ý kết bạn (“người bạn có thể biết”). Viết Map và Reduce, và cho kết quả.</div>
+    <div class="sol">
+      <p><strong>Reduce cần:</strong> key = cặp (X,Y) đã sắp thứ tự; values = các “người trung gian” Z là bạn của cả X và Y, cùng dấu hiệu X–Y đã là bạn hay chưa.</p>
+      <p><strong>Map(Z, friends):</strong> với mỗi cặp (X,Y) trong friends của Z: <code>emit(sorted(X,Y), Z)</code> (X, Y có bạn chung Z); với mỗi bạn F của Z: <code>emit(sorted(Z,F), "ĐÃ_LÀ_BẠN")</code>.</p>
+      <p><strong>Reduce((X,Y), values):</strong> nếu có "ĐÃ_LÀ_BẠN" thì bỏ qua; ngược lại phát <code>((X,Y), số Z)</code>.</p>
+      <p>Map từ A: (B,C)→A. Từ B: (A,C)→B, (A,D)→B, (C,D)→B. Từ C: (A,B)→C, (A,D)→C, (B,D)→C. Từ D: (B,C)→D. Cộng các dấu ĐÃ_LÀ_BẠN cho (A,B), (A,C), (B,C), (B,D), (C,D).</p>
+      <p>Cặp chưa là bạn duy nhất là <strong>(A,D)</strong>, với các giá trị B và C ⇒ <strong>(A,D) → 2 bạn chung (B, C)</strong> ⇒ gợi ý A và D kết bạn.</p>
+    </div>
+    <ul class="rubric">
+      <li data-pt="0.25">Key là cặp đã sắp thứ tự (cùng key về cùng reducer)</li>
+      <li data-pt="0.25">Map phát được thông tin bạn chung (Z) cho cặp</li>
+      <li data-pt="0.25">Loại được các cặp đã là bạn</li>
+      <li data-pt="0.25">Ra đúng kết quả (A,D) → 2</li>
+    </ul>
+  </div>
+
+  <div class="essay" data-src="[B5 02:23–07:03]; PDF tr.63–64, 66–71">
+    <div class="stem"><strong>(Data streaming)</strong> (a) Trong kiến trúc xử lý luồng, vì sao không truyền dữ liệu trực tiếp từ nguồn đến ứng dụng? Nêu vai trò của Kafka và Spark. (b) Giải thích ý tưởng “cấu trúc dữ liệu xác suất” và cho ví dụ Reservoir sampling.</div>
+    <div class="sol">
+      <p>(a) Truyền thẳng là point-to-point (1-1); thực tế một nguồn có nhiều bên dùng và một bên dùng nhận từ nhiều nguồn (N-to-N) ⇒ cần <strong>broker / message queue</strong>. Thêm tầng thu thập vì để sensor tự truyền cho từng bên thì tốn kém, cần gom lại; và chỉ chia sẻ dữ liệu đã tiền xử lý. <strong>Kafka</strong> = tầng message queuing (publish/subscribe, tách nơi sinh dữ liệu với nơi dùng). <strong>Spark</strong> = tầng phân tích (xử lý luồng/batch song song, trong bộ nhớ).</p>
+      <p>(b) Từ tập D rất lớn, tạo tập/biểu diễn d nhỏ (thường bằng hashing hoặc lấy mẫu) và áp hàm f′ cho kết quả gần tương đương f(D) ⇒ tiết kiệm tính toán và bộ nhớ. <strong>Reservoir sampling:</strong> giữ mẫu kích thước cố định s (ví dụ vừa 2 GB) dù luồng tăng tới hàng TB; giữ s phần tử đầu, phần tử thứ n được giữ với xác suất s/n và thay một phần tử ngẫu nhiên ⇒ mỗi phần tử có xác suất s/n nằm trong mẫu (phân bố giống tập lớn).</p>
+    </div>
+    <ul class="rubric">
+      <li data-pt="0.25">Giải thích N-to-N / cần broker (message queue)</li>
+      <li data-pt="0.25">Nêu đúng vai trò Kafka và Spark</li>
+      <li data-pt="0.25">Giải thích ý tưởng D lớn → d nhỏ (hashing / sampling)</li>
+      <li data-pt="0.25">Mô tả đúng reservoir sampling (xác suất s/n)</li>
+    </ul>
+  </div>
+
+  <div class="essay" data-src="[B6 00:46–07:03]; PDF tr.81–87">
+    <div class="stem"><strong>(PageRank)</strong> Đồ thị 3 trang: y → y, y → a; a → y, a → m; m → m. (a) Chạy 2 bước power iteration (không teleport) từ (1/3, 1/3, 1/3) và nhận xét. (b) Hiện tượng này tên gì, khắc phục ra sao? (c) Nêu 2 ứng dụng của PageRank ngoài máy tìm kiếm.</div>
+    <div class="sol">
+      <p>(a) $r_y = r_y/2 + r_a/2$, $r_a = r_y/2$, $r_m = r_a/2 + r_m$. Bước 1: (1/3, 1/6, 1/2). Bước 2: (1/4, 1/6, 7/12). Năng lượng dồn dần về m → hội tụ (0, 0, 1).</p>
+      <p>(b) <strong>Spider trap</strong> (m chỉ trỏ vào chính nó, hút hết importance). Khắc phục: <strong>teleport</strong> – với xác suất β đi theo link, 1 − β nhảy tới trang ngẫu nhiên (β ≈ 0,8–0,9): $A = \beta M + (1-\beta)[1/N]$. (Phân biệt dead end: trang không có out-link làm rò rỉ importance – luôn teleport từ dead end.)</p>
+      <p>(c) Ví dụ: xếp hạng bài báo trong mạng trích dẫn; tìm người có ảnh hưởng trong mạng xã hội; tìm nút quan trọng trong mạng truyền thông; (PPR) gợi ý/tìm cụm quanh một người dùng.</p>
+    </div>
+    <ul class="rubric">
+      <li data-pt="0.3">Tính đúng 2 bước và nhận xét năng lượng dồn về m</li>
+      <li data-pt="0.35">Gọi đúng spider trap và nêu teleport (β)</li>
+      <li data-pt="0.35">Nêu được 2 ứng dụng hợp lý</li>
+    </ul>
+  </div>
+
+  <div class="essay" data-src="[B7 00:00–01:25]; [B3 05:25–08:13]">
+    <div class="stem"><strong>(Ý tưởng giải bài toán dữ liệu lớn)</strong> (a) Personalized PageRank khác PageRank ở ý tưởng nào, vì sao nhanh hơn? (b) SVD và CUR khác nhau thế nào, vì sao “thực chiến” CUR thường tốt hơn với dữ liệu lớn?</div>
+    <div class="sol">
+      <p>(a) PageRank: mỗi vòng lặp nhân với ma trận M, dùng <strong>tất cả</strong> nút và cạnh ⇒ mỗi bước rất nặng khi đồ thị lớn. PPR (teleport về seed s): chỉ những nút <strong>đang có năng lượng</strong> (residual khác 0) mới được tính cùng hàng xóm của chúng (thao tác push) ⇒ chỉ chạm vùng quanh seed; không đụng tới toàn bộ dữ liệu khi không cần. Ứng dụng: tìm cộng đồng quanh một người dùng.</p>
+      <p>(b) Cả hai phân tích A thành 3 ma trận. SVD: $A = U\Sigma V^T$, U và V <strong>đặc</strong> (lớn), Σ đường chéo; chính xác (xấp xỉ hạng k tốt nhất). CUR: C, R là các cột/hàng thật lấy ngẫu nhiên theo trọng số từ A ⇒ nếu A thưa (ví dụ user × sản phẩm) thì C, R cũng <strong>thưa</strong>, U nhỏ ⇒ ít bộ nhớ, ít tính toán, dễ diễn giải; độ chính xác tăng chậm hơn SVD. Với dữ liệu lớn cần tiết kiệm tính toán và lưu trữ ⇒ CUR thường thực tế hơn.</p>
+    </div>
+    <ul class="rubric">
+      <li data-pt="0.25">PageRank dùng toàn đồ thị mỗi bước</li>
+      <li data-pt="0.25">PPR chỉ tính nút có năng lượng/hàng xóm ⇒ nhanh</li>
+      <li data-pt="0.25">SVD: U, V đặc; CUR: C, R thưa (cột/hàng thật)</li>
+      <li data-pt="0.25">Kết luận bộ nhớ/tính toán vs độ chính xác</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

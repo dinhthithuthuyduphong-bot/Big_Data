@@ -189,6 +189,8 @@
       <p>“Data alone is silent”: dữ liệu không tự đưa ra câu trả lời – cần <strong>đặt đúng câu hỏi</strong>, và cần công nghệ + tổ chức giúp tập trung vào việc đặt câu hỏi đúng; ngoài ra thường cần nhiều dữ liệu hơn kho dữ liệu hiện có (log, Twitter, blog, khảo sát…).</p>
     </div>
   </div>
+
+  <!--app-ex--><div class="ex" data-title="Ứng dụng Big Data trong một lĩnh vực" data-tag="Ứng dụng"><div class="stem">Theo thầy, đề <strong>chắc chắn</strong> có câu ứng dụng [B1 10:50]. Chọn một lĩnh vực trong PDF ôn tập tr.8 (ví dụ giao thông Smart City hoặc nông nghiệp 4.0). (a) Mô tả bài toán dữ liệu lớn trong lĩnh vực đó và các V nổi bật. (b) Đề xuất kỹ thuật đã học để giải.</div><div class="sol"><p><strong>Ví dụ – giao thông Smart City:</strong> hàng triệu cảm biến/camera gửi dữ liệu liên tục (Volume, Velocity), gồm số liệu, video, bài đăng mạng xã hội (Variety), cảm biến có thể hỏng/sai (Veracity).</p><p><strong>Giải pháp:</strong> kiến trúc streaming (thu thập → Kafka → Spark) để phát hiện ùn tắc gần thời gian thực; lấy mẫu (reservoir) cho lưu trữ; K-means/clustering để tìm điểm nóng; PageRank trên đồ thị đường để tìm nút giao quan trọng (gợi ý); trực quan hoá bằng dữ liệu tổng hợp (aggregation, LOD) kèm tương tác/query.</p><p class='muted'>Chấm: nêu đúng bài toán + V (0,5); giải pháp hợp lý gắn với kỹ thuật cụ thể (0,5). Đây là gợi ý của người soạn; lĩnh vực khác (y tế ICU, giáo dục cá nhân hoá) đều được.</p></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

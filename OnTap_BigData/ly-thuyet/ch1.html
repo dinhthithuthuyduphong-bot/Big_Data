@@ -25,9 +25,11 @@
   <h1>Chương 1. Giới thiệu Big Data</h1>
   <p><strong>Học xong chương này bạn cần trả lời được:</strong> Big Data là gì? Vì sao dữ liệu “lớn” lại khó xử lý? 5 chữ V nghĩa là gì? Dữ liệu đi qua những giai đoạn nào để tạo ra giá trị? Và ý tưởng cốt lõi để xử lý dữ liệu lớn là gì?</p>
 </section>
+<!--focus--><section class="card exam-focus"><h2>🎯 Trọng tâm thi (lời thầy)</h2><ul><li>Có 1 câu tự luận <strong>chắc chắn về ứng dụng</strong> Big Data trong một lĩnh vực (Smart City, y tế…): liệt kê, nói sơ, hoặc <em>cho một vấn đề và đề xuất lời giải</em> (Bloom filter, Clustering, Recommendation System…). [B1 10:50]</li><li>Thầy nói về 4V: Volume (cả số mẫu dữ liệu), Velocity (bài toán gốc là <em>thời gian xử lý</em>), Variety, Veracity (thiếu/sai). Nhưng “biết thôi… tôi cũng không hỏi đâu”. [B1 00:00–10:20]</li><li>PDF ôn tập dùng <strong>4V</strong> (không có Value) [PDF tr.3].</li></ul><p class="muted">[B# mm:ss] = bản ghi âm số # (thứ tự 1–8) và mốc thời gian; [PDF tr.N] = PDF ôn tập. Chi tiết: <a href="../gioi-han-thi.html">Giới hạn thi</a> · <a href="../de-thi/de-1.html">Đề thi thử</a></p></section><!--/focus-->
 
 <section class="card">
   <h2>1. Big Data là gì?</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-008.jpg" alt="PDF ôn tập – trang 8" loading="lazy"><figcaption>PDF ôn tập – trang 8</figcaption></figure></div><!--/slides-->
   <p>Slide đưa ra hai định nghĩa. Đọc kỹ sẽ thấy cả hai <strong>không dùng con số cố định</strong> (không nói “trên 1 TB mới là Big Data”):</p>
   <ul>
     <li>“Dữ liệu quá lớn và quá phức tạp để có thể xử lý hiệu quả bằng công nghệ cơ sở dữ liệu truyền thống mà phần lớn tổ chức đang dùng.”</li>
@@ -117,6 +119,7 @@
 
 <section class="card">
   <h2>4. Chuỗi giá trị Big Data</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <p>Dữ liệu đi qua 4 giai đoạn: <strong>Generation → Acquisition → Storage → Analysis</strong>.</p>
   <figure class="fig">
     <svg viewBox="0 0 640 90" role="img" aria-label="Chuỗi giá trị">
@@ -155,6 +158,7 @@
 
 <section class="card">
   <h2>5. Thách thức và ý tưởng “mang tính toán đến dữ liệu”</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <p>Hai nhóm thách thức: <strong>công nghệ &amp; hạ tầng</strong> (cần kiến trúc, mô hình lập trình mới) và <strong>quản lý &amp; phân tích dữ liệu</strong> (khoa học dữ liệu).</p>
   <h3>Nút thắt cổ chai (bottleneck)</h3>
   <p>CPU xử lý dữ liệu, ổ đĩa lưu dữ liệu ⇒ phải <em>chuyển dữ liệu từ đĩa đến CPU</em>, và bước này chậm nhất.</p>
@@ -166,8 +170,22 @@
   </div>
 </section>
 
+
+<!--apps--><section class="card apps"><h2>6. Ứng dụng thực tế</h2>
+  <p>PDF ôn tập trang 8 liệt kê: <strong>Smart city/village, Industry 4.0, Agriculture 4.0</strong>; các lĩnh vực <strong>giáo dục, môi trường, y tế, giao thông, an ninh, du lịch, an toàn thực phẩm, năng lượng</strong>; kết hợp <strong>IoT + 5G + HPC + AI + Blockchain/3D printing/VR-AR</strong>.</p>
+  <div class="table-wrap"><table>
+   <tr><th class="l">Lĩnh vực</th><th class="l">Bài toán dữ liệu lớn</th><th class="l">V nổi bật</th><th class="l">Kỹ thuật trong môn có thể áp dụng</th></tr>
+   <tr><td class="l">Y tế – ICU <em>(ví dụ của thầy [B1 01:32])</em></td><td class="l">Theo dõi dấu hiệu sinh tồn liên tục, bất thường phải cảnh báo bác sĩ ngay</td><td class="l">Velocity, Veracity</td><td class="l">Kiến trúc streaming (Kafka → Spark), cửa sổ thời gian; loại outlier</td></tr>
+   <tr><td class="l">Giáo dục – Personalized Learning <em>(ví dụ của thầy [B1 12:43])</em></td><td class="l">Mỗi người học được gợi ý bài tiếp theo khác nhau theo năng lực quá khứ</td><td class="l">Volume, Variety</td><td class="l">Recommendation System (dữ liệu quá khứ người học + dữ liệu môn học)</td></tr>
+   <tr><td class="l">Smart City – giao thông</td><td class="l">Hàng triệu cảm biến/camera, phát hiện ùn tắc, điều khiển đèn</td><td class="l">Volume, Velocity, Variety</td><td class="l">Streaming, sampling, clustering điểm nóng, trực quan hoá tổng hợp (LOD)</td></tr>
+   <tr><td class="l">Ngân hàng</td><td class="l">Kiểm tra khách nợ xấu giữa các ngân hàng mà không lộ danh tính</td><td class="l">Volume</td><td class="l">Bloom filter trên số CCCD <em>(ví dụ của thầy [B5 14:40])</em></td></tr>
+   <tr><td class="l">Thương mại điện tử</td><td class="l">Gợi ý sản phẩm, phát hiện sản phẩm trùng lặp, phân nhóm khách hàng</td><td class="l">Volume, Variety</td><td class="l">Recommender, MinHash/LSH, K-means</td></tr>
+   <tr><td class="l">Nông nghiệp 4.0</td><td class="l">Tưới tiêu theo cảm biến độ ẩm/nhiệt</td><td class="l">Velocity</td><td class="l">Streaming + edge/fog (ví dụ smart irrigation trong slide bài giảng Ch5)</td></tr>
+  </table></div>
+  <p class="muted">Các dòng không ghi “ví dụ của thầy” là gợi ý của người soạn, dựa trên các lĩnh vực trong PDF tr.8.</p>
+</section><!--/apps-->
 <section class="card">
-  <h2>6. Tóm tắt &amp; tự kiểm tra</h2>
+  <h2>7. Tóm tắt &amp; tự kiểm tra</h2>
   <div class="callout sum"><span class="ct">📌 Tóm tắt 1 phút</span>
     Big Data = dữ liệu mà cách cũ không xử lý nổi. 5V: Volume, Variety, Velocity, Veracity, Value. Ba góc nhìn: triết học (dữ liệu thay mô hình), kinh doanh (trả bằng dữ liệu), kỹ thuật (thu hết, hỏi sau). Chuỗi giá trị: Generation → Acquisition → Storage → Analysis. Nút thắt là I/O ⇒ mang tính toán đến dữ liệu, xử lý song song.
   </div>

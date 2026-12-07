@@ -25,9 +25,11 @@
   <h1>Chương 3. Finding similar items</h1>
   <p><strong>Bài toán:</strong> có hàng triệu/tỷ đối tượng (tài liệu, ảnh, khách hàng…), tìm các cặp <em>giống nhau</em>. <strong>Mục tiêu chương:</strong> hiểu 3 bước Shingling → Min-Hashing → LSH, tính được Jaccard, chữ ký min-hash, xác suất trong LSH, và biết LSH cho cosine/Euclid.</p>
 </section>
+<!--focus--><section class="card exam-focus"><h2>🎯 Trọng tâm thi (lời thầy)</h2><ul><li>Hiểu <strong>hướng giải</strong>: đối tượng → vector đặc trưng → đo khoảng cách; không cần giống 100%. So từng cặp là $N^2$, Big Data muốn $\log N$ hoặc O(1). [B1 14:15], [B2 00:00–00:40]</li><li>MinHash: vector dài → ngắn mà giữ độ tương đồng; <strong>chỉ dùng cho Jaccard</strong>. “Chả hỏi tính tay”. [B2 02:35–03:45]</li><li>LSH giải bài toán $N^2$: trong band là AND, giữa band là OR; đường cong S và hai vùng lỗi FP/FN; cần hiểu <strong>r, b là gì</strong>. “Không bao giờ hỏi công thức… hỏi xài được ở đâu.” [B2 03:45–10:15]</li><li>Shingling “có thể quên đi”. [B2 02:02]</li></ul><p class="muted">[B# mm:ss] = bản ghi âm số # (thứ tự 1–8) và mốc thời gian; [PDF tr.N] = PDF ôn tập. Chi tiết: <a href="../gioi-han-thi.html">Giới hạn thi</a> · <a href="../de-thi/de-1.html">Đề thi thử</a></p></section><!--/focus-->
 
 <section class="card">
   <h2>1. Vì sao cần thuật toán đặc biệt?</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-010.jpg" alt="PDF ôn tập – trang 10" loading="lazy"><figcaption>PDF ôn tập – trang 10</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-011.jpg" alt="PDF ôn tập – trang 11" loading="lazy"><figcaption>PDF ôn tập – trang 11</figcaption></figure></div><!--/slides-->
   <p>Cho N điểm dữ liệu và hàm khoảng cách $d$. Muốn tìm mọi cặp có $d(x_i, x_j) \le s$.</p>
   <div class="callout ex"><span class="ct">📘 So sánh ngây thơ tốn bao lâu?</span>
     N = 1 triệu tài liệu ⇒ số cặp $\frac{N(N-1)}{2} \approx 5\cdot10^{11}$. Với $10^6$ phép so sánh/giây và ~$10^5$ giây/ngày ⇒ ≈ <strong>5 ngày</strong>. N = 10 triệu ⇒ hơn 1 năm (số cặp tăng theo $N^2$).
@@ -40,6 +42,7 @@
 
 <section class="card">
   <h2>2. Các độ đo khoảng cách</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-012.jpg" alt="PDF ôn tập – trang 12" loading="lazy"><figcaption>PDF ôn tập – trang 12</figcaption></figure></div><!--/slides-->
   <h3>2.1. Jaccard – dùng cho tập hợp (quan trọng nhất chương này)</h3>
   $$sim(C_1, C_2) = \frac{|C_1 \cap C_2|}{|C_1 \cup C_2|},\qquad d(C_1, C_2) = 1 - sim(C_1, C_2)$$
   <div class="callout ex"><span class="ct">📘 Ví dụ</span>
@@ -79,6 +82,7 @@
 
 <section class="card">
   <h2>4. Bước 2 – Min-Hashing: nén tập thành chữ ký ngắn</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-014.jpg" alt="PDF ôn tập – trang 14" loading="lazy"><figcaption>PDF ôn tập – trang 14</figcaption></figure></div><!--/slides-->
   <p>Tập shingle rất lớn. Ta muốn mỗi tài liệu chỉ còn một <strong>chữ ký (signature)</strong> khoảng 100 số, sao cho <em>so chữ ký ≈ so Jaccard</em>.</p>
   <h3>4.1. Định nghĩa min-hash</h3>
   <ol class="steps">
@@ -128,6 +132,7 @@
 
 <section class="card">
   <h2>5. Bước 3 – Locality-Sensitive Hashing (LSH)</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-015.jpg" alt="PDF ôn tập – trang 15" loading="lazy"><figcaption>PDF ôn tập – trang 15</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch3-42-bands.jpg" alt="Slide bài giảng 3. Finding similar Items – trang 42" loading="lazy"><figcaption>Slide bài giảng 3. Finding similar Items – trang 42</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch3-57-scurve.jpg" alt="Slide bài giảng 3. Finding similar Items – trang 57" loading="lazy"><figcaption>Slide bài giảng 3. Finding similar Items – trang 57</figcaption></figure></div><!--/slides-->
   <p>Đã có chữ ký ngắn, nhưng so mọi cặp chữ ký vẫn là $O(N^2)$. LSH giúp <strong>chỉ sinh ra các cặp có khả năng giống</strong>.</p>
   <h3>5.1. Kỹ thuật chia băng (banding)</h3>
   <ol class="steps">
@@ -199,6 +204,7 @@
 
 <section class="card">
   <h2>6. Họ hàm nhạy cục bộ (LS families) và AND/OR</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/lec-ch3-71-andor.jpg" alt="Slide bài giảng 3. Finding similar Items – trang 71" loading="lazy"><figcaption>Slide bài giảng 3. Finding similar Items – trang 71</figcaption></figure></div><!--/slides-->
   <p>Tổng quát hoá banding cho mọi độ đo khoảng cách.</p>
   <div class="callout def"><span class="ct">Định nghĩa $(d_1, d_2, p_1, p_2)$-sensitive ($d_1 &lt; d_2$, $p_1 &gt; p_2$)</span>
     Họ H được gọi là $(d_1, d_2, p_1, p_2)$-sensitive nếu với mọi x, y và h chọn ngẫu nhiên từ H:
@@ -216,6 +222,7 @@
 
 <section class="card">
   <h2>7. LSH cho khoảng cách cosine và Euclid</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <h3>7.1. Cosine – Random hyperplanes</h3>
   <p>Khoảng cách cosine = góc $\theta$ giữa hai vector (0 đến π, hoặc chia π để về 0..1). Chọn vector ngẫu nhiên r (pháp tuyến của một siêu phẳng qua gốc):</p>
   $$h_r(v) = \begin{cases}1 & r\cdot v \ge 0\\ 0 & r\cdot v &lt; 0\end{cases}\qquad\Pr[h_r(x) = h_r(y)] = 1 - \frac{\theta}{\pi}$$
@@ -228,8 +235,20 @@
   <p>MinHash + LSH kém hiệu quả (cần quá nhiều hàm, quá nhiều băng gây FP). Kỹ thuật thay thế: biểu diễn tập thành chuỗi; <strong>lọc theo độ dài</strong> (hai tập rất giống thì kích thước gần bằng nhau – chỉ so chuỗi có độ dài tương tự); <strong>prefix indexing</strong> (chỉ đánh chỉ mục phần đầu chuỗi); dùng <strong>vị trí</strong> ký tự; kết hợp <strong>vị trí + độ dài phần còn lại</strong>.</p>
 </section>
 
+
+<!--apps--><section class="card apps"><h2>8. Ứng dụng thực tế</h2>
+  <div class="table-wrap"><table>
+   <tr><th class="l">Ứng dụng</th><th class="l">Đối tượng → vector đặc trưng</th><th class="l">Độ đo &amp; kỹ thuật</th></tr>
+   <tr><td class="l">Tìm ảnh tương tự (scene completion) <em>(PDF tr.10)</em></td><td class="l">Ảnh → vector đặc trưng ~4k chiều</td><td class="l">Cosine/Euclid + LSH tương ứng (random hyperplane / chiếu)</td></tr>
+   <tr><td class="l">Phát hiện đạo văn, so luận văn <em>(ví dụ thầy nói [B2 00:00])</em></td><td class="l">Văn bản → tập shingle</td><td class="l">Jaccard + MinHash + LSH</td></tr>
+   <tr><td class="l">Trang web trùng/mirror, tin tức cùng sự kiện <em>(slide bài giảng)</em></td><td class="l">Trang → tập shingle</td><td class="l">Jaccard + MinHash + LSH</td></tr>
+   <tr><td class="l">Khách hàng mua sản phẩm giống nhau / sản phẩm có tập khách giống nhau <em>(slide bài giảng)</em></td><td class="l">Khách → tập sản phẩm đã mua</td><td class="l">Jaccard + MinHash + LSH; dùng để tăng tốc Recommender</td></tr>
+   <tr><td class="l">Gộp hồ sơ khách hàng trùng giữa các hệ thống <em>(gợi ý của người soạn)</em></td><td class="l">Hồ sơ → tập shingle của tên/địa chỉ</td><td class="l">Jaccard + LSH, chọn r, b theo ngưỡng mong muốn</td></tr>
+  </table></div>
+  <div class="callout idea"><span class="ct">💡 Trả lời “hiệu quả ở đâu?”</span>MinHash nén vector dài thành ~100 số mà xác suất trùng = Jaccard ⇒ so nhanh. LSH chỉ sinh <em>cặp ứng viên</em> ⇒ tránh $N^2$. Chỉnh r, b để dời ngưỡng: muốn ít bỏ sót (FN) thì tăng b; muốn ít báo nhầm (FP) thì tăng r.</div>
+</section><!--/apps-->
 <section class="card">
-  <h2>8. Tóm tắt &amp; tự kiểm tra</h2>
+  <h2>9. Tóm tắt &amp; tự kiểm tra</h2>
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
     <ol><li><strong>Shingling:</strong> tài liệu → tập k-shingle (k = 5 ngắn, 10 dài), có thể băm shingle.</li>
     <li><strong>Min-Hashing:</strong> tập → chữ ký; $\Pr[h(C_1)=h(C_2)] = J(C_1,C_2)$; dùng hàm băm thay hoán vị, thuật toán một lượt lấy min.</li>

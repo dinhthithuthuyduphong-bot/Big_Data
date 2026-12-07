@@ -311,8 +311,157 @@
     return data;
   }
 
+  // ---------- Phóng to hình slide ----------
+  function setupLightbox() {
+    document.addEventListener('click', e => {
+      const img = e.target.closest('figure.slide img');
+      if (!img) return;
+      const box = el('div', { class: 'lightbox', role: 'dialog', 'aria-label': img.alt || 'Hình slide' });
+      const big = el('img', { src: img.src, alt: img.alt || '' });
+      box.append(big);
+      box.addEventListener('click', () => box.remove());
+      document.addEventListener('keydown', function esc(ev) { if (ev.key === 'Escape') { box.remove(); document.removeEventListener('keydown', esc); } });
+      document.body.append(box);
+    });
+  }
+
+  // ---------- Đề thi thử ----------
+  function buildExam() {
+    const d = document.getElementById('exam-data');
+    const root = document.getElementById('exam');
+    if (!d || !root) return;
+    const key = 'bd-exam-' + (d.dataset.id || location.pathname);
+    const st = store.get(key, { mcq: {}, essay: {}, rub: {}, submitted: false, start: null });
+    const mcqs = Array.from(d.querySelectorAll('.mcq')).map(m => ({
+      q: m.querySelector('.stem').innerHTML,
+      options: Array.from(m.querySelectorAll('.choices > li')).map(li => li.innerHTML),
+      answer: LETTERS.indexOf((m.dataset.answer || 'A').toUpperCase()),
+      explain: (m.querySelector('.why') || { innerHTML: '' }).innerHTML,
+      src: m.dataset.src || ''
+    }));
+    const essays = Array.from(d.querySelectorAll('.essay')).map(x => ({
+      q: x.querySelector('.stem').innerHTML,
+      sol: x.querySelector('.sol').innerHTML,
+      src: x.dataset.src || '',
+      rubric: Array.from(x.querySelectorAll('.rubric > li')).map(li => ({ text: li.innerHTML, pt: Number(li.dataset.pt) }))
+    }));
+    d.remove();
+    const DURATION = 90 * 60;
+
+    // thanh trạng thái
+    const bar = el('div', { class: 'card exam-bar' });
+    const timer = el('span', { class: 'timer' }, '90:00');
+    const startBtn = el('button', { class: 'btn primary', type: 'button' }, '▶ Bắt đầu tính giờ');
+    const submitBtn = el('button', { class: 'btn primary', type: 'button' }, '📤 Nộp bài');
+    const resetBtn = el('button', { class: 'btn', type: 'button' }, '↺ Làm lại đề');
+    const info = el('span', { class: 'muted' }, mcqs.length + ' câu trắc nghiệm (' + (5 / mcqs.length).toFixed(2).replace('.', ',') + ' điểm/câu) · ' + essays.length + ' câu tự luận (1 điểm/câu)');
+    bar.append(el('span', null, '⏱ '), timer, startBtn, submitBtn, resetBtn, info);
+    root.append(bar);
+    const result = el('div', { class: 'card result-card' }); result.hidden = true;
+
+    root.append(el('h2', null, 'Phần I. Trắc nghiệm (5 điểm)'));
+    const qEls = mcqs.map((m, i) => {
+      const q = el('div', { class: 'q' });
+      const h = el('div', { class: 'q-head' });
+      h.append(el('span', { class: 'qn' }, 'Câu ' + (i + 1) + '.'), el('div', { class: 'q-text' }, m.q));
+      q.append(h);
+      const opts = el('div', { class: 'opts' });
+      const labs = m.options.map((o, j) => {
+        const lab = el('label', { class: 'opt' });
+        const inp = el('input', { type: 'radio', name: 'e' + i, value: j });
+        if (st.mcq[i] === j) inp.checked = true;
+        inp.addEventListener('change', () => { st.mcq[i] = j; store.set(key, st); });
+        lab.append(inp, el('span', { class: 'letter' }, LETTERS[j] + '.'), el('span', null, o));
+        opts.append(lab); return { lab, inp };
+      });
+      q.append(opts);
+      const ex = el('div', { class: 'explain' }, '<h4>Đáp án: ' + LETTERS[m.answer] + '</h4>' + m.explain + (m.src ? '<p class="muted">Nguồn: ' + m.src + '</p>' : ''));
+      q.append(ex);
+      root.append(q);
+      return { labs, ex };
+    });
+
+    root.append(el('h2', null, 'Phần II. Tự luận (5 điểm)'));
+    const eEls = essays.map((x, i) => {
+      const q = el('div', { class: 'q essay' });
+      q.append(el('div', { class: 'q-head' }, '<span class="qn">Câu ' + (i + 1) + ' (1 điểm).</span>'));
+      q.append(el('div', { class: 'q-text' }, x.q));
+      const ta = el('textarea', { placeholder: 'Bài làm của bạn…' });
+      ta.value = st.essay[i] || '';
+      let t; ta.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { st.essay[i] = ta.value; store.set(key, st); }, 400); });
+      q.append(ta);
+      const sol = el('div', { class: 'solution' });
+      sol.innerHTML = '<h4>Đáp án gợi ý</h4>' + x.sol + (x.src ? '<p class="muted">Căn cứ: ' + x.src + '</p>' : '');
+      const rub = el('div', { class: 'rubric-box' }, '<h4>Tự chấm theo barem</h4>');
+      const cbs = x.rubric.map((r, k) => {
+        const lab = el('label', { class: 'rub' });
+        const cb = el('input', { type: 'checkbox' });
+        const rk = i + '-' + k;
+        cb.checked = !!st.rub[rk];
+        cb.addEventListener('change', () => { st.rub[rk] = cb.checked; store.set(key, st); updateScore(); });
+        lab.append(cb, el('span', null, r.text + ' <strong>(' + String(r.pt).replace('.', ',') + 'đ)</strong>'));
+        rub.append(lab); return { cb, pt: r.pt };
+      });
+      sol.append(rub);
+      q.append(sol);
+      root.append(q);
+      return { sol, cbs };
+    });
+    root.append(result);
+
+    let tick = null;
+    function fmt(s) { s = Math.max(0, s); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+    function runTimer() {
+      if (!st.start || st.submitted) return;
+      startBtn.disabled = true; startBtn.textContent = 'Đang làm bài';
+      const upd = () => {
+        const left = DURATION - Math.floor((Date.now() - st.start) / 1000);
+        timer.textContent = fmt(left);
+        timer.classList.toggle('late', left <= 600);
+        if (left <= 0) { clearInterval(tick); alert('Hết 90 phút! Bài sẽ được nộp.'); submit(); }
+      };
+      upd(); tick = setInterval(upd, 1000);
+    }
+    startBtn.addEventListener('click', () => { st.start = Date.now(); store.set(key, st); runTimer(); });
+
+    function updateScore() {
+      let c = 0;
+      mcqs.forEach((m, i) => { if (st.mcq[i] === m.answer) c++; });
+      const mScore = 5 * c / mcqs.length;
+      let eScore = 0;
+      eEls.forEach(e => e.cbs.forEach(r => { if (r.cb.checked) eScore += r.pt; }));
+      eScore = Math.min(eScore, essays.length);
+      result.hidden = false;
+      result.innerHTML = '<div class="big">' + (mScore + eScore).toFixed(2).replace('.', ',') + ' / 10</div>' +
+        '<p>Trắc nghiệm: <strong>' + c + '/' + mcqs.length + '</strong> câu đúng = ' + mScore.toFixed(2).replace('.', ',') + ' điểm · Tự luận (tự chấm theo barem): ' + eScore.toFixed(2).replace('.', ',') + ' điểm</p>' +
+        '<p class="muted">Tick vào các ý trong barem mà bài làm của bạn có để cập nhật điểm tự luận.</p>';
+    }
+    function submit() {
+      st.submitted = true; store.set(key, st);
+      if (tick) clearInterval(tick);
+      startBtn.disabled = true; submitBtn.disabled = true;
+      qEls.forEach((q, i) => {
+        q.labs.forEach(({ lab, inp }, j) => {
+          inp.disabled = true;
+          if (j === mcqs[i].answer) lab.classList.add('correct');
+          else if (j === st.mcq[i]) lab.classList.add('wrong');
+        });
+        q.ex.classList.add('show');
+      });
+      eEls.forEach(e => e.sol.classList.add('show'));
+      updateScore();
+      if (st.start) timer.textContent = 'Đã nộp – làm trong ' + fmt(Math.floor((Date.now() - st.start) / 1000));
+      result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    submitBtn.addEventListener('click', () => { if (confirm('Nộp bài và xem đáp án?')) submit(); });
+    resetBtn.addEventListener('click', () => { if (confirm('Xoá toàn bộ bài làm của đề này?')) { store.del(key); location.reload(); } });
+    if (st.submitted) submit(); else runTimer();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     setupThemeButton();
+    setupLightbox();
+    buildExam();
     buildAutoToc();
     setupScrollSpy();
     setupExpand();

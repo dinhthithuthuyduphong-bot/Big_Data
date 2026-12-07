@@ -243,6 +243,8 @@
       <p>Ma trận chữ ký (w = 1): v1 = [1, 2, 3], v2 = [1, 2, 4], <strong>v3 = [4, −2, 7]</strong>. v1, v2 trùng ở h1, h2 (khoảng cách Euclid $\sqrt2 \approx 1{,}41$), v3 khác hoàn toàn (xa: $d(v_1,v_3) = \sqrt{40} \approx 6{,}3$). Lưu ý $\lfloor -1{,}2\rfloor = -2$. (Nếu chọn w = 2: v1 = [0,1,1], v2 = [0,1,2], v3 = [2,−1,3].)</p>
     </div>
   </div>
+
+  <!--app-ex--><div class="ex" data-title="Ứng dụng tìm đối tượng tương tự" data-tag="Ứng dụng"><div class="stem">Nêu một ứng dụng của bài toán tìm đối tượng tương tự (MinHash + LSH) mà bạn tự chọn. Mô tả: đối tượng được biến thành vector/tập đặc trưng nào, dùng độ đo gì, vì sao cần LSH, và cách chọn r, b nếu muốn ít bỏ sót.</div><div class="sol"><p><strong>Ví dụ:</strong> phát hiện đạo văn giữa hàng triệu luận văn (thầy nêu ví dụ so hai thesis [B2 00:00]). Mỗi văn bản → tập shingle (độ đo <strong>Jaccard</strong>) → MinHash (chữ ký ~100 số, xác suất trùng = Jaccard) → LSH chia b băng × r hàng: chỉ các cặp trùng ≥ 1 băng mới so kỹ ⇒ tránh $N^2$ phép so sánh.</p><p>Muốn ít bỏ sót (false negative) ⇒ tăng b / giảm r (đường S dịch trái), chấp nhận nhiều false positive hơn (chỉ tốn thêm thời gian kiểm tra). Ứng dụng khác: ảnh tương tự (vector đặc trưng – Cosine/Euclid với LSH khác), trang web trùng, khách hàng mua giống nhau.</p></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

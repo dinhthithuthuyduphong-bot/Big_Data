@@ -271,6 +271,8 @@
       <p>(b) Min-max: (73.000 − 12.000)/(98.000 − 12.000) = 61/86 = <strong>0,709</strong>. Z-score: (73.000 − 54.000)/16.000 = <strong>1,1875</strong>.</p>
     </div>
   </div>
+
+  <!--app-ex--><div class="ex" data-title="Ứng dụng phân cụm K-means" data-tag="Ứng dụng"><div class="stem">Thầy dặn “đặt nặng vào K-means” [B5 01:12]. Nêu một ứng dụng của K-means, mô tả dữ liệu đầu vào, các bước thuật toán, cách chọn k và hạn chế.</div><div class="sol"><p><strong>Ví dụ:</strong> phân khúc khách hàng viễn thông (slide bài giảng) – mỗi khách là một vector (phút gọi, data, chi tiêu…, đã chuẩn hoá).</p><p><strong>Các bước:</strong> chọn k và k tâm ban đầu → gán mỗi điểm vào tâm gần nhất → tính lại tâm = trung bình cụm → lặp đến khi điểm không đổi cụm, tâm ổn định.</p><p><strong>Chọn k:</strong> thử nhiều k, xem khoảng cách trung bình tới tâm – giảm nhanh đến k đúng rồi thay đổi ít (elbow) [PDF tr.61].</p><p><strong>Hạn chế:</strong> phải chọn k, nhạy ngoại lai, chỉ tìm cụm lồi, tối ưu cục bộ; ưu điểm $O(tkn)$ và chạy song song được.</p></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

@@ -25,9 +25,11 @@
   <h1>Chương 10. Big data visualization &amp; Review</h1>
   <p><strong>Mục tiêu:</strong> hiểu vì sao cần trực quan hoá, 3 nguyên tắc của Tufte (tính được Lie Factor, data-ink ratio), các kỹ thuật trực quan cho dữ liệu cực lớn; và hệ thống lại toàn bộ môn học.</p>
 </section>
+<!--focus--><section class="card exam-focus"><h2>🎯 Trọng tâm thi (lời thầy)</h2><ul><li><strong>Chắc chắn có câu</strong>: trực quan hoá dữ liệu <em>nhỏ</em> và dữ liệu <em>lớn</em> khác nhau chỗ nào. [B7 02:50]</li><li>Visualize không phải vẽ cho đẹp: phải cho <strong>tương tác</strong>, thực hiện <strong>query</strong>, xử lý dữ liệu; <strong>không visualize dữ liệu thô</strong>, chỉ visualize dữ liệu đã xử lý/tổng hợp. [B7 02:50]</li><li>PDF ôn tập tr.99 có <strong>6 kỹ thuật</strong>: Pixel Oriented, Aggregation &amp; LOD, Distortion, Clutter Reduction, Query based, <strong>Parallel Computing via GPU/GPGPU</strong>.</li></ul><p class="muted">[B# mm:ss] = bản ghi âm số # (thứ tự 1–8) và mốc thời gian; [PDF tr.N] = PDF ôn tập. Chi tiết: <a href="../gioi-han-thi.html">Giới hạn thi</a> · <a href="../de-thi/de-1.html">Đề thi thử</a></p></section><!--/focus-->
 
 <section class="card">
   <h2>1. Trực quan hoá là gì và để làm gì?</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/lec-ch10-46-model.jpg" alt="Slide bài giảng 10. Big data visualization – trang 46" loading="lazy"><figcaption>Slide bài giảng 10. Big data visualization – trang 46</figcaption></figure></div><!--/slides-->
   <ul>
     <li>Oxford: hành động hình thành một <em>hình ảnh trong đầu</em> về thứ không hiện diện trước mắt.</li>
     <li>Card, Mackinlay &amp; Shneiderman (1999): “sử dụng các <strong>biểu diễn trực quan, tương tác, có máy tính hỗ trợ</strong> của dữ liệu trừu tượng để <strong>khuếch đại nhận thức</strong>”.</li>
@@ -56,6 +58,7 @@
 
 <section class="card">
   <h2>2. Ba nguyên tắc của Tufte</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <h3>Nguyên tắc 1 – Biểu đồ phải kể một câu chuyện</h3>
   <ul><li>Rõ ràng tự thân (không cần đọc văn bản mới hiểu).</li><li>Cho phép so sánh có ý nghĩa.</li><li>Mang lại hiểu biết vượt văn bản. “Nếu số liệu nhàm chán, bạn đã chọn sai số liệu.”</li></ul>
   <h3>Nguyên tắc 2 – Toàn vẹn đồ hoạ (graphical integrity): không “nói dối”</h3>
@@ -80,6 +83,7 @@
 
 <section class="card">
   <h2>3. Trực quan hoá Big Data</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-099.jpg" alt="PDF ôn tập – trang 99" loading="lazy"><figcaption>PDF ôn tập – trang 99</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch10-59-challenge.jpg" alt="Slide bài giảng 10. Big data visualization – trang 59" loading="lazy"><figcaption>Slide bài giảng 10. Big data visualization – trang 59</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch10-62-pixel.jpg" alt="Slide bài giảng 10. Big data visualization – trang 62" loading="lazy"><figcaption>Slide bài giảng 10. Big data visualization – trang 62</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch10-64-lod.jpg" alt="Slide bài giảng 10. Big data visualization – trang 64" loading="lazy"><figcaption>Slide bài giảng 10. Big data visualization – trang 64</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch10-67-distortion.jpg" alt="Slide bài giảng 10. Big data visualization – trang 67" loading="lazy"><figcaption>Slide bài giảng 10. Big data visualization – trang 67</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch10-70-clutter.jpg" alt="Slide bài giảng 10. Big data visualization – trang 70" loading="lazy"><figcaption>Slide bài giảng 10. Big data visualization – trang 70</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch10-72-query.jpg" alt="Slide bài giảng 10. Big data visualization – trang 72" loading="lazy"><figcaption>Slide bài giảng 10. Big data visualization – trang 72</figcaption></figure></div><!--/slides-->
   <h3>Phân loại theo kiểu dữ liệu</h3>
   <p>Slide 47 phân loại: <strong>1D, 2D, 3D, Multi-D, Temporal, Tree, Graph</strong>. Các slide ví dụ sau đó: 1D số, 1D thứ tự, 2D, đa chiều, dữ liệu có cấu trúc, phi cấu trúc, địa lý, không gian – thời gian.</p>
   <h3>Mô hình tham chiếu trực quan &amp; phân tích</h3>
@@ -100,6 +104,7 @@
 
 <section class="card">
   <h2>4. Ôn tập toàn môn – bức tranh tổng thể</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-100.jpg" alt="PDF ôn tập – trang 100" loading="lazy"><figcaption>PDF ôn tập – trang 100</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-101.jpg" alt="PDF ôn tập – trang 101" loading="lazy"><figcaption>PDF ôn tập – trang 101</figcaption></figure></div><!--/slides-->
   <div class="table-wrap"><table>
     <tr><th>Chương</th><th class="l">Câu hỏi cốt lõi</th><th class="l">Công cụ / công thức phải nhớ</th></tr>
     <tr><td>1</td><td class="l">Big Data là gì, vì sao khó?</td><td class="l">5V; value chain; mang tính toán đến dữ liệu</td></tr>
@@ -124,8 +129,26 @@
   </div>
 </section>
 
+
+<!--apps--><section class="card apps"><h2>5. Ứng dụng thực tế</h2>
+  <div class="callout ex"><span class="ct">📝 Khung trả lời: trực quan hoá dữ liệu nhỏ vs dữ liệu lớn</span>
+   <div class="table-wrap"><table>
+    <tr><th class="l"></th><th class="l">Dữ liệu nhỏ</th><th class="l">Dữ liệu lớn</th></tr>
+    <tr><td class="l">Dữ liệu đem vẽ</td><td class="l">Vẽ trực tiếp từng bản ghi</td><td class="l">Không vẽ dữ liệu thô; vẽ dữ liệu <strong>đã xử lý / tổng hợp</strong> (aggregation, LOD) [B7 02:50]</td></tr>
+    <tr><td class="l">Màn hình</td><td class="l">Đủ chỗ</td><td class="l">Hàng tỷ bản ghi nhưng chỉ ~2 triệu pixel ⇒ chồng lấn, rối (clutter) [slide bài giảng tr.59–60]</td></tr>
+    <tr><td class="l">Tương tác</td><td class="l">Biểu đồ tĩnh thường đủ</td><td class="l">Phải <strong>tương tác</strong>: phóng to, lọc, <strong>query</strong> xuống CSDL/query engine theo nhu cầu [B7 02:50], [slide tr.72]</td></tr>
+    <tr><td class="l">Tốc độ</td><td class="l">Vẽ ngay</td><td class="l">Cần render thời gian thực ⇒ tính song song trên <strong>GPU/GPGPU</strong> [PDF tr.99]</td></tr>
+    <tr><td class="l">Kỹ thuật</td><td class="l">Biểu đồ cơ bản</td><td class="l">Pixel-oriented, Aggregation &amp; LOD, Distortion, Clutter reduction, Query-based, GPU [PDF tr.99]</td></tr>
+   </table></div></div>
+  <ul>
+   <li>Dashboard thành phố thông minh (bản đồ nhiệt mật độ giao thông theo LOD) <em>(gợi ý của người soạn)</em>.</li>
+   <li>Đồ thị đường bay / mạng xã hội với edge bundling <em>(slide bài giảng tr.70)</em>.</li>
+   <li>Bản đồ hiển thị trên điện thoại bằng distortion có trọng số <em>(slide bài giảng tr.67)</em>.</li>
+   <li>Công cụ: Power BI, Tableau, Qlik Sense… <em>(slide bài giảng tr.76)</em>.</li>
+  </ul>
+</section><!--/apps-->
 <section class="card">
-  <h2>5. Tự kiểm tra</h2>
+  <h2>6. Tự kiểm tra</h2>
   <details class="qa"><summary>Dữ liệu tăng 20% nhưng cột trong biểu đồ cao gấp đôi. Lie Factor?</summary>Hiệu ứng đồ hoạ 100% / hiệu ứng dữ liệu 20% = 5.</details>
   <details class="qa"><summary>Chỉ có 4 con số cần so sánh chính xác – vẽ biểu đồ hay dùng bảng?</summary>Bảng thường tốt hơn.</details>
   <details class="qa"><summary>Kỹ thuật nào cho phép phóng to một khu vực mà vẫn thấy toàn cảnh?</summary>Distortion (ví dụ co bản đồ theo lưới có trọng số như slide 67).</details>

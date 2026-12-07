@@ -25,9 +25,11 @@
   <h1>Chương 2. MapReduce (Hadoop) &amp; Spark</h1>
   <p><strong>Mục tiêu:</strong> hiểu cách “chia việc cho nghìn máy” bằng MapReduce, cách HDFS lưu file trên nhiều máy, cách viết thuật toán theo kiểu Map/Reduce (word count, max, trung bình, bạn chung…), vì sao MapReduce chậm với thuật toán nhiều bước và Spark khắc phục ra sao.</p>
 </section>
+<!--focus--><section class="card exam-focus"><h2>🎯 Trọng tâm thi (lời thầy)</h2><ul><li><strong>Chắc chắn có 1 bài MapReduce</strong> kiểu <em>tìm bạn chung</em> – “năm nào tôi cũng cho một cái bài tương tự”, có thể khó hơn chút. [B4 05:20, 12:40]</li><li>Cách làm: <strong>nghĩ hàm Reduce trước</strong> (Reduce cần key gì, data gì) rồi mới thiết kế Map tạo ra đúng dữ liệu đó. [B4 01:00–04:45]</li><li>Lỗi hay gặp: quên rằng <strong>chỉ những cặp cùng key</strong> mới được kéo về cùng một Reduce. [B4 12:40]</li><li>PDF ôn tập không có slide Spark; nhưng thầy dặn “xem lại ý nghĩa của Kafka với Spark” khi nói về Data streaming. [B5 04:22]</li></ul><p class="muted">[B# mm:ss] = bản ghi âm số # (thứ tự 1–8) và mốc thời gian; [PDF tr.N] = PDF ôn tập. Chi tiết: <a href="../gioi-han-thi.html">Giới hạn thi</a> · <a href="../de-thi/de-1.html">Đề thi thử</a></p></section><!--/focus-->
 
 <section class="card">
   <h2>1. Ý tưởng MapReduce</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-031.jpg" alt="PDF ôn tập – trang 31" loading="lazy"><figcaption>PDF ôn tập – trang 31</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-032.jpg" alt="PDF ôn tập – trang 32" loading="lazy"><figcaption>PDF ôn tập – trang 32</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-033.jpg" alt="PDF ôn tập – trang 33" loading="lazy"><figcaption>PDF ôn tập – trang 33</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-034.jpg" alt="PDF ôn tập – trang 34" loading="lazy"><figcaption>PDF ôn tập – trang 34</figcaption></figure></div><!--/slides-->
   <div class="callout idea"><span class="ct">💡 Ví dụ máy đếm xu (trong slide)</span>
     Bạn có một bao xu lẫn lộn và muốn biết mỗi loại mệnh giá có bao nhiêu xu.
     <ul>
@@ -101,6 +103,7 @@ reduce(key = từ w, values = [1, 1, ...]):
 
 <section class="card">
   <h2>3. Hadoop và HDFS</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-030.jpg" alt="PDF ôn tập – trang 30" loading="lazy"><figcaption>PDF ôn tập – trang 30</figcaption></figure></div><!--/slides-->
   <p><strong>Hadoop</strong> = hệ thống phân tán, khả mở, chịu lỗi cho Big Data, gồm 2 phần lõi: <strong>xử lý phân tán</strong> (MapReduce – lập trình viên không lo lập lịch, đồng bộ; lỗi node/task được xử lý tự động) và <strong>lưu trữ phân tán HDFS</strong>. Ý tưởng mượn từ Google File System và Google MapReduce.</p>
   <div class="callout ex"><span class="ct">Hadoop vs HPC</span>
     Hadoop: tác vụ <em>nhiều dữ liệu</em> (data-intensive), thường tính toán nhẹ. HPC (siêu máy tính, đo bằng FLOPS): tác vụ <em>nặng tính toán</em> (CPU-intensive), dữ liệu thường “nhỏ”.
@@ -132,6 +135,7 @@ reduce(key = từ w, values = [1, 1, ...]):
 
 <section class="card">
   <h2>4. Combiner – gộp cục bộ để giảm mạng</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <p>Trong word count, một mapper đọc “Car Car Car” sẽ gửi qua mạng 3 cặp (Car,1). Nếu gộp ngay tại máy map thành (Car,3) thì chỉ gửi 1 cặp.</p>
   <div class="callout sum"><span class="ct">Lợi ích của combiner</span>Giảm bộ nhớ/đĩa cho output của map và <strong>giảm lưu lượng mạng</strong> khi shuffle.</div>
   <ul>
@@ -159,6 +163,7 @@ reduce(key = từ w, values = [1, 1, ...]):
 
 <section class="card">
   <h2>5. Các mẫu thiết kế thuật toán MapReduce</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-036.jpg" alt="PDF ôn tập – trang 36" loading="lazy"><figcaption>PDF ôn tập – trang 36</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-037.jpg" alt="PDF ôn tập – trang 37" loading="lazy"><figcaption>PDF ôn tập – trang 37</figcaption></figure></div><!--/slides-->
   <h3>5.1. Max nhiệt độ theo năm</h3>
   <p>Input: (200707,100), (200706,90), (200508,90), (200607,100), (200708,80), (200606,80).</p>
 <pre><code>map:    for t in tuples: emit(year(t), temp(t))     # (2007,100), (2007,90), ...
@@ -186,6 +191,7 @@ reduce(w, pages):           emit(w, sort(pages, by rank, giảm dần))</code></
 
 <section class="card">
   <h2>6. Hạn chế của MapReduce</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <ul>
     <li>Ứng dụng thật cần <strong>nhiều vòng</strong> MapReduce (Google indexing 21 bước; truy vấn phân tích 2–5 bước; thuật toán lặp như PageRank hàng chục bước) ⇒ mã rối (21 bước = 21 cặp lớp mapper/reducer).</li>
     <li>Sau mỗi vòng, dữ liệu trung gian phải <strong>ghi xuống HDFS</strong> (ghi đĩa + nhân bản 3 lần) rồi vòng sau đọc lên lại ⇒ rất chậm.</li>
@@ -197,6 +203,7 @@ reduce(w, pages):           emit(w, sort(pages, by rank, giảm dần))</code></
 
 <section class="card">
   <h2>7. Apache Spark</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <ul>
     <li>Chương trình = chuỗi <strong>transformation</strong> và <strong>action</strong> xếp thành đồ thị có hướng không chu trình (<strong>DAG</strong>) tuỳ ý – không bị ép vào khuôn 2 bước map/reduce.</li>
     <li><strong>Giữ kết quả trung gian trong bộ nhớ (RAM)</strong> ⇒ nhanh hơn nhiều, nhất là thuật toán lặp.</li>
@@ -248,8 +255,26 @@ counts = (sc.textFile("hdfs://...")
 counts.saveAsTextFile("hdfs://.../out")   # action</code></pre>
 </section>
 
+
+<!--apps--><section class="card apps"><h2>8. Ứng dụng thực tế</h2>
+  <div class="callout ex"><span class="ct">📝 Quy trình giải bài MapReduce (theo cách thầy dạy [B4])</span>
+   <ol class="steps"><li>Xác định <strong>kết quả cần</strong> và hàm f tính nó (ví dụ: bạn chung = giao hai danh sách).</li>
+   <li><strong>Reduce</strong> cần nhận <code>(key, [các value])</code> nào để tính f? (ví dụ key = cặp AB, values = [bạn của A, bạn của B]).</li>
+   <li>Thiết kế <strong>Map</strong> sao cho mọi dữ liệu cần cho cùng một kết quả được phát ra với <strong>cùng key</strong> (sắp thứ tự AB = BA).</li>
+   <li>Chạy thử trên ví dụ nhỏ: viết output Map → nhóm theo key → output Reduce.</li></ol></div>
+  <div class="table-wrap"><table>
+   <tr><th class="l">Ứng dụng</th><th class="l">Map phát ra</th><th class="l">Reduce làm</th></tr>
+   <tr><td class="l">Gợi ý bạn bè / bạn chung <em>(PDF tr.35–37)</em></td><td class="l">((A,B) sắp thứ tự, danh sách bạn của người phát)</td><td class="l">Giao hai danh sách</td></tr>
+   <tr><td class="l">Đếm từ / đếm lượt truy cập theo URL trong log <em>(word count, PDF tr.34)</em></td><td class="l">(từ hoặc URL, 1)</td><td class="l">Cộng</td></tr>
+   <tr><td class="l">Chỉ mục ngược cho máy tìm kiếm <em>(slide bài giảng)</em></td><td class="l">(từ, &lt;trang, PageRank&gt;)</td><td class="l">Sắp xếp danh sách trang theo PageRank</td></tr>
+   <tr><td class="l">Nhiệt độ cao nhất mỗi năm <em>(slide bài giảng)</em></td><td class="l">(năm, nhiệt độ)</td><td class="l">max (combiner = reducer)</td></tr>
+   <tr><td class="l">Doanh thu theo cửa hàng <em>(gợi ý của người soạn)</em></td><td class="l">(mã cửa hàng, số tiền)</td><td class="l">Cộng (tính trung bình thì phát &lt;tổng, số lượng&gt;)</td></tr>
+   <tr><td class="l">Người theo dõi chung trên mạng xã hội có hướng <em>(gợi ý, biến thể bài bạn chung)</em></td><td class="l">(người được theo dõi X, người theo dõi Y) → đảo thành (cặp, …)</td><td class="l">Giao</td></tr>
+  </table></div>
+  <p><strong>Vì sao hiệu quả?</strong> “Bring computation to data” [PDF tr.30]: mỗi máy xử lý phần dữ liệu trên đĩa của nó, song song; framework lo phân phối, shuffle, chịu lỗi.</p>
+</section><!--/apps-->
 <section class="card">
-  <h2>8. Tóm tắt &amp; tự kiểm tra</h2>
+  <h2>9. Tóm tắt &amp; tự kiểm tra</h2>
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
     MapReduce: viết map và reduce; framework lo lập lịch, đưa tính toán đến dữ liệu, shuffle/sort, chịu lỗi. HDFS: block + 3 replica, NameNode (metadata) + DataNode (dữ liệu), ghi một lần đọc nhiều lần. Combiner giảm mạng, chỉ dùng reducer làm combiner khi phép tính distributive (trung bình ⇒ dùng &lt;sum, count&gt;). MapReduce chậm cho thuật toán nhiều bước vì ghi HDFS giữa các bước ⇒ Spark: RDD trong RAM, transformation lazy, action kích hoạt, lineage để chịu lỗi.
   </div>

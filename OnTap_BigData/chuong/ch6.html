@@ -182,6 +182,8 @@
       <p>(c) $|M|(1+\varepsilon) + (k+1)|r| = 44 + 20 =$ <strong>64 GB</strong> – mỗi stripe chỉ chứa các đích thuộc khối tương ứng, nên M gần như chỉ đọc một lần.</p>
     </div>
   </div>
+
+  <!--app-ex--><div class="ex" data-title="Ứng dụng PageRank" data-tag="Ứng dụng"><div class="stem">Thầy sẽ hỏi ứng dụng của PageRank [B6 07:03]. Nêu 2 ứng dụng ngoài máy tìm kiếm: mô tả đỉnh, cạnh của đồ thị và ý nghĩa điểm PageRank. Nêu thêm vì sao cần teleport.</div><div class="sol"><p>(1) <strong>Mạng trích dẫn khoa học</strong>: đỉnh = bài báo, cạnh = trích dẫn; PageRank cao = bài có ảnh hưởng (được bài quan trọng trích dẫn). (2) <strong>Mạng xã hội</strong>: đỉnh = người dùng, cạnh = follow; PageRank cao = người có ảnh hưởng. (Khác: nút quan trọng trong mạng truyền thông.)</p><p><strong>Teleport</strong> cần vì dead end (trang không có out-link làm rò rỉ importance) và spider trap (nhóm khép kín hút hết importance): với xác suất 1 − β nhảy tới trang ngẫu nhiên, β ≈ 0,8–0,9.</p></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

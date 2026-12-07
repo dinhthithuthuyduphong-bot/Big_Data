@@ -25,9 +25,11 @@
   <h1>Chương 4. Dimensionality reduction</h1>
   <p><strong>Mục tiêu:</strong> hiểu vì sao giảm chiều, làm được PCA bằng tay (trị riêng, vector riêng, chiếu), hiểu SVD qua ví dụ users–movies (U, Σ, V nghĩa là gì, giữ bao nhiêu σ, truy vấn trong không gian concept), CUR, và ý tưởng autoencoder.</p>
 </section>
+<!--focus--><section class="card exam-focus"><h2>🎯 Trọng tâm thi (lời thầy)</h2><ul><li>Ý tưởng: n chiều → k chiều, chọn trục chiếu <strong>bảo toàn phân bố/khoảng cách</strong>. [B3 00:00]</li><li>SVD: bỏ phần ứng với σ nhỏ, giữ ~70–80% trọng số. PCA/SVD “không hỏi quá kỹ… ý tưởng thôi”. [B3 01:30–03:50]</li><li><strong>SVD khác CUR chỗ nào</strong> (nên quan tâm): U, V của SVD đặc; C, R của CUR thưa ⇒ CUR ít tính toán, ít bộ nhớ; SVD chính xác tăng nhanh hơn; “thực chiến CUR tốt hơn SVD”. Cách chọn C, R, U “không cần quan tâm”. [B3 03:50–08:13]</li><li>⚠️ Công thức U của CUR: PDF ôn tập tr.25 ghi $U = Y(Z^+)^2X^T$; slide bài giảng ghi $U = W^+$.</li></ul><p class="muted">[B# mm:ss] = bản ghi âm số # (thứ tự 1–8) và mốc thời gian; [PDF tr.N] = PDF ôn tập. Chi tiết: <a href="../gioi-han-thi.html">Giới hạn thi</a> · <a href="../de-thi/de-1.html">Đề thi thử</a></p></section><!--/focus-->
 
 <section class="card">
   <h2>1. Vì sao phải giảm chiều?</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-016.jpg" alt="PDF ôn tập – trang 16" loading="lazy"><figcaption>PDF ôn tập – trang 16</figcaption></figure></div><!--/slides-->
   <p><strong>Lời nguyền số chiều (curse of dimensionality):</strong> khi số đặc trưng tăng, “thể tích” không gian tăng theo hàm mũ ⇒ dữ liệu trở nên <em>thưa</em>; nhiều đặc trưng thừa/nhiễu; mô hình phức tạp, tốn kém, dễ overfitting; khó phân cụm (khoảng cách giữa các điểm gần như bằng nhau); không vẽ ra được để nhìn.</p>
   <div class="callout idea"><span class="ct">💡 Ý tưởng chính</span>
     Dữ liệu thật thường nằm <em>trên hoặc gần</em> một không gian con có số chiều thấp hơn nhiều. Tìm các “trục” của không gian con đó rồi biểu diễn mỗi điểm bằng toạ độ trên các trục ấy.
@@ -44,6 +46,7 @@
 
 <section class="card">
   <h2>2. Kiến thức nền: phương sai, hiệp phương sai, trị riêng</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <h3>2.1. Phương sai và hiệp phương sai</h3>
   $$s^2 = \frac{\sum_{i=1}^n (X_i - \bar X)^2}{n-1}\qquad \operatorname{cov}(X,Y) = \frac{\sum_{i=1}^n (X_i-\bar X)(Y_i-\bar Y)}{n-1}$$
   <ul>
@@ -67,6 +70,7 @@
 
 <section class="card">
   <h2>3. PCA – Principal Component Analysis</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-017.jpg" alt="PDF ôn tập – trang 17" loading="lazy"><figcaption>PDF ôn tập – trang 17</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-018.jpg" alt="PDF ôn tập – trang 18" loading="lazy"><figcaption>PDF ôn tập – trang 18</figcaption></figure></div><!--/slides-->
   <div class="callout idea"><span class="ct">💡 Trực giác</span>
     Tìm hướng mà dữ liệu <strong>trải rộng nhất</strong> (phương sai lớn nhất) – gọi là <strong>PC1</strong>. Sau đó tìm hướng trải rộng nhất còn lại và <em>vuông góc</em> với PC1 – <strong>PC2</strong>; cứ thế tiếp. Thường chỉ vài PC đầu đã chứa phần lớn sự biến thiên ⇒ bỏ các PC sau.
     <br>Các PC là <strong>tổ hợp tuyến tính</strong> của đặc trưng gốc (không phải “chọn đặc trưng gốc có phương sai lớn nhất”). Các PC <em>không tương quan</em> với nhau.
@@ -99,6 +103,7 @@
 
 <section class="card">
   <h2>4. SVD – Singular Value Decomposition</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-019.jpg" alt="PDF ôn tập – trang 19" loading="lazy"><figcaption>PDF ôn tập – trang 19</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-021.jpg" alt="PDF ôn tập – trang 21" loading="lazy"><figcaption>PDF ôn tập – trang 21</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-022.jpg" alt="PDF ôn tập – trang 22" loading="lazy"><figcaption>PDF ôn tập – trang 22</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-023.jpg" alt="PDF ôn tập – trang 23" loading="lazy"><figcaption>PDF ôn tập – trang 23</figcaption></figure></div><!--/slides-->
   <div class="callout def">
     Mọi ma trận thực A (m × n) đều phân tích được:
     $$A_{m\times n} = U_{m\times r}\ \Sigma_{r\times r}\ V^T_{r\times n} = \sigma_1 u_1 v_1^T + \sigma_2 u_2 v_2^T + \dots$$
@@ -157,6 +162,7 @@
 
 <section class="card">
   <h2>5. CUR decomposition</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-024.jpg" alt="PDF ôn tập – trang 24" loading="lazy"><figcaption>PDF ôn tập – trang 24</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-025.jpg" alt="PDF ôn tập – trang 25" loading="lazy"><figcaption>PDF ôn tập – trang 25</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-026.jpg" alt="PDF ôn tập – trang 26" loading="lazy"><figcaption>PDF ôn tập – trang 26</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-027.jpg" alt="PDF ôn tập – trang 27" loading="lazy"><figcaption>PDF ôn tập – trang 27</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-028.jpg" alt="PDF ôn tập – trang 28" loading="lazy"><figcaption>PDF ôn tập – trang 28</figcaption></figure></div><!--/slides-->
   <p>Ý tưởng: thay vì vector kỳ dị “trừu tượng”, dùng <strong>cột thật (C)</strong> và <strong>hàng thật (R)</strong> của A: $A \approx C\cdot U\cdot R$, sao cho $\|A - CUR\|_F$ nhỏ.</p>
   <ol class="steps">
     <li><strong>Chọn cột:</strong> lấy mẫu ngẫu nhiên <em>có hoàn lại</em> c cột, cột j được chọn với xác suất $P(j) = \dfrac{\sum_i a_{ij}^2}{\|A\|_F^2}$ (cột “nặng” dễ được chọn). Cột được chọn chia cho $\sqrt{c\cdot P(j)}$.</li>
@@ -173,6 +179,7 @@
 
 <section class="card">
   <h2>6. Phương pháp phi tuyến: Isomap và Autoencoder</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <p>PCA/SVD chỉ tìm được không gian con <strong>tuyến tính</strong>. Nếu dữ liệu nằm trên một mặt cong (manifold), cần phương pháp phi tuyến.</p>
   <p><strong>Isomap:</strong> xây đồ thị kề giữa các điểm gần nhau → khoảng cách <em>geodesic</em> = đường đi ngắn nhất trên đồ thị (đi “dọc” mặt cong) → áp dụng PCA/SVD lên ma trận khoảng cách đó.</p>
   <h3>Autoencoder</h3>
@@ -198,8 +205,20 @@
   <div class="callout idea"><span class="ct">💡 Chọn phương pháp nào?</span>Không có phương pháp “luôn tốt nhất”. Quan hệ tuyến tính, cần tối ưu và nhanh ⇒ PCA/SVD. Cần diễn giải, ma trận thưa ⇒ CUR. Quan hệ phi tuyến ⇒ autoencoder/Isomap. Có phụ thuộc thời gian ⇒ sequence autoencoder.</div>
 </section>
 
+
+<!--apps--><section class="card apps"><h2>7. Ứng dụng thực tế</h2>
+  <div class="table-wrap"><table>
+   <tr><th class="l">Ứng dụng</th><th class="l">Vai trò của giảm chiều</th><th class="l">Kỹ thuật</th></tr>
+   <tr><td class="l">Hệ gợi ý trên ma trận user × sản phẩm cực thưa <em>(ví dụ thầy dùng khi so SVD–CUR [B3 05:25])</em></td><td class="l">Tìm “concept” ẩn (thể loại), dự đoán rating</td><td class="l">SVD / CUR (CUR giữ được tính thưa)</td></tr>
+   <tr><td class="l">Mạng tác giả – hội nghị DBLP <em>(slide bài giảng)</em></td><td class="l">Ma trận rất thưa 428K × 3659</td><td class="l">CUR nhanh và ít bộ nhớ hơn SVD</td></tr>
+   <tr><td class="l">Nén ảnh, nhận dạng khuôn mặt, phân tích biểu hiện gen <em>(slide bài giảng – ứng dụng PCA)</em></td><td class="l">Giữ vài trục chứa phần lớn phương sai</td><td class="l">PCA</td></tr>
+   <tr><td class="l">Phát hiện bất thường cảm biến / gian lận <em>(slide bài giảng – autoencoder)</em></td><td class="l">Lỗi tái tạo cao ⇒ bất thường</td><td class="l">Autoencoder (ngoài PDF ôn tập)</td></tr>
+   <tr><td class="l">Trực quan hoá dữ liệu nhiều chiều <em>(gợi ý của người soạn)</em></td><td class="l">Chiếu xuống 2–3 chiều để vẽ</td><td class="l">PCA</td></tr>
+  </table></div>
+  <div class="callout idea"><span class="ct">💡 Trả lời “hiệu quả ở đâu?”</span>Ít chiều ⇒ tính toán và lưu trữ ít hơn [B3 07:03], loại nhiễu/dư thừa, dễ trực quan. Với ma trận lớn và thưa: CUR tốt hơn SVD về bộ nhớ và thời gian [PDF tr.27–28].</div>
+</section><!--/apps-->
 <section class="card">
-  <h2>7. Tóm tắt &amp; tự kiểm tra</h2>
+  <h2>8. Tóm tắt &amp; tự kiểm tra</h2>
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
     PCA = vector riêng của $M^TM$/hiệp phương sai, PC1 có phương sai lớn nhất, chiếu $ME_k$. Power iteration: $x \leftarrow Mx/\|Mx\|$. SVD: $A = U\Sigma V^T$; U user-concept, V item-concept, Σ sức mạnh; bỏ σ nhỏ cho xấp xỉ hạng k tốt nhất (Frobenius); giữ 80–90% năng lượng $\sum\sigma^2$; truy vấn $qV$. CUR: cột/hàng thật, xác suất ∝ bình phương chuẩn, $U = W^+$. Autoencoder: phi tuyến, LSTM/GRU cho chuỗi.
   </div>

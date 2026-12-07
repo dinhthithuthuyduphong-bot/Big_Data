@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giới hạn thi</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="de-thi/de-1.html">📝 Đề thi thử</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-title">Mục lục</div><nav data-auto-toc></nav></aside>
+<main class="lt md">
+<section class="card">
+<h1>Giới hạn thi cuối kỳ – Big Data</h1>
+<blockquote>
+<p><strong>Nguồn duy nhất dùng để soạn file này:</strong></p>
+<ul>
+<li><code>On_tap_Big_data_English_2026.pdf</code> – slide ôn tập của thầy, 101 trang (dưới đây gọi là <strong>[PDF tr.N]</strong>).</li>
+<li>8 bản ghi âm lời dặn của thầy, đánh số 1 → 8 theo thời gian (gọi là <strong>[B1 mm:ss]</strong> … <strong>[B8 mm:ss]</strong>, kèm mốc thời gian trong bản ghi).</li>
+</ul>
+<p>Mỗi ý bên dưới đều có trích nguồn. Câu nào không có trích nguồn thì không phải lời thầy, và được ghi rõ là <em>“ghi chú của người soạn”</em>.
+Bản ghi là bản chuyển giọng nói thành chữ nên có thể nghe nhầm vài chữ; khi thấy mâu thuẫn, hãy hỏi lại thầy.</p>
+</blockquote>
+<hr />
+<h2>1. Hình thức thi và cách tính điểm</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Nội dung</th>
+<th>Nguồn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thời gian</td>
+<td><strong>90 phút</strong></td>
+<td>[PDF tr.100], [B7 03:55]</td>
+</tr>
+<tr>
+<td>Trắc nghiệm</td>
+<td><strong>20 câu – 5 điểm</strong>. Mỗi câu 4 lựa chọn, <strong>chỉ đúng một</strong> đáp án</td>
+<td>[PDF tr.100], [B7 03:55]</td>
+</tr>
+<tr>
+<td>Tự luận</td>
+<td><strong>5 câu – 5 điểm</strong>, mỗi câu 1 điểm</td>
+<td>[PDF tr.100], [B7 03:55]</td>
+</tr>
+<tr>
+<td>Tài liệu</td>
+<td>⚠️ <strong>Hai nguồn nói khác nhau</strong>: PDF ghi <em>“Allow using books, laptop, Internet”</em>. Trong lớp thầy nói về nguyên tắc thầy không giới hạn, nhưng <strong>trường không cho dùng mạng</strong>, nên <strong>tài liệu giấy mang gì cũng được</strong></td>
+<td>[PDF tr.100] ↔ [B7 03:55]</td>
+</tr>
+<tr>
+<td>Điểm tổng kết</td>
+<td>Thi cuối kỳ <strong>50%</strong> – Seminar <strong>20%</strong> – Mini-project (bài tập lớn) <strong>30%</strong></td>
+<td>[PDF tr.101]</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Ghi chú của người soạn:</em> vì quy định về tài liệu mâu thuẫn, nên <strong>chuẩn bị sẵn tài liệu giấy</strong> và hỏi lại thầy xem có được mang laptop không.</p>
+<h3>Dạng câu tự luận thầy đã báo trước</h3>
+<ul>
+<li><strong>Chắc chắn có 1 câu về ứng dụng</strong> của dữ liệu lớn trong một lĩnh vực (ví dụ Smart City, y tế). Có câu chỉ cần liệt kê và nói sơ qua; có câu hỏi sâu hơn: <em>cho một vấn đề, đề xuất lời giải</em> (ví dụ dùng Bloom filter, Clustering, Recommendation System…). Thầy cần <strong>bài toán thực tế và giải pháp áp vào giải được gì</strong>, không cần lời giải quá chi tiết. [B1 10:50]</li>
+<li><strong>Chắc chắn có 1 bài MapReduce</strong> tương tự bài <em>tìm bạn chung</em>: “năm nào tôi cũng cho một cái bài tương tự như vậy”, “chắc chắn có một bài nha”, có thể khó hơn chút xíu. [B4 05:20], [B4 12:40]</li>
+<li><strong>Bloom filter:</strong> “chắc chắn tôi có câu hỏi về cái đó”. Thầy sẽ hỏi ứng dụng thực tế và đánh giá hiệu quả ở chỗ nào. [B5 08:40], [B8 00:00]</li>
+<li><strong>Recommendation System:</strong> “chắc chắn tôi sẽ cho cái ứng dụng này”, có thể ra dạng <em>cho một ứng dụng như thế này là một bài toán</em>. [B5 00:00], [B8 00:00]</li>
+<li><strong>Visualization:</strong> “chắc chắn tôi cũng có cho câu hỏi” – trực quan hoá dữ liệu nhỏ và dữ liệu lớn <strong>khác nhau chỗ nào</strong>. [B7 02:50]</li>
+<li>PageRank và PPR: thầy hỏi <strong>ứng dụng</strong> của chúng. [B6 07:03]</li>
+</ul>
+<blockquote>
+<p>❗ <strong>Cảnh báo của thầy:</strong> nếu đề yêu cầu cho ví dụ ứng dụng Bloom filter mà bạn đưa lại đúng ví dụ <strong>Spam Mail</strong> trong bài giảng thì <strong>không có điểm</strong> – phải cho ví dụ khác. [B5 13:30]</p>
+</blockquote>
+<hr />
+<h2>2. Phạm vi theo từng chương</h2>
+<p>Thứ tự chương dưới đây theo <strong>PDF ôn tập</strong> (khác với đề cương môn). Mỗi chương có 4 phần:</p>
+<ul>
+<li><strong>PDF ôn tập có:</strong> những chủ đề xuất hiện trong slide ôn tập.</li>
+<li><strong>Thầy nhấn mạnh:</strong> lời dặn trong bản ghi.</li>
+<li><strong>Thầy nói không hỏi sâu / không cần:</strong> lời thầy, để biết chỗ nào chỉ cần nắm ý.</li>
+<li><strong>Có trong slide bài giảng nhưng KHÔNG có trong PDF ôn tập:</strong> <em>ghi chú của người soạn</em> – độ ưu tiên thấp hơn, nhưng thầy chưa nói là bỏ.</li>
+</ul>
+<h3>Ch1 – Introduction to Big Data <em>(đề cương: Chương 1)</em></h3>
+<ul>
+<li><strong>PDF ôn tập có:</strong> Big Data là gì; <strong>4V</strong> [PDF tr.3]; ba góc nhìn triết học – kinh doanh – kỹ thuật [PDF tr.4–7]; <strong>ứng dụng Big Data</strong>: Smart city/village, Industry 4.0, Agriculture 4.0, các lĩnh vực giáo dục, môi trường, y tế, giao thông, an ninh, du lịch, an toàn thực phẩm, năng lượng…; kết hợp IoT + 5G + HPC + AI + Blockchain/3D printing/VR-AR [PDF tr.8].</li>
+<li><strong>Thầy nhấn mạnh:</strong></li>
+<li>4 chiều <strong>Volume, Velocity, Variety, Veracity</strong>. [B1 00:00]</li>
+<li>Volume: không chỉ là dung lượng, mà còn là <strong>số mẫu dữ liệu</strong> – chạy giải thuật $n^2$, $n^3$ trên hàng tỷ mẫu là “tiêu”. [B1 00:22]</li>
+<li>Velocity: <strong>bài toán gốc là thời gian xử lý</strong> khi dữ liệu đến (ví dụ ICU, xe đang chạy), tuỳ ứng dụng từ mili-giây đến giây; nhiều dữ liệu đến cùng lúc; phải cân bằng chất lượng dịch vụ và chi phí tài nguyên. [B1 01:32–04:01]</li>
+<li>Variety: có cấu trúc / phi cấu trúc / multimedia → AI multimodal. [B1 08:35]</li>
+<li>Veracity: dữ liệu thiếu (“lỗ chỗ”) hoặc <strong>sai</strong> (outlier phải loại). [B1 09:20]</li>
+<li>Ví dụ ứng dụng thầy đưa: <strong>Personalized Learning</strong> (cá nhân hoá học tập) chính là bài toán <strong>Recommendation System</strong>. [B1 12:43]</li>
+<li><strong>Thầy nói không hỏi sâu / không cần:</strong></li>
+<li>Phần 4V và “dữ liệu lớn đi theo thống kê nhiều hơn logic”: “biết thôi… tôi cũng không hỏi đâu”. [B1 10:20]</li>
+<li>Scaling, Cloud, Serverless, Cloud Native: “không có nói trong cái course này”. [B1 04:58]</li>
+<li><strong>Có trong slide bài giảng nhưng không có trong PDF ôn tập:</strong> chữ V thứ 5 <em>Value</em>, chuỗi giá trị (value chain), nút thắt cổ chai.</li>
+</ul>
+<h3>Ch2 – Finding similar items <em>(đề cương: Chương 3)</em></h3>
+<ul>
+<li><strong>PDF ôn tập có:</strong> ví dụ tìm ảnh tương tự (vector đặc trưng 4k chiều, tìm láng giềng gần nhanh) [PDF tr.10]; 3 bước <strong>Shingling → Min-Hashing → LSH</strong> [PDF tr.11]; định nghĩa độ đo khoảng cách (4 tiên đề), Jaccard, Cosine, Euclid L2, L1/Manhattan [PDF tr.12]; shingles và băm shingle [PDF tr.13]; Min-Hashing: $\Pr[h(C_1)=h(C_2)] = sim$, ví dụ ma trận chữ ký [PDF tr.14]; <strong>LSH</strong> chia b băng × r hàng, $P = 1-(1-t^r)^b$, bảng với r = 5, b = 20 [PDF tr.15].</li>
+<li><strong>Thầy nhấn mạnh:</strong></li>
+<li>Hai ý: một giải pháp cụ thể, và một <strong>hướng giải vấn đề rộng hơn</strong> – không cần giống 100%, giống 80–90% là giống; đối tượng → <strong>vector đặc trưng</strong> → đo khoảng cách tuỳ bài toán. [B1 14:15], [B2 00:00]</li>
+<li>So từng cặp là $N^2$; Big Data muốn $\log N$, tốt nhất <strong>O(1)</strong> (không phụ thuộc số phần tử). [B2 00:40]</li>
+<li>MinHash làm vector dài thành ngắn mà vẫn giữ độ tương đồng; <strong>MinHash chỉ dùng cho Jaccard</strong>, Euclid/Cosine có kỹ thuật khác; độ dài chữ ký thường khoảng 100. [B2 02:35], [B2 04:40]</li>
+<li><strong>LSH giải quyết bài toán $N^2$</strong>: chia band, hash từng band vào bucket; giống 100% trong band thì cùng bucket; chỉ cần một band trùng là ứng viên. Trong band là <strong>AND</strong>, giữa các band là <strong>OR</strong>. [B2 03:45–06:35]</li>
+<li>Đường cong <strong>S</strong>: hai vùng lỗi <strong>False Negative / False Positive</strong>; có thể dời ngưỡng, đẩy S lên/xuống bằng nhiều hàm hash AND/OR. [B2 07:35–09:15]</li>
+<li>Phải hiểu <strong>các độ đo là gì, r là gì, b là số band</strong> – “tôi sẽ hỏi vậy thôi”. [B2 10:15]</li>
+<li><strong>Thầy nói không hỏi sâu / không cần:</strong></li>
+<li>Shingling “có thể quên đi” (bài rất cụ thể). [B2 02:02]</li>
+<li>MinHash: “tôi cũng chả hỏi các anh chị tính tay đâu”. [B2 03:45]</li>
+<li>Công thức LSH: “tôi sẽ không bao giờ hỏi các anh chị công thức này làm sao”, “tôi sẽ hỏi… cái này xài được ở đâu”. [B2 06:35], [B2 10:15]</li>
+<li><strong>Có trong slide bài giảng nhưng không có trong PDF ôn tập:</strong> chi tiết họ $(d_1,d_2,p_1,p_2)$-sensitive, LSH cho Cosine (random hyperplanes) và Euclid (chiếu lên đường thẳng), các độ đo Haversine/Dice/Chebyshev/Hamming, kỹ thuật cho độ tương tự rất cao.</li>
+</ul>
+<h3>Ch3 – Dimensionality reduction <em>(đề cương: Chương 4)</em></h3>
+<ul>
+<li><strong>PDF ôn tập có:</strong> mục tiêu tìm các trục của dữ liệu [PDF tr.16]; <strong>PCA</strong>: PC1, PC2 [PDF tr.17]; <strong>Power Iteration</strong> $x_{k+1} = Mx_k/\|Mx_k\|$, $\lambda_1 = x^TMx$, $M^* = M - \lambda_1xx^T$ [PDF tr.18]; <strong>SVD</strong>: định nghĩa, tính chất, giảm chiều bằng cách đặt σ nhỏ nhất = 0 [PDF tr.19–23]; <strong>CUR</strong> [PDF tr.24–26]; so sánh <strong>SVD &amp; CUR</strong> (thưa/dày, biểu đồ accuracy – space ratio – time) [PDF tr.27–28].</li>
+<li>⚠️ <strong>Hai nguồn khác nhau về U của CUR:</strong> PDF ôn tập [tr.25] ghi $W^+ = YZ^+X^T$ và <strong>$U = Y(Z^+)^2X^T$</strong>; slide bài giảng Chương 4 ghi $U = W^+$. Thầy nói <strong>không cần quan tâm cách chọn C, R và cách tính U</strong> [B3 05:25]; nếu đề hỏi thì nên ghi theo PDF ôn tập và hỏi lại thầy.</li>
+<li><strong>Thầy nhấn mạnh:</strong></li>
+<li>Bài toán tổng quát n chiều → k chiều; chọn đường chiếu <strong>bảo toàn phân bố/khoảng cách</strong> (đường ngang làm nhiều điểm trùng nhau là lựa chọn tệ). [B3 00:00–00:50]</li>
+<li>SVD: tách $A = U\Sigma V^T$; bỏ thành phần ứng với giá trị đường chéo nhỏ; giữ khoảng 70–80% trọng số. [B3 01:30–03:50]</li>
+<li>CUR: lấy ngẫu nhiên cột/hàng <strong>theo trọng số</strong> (cột quan trọng xuất hiện nhiều hơn). [B3 03:50]</li>
+<li><strong>SVD khác CUR chỗ nào</strong> (nên quan tâm): SVD có U, V <strong>đặc</strong> và lớn, Σ thưa; CUR có C, R lấy từ A nên <strong>thưa</strong> (ví dụ ma trận gợi ý user × sản phẩm cực thưa) ⇒ CUR tính ít hơn, ít bộ nhớ hơn; SVD độ chính xác tăng nhanh hơn. “Trong thực chiến thì CUR sẽ tốt hơn SVD.” PCA là một giải pháp tốt. [B3 05:25–08:13]</li>
+<li>Dữ liệu lớn phải chú ý <strong>tiết kiệm tính toán, tiết kiệm lưu trữ</strong>. [B3 07:03]</li>
+<li><strong>Thầy nói không hỏi sâu / không cần:</strong></li>
+<li>PCA/SVD: “tôi sẽ cũng không hỏi các anh chị quá kỹ… ý tưởng thôi”. [B3 01:30]</li>
+<li>Cách chọn C, R, U: “không cần quan tâm”. [B3 05:25]</li>
+<li><strong>Có trong slide bài giảng nhưng không có trong PDF ôn tập:</strong> Autoencoder / sequence autoencoder, Isomap, ví dụ truy vấn concept space (có trong Quiz LMS và file BT.xlsx).</li>
+</ul>
+<h3>Ch4 – Map-Reduce (Hadoop) &amp; Spark <em>(đề cương: Chương 2)</em></h3>
+<ul>
+<li><strong>PDF ôn tập có:</strong> ý tưởng <strong>“Bring Computation to Data!”</strong>, kiến trúc MapReduce &amp; HDFS (namenode, jobtracker, tasktracker, datanode) [PDF tr.30]; ví dụ đếm xu [PDF tr.31]; <code>map</code>, <code>reduce</code>, <code>partition</code>, <code>combine</code> [PDF tr.32]; sơ đồ map → combine → partition → shuffle &amp; sort → reduce [PDF tr.33]; word count [PDF tr.34]; <strong>bài tìm bạn chung</strong> (Problem 3) – đề, Mapper/Reducer, ví dụ đầy đủ [PDF tr.35–37].</li>
+<li><strong>Thầy nhấn mạnh:</strong></li>
+<li>Map: từ dữ liệu tạo ra dữ liệu (key-value); Reduce: từ dữ liệu tính ra kết quả; <strong>cùng key thì kéo về cùng một hàm Reduce</strong>. [B4 00:00]</li>
+<li>Khi giải bài MapReduce phải <strong>nghĩ hàm Reduce trước</strong> (cần input gì cho Reduce), rồi mới thiết kế Map tạo ra đúng dữ liệu đó. [B4 01:00–04:45]</li>
+<li><strong>Bài bạn chung</strong>: key là cặp đã sắp thứ tự (AB), value là danh sách bạn; Reduce lấy <strong>giao</strong>. Lỗi hay gặp: quên rằng phải <strong>cùng key</strong> mới kéo về cùng Reduce. [B4 05:20–12:40]</li>
+<li><strong>Có trong slide bài giảng nhưng không có trong PDF ôn tập:</strong> chi tiết HDFS (replica, NameNode/DataNode), các mẫu combiner (trung bình, in-mapper combining), top-K, các bài max nhiệt độ / độ dài từ / chỉ mục, toàn bộ phần <strong>Spark</strong> (RDD, transformation/action, lineage). <em>Ghi chú của người soạn:</em> PDF ôn tập không có slide Spark nào; nhưng ở bản ghi 5, khi nói về Data streaming, thầy dặn “xem lại ý nghĩa của Kafka với Spark” [B5 04:22].</li>
+</ul>
+<h3>Ch5 – Recommender systems <em>(đề cương: Chương 7)</em></h3>
+<ul>
+<li><strong>PDF ôn tập có:</strong> mô hình utility matrix [PDF tr.38]; 3 vấn đề chính [PDF tr.39]; ma trận thưa, <strong>cold start</strong>, 3 hướng content-based / collaborative / latent factor [PDF tr.40]; <strong>content-based</strong> – ý tưởng, ưu, nhược [PDF tr.41–43]; <strong>collaborative filtering</strong> – tìm user tương tự (Jaccard, cosine, Pearson), dự đoán rating, item-item, ví dụ $r_{1,5} = 2{,}6$, common practice với baseline $b_{xi} = \mu + b_x + b_i$, item-item vs user-user, ưu/nhược [PDF tr.44–51].</li>
+<li><strong>Thầy nhấn mạnh:</strong></li>
+<li>Hai nguyên tắc Content-based và Collaborative Filtering; “về coi kỹ lại những giải pháp này”. <strong>Chắc chắn có câu ứng dụng</strong> – bài toán rất hot, công nghiệp ở đâu cũng cần. [B5 00:00]</li>
+<li>Nắm điểm chính: <strong>content-based khác collaborative chỗ nào</strong>; <strong>cold start là gì</strong>. [B5 00:00]</li>
+<li>Ví dụ: Personalized Learning = Recommendation System. [B1 12:43]</li>
+<li><strong>Thầy nói không hỏi sâu / không cần:</strong> “Không cần đi quá sâu vào từng công thức này”. [B5 00:00]</li>
+<li><strong>Có trong slide bài giảng nhưng không có trong PDF ôn tập:</strong> TF-IDF chi tiết, đánh giá (RMSE, Spearman…), interpolation weights, latent factor model chi tiết (regularization, SGD), Netflix Prize.</li>
+</ul>
+<h3>Ch6 – Clustering <em>(đề cương: Chương 8)</em></h3>
+<ul>
+<li><strong>PDF ôn tập có:</strong> định nghĩa phân cụm [PDF tr.52]; Cosine / Jaccard / Euclid cho tài liệu [PDF tr.53]; hierarchical (agglomerative/divisive) và point assignment [PDF tr.54]; 3 câu hỏi của hierarchical, trường hợp Euclidean (centroid) và non-Euclidean (clustroid, single-link, cohesion) [PDF tr.55–58]; khi nào dừng [PDF tr.59]; <strong>K-means</strong> [PDF tr.60]; chọn k [PDF tr.61].</li>
+<li><strong>Thầy nhấn mạnh:</strong> “Clustering cũng là một bài quan trọng… đặt nặng vào phần <strong>K-means</strong>”: chấm điểm seed (tâm) → gán điểm vào tâm gần nhất → tính lại tâm → gom lại, cho tới khi lần trước và lần sau gần giống nhau thì dừng. [B5 01:12]; K-means cũng là một phương pháp <strong>lặp</strong> giống power iteration. [B6 05:22]</li>
+<li><strong>Có trong slide bài giảng nhưng không có trong PDF ôn tập:</strong> BFR, CURE, silhouette, bisecting K-means, các độ đo cho biến nhị phân/nominal/ordinal/hỗn hợp, phân cụm phân tán, deep clustering. <em>(Quiz LMS chương 8 có hỏi BFR/CURE.)</em></li>
+</ul>
+<h3>Ch7 – Data streaming <em>(đề cương: Chương 5)</em></h3>
+<ul>
+<li><strong>PDF ôn tập có:</strong> mô hình xử lý luồng (ad-hoc / standing queries, bộ nhớ làm việc giới hạn) [PDF tr.62]; <strong>kiến trúc</strong> collection → message queuing (<strong>Kafka</strong>) → analysis (<strong>Spark</strong>) → in-memory store → data access; ThingsBoard [PDF tr.63–64]; các bài toán trên luồng: sampling, truy vấn trên cửa sổ trượt [PDF tr.65]; <strong>sampling</strong> tỉ lệ cố định (vì sao lấy mẫu ngây thơ sai, lấy mẫu theo user bằng hàm băm, lời giải tổng quát a/b) và <strong>reservoir sampling</strong> [PDF tr.66–71]; <strong>Bloom filter</strong> – bài lọc email, cấu trúc, phân tích phi tiêu, công thức tổng quát (S có m phần tử, n bit, k hàm), ví dụ 0,1175 [PDF tr.72–78].</li>
+<li><strong>Thầy nhấn mạnh:</strong></li>
+<li>Ứng dụng rất rộng. <strong>Vì sao không truyền dữ liệu trực tiếp từ nguồn đến ứng dụng?</strong> Truyền thẳng là point-to-point (1-1); mình cần <strong>N-to-N</strong> ⇒ cần <strong>Broker / Message Queue</strong>; thêm tầng vì sensor truyền tốn kém, cần gom lại; chia sẻ <strong>dữ liệu đã xử lý</strong> chứ không phải dữ liệu thô (tầng tiền xử lý). [B5 02:23]</li>
+<li>“Xem lại ý nghĩa của <strong>Kafka</strong> với <strong>Spark</strong>.” [B5 04:22]</li>
+<li>Phần <strong>giải thuật</strong> rất quan trọng: ý tưởng <strong>cấu trúc dữ liệu xác suất</strong> – từ tập D lớn → tập d nhỏ, áp $f'$ cho kết quả tương đương; đa phần dùng <strong>hashing</strong>. Hai lớp: (1) <strong>Sampling</strong> – <strong>Reservoir Sampling</strong> (kích thước mẫu cố định, phân bố giống nhau); (2) kỹ thuật dựa trên hashing. [B5 05:05–07:03]</li>
+<li><strong>Bloom filter</strong> (chắc chắn có câu): bài toán x có thuộc tập không; duyệt là O(n), cây là O(log n), Bloom là <strong>O(1)</strong>; có <strong>False Positive</strong> (không có false negative); giảm FP bằng <strong>tăng kích thước mảng</strong> và <strong>dùng nhiều hàm hash</strong>; có công thức FP theo số hàm hash và kích thước mảng. [B5 08:40–13:30]</li>
+<li>Ứng dụng thầy đưa: Spam Mail (ví dụ kinh điển – <strong>không dùng lại</strong>); <strong>Blacklist ngân hàng</strong> (chia sẻ danh sách nợ xấu qua số CCCD mà không lộ danh tính); <strong>Whitelist</strong> (thành viên đã đóng tiền) – “chia sẻ dữ liệu mà không lộ dữ liệu”. Vấn đề mở: <strong>không xoá được phần tử</strong> bằng cách đặt bit về 0; dùng bộ đếm số nguyên thì tốn bộ nhớ hơn nhiều. [B5 13:30–17:20]</li>
+<li><strong>Thầy nói không hỏi sâu / không cần:</strong></li>
+<li>ThingsBoard “có thể tạm thời bỏ qua”. [B5 04:22]</li>
+<li>Count-Min Sketch, HyperLogLog: “đọc qua cho biết thôi”, cho ví dụ thầy sẽ hỏi Bloom filter. [B5 17:20]</li>
+<li><strong>Có trong slide bài giảng nhưng không có trong PDF ôn tập:</strong> chi tiết delivery semantics, các mẫu ingestion, stream time / event time, sliding/tumbling window, Flajolet–Martin, Edge/Fog/Cloud.</li>
+</ul>
+<h3>Ch8 – PageRank <em>(đề cương: Chương 6)</em></h3>
+<ul>
+<li><strong>PDF ôn tập có:</strong> liên kết là phiếu bầu [PDF tr.79]; random surfer, vector riêng chính [PDF tr.80]; <strong>flow model</strong> kèm ví dụ truyền năng lượng [PDF tr.81]; ma trận stochastic M [PDF tr.82]; dạng vector riêng [PDF tr.83]; <strong>power iteration</strong>, điều kiện dừng $|r^{(t+1)} - r^{(t)}|_1 &lt; \varepsilon$, ~50 vòng [PDF tr.84]; <strong>dead ends, spider traps</strong> [PDF tr.85]; <strong>teleport</strong> β = 0,8–0,9 [PDF tr.86]; <strong>Google matrix</strong> [PDF tr.87].</li>
+<li><strong>Thầy nhấn mạnh:</strong></li>
+<li>Mỗi nút chia đều năng lượng cho các out-link, lặp $x_0 \to x_1 \to \dots$ (<strong>Power Iteration</strong> – phương pháp lặp giải gần đúng). [B6 00:46–03:55]</li>
+<li><strong>Điều kiện hội tụ:</strong> không dùng được $|x_k - x^*| &lt; \varepsilon$ vì không biết $x^*$; dùng <strong>$|x_k - x_{k+1}| &lt; \varepsilon$</strong> – lặp thêm không cải thiện nữa thì dừng. [B6 03:55]</li>
+<li>Ý tưởng lặp này có trong K-means, huấn luyện Machine Learning/Deep Learning; giải bài toán dữ liệu lớn “quy lại chỉ có một hai hướng” (lặp; cấu trúc dữ liệu xác suất). [B6 05:22]</li>
+<li><strong>Chú ý Dead End và Spider Trap</strong> – có thể hỏi “ra cái bẫy”. [B6 07:03]</li>
+<li>Sẽ hỏi <strong>ứng dụng của PageRank</strong>. [B6 07:03]</li>
+<li><strong>Thầy nói không hỏi sâu / không cần:</strong> “Bài này thì tôi cũng không hỏi sâu đâu”. [B6 07:03]</li>
+<li><strong>Có trong slide bài giảng nhưng không có trong PDF ôn tập:</strong> tính PageRank quy mô lớn (sparse matrix, block-based, block-stripe), Topic-specific/TrustRank.</li>
+</ul>
+<h3>Ch9 – Graph computing <em>(đề cương: Chương 9)</em></h3>
+<ul>
+<li><strong>PDF ôn tập có:</strong> tìm cụm liên kết dày [PDF tr.88]; ý tưởng seed node + <strong>Personalized PageRank</strong> [PDF tr.89–90]; <strong>conductance</strong>, vol(A) [PDF tr.91]; <strong>sweep</strong> [PDF tr.92–93]; tính PPR, <strong>Approximate PPR (PageRank-Nibble)</strong>, lazy random walk, residual, <strong>push</strong> [PDF tr.94–97]; ε càng nhỏ thì random walk lan càng xa [PDF tr.98].</li>
+<li><strong>Thầy nhấn mạnh:</strong></li>
+<li><strong>PPR khác PageRank ở chỗ nào:</strong> PageRank mỗi bước dùng <strong>tất cả</strong> nút và cạnh (ma trận M) nên nặng; PPR <strong>chỉ tính những nút có năng lượng</strong> (khác 0) và hàng xóm của chúng ⇒ nhanh hơn rất nhiều. [B7 00:00–01:25]</li>
+<li>Nguyên tắc Big Data: <strong>không đụng tới toàn bộ dữ liệu nếu không cần</strong>. [B7 01:25]</li>
+<li>Ai nghĩ ra được <strong>ứng dụng</strong> của PPR thì hay. [B7 01:25], [B6 07:03]</li>
+<li><strong>Thầy nói không hỏi sâu / không cần:</strong> “không kỳ vọng các anh chị hiểu quá sâu”, “không đặt các anh chị vào tâm thế là phải hiểu nó hết”. [B7 01:25]</li>
+<li><strong>Có trong slide bài giảng nhưng không có trong PDF ôn tập:</strong> modularity, configuration model, k-NN graph, NN-Descent.</li>
+</ul>
+<h3>Ch10 – Big data visualization &amp; Review <em>(đề cương: Chương 10)</em></h3>
+<ul>
+<li><strong>PDF ôn tập có:</strong> 6 kỹ thuật – (1) Pixel Oriented Visualization, (2) Aggregation &amp; Level of Details (LOD), (3) Distortion, (4) Clutter Reduction, (5) Query based Visualization, (6) <strong>Parallel Computing via GPU or GPGPU</strong> [PDF tr.99]. <em>(Mục 6 chỉ có trong PDF ôn tập, slide bài giảng không có.)</em></li>
+<li><strong>Thầy nhấn mạnh:</strong> chắc chắn có câu hỏi <strong>trực quan hoá dữ liệu nhỏ và dữ liệu lớn khác nhau chỗ nào</strong>. Visualize không phải vẽ hình cho đẹp: phải cho người dùng <strong>tương tác</strong> (interactive), thực hiện <strong>query</strong>, xử lý dữ liệu; <strong>không visualize dữ liệu thô</strong>, chỉ visualize dữ liệu <strong>đã xử lý/tổng hợp</strong>. [B7 02:50]</li>
+<li><strong>Có trong slide bài giảng nhưng không có trong PDF ôn tập:</strong> nguyên tắc Tufte (Lie Factor, data-ink ratio, chartjunk), lý do trực quan hoá, thách thức (số pixel), công cụ.</li>
+</ul>
+<hr />
+<h2>3. Seminar và Bài tập lớn (Mini-project)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Seminar (20%)</th>
+<th>Bài tập lớn / Mini-project (30%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nộp</td>
+<td><strong>Slide</strong> + <strong>video</strong> thuyết trình (gửi link)</td>
+<td><strong>Report</strong> (không cần dài) + <strong>slide</strong> + <strong>bài trình bày</strong> (gửi link)</td>
+</tr>
+<tr>
+<td>Document</td>
+<td>Không cần; tài liệu tham khảo ghi ở <strong>reference</strong> cuối slide</td>
+<td>Report</td>
+</tr>
+<tr>
+<td>Link nộp</td>
+<td>Hai link <strong>khác nhau</strong> cho Seminar và Bài tập lớn</td>
+<td></td>
+</tr>
+<tr>
+<td>Source code</td>
+<td>Không cần upload lên chỗ nộp; để trên <strong>GitHub</strong>, ghi link (video, source code) trong một trang của slide</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Nguồn: [B8 00:27–02:23]; tỉ lệ điểm [PDF tr.101].</p>
+<p>Thầy nói nếu nhóm nào thiếu, thầy sẽ hỏi lại; theo kinh nghiệm, sinh viên thường lấy điểm Seminar và Bài tập lớn tốt hơn điểm thi, nên cố gắng làm bài tập lớn cho tốt. [B8 02:23]</p>
+<hr />
+<h2>4. Tóm tắt ưu tiên ôn tập <em>(ghi chú của người soạn, tổng hợp từ các mục trên)</em></h2>
+<ol>
+<li><strong>Chắc chắn có trong tự luận:</strong></li>
+<li>Ứng dụng Big Data trong một lĩnh vực + đề xuất giải pháp.</li>
+<li>Bài MapReduce kiểu tìm bạn chung.</li>
+<li>Bloom filter: ví dụ ứng dụng <strong>khác Spam Mail</strong> và đánh giá hiệu quả.</li>
+<li>Ứng dụng Recommendation System.</li>
+<li>Trực quan hoá dữ liệu nhỏ khác dữ liệu lớn.</li>
+<li><strong>Nắm vững ý tưởng (không cần tính tay công thức):</strong></li>
+<li>LSH: AND/OR, r, b, đường cong S, FP/FN.</li>
+<li>SVD khác CUR.</li>
+<li>Content-based khác Collaborative filtering; cold start.</li>
+<li>K-means.</li>
+<li>Vì sao cần broker; ý nghĩa của Kafka và Spark; Reservoir sampling.</li>
+<li>Power iteration và điều kiện dừng; Dead end, Spider trap; teleport.</li>
+<li>PPR khác PageRank.</li>
+<li><strong>Đọc cho biết:</strong></li>
+<li>Count-Min Sketch, HyperLogLog.</li>
+<li>Phần nằm trong slide bài giảng nhưng không có trong PDF ôn tập.</li>
+</ol>
+<p class="muted">Trang này được sinh tự động từ <code>GIOI_HAN_THI.md</code> ở gốc repo. PDF ôn tập: <a href="../On_tap_Big_data_English_2026.pdf">On_tap_Big_data_English_2026.pdf</a>.</p>
+</section>
+</main>
+</div>
+</body>
+</html>

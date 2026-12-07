@@ -25,9 +25,11 @@
   <h1>Chương 7. Recommender systems</h1>
   <p><strong>Mục tiêu:</strong> hiểu utility matrix và các vấn đề (thưa, cold start); làm được content-based (item profile, user profile, cosine – có chuẩn hoá), collaborative filtering (Jaccard/cosine/Pearson, user-user, item-item), đánh giá bằng RMSE; hiểu baseline, interpolation weights và latent factor model (Netflix Prize).</p>
 </section>
+<!--focus--><section class="card exam-focus"><h2>🎯 Trọng tâm thi (lời thầy)</h2><ul><li><strong>Chắc chắn có câu ứng dụng</strong> – bài toán rất hot, công nghiệp đâu cũng cần. [B5 00:00]; có thể ra dạng “cho một ứng dụng như thế này là một bài toán”. [B8 00:00]</li><li>Nắm: <strong>Content-based khác Collaborative chỗ nào</strong>; <strong>Cold start là gì</strong>. “Không cần đi quá sâu từng công thức.” [B5 00:00]</li><li>Ví dụ của thầy: <strong>Personalized Learning</strong> = Recommendation System (dữ liệu quá khứ người học + dữ liệu môn học). [B1 12:43]</li></ul><p class="muted">[B# mm:ss] = bản ghi âm số # (thứ tự 1–8) và mốc thời gian; [PDF tr.N] = PDF ôn tập. Chi tiết: <a href="../gioi-han-thi.html">Giới hạn thi</a> · <a href="../de-thi/de-1.html">Đề thi thử</a></p></section><!--/focus-->
 
 <section class="card">
   <h2>1. Bài toán gợi ý</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-038.jpg" alt="PDF ôn tập – trang 38" loading="lazy"><figcaption>PDF ôn tập – trang 38</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-039.jpg" alt="PDF ôn tập – trang 39" loading="lazy"><figcaption>PDF ôn tập – trang 39</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-040.jpg" alt="PDF ôn tập – trang 40" loading="lazy"><figcaption>PDF ôn tập – trang 40</figcaption></figure></div><!--/slides-->
   <p>Cửa hàng truyền thống có kệ hàng giới hạn ⇒ chỉ bày sản phẩm phổ biến. Web gần như không giới hạn ⇒ từ <strong>khan hiếm sang dồi dào</strong>: vô số sản phẩm “đuôi dài” (<strong>long tail</strong>) – mỗi cái bán ít nhưng tổng cộng rất lớn. Nhiều lựa chọn ⇒ cần bộ lọc tốt (ví dụ “Touching the Void” thành bestseller nhờ Amazon gợi ý kèm “Into Thin Air”).</p>
   <p>Các loại gợi ý: biên tập thủ công (danh sách yêu thích, “phải xem”); tổng hợp đơn giản (Top 10, phổ biến nhất, mới tải lên); <strong>cá nhân hoá</strong> cho từng người (Amazon, Netflix) – nội dung chương này.</p>
   <h3>Mô hình hình thức</h3>
@@ -53,6 +55,7 @@
 
 <section class="card">
   <h2>2. Content-based – dựa trên nội dung</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-041.jpg" alt="PDF ôn tập – trang 41" loading="lazy"><figcaption>PDF ôn tập – trang 41</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-042.jpg" alt="PDF ôn tập – trang 42" loading="lazy"><figcaption>PDF ôn tập – trang 42</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-043.jpg" alt="PDF ôn tập – trang 43" loading="lazy"><figcaption>PDF ôn tập – trang 43</figcaption></figure></div><!--/slides-->
   <div class="callout idea"><span class="ct">💡 Ý tưởng</span>Gợi ý cho user x những item <strong>giống</strong> các item x đã đánh giá cao. Ví dụ: phim cùng diễn viên, đạo diễn, thể loại; trang web/tin tức có nội dung tương tự.</div>
   <h3>2.1. Item profile</h3>
   <p>Mỗi item = một vector đặc trưng (phim: diễn viên, đạo diễn, thể loại…; văn bản: các từ quan trọng). Chọn từ quan trọng bằng <strong>TF-IDF</strong> (term ≈ đặc trưng, document ≈ item):</p>
@@ -80,6 +83,7 @@
 
 <section class="card">
   <h2>3. Collaborative filtering (CF) – lọc cộng tác</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-044.jpg" alt="PDF ôn tập – trang 44" loading="lazy"><figcaption>PDF ôn tập – trang 44</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-045.jpg" alt="PDF ôn tập – trang 45" loading="lazy"><figcaption>PDF ôn tập – trang 45</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-046.jpg" alt="PDF ôn tập – trang 46" loading="lazy"><figcaption>PDF ôn tập – trang 46</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-047.jpg" alt="PDF ôn tập – trang 47" loading="lazy"><figcaption>PDF ôn tập – trang 47</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-048.jpg" alt="PDF ôn tập – trang 48" loading="lazy"><figcaption>PDF ôn tập – trang 48</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-049.jpg" alt="PDF ôn tập – trang 49" loading="lazy"><figcaption>PDF ôn tập – trang 49</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-050.jpg" alt="PDF ôn tập – trang 50" loading="lazy"><figcaption>PDF ôn tập – trang 50</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-051.jpg" alt="PDF ôn tập – trang 51" loading="lazy"><figcaption>PDF ôn tập – trang 51</figcaption></figure></div><!--/slides-->
   <div class="callout idea"><span class="ct">💡 Ý tưởng user-user</span>Tìm tập N những user có rating <strong>giống</strong> user x; ước lượng rating của x từ rating của họ. “Người giống bạn thích món này, nên chắc bạn cũng thích.”</div>
   <h3>3.1. Đo độ giống nhau giữa hai user</h3>
   <p>Ví dụ (7 phim: HP1, HP2, HP3, TW, SW1, SW2, SW3): A = (4, _, _, 5, 1, _, _), B = (5, 5, 4, _, _, _, _), C = (_, _, _, 2, 4, 5, _). Trực giác: A giống B (cùng thích HP1) hơn C (A ghét SW1 mà C thích).</p>
@@ -126,6 +130,7 @@
 
 <section class="card">
   <h2>4. Đánh giá hệ gợi ý</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <p>Che bớt một phần rating đã biết làm <em>tập test</em>, dự đoán rồi so với giá trị thật.</p>
   $$RMSE = \sqrt{\frac{1}{|R|}\sum_{(x,i)\in R}(\hat r_{xi} - r_{xi})^2}$$
   <div class="callout ex"><span class="ct">📘 Ví dụ</span>Dự đoán (4; 3,5; 2; 5; 1), thật (5; 3; 2; 4; 2) ⇒ sai số bình phương 1; 0,25; 0; 1; 1 ⇒ RMSE = $\sqrt{3{,}25/5} = 0{,}806$.</div>
@@ -163,6 +168,7 @@
 
 <section class="card">
   <h2>6. Latent factor model</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <div class="callout idea"><span class="ct">💡 Trực giác</span>
     Mỗi phim và mỗi user được mô tả bằng vài “yếu tố ẩn” (ví dụ: nghiêm túc ↔ hài hước, dành cho nam ↔ nữ). Phim nằm ở một điểm trong không gian yếu tố, user cũng vậy. User thích phim “gần hướng” với mình ⇒ rating ≈ tích vô hướng.
   </div>
@@ -187,8 +193,25 @@
   <p>Ứng dụng mở rộng: lấp dữ liệu ảnh vệ tinh bị mây che (mỗi ảnh là một hàng, ô bị mây = ô trống, phân rã P, Q với k yếu tố); recommender dựa trên đồ thị/GNN (HybridGCN, knowledge graph).</p>
 </section>
 
+
+<!--apps--><section class="card apps"><h2>7. Ứng dụng thực tế</h2>
+  <div class="table-wrap"><table>
+   <tr><th class="l">Ứng dụng</th><th class="l">User × Item</th><th class="l">Cách tiếp cận phù hợp</th></tr>
+   <tr><td class="l"><strong>Personalized Learning</strong> <em>(ví dụ của thầy [B1 12:43])</em></td><td class="l">Sinh viên × bài học/bài tập (điểm, thời gian làm)</td><td class="l">CF từ kết quả của SV có năng lực tương tự + content-based theo nội dung bài</td></tr>
+   <tr><td class="l">Thương mại điện tử, phim, nhạc <em>(slide: Amazon, Netflix)</em></td><td class="l">Khách × sản phẩm/phim</td><td class="l">Item-item CF (thường tốt hơn user-user), latent factor</td></tr>
+   <tr><td class="l">Tin tức, blog <em>(slide)</em></td><td class="l">Người đọc × bài báo</td><td class="l">Content-based (bài mới liên tục – CF bị cold start)</td></tr>
+   <tr><td class="l">Gợi ý việc làm <em>(gợi ý của người soạn)</em></td><td class="l">Ứng viên × tin tuyển dụng</td><td class="l">Content-based (kỹ năng ↔ yêu cầu) + CF</td></tr>
+   <tr><td class="l">Gợi ý món ăn / nhà hàng <em>(gợi ý của người soạn)</em></td><td class="l">Khách × món</td><td class="l">Hybrid; người dùng mới ⇒ dùng món phổ biến / nhân khẩu học</td></tr>
+  </table></div>
+  <div class="callout ex"><span class="ct">📝 Khung trả lời câu ứng dụng Recommender</span>
+   <ol class="steps"><li><strong>Bài toán:</strong> ai là user, item là gì, rating lấy từ đâu (explicit: chấm sao; implicit: mua, xem, làm bài).</li>
+   <li><strong>Utility matrix</strong> rất thưa ⇒ cần ngoại suy rating chưa biết (quan tâm rating cao).</li>
+   <li><strong>Chọn cách:</strong> content-based (dựa đặc trưng item, giải thích được, item mới vẫn gợi ý được) hay collaborative (dựa user/item tương tự, không cần đặc trưng) hay kết hợp.</li>
+   <li><strong>Cold start:</strong> user mới/item mới chưa có dữ liệu ⇒ hybrid, dùng đặc trưng nội dung hoặc thông tin nhân khẩu học.</li>
+   <li><strong>Big Data:</strong> tìm user/item tương tự nhanh bằng LSH, clustering, giảm chiều; tính trên Spark/MapReduce.</li></ol></div>
+</section><!--/apps-->
 <section class="card">
-  <h2>7. Tóm tắt &amp; tự kiểm tra</h2>
+  <h2>8. Tóm tắt &amp; tự kiểm tra</h2>
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
     Utility matrix thưa, cold start. Content-based: TF-IDF → item profile, user profile = trung bình (chuẩn hoá) item đã chấm, dự đoán bằng cosine; chuẩn hoá đặc trưng khác thang đo. CF: Jaccard ✘, cosine (trống = 0), Pearson/centered ✔; user-user, item-item $\sum s r/\sum s$. RMSE. Baseline $\mu + b_x + b_i$; interpolation weights học bằng GD. Latent factor $q_i\cdot p_x$ chỉ trên rating đã biết + regularization λ; đầy đủ $\mu + b_x + b_i + q_i\cdot p_x$ học bằng SGD.
   </div>

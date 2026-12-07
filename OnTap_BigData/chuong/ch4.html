@@ -230,6 +230,8 @@
       <p>Sau đó W = giao của các cột/hàng được chọn, $U = W^+$ (giả nghịch đảo qua SVD của W).</p>
     </div>
   </div>
+
+  <!--app-ex--><div class="ex" data-title="Chọn kỹ thuật giảm chiều cho ứng dụng" data-tag="Ứng dụng"><div class="stem">Một hệ thống có ma trận user × sản phẩm 10 triệu × 1 triệu, rất thưa. (a) Nên dùng SVD hay CUR để giảm chiều? Giải thích. (b) Nêu một ứng dụng khác của giảm chiều.</div><div class="sol"><p>(a) <strong>CUR</strong>: C, R là các cột/hàng thật của A nên giữ tính <strong>thưa</strong>, U nhỏ ⇒ ít bộ nhớ và thời gian tính hơn nhiều; dễ diễn giải (cột thật = sản phẩm thật). SVD cho xấp xỉ chính xác nhất nhưng U, V <strong>đặc</strong> ⇒ tốn bộ nhớ và tính toán [B3 05:25–08:13], [PDF tr.27–28].</p><p>(b) PCA cho nén ảnh, nhận dạng khuôn mặt; trực quan hoá dữ liệu nhiều chiều xuống 2D; autoencoder phát hiện bất thường (lỗi tái tạo cao).</p></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

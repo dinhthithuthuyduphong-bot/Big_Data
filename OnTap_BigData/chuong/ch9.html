@@ -168,6 +168,8 @@
       <p>(c) Với mỗi u ∈ B*[a] = {b, c}, xét B*[u]: B*[b] ∪ B*[c] = {a, d, e}. Bỏ a và các láng giềng hiện tại ⇒ ứng viên mới <strong>{d, e}</strong>. Tính σ(a, d), σ(a, e); nếu lớn hơn láng giềng kém nhất trong B[a] thì thay vào (B[a] là heap, cập nhật $O(\log K)$) và tăng bộ đếm c. Dừng khi c = 0 (không còn cập nhật).</p>
     </div>
   </div>
+
+  <!--app-ex--><div class="ex" data-title="Ứng dụng Personalized PageRank" data-tag="Ứng dụng"><div class="stem">Nêu ý tưởng PPR khác PageRank ở chỗ nào [B7 00:00] và cho một ứng dụng của việc tìm cụm quanh một đỉnh seed.</div><div class="sol"><p>PageRank mỗi vòng dùng mọi nút, mọi cạnh; PPR teleport về seed s và (bản xấp xỉ) chỉ push từ các nút đang có năng lượng ⇒ chỉ chạm vùng quanh s, nhanh hơn nhiều; sweep theo PPR giảm dần, chọn cực tiểu conductance.</p><p><strong>Ứng dụng:</strong> tìm vòng bạn bè của một người (Facebook/Twitter circles – slide bài giảng); gợi ý: phát hiện nhóm tài khoản gian lận quanh một tài khoản đã biết; tìm nhóm tiếp xúc gần quanh một ca bệnh.</p></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

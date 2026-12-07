@@ -25,6 +25,7 @@
   <h1>Chương 5. Data streaming</h1>
   <p><strong>Mục tiêu:</strong> hiểu kiến trúc hệ thống xử lý luồng (thu thập → hàng đợi → phân tích → lưu trữ), Kafka và 3 kiểu đảm bảo giao nhận, cửa sổ thời gian, và 4 thuật toán kinh điển trên luồng: lấy mẫu, Bloom filter, Count-Min sketch, Flajolet–Martin. Cuối cùng là Edge/Fog/Cloud.</p>
 </section>
+<!--focus--><section class="card exam-focus"><h2>🎯 Trọng tâm thi (lời thầy)</h2><ul><li><strong>Vì sao không truyền thẳng từ nguồn tới ứng dụng?</strong> Point-to-point (1-1) không đủ; cần N-to-N ⇒ <strong>Broker / Message Queue</strong>; gom dữ liệu từ sensor; chia sẻ dữ liệu <em>đã xử lý</em> (tầng tiền xử lý). [B5 02:23]</li><li>Xem lại <strong>ý nghĩa của Kafka và Spark</strong>; ThingsBoard có thể bỏ qua. [B5 04:22]</li><li>Ý tưởng <strong>cấu trúc dữ liệu xác suất</strong>: D lớn → d nhỏ, dùng hashing; (1) <strong>Reservoir sampling</strong>, (2) kỹ thuật dựa trên hashing. [B5 05:05–07:03]</li><li><strong>Bloom filter – chắc chắn có câu</strong>: O(1), có false positive, giảm FP bằng tăng kích thước mảng và nhiều hàm hash; hỏi ứng dụng + đánh giá hiệu quả. <strong>Không dùng lại ví dụ Spam Mail</strong> (không có điểm). [B5 08:40–14:40], [B8 00:00]</li><li>Count-Min Sketch, HyperLogLog: “đọc qua cho biết thôi”. [B5 17:20]</li></ul><p class="muted">[B# mm:ss] = bản ghi âm số # (thứ tự 1–8) và mốc thời gian; [PDF tr.N] = PDF ôn tập. Chi tiết: <a href="../gioi-han-thi.html">Giới hạn thi</a> · <a href="../de-thi/de-1.html">Đề thi thử</a></p></section><!--/focus-->
 
 <section class="card">
   <h2>1. Dữ liệu luồng là gì?</h2>
@@ -41,6 +42,7 @@
 
 <section class="card">
   <h2>2. Kiến trúc hệ thống streaming</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-062.jpg" alt="PDF ôn tập – trang 62" loading="lazy"><figcaption>PDF ôn tập – trang 62</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-063.jpg" alt="PDF ôn tập – trang 63" loading="lazy"><figcaption>PDF ôn tập – trang 63</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-064.jpg" alt="PDF ôn tập – trang 64" loading="lazy"><figcaption>PDF ôn tập – trang 64</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch5-13-backpressure.jpg" alt="Slide bài giảng 5. Data streaming – trang 13" loading="lazy"><figcaption>Slide bài giảng 5. Data streaming – trang 13</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch5-17-models.jpg" alt="Slide bài giảng 5. Data streaming – trang 17" loading="lazy"><figcaption>Slide bài giảng 5. Data streaming – trang 17</figcaption></figure></div><!--/slides-->
   <figure class="fig">
     <svg viewBox="0 0 700 200" role="img" aria-label="Kiến trúc streaming">
       <defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -78,6 +80,7 @@
 
 <section class="card">
   <h2>3. Kafka và đảm bảo giao nhận</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/lec-ch5-12-kafka.jpg" alt="Slide bài giảng 5. Data streaming – trang 12" loading="lazy"><figcaption>Slide bài giảng 5. Data streaming – trang 12</figcaption></figure></div><!--/slides-->
   <p><strong>Kafka</strong> = “hệ thống publish-subscribe được thiết kế lại như một <em>distributed commit log</em>” – nhanh, khả mở, bền vững, phân tán.</p>
   <dl class="kv">
     <dt>Topic</dt><dd>Kênh/chủ đề chứa thông điệp cùng loại.</dd>
@@ -100,6 +103,7 @@
 
 <section class="card">
   <h2>4. Phân tích dữ liệu luồng</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/lec-ch5-38-sliding.jpg" alt="Slide bài giảng 5. Data streaming – trang 38" loading="lazy"><figcaption>Slide bài giảng 5. Data streaming – trang 38</figcaption></figure></div><!--/slides-->
   <div class="table-wrap"><table>
     <tr><th></th><th class="l">DBMS truyền thống (RDBMS, Hadoop, HBase…)</th><th class="l">Hệ streaming</th></tr>
     <tr><td>Dữ liệu</td><td class="l">Nằm yên (at rest), ta truy vấn nó</td><td class="l">Đang chảy (in-flight), dữ liệu đi qua truy vấn</td></tr>
@@ -140,6 +144,7 @@
 
 <section class="card">
   <h2>5. Thuật toán trên luồng</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-066.jpg" alt="PDF ôn tập – trang 66" loading="lazy"><figcaption>PDF ôn tập – trang 66</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-067.jpg" alt="PDF ôn tập – trang 67" loading="lazy"><figcaption>PDF ôn tập – trang 67</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-068.jpg" alt="PDF ôn tập – trang 68" loading="lazy"><figcaption>PDF ôn tập – trang 68</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-069.jpg" alt="PDF ôn tập – trang 69" loading="lazy"><figcaption>PDF ôn tập – trang 69</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-070.jpg" alt="PDF ôn tập – trang 70" loading="lazy"><figcaption>PDF ôn tập – trang 70</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-071.jpg" alt="PDF ôn tập – trang 71" loading="lazy"><figcaption>PDF ôn tập – trang 71</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-072.jpg" alt="PDF ôn tập – trang 72" loading="lazy"><figcaption>PDF ôn tập – trang 72</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-073.jpg" alt="PDF ôn tập – trang 73" loading="lazy"><figcaption>PDF ôn tập – trang 73</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-074.jpg" alt="PDF ôn tập – trang 74" loading="lazy"><figcaption>PDF ôn tập – trang 74</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-075.jpg" alt="PDF ôn tập – trang 75" loading="lazy"><figcaption>PDF ôn tập – trang 75</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-077.jpg" alt="PDF ôn tập – trang 77" loading="lazy"><figcaption>PDF ôn tập – trang 77</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-078.jpg" alt="PDF ôn tập – trang 78" loading="lazy"><figcaption>PDF ôn tập – trang 78</figcaption></figure></div><!--/slides-->
   <p>Bốn câu hỏi kinh điển, mỗi câu một thuật toán: <strong>lấy mẫu</strong> (sampling), <strong>đã từng xuất hiện chưa?</strong> (membership – Bloom filter), <strong>xuất hiện bao nhiêu lần?</strong> (frequency – Count-Min), <strong>có bao nhiêu phần tử khác nhau?</strong> (counting distinct – Flajolet–Martin).</p>
 
   <h3>5.1. Sampling</h3>
@@ -206,6 +211,7 @@
 
 <section class="card">
   <h2>6. Edge, Fog và Cloud computing</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <div class="table-wrap"><table>
     <tr><th></th><th class="l">Edge</th><th class="l">Fog</th><th class="l">Cloud</th></tr>
     <tr><td>Vị trí</td><td class="l">Sát thiết bị (trên thiết bị, gateway)</td><td class="l">Lớp giữa edge và cloud</td><td class="l">Trung tâm dữ liệu xa</td></tr>
@@ -222,8 +228,32 @@
   </ul>
 </section>
 
+
+<!--apps--><section class="card apps"><h2>7. Ứng dụng thực tế</h2>
+  <h3>Bloom filter – các ứng dụng (đừng dùng Spam Mail khi đi thi)</h3>
+  <div class="table-wrap"><table>
+   <tr><th class="l">Ứng dụng</th><th class="l">Tập S (đưa vào filter)</th><th class="l">Hệ quả của false positive</th></tr>
+   <tr><td class="l"><strong>Blacklist nợ xấu chia sẻ giữa ngân hàng</strong> <em>(ví dụ của thầy [B5 14:40])</em></td><td class="l">Số CCCD khách nợ xấu (ngân hàng A băm, gửi mảng bit cho ngân hàng B)</td><td class="l">Một khách tốt bị nghi ⇒ ngân hàng B kiểm tra thêm bằng kênh khác</td></tr>
+   <tr><td class="l"><strong>Whitelist thành viên</strong> đã đóng phí <em>(ví dụ của thầy [B5 14:40])</em></td><td class="l">Mã thành viên</td><td class="l">Một người không phải thành viên lọt qua (hiếm) – chấp nhận hoặc kiểm tra lại DB</td></tr>
+   <tr><td class="l">Web crawler: URL đã thăm chưa? <em>(gợi ý của người soạn)</em></td><td class="l">URL đã thăm</td><td class="l">Bỏ sót vài trang mới (coi như đã thăm)</td></tr>
+   <tr><td class="l">Kiểm tra tên đăng nhập đã tồn tại khi đăng ký <em>(gợi ý của người soạn)</em></td><td class="l">Các username đã dùng</td><td class="l">Báo “đã có” nhầm ⇒ kiểm tra lại DB chỉ cho những trường hợp “có”</td></tr>
+   <tr><td class="l">Chặn URL/website độc hại trên trình duyệt <em>(gợi ý của người soạn)</em></td><td class="l">URL độc hại</td><td class="l">URL sạch bị nghi ⇒ hỏi server để xác nhận</td></tr>
+   <tr><td class="l">Tránh truy vấn đĩa/CSDL cho khoá không tồn tại <em>(gợi ý của người soạn)</em></td><td class="l">Các khoá có trong bảng</td><td class="l">Thỉnh thoảng đọc đĩa thừa – không sai kết quả</td></tr>
+  </table></div>
+  <div class="callout ex"><span class="ct">📝 Khung trả lời câu Bloom filter (dựa trên các ý thầy giảng [B5 08:40–17:20])</span>
+   <ol class="steps"><li><strong>Bài toán:</strong> phần tử x có thuộc tập S rất lớn không? Duyệt O(n), cây O(log n) – quá chậm/tốn bộ nhớ.</li>
+   <li><strong>Cách làm:</strong> mảng bit + k hàm hash; thêm phần tử thì bật k bit; kiểm tra thì xem k bit có đều là 1 không.</li>
+   <li><strong>Hiệu quả:</strong> O(1) không phụ thuộc số phần tử; chỉ lưu bit (không lưu dữ liệu gốc ⇒ chia sẻ được mà không lộ dữ liệu); <strong>không có false negative</strong>.</li>
+   <li><strong>Hạn chế:</strong> có false positive (giảm bằng tăng số bit, chọn số hàm hash hợp lý – slide khuyên k ≤ n/m); <strong>không xoá được</strong> phần tử (đặt bit về 0 sẽ ảnh hưởng phần tử khác; dùng bộ đếm thì tốn bộ nhớ hơn nhiều).</li></ol></div>
+  <h3>Các kỹ thuật khác trên luồng</h3>
+  <ul>
+   <li><strong>Reservoir sampling:</strong> giữ mẫu cố định (ví dụ 2 GB) dù dữ liệu tăng tới 100 GB, 1 TB, 10 TB mà vẫn đúng phân bố <em>(ví dụ của thầy [B5 07:03])</em>; ví dụ lấy mẫu log truy vấn máy tìm kiếm theo user để trả lời “bao nhiêu % truy vấn bị lặp” <em>(PDF tr.67–70)</em>.</li>
+   <li><strong>Message queue (Kafka) + Spark:</strong> IoT, mạng xã hội, giám sát bệnh nhân, smart irrigation – mọi hệ thống có nhiều nguồn và nhiều bên dùng dữ liệu.</li>
+   <li><strong>Count-Min Sketch</strong> (top sản phẩm được xem nhiều), <strong>HyperLogLog</strong> (số người dùng khác nhau mỗi ngày) – chỉ cần biết <em>(gợi ý của người soạn)</em>.</li>
+  </ul>
+</section><!--/apps-->
 <section class="card">
-  <h2>7. Tóm tắt &amp; tự kiểm tra</h2>
+  <h2>8. Tóm tắt &amp; tự kiểm tra</h2>
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
     Kiến trúc: collection → message queue (Kafka: topic, partition, offset, broker, ZooKeeper) → analysis → in-memory/long-term store. Semantics: at-most-once (commit trước, có thể mất), at-least-once (commit sau, có thể trùng), exactly-once (Streams API). Window: sliding (chồng lấn) vs tumbling (không chồng lấn); trigger vs eviction. Thuật toán: reservoir ($s/n$), Bloom ($(1-e^{-km/n})^k$ – m phần tử, n bit; không FN), Count-Min (min, không đếm thiếu), FM ($2^R$). Edge – Fog – Cloud.
   </div>

@@ -256,6 +256,8 @@ messages.filter(lambda s: "php" in s).count()</code></pre>
       <p>(d) Nhờ <strong>lineage</strong>: driver biết messages = textFile → filter → map, nên chỉ tính lại các partition bị mất từ block HDFS tương ứng, không cần nhân bản dữ liệu trung gian.</p>
     </div>
   </div>
+
+  <!--app-ex--><div class="ex" data-title="Thiết kế MapReduce cho bài toán thực tế" data-tag="Ứng dụng"><div class="stem">Một trang thương mại điện tử có log dạng <code>(user_id, product_id)</code> mỗi lần xem sản phẩm. Viết Map và Reduce để tìm, với mỗi cặp sản phẩm, <strong>số người dùng đã xem cả hai</strong> (dùng cho gợi ý “người xem A cũng xem B”). Gợi ý: nghĩ Reduce trước [B4 01:00].</div><div class="sol"><p><strong>Vòng 1</strong> – gom sản phẩm theo user: Map <code>(user, product)</code>; Reduce <code>(user, [p1, p2, …])</code> → danh sách sản phẩm (bỏ trùng).</p><p><strong>Vòng 2</strong> – Reduce cần key = cặp (pi, pj) đã sắp thứ tự, values = [1, 1, …]. Map: với danh sách của mỗi user, phát <code>((pi, pj), 1)</code> cho mọi cặp i &lt; j. Reduce: cộng ⇒ số người xem cả hai. Combiner = reducer (phép cộng là distributive).</p><p>Giống bài bạn chung: điều quan trọng là các dữ liệu cần cho cùng một kết quả phải có <strong>cùng key</strong>.</p></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

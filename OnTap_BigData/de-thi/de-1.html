@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề thi thử 1</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">📊 Ôn tập <span>Big Data</span></a>
+  <span class="spacer"></span>
+  <a class="btn small" href="de-2.html">Đề 2 →</a>
+  <button class="btn small" id="themeBtn" type="button">🌙 Tối</button>
+</header>
+<div class="container">
+  <section class="card hero">
+    <h1>Đề thi thử số 1 – Big Data</h1>
+    <p><strong>Thời gian 90 phút</strong> · Trắc nghiệm 20 câu (5 điểm, mỗi câu 4 lựa chọn, chỉ một đáp án đúng) · Tự luận 5 câu (5 điểm, mỗi câu 1 điểm). <span class="muted">Cấu trúc theo [PDF ôn tập tr.100] và lời thầy [B7 03:55].</span></p>
+    <p class="muted">Đây là đề <strong>do người soạn mô phỏng</strong>, không phải đề thật. Nội dung bám theo PDF ôn tập và các phần thầy nói “chắc chắn có” (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>). Bấm “Bắt đầu tính giờ”, làm xong bấm “Nộp bài” để xem đáp án; phần tự luận tự chấm bằng cách tick barem.</p>
+  </section>
+  <div id="exam"></div>
+  <div class="pager"><a class="btn" href="../index.html">← Trang chủ</a><a class="btn primary" href="de-2.html">Đề thi thử 2 →</a></div>
+</div>
+
+<div id="exam-data" data-id="de1" hidden>
+  <!-- ======== TRẮC NGHIỆM ======== -->
+  <div class="mcq" data-answer="C" data-src="[B1 01:32]; PDF tr.3">
+    <div class="stem">Theo thầy, “Velocity” của Big Data đặt ra khó khăn cốt lõi nào?</div>
+    <ol class="choices"><li>Dữ liệu có quá nhiều định dạng</li><li>Dữ liệu bị thiếu và có giá trị sai</li><li>Dữ liệu đến liên tục và hệ thống phải xử lý kịp trong thời gian cho phép</li><li>Dữ liệu chiếm nhiều dung lượng đĩa</li></ol>
+    <div class="why">Velocity: bài toán gốc là <em>thời gian xử lý</em> khi dữ liệu đến (ví dụ ICU), tuỳ ứng dụng từ mili-giây đến giây. A = Variety, B = Veracity, D = Volume.</div>
+  </div>
+  <div class="mcq" data-answer="B" data-src="PDF tr.12">
+    <div class="stem">Điều kiện nào <strong>không</strong> thuộc định nghĩa một độ đo khoảng cách d(x, y)?</div>
+    <ol class="choices"><li>$d(x,y) \ge 0$</li><li>$d(x,y) \le d(x,z) \cdot d(z,y)$</li><li>$d(x,y) = d(y,x)$</li><li>$d(x,y) = 0$ khi và chỉ khi $x = y$</li></ol>
+    <div class="why">Bất đẳng thức tam giác là $d(x,y) \le d(x,z) + d(z,y)$ (tổng, không phải tích).</div>
+  </div>
+  <div class="mcq" data-answer="A" data-src="[B2 02:35]; PDF tr.14">
+    <div class="stem">Min-Hashing bảo toàn độ tương tự theo độ đo nào?</div>
+    <ol class="choices"><li>Jaccard</li><li>Euclid</li><li>Cosine</li><li>Manhattan</li></ol>
+    <div class="why">$\Pr[h(C_1)=h(C_2)] = sim_{Jaccard}(C_1,C_2)$. Thầy nhấn mạnh: MinHash chỉ dùng cho Jaccard; Euclid/Cosine có kỹ thuật LSH khác.</div>
+  </div>
+  <div class="mcq" data-answer="D" data-src="[B2 05:45–06:35]; PDF tr.15">
+    <div class="stem">Trong LSH với b băng, mỗi băng r hàng, hai cột trở thành <em>cặp ứng viên</em> khi nào?</div>
+    <ol class="choices"><li>Chữ ký trùng nhau ở mọi băng</li><li>Chữ ký trùng ít nhất r hàng bất kỳ</li><li>Jaccard thật của hai cột ≥ 0,8</li><li>Hai cột rơi vào cùng bucket ở ít nhất một băng</li></ol>
+    <div class="why">Trong một băng: phải trùng mọi hàng (AND); giữa các băng: chỉ cần một băng trùng (OR) ⇒ $P = 1-(1-t^r)^b$.</div>
+  </div>
+  <div class="mcq" data-answer="B" data-src="PDF tr.15">
+    <div class="stem">Với r = 5, b = 20, một cặp có độ tương tự t = 0,8 trở thành cặp ứng viên với xác suất xấp xỉ:</div>
+    <ol class="choices"><li>0,328</li><li>0,9996</li><li>0,802</li><li>0,047</li></ol>
+    <div class="why">$1-(1-0{,}8^5)^{20} = 1-(0{,}672)^{20} \approx 0{,}9996$ (bảng trong PDF tr.15). 0,328 là xác suất một băng trùng; 0,802 ứng với t = 0,6; 0,047 với t = 0,3.</div>
+  </div>
+  <div class="mcq" data-answer="C" data-src="PDF tr.22–23; [B3 02:33]">
+    <div class="stem">SVD giảm chiều bằng cách nào?</div>
+    <ol class="choices"><li>Xoá các cột có nhiều số 0 nhất của A</li><li>Đặt các giá trị kỳ dị lớn nhất bằng 0</li><li>Đặt các giá trị kỳ dị nhỏ nhất bằng 0</li><li>Lấy ngẫu nhiên các hàng của A</li></ol>
+    <div class="why">“Set smallest singular values to zero” – thành phần ứng với σ nhỏ đóng góp rất ít vào A.</div>
+  </div>
+  <div class="mcq" data-answer="A" data-src="[B3 05:25–07:03]; PDF tr.27–28">
+    <div class="stem">Phát biểu nào đúng khi so sánh CUR với SVD trên ma trận lớn và thưa?</div>
+    <ol class="choices"><li>C và R của CUR là các cột/hàng thật của A nên thưa ⇒ ít bộ nhớ và thời gian tính hơn SVD</li><li>U và V của SVD là ma trận thưa nên SVD tốn ít bộ nhớ hơn</li><li>CUR luôn cho độ chính xác cao hơn SVD</li><li>CUR không cần lấy mẫu ngẫu nhiên</li></ol>
+    <div class="why">SVD: U, V đặc và lớn, Σ nhỏ. CUR: C, R lấy từ A (thưa). Biểu đồ PDF tr.28: CUR ít bộ nhớ và nhanh hơn; SVD chính xác hơn khi cùng mức.</div>
+  </div>
+  <div class="mcq" data-answer="D" data-src="PDF tr.32; [B4 00:00]">
+    <div class="stem">Trong MapReduce, điều gì đảm bảo các giá trị cần cho cùng một kết quả được xử lý chung?</div>
+    <ol class="choices"><li>Mọi mapper ghi vào cùng một file</li><li>Combiner gom tất cả dữ liệu về một máy</li><li>Reducer đọc toàn bộ output của mọi mapper</li><li>Mọi cặp có cùng key được gửi tới cùng một reducer</li></ol>
+    <div class="why">“All values with the same key are sent to the same reducer.” Thầy dặn: lỗi hay gặp là quên điều kiện cùng key.</div>
+  </div>
+  <div class="mcq" data-answer="B" data-src="PDF tr.32">
+    <div class="stem">Hàm <code>combine</code> trong MapReduce dùng để:</div>
+    <ol class="choices"><li>Chia không gian khoá cho các reducer</li><li>Gộp cục bộ sau pha map để giảm lưu lượng mạng</li><li>Sắp xếp các khoá</li><li>Thay thế hoàn toàn hàm reduce</li></ol>
+    <div class="why">Combine = mini-reducer chạy trong bộ nhớ sau pha map, tối ưu giảm network traffic. Chia khoá là việc của partition.</div>
+  </div>
+  <div class="mcq" data-answer="C" data-src="PDF tr.40; [B5 00:00]">
+    <div class="stem">“Cold start” trong hệ gợi ý là:</div>
+    <ol class="choices"><li>Hệ thống khởi động chậm</li><li>Ma trận utility quá dày</li><li>Item mới chưa có rating và user mới chưa có lịch sử</li><li>Rating bị âm</li></ol>
+    <div class="why">PDF tr.40: Cold start – new items have no ratings, new users have no history.</div>
+  </div>
+  <div class="mcq" data-answer="A" data-src="PDF tr.42–43, 51">
+    <div class="stem">Ưu điểm nào thuộc về content-based (không phải collaborative filtering)?</div>
+    <ol class="choices"><li>Gợi ý được item mới chưa ai đánh giá và giải thích được lý do</li><li>Không cần trích chọn đặc trưng</li><li>Tận dụng đánh giá chất lượng của người dùng khác</li><li>Không bị overspecialization</li></ol>
+    <div class="why">Content-based: không có first-rater problem, giải thích được. B và C là ưu điểm của CF; overspecialization là nhược điểm của content-based.</div>
+  </div>
+  <div class="mcq" data-answer="D" data-src="PDF tr.48">
+    <div class="stem">Item-item CF với |N| = 2: sim(1,3) = 0,41, sim(1,6) = 0,59; user 5 chấm phim 3 là 2 và phim 6 là 3. Dự đoán rating của user 5 cho phim 1:</div>
+    <ol class="choices"><li>2,5</li><li>2,41</li><li>3</li><li>2,6</li></ol>
+    <div class="why">$(0{,}41\cdot2 + 0{,}59\cdot3)/(0{,}41+0{,}59) = 2{,}59 \approx 2{,}6$.</div>
+  </div>
+  <div class="mcq" data-answer="B" data-src="PDF tr.60; [B5 01:12]">
+    <div class="stem">Thuật toán K-means dừng khi nào?</div>
+    <ol class="choices"><li>Khi mỗi cụm có số điểm bằng nhau</li><li>Khi các điểm không còn chuyển cụm và tâm ổn định</li><li>Khi chỉ còn một cụm</li><li>Sau đúng k vòng lặp</li></ol>
+    <div class="why">Convergence: points don’t move between clusters and centroids stabilize.</div>
+  </div>
+  <div class="mcq" data-answer="C" data-src="PDF tr.57">
+    <div class="stem">Trong không gian phi Euclid, cụm nhiều điểm được biểu diễn bằng:</div>
+    <ol class="choices"><li>Centroid – trung bình các điểm</li><li>Điểm xa nhất của cụm</li><li>Clustroid – một điểm dữ liệu có thật “gần” các điểm khác nhất</li><li>Trung vị theo từng chiều</li></ol>
+    <div class="why">Không lấy được “trung bình” của hai điểm phi Euclid ⇒ dùng clustroid (điểm có thật).</div>
+  </div>
+  <div class="mcq" data-answer="A" data-src="[B5 02:23]">
+    <div class="stem">Theo thầy, vì sao kiến trúc streaming cần một Broker / Message Queue thay vì nối thẳng nguồn với ứng dụng?</div>
+    <ol class="choices"><li>Để chuyển từ point-to-point (1-1) sang nhiều nguồn – nhiều bên nhận (N-to-N)</li><li>Để mã hoá dữ liệu</li><li>Để thay thế Spark</li><li>Để lưu trữ dữ liệu vĩnh viễn</li></ol>
+    <div class="why">Một nguồn gửi cho N bên nhận và một bên nhận từ N nguồn ⇒ cần broker đứng giữa (message queue).</div>
+  </div>
+  <div class="mcq" data-answer="C" data-src="PDF tr.71; [B5 07:03]">
+    <div class="stem">Reservoir sampling kích thước s, khi phần tử thứ n (n &gt; s) đến thì:</div>
+    <ol class="choices"><li>Luôn thay phần tử cũ nhất</li><li>Giữ với xác suất 1/n</li><li>Giữ với xác suất s/n và thay một phần tử chọn ngẫu nhiên đều trong mẫu</li><li>Bỏ qua</li></ol>
+    <div class="why">Sau n phần tử, mỗi phần tử đã thấy nằm trong mẫu với xác suất s/n.</div>
+  </div>
+  <div class="mcq" data-answer="D" data-src="PDF tr.74; [B5 11:05]">
+    <div class="stem">Bloom filter trả lời “x thuộc tập S”. Phát biểu nào đúng?</div>
+    <ol class="choices"><li>Câu trả lời “có” luôn đúng</li><li>Có thể có false negative</li><li>Độ phức tạp kiểm tra là O(n)</li><li>Có thể có false positive, nhưng nếu x thật sự thuộc S thì luôn trả lời “có”</li></ol>
+    <div class="why">Phần tử đã thêm thì mọi bit đều 1 ⇒ không có false negative; phần tử khác có thể đụng độ ⇒ false positive. Kiểm tra O(1).</div>
+  </div>
+  <div class="mcq" data-answer="B" data-src="PDF tr.77; [B5 11:05]">
+    <div class="stem">Muốn giảm false positive của Bloom filter (giữ nguyên tập S), cách nào đúng?</div>
+    <ol class="choices"><li>Giảm số bit của mảng</li><li>Tăng số bit của mảng (n)</li><li>Dùng thật nhiều hàm hash, càng nhiều càng tốt</li><li>Đặt lại một số bit về 0</li></ol>
+    <div class="why">$P_{FP} \approx (1-e^{-km/n})^k$: tăng n làm FP giảm. Tăng k quá mức làm số bit 1 tăng và FP tăng lại (slide khuyên k ≤ n/m). Đặt bit về 0 gây false negative.</div>
+  </div>
+  <div class="mcq" data-answer="A" data-src="PDF tr.84; [B6 03:55]">
+    <div class="stem">Điều kiện dừng của power iteration khi tính PageRank là:</div>
+    <ol class="choices"><li>$|r^{(t+1)} - r^{(t)}|_1 &lt; \varepsilon$</li><li>$|r^{(t)} - r^*| &lt; \varepsilon$ với $r^*$ là nghiệm đúng</li><li>Khi mọi $r_i$ bằng nhau</li><li>Khi $r^{(t)}$ bằng 0</li></ol>
+    <div class="why">Không biết $r^*$ nên không dùng được B; dừng khi hai bước lặp liên tiếp gần như không đổi.</div>
+  </div>
+  <div class="mcq" data-answer="C" data-src="PDF tr.85–86; [B6 07:03]">
+    <div class="stem">Một nhóm trang mà mọi out-link đều nằm trong nhóm gây ra hiện tượng gì, và giải pháp là gì?</div>
+    <ol class="choices"><li>Dead end – xoá trang</li><li>Dead end – teleport</li><li>Spider trap – teleport với xác suất 1 − β</li><li>Spider trap – tăng β lên 1</li></ol>
+    <div class="why">Spider trap hút hết importance; teleport giúp thoát trap sau vài bước. β = 1 nghĩa là không teleport.</div>
+  </div>
+
+  <!-- ======== TỰ LUẬN ======== -->
+  <div class="essay" data-src="[B1 10:50] (chắc chắn có câu ứng dụng); [B1 01:32]; PDF tr.8">
+    <div class="stem"><strong>(Ứng dụng Big Data)</strong> Một bệnh viện muốn theo dõi bệnh nhân trong phòng ICU: mỗi giường có nhiều thiết bị gửi chỉ số sinh tồn liên tục; bất thường phải báo bác sĩ ngay. Hãy (a) phân tích bài toán theo các chiều V của Big Data, (b) đề xuất kiến trúc và kỹ thuật đã học để giải quyết.</div>
+    <div class="sol">
+      <p>(a) <strong>Velocity</strong>: dữ liệu đến liên tục từ nhiều thiết bị, phải xử lý trong mili-giây đến giây – chậm là nguy hiểm tính mạng. <strong>Volume</strong>: nhiều giường × nhiều chỉ số × mỗi giây ⇒ số mẫu rất lớn. <strong>Variety</strong>: số đo, tín hiệu sóng, ảnh, ghi chú bác sĩ. <strong>Veracity</strong>: cảm biến lỗi, mất tín hiệu, giá trị sai (outlier) phải loại.</p>
+      <p>(b) Thiết bị → <strong>tầng thu thập</strong> (gom dữ liệu từ các thiết bị) → <strong>message queue (Kafka)</strong> để nhiều nguồn – nhiều bên dùng (màn hình trực, hệ cảnh báo, lưu hồ sơ) → <strong>Spark Streaming</strong> phân tích trên cửa sổ thời gian (ngưỡng, xu hướng), loại outlier → cảnh báo bác sĩ; lưu vào in-memory store để xem nhanh và long-term store để phân tích lâu dài (ví dụ phân cụm hồ sơ bệnh nhân, dự báo). Nếu cần lấy mẫu dữ liệu lưu trữ thì dùng reservoir sampling.</p>
+    </div>
+    <ul class="rubric">
+      <li data-pt="0.25">Nêu được Velocity là thách thức chính (thời gian xử lý)</li>
+      <li data-pt="0.25">Nêu ít nhất 2 V khác có giải thích gắn với bài toán</li>
+      <li data-pt="0.25">Đề xuất kiến trúc streaming có message queue/Kafka và Spark</li>
+      <li data-pt="0.25">Nêu cách xử lý dữ liệu sai/thiếu hoặc lưu trữ/phân tích tiếp</li>
+    </ul>
+  </div>
+
+  <div class="essay" data-src="[B4 05:20–12:40] (chắc chắn có bài MapReduce kiểu bạn chung); PDF tr.35–37">
+    <div class="stem"><strong>(MapReduce)</strong> Cho danh sách bạn bè (quan hệ hai chiều):<br><code>A → B, C, D</code> · <code>B → A, C, E</code> · <code>C → A, B, D, E</code> · <code>D → A, C</code> · <code>E → B, C</code><br>Viết hàm Map và Reduce để tìm <strong>bạn chung</strong> của mọi cặp đang là bạn. Ghi rõ output của Map cho dòng của A, và kết quả Reduce cho các cặp (A,C), (B,C), (C,E).</div>
+    <div class="sol">
+      <p><strong>Reduce (nghĩ trước):</strong> cần key = cặp (X,Y) đã sắp thứ tự, values = [bạn của X, bạn của Y] ⇒ trả về giao hai danh sách.</p>
+      <p><strong>Map(person, friends):</strong> với mỗi f trong friends: <code>emit(sorted(person, f), friends)</code>.</p>
+      <p>Map dòng A: <code>(A,B) → {B,C,D}</code>, <code>(A,C) → {B,C,D}</code>, <code>(A,D) → {B,C,D}</code>.</p>
+      <p>Shuffle: (A,C) nhận {B,C,D} (từ A) và {A,B,D,E} (từ C); (B,C) nhận {A,C,E} và {A,B,D,E}; (C,E) nhận {A,B,D,E} và {B,C}.</p>
+      <p>Reduce: <strong>(A,C) → {B, D}</strong>; <strong>(B,C) → {A, E}</strong>; <strong>(C,E) → {B}</strong>.</p>
+      <p>Lưu ý: phải sắp thứ tự cặp để (C,A) và (A,C) có <strong>cùng key</strong>, nếu không sẽ không về cùng reducer.</p>
+    </div>
+    <ul class="rubric">
+      <li data-pt="0.25">Map phát key là cặp đã sắp thứ tự, value là danh sách bạn</li>
+      <li data-pt="0.25">Reduce lấy giao của hai danh sách</li>
+      <li data-pt="0.25">Ghi đúng output Map cho dòng A</li>
+      <li data-pt="0.25">Ra đúng (A,C)→{B,D}, (B,C)→{A,E}, (C,E)→{B}</li>
+    </ul>
+  </div>
+
+  <div class="essay" data-src="[B5 08:40–17:20], [B8 00:00]; PDF tr.72–78">
+    <div class="stem"><strong>(Bloom filter)</strong> Cho một ứng dụng thực tế của Bloom filter (<em>không dùng ví dụ lọc thư rác</em>). Mô tả cách áp dụng, đánh giá hiệu quả (vì sao tốt hơn cách thông thường) và nêu hạn chế.</div>
+    <div class="sol">
+      <p><strong>Ví dụ (thầy nêu trên lớp):</strong> ngân hàng A có danh sách khách nợ xấu và muốn chia sẻ cho ngân hàng B mà không lộ danh tính. A băm số CCCD của mọi khách nợ xấu bằng k hàm hash vào mảng n bit rồi gửi mảng bit cho B. Khi một người đến B vay tiền, B băm số CCCD của họ: nếu cả k bit đều là 1 ⇒ có thể thuộc blacklist (kiểm tra thêm); có bit 0 ⇒ chắc chắn không thuộc.</p>
+      <p><strong>Hiệu quả:</strong> kiểm tra O(1), không phụ thuộc số khách (duyệt danh sách là O(n), cây là O(log n)); chỉ lưu bit nên rất tiết kiệm bộ nhớ; không chứa dữ liệu gốc nên chia sẻ được mà không lộ thông tin; không có false negative – khách nợ xấu không lọt.</p>
+      <p><strong>Hạn chế:</strong> false positive $\approx (1-e^{-km/n})^k$ (m khách, n bit) – giảm bằng tăng n, chọn k hợp lý; <strong>không xoá được</strong> phần tử (khách trả hết nợ) vì đặt bit về 0 ảnh hưởng người khác – dùng bộ đếm thì tốn bộ nhớ hơn nhiều.</p>
+      <p class="muted">Ví dụ khác cũng chấp nhận: whitelist thành viên, URL đã thăm của crawler, username đã tồn tại, URL độc hại…</p>
+    </div>
+    <ul class="rubric">
+      <li data-pt="0.25">Ứng dụng hợp lý, khác spam mail, nêu rõ tập S là gì</li>
+      <li data-pt="0.25">Mô tả đúng cách thêm/kiểm tra (k hàm hash, mảng bit, mọi bit = 1)</li>
+      <li data-pt="0.25">Đánh giá hiệu quả: O(1), tiết kiệm bộ nhớ (và/hoặc không lộ dữ liệu)</li>
+      <li data-pt="0.25">Nêu hạn chế: false positive (và cách giảm) / không xoá được</li>
+    </ul>
+  </div>
+
+  <div class="essay" data-src="[B5 00:00], [B1 12:43], [B8 00:00]; PDF tr.38–51">
+    <div class="stem"><strong>(Recommendation System)</strong> Một trường đại học muốn xây dựng hệ thống <em>cá nhân hoá học tập</em>: gợi ý cho mỗi sinh viên bài học/bài tập nên làm tiếp. (a) Mô hình hoá bài toán (user, item, utility matrix). (b) So sánh content-based và collaborative filtering cho bài toán này. (c) Xử lý cold start thế nào?</div>
+    <div class="sol">
+      <p>(a) User = sinh viên; item = bài học/bài tập; rating = điểm, mức hoàn thành, thời gian làm (implicit). Utility matrix sinh viên × bài rất thưa. Mục tiêu: ước lượng ô trống, chọn bài có giá trị “phù hợp” cao.</p>
+      <p>(b) <strong>Content-based:</strong> mô tả bài bằng đặc trưng (chủ đề, độ khó, kỹ năng); profile sinh viên từ các bài đã làm tốt/kém ⇒ gợi ý bài tương tự; giải thích được, gợi ý được bài mới; nhược: cần đặc trưng tốt, dễ overspecialization. <strong>Collaborative:</strong> tìm sinh viên có kết quả tương tự (Pearson) hoặc bài tương tự (item-item) ⇒ dự đoán; không cần đặc trưng; nhược: cold start, sparsity, first rater, popularity bias.</p>
+      <p>(c) Sinh viên mới: dùng bài kiểm tra đầu vào hoặc thông tin ngành/khoá (hybrid, nhân khẩu học); bài mới: dùng đặc trưng nội dung (content-based) đến khi có đủ đánh giá.</p>
+    </div>
+    <ul class="rubric">
+      <li data-pt="0.25">Xác định đúng user, item, rating, ma trận thưa</li>
+      <li data-pt="0.25">Mô tả đúng content-based và ít nhất 1 ưu/nhược</li>
+      <li data-pt="0.25">Mô tả đúng collaborative filtering và ít nhất 1 ưu/nhược</li>
+      <li data-pt="0.25">Giải thích cold start và cách xử lý</li>
+    </ul>
+  </div>
+
+  <div class="essay" data-src="[B7 02:50]; PDF tr.99">
+    <div class="stem"><strong>(Visualization)</strong> Trực quan hoá dữ liệu nhỏ và trực quan hoá dữ liệu lớn khác nhau ở những điểm nào? Kể tên các kỹ thuật trực quan hoá dữ liệu lớn.</div>
+    <div class="sol">
+      <ul>
+        <li>Dữ liệu lớn <strong>không trực quan dữ liệu thô</strong> mà trực quan dữ liệu đã xử lý/tổng hợp (aggregation, level of detail).</li>
+        <li>Phải cho người dùng <strong>tương tác</strong> (phóng to, lọc) và thực hiện <strong>query</strong> để chỉ lấy phần dữ liệu cần.</li>
+        <li>Số bản ghi vượt xa số pixel màn hình ⇒ chồng lấn, rối, cần giảm rối; cần render nhanh (tính song song GPU).</li>
+        <li>Dữ liệu nhỏ có thể vẽ trực tiếp toàn bộ, biểu đồ tĩnh thường đủ.</li>
+      </ul>
+      <p>6 kỹ thuật [PDF tr.99]: Pixel Oriented Visualization; Aggregation &amp; Level of Details; Distortion; Clutter Reduction; Query based Visualization; Parallel Computing via GPU/GPGPU.</p>
+    </div>
+    <ul class="rubric">
+      <li data-pt="0.25">Nêu ý: không vẽ dữ liệu thô, vẽ dữ liệu đã xử lý/tổng hợp</li>
+      <li data-pt="0.25">Nêu ý: tương tác và query</li>
+      <li data-pt="0.25">Nêu ý: giới hạn pixel/hiệu năng (clutter, GPU)</li>
+      <li data-pt="0.25">Kể được ít nhất 4 kỹ thuật</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

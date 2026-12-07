@@ -25,9 +25,11 @@
   <h1>Chương 8. Clustering</h1>
   <p><strong>Mục tiêu:</strong> tính được khoảng cách cho mọi kiểu dữ liệu (số, nhị phân, danh nghĩa, thứ tự, hỗn hợp); chạy tay hierarchical clustering (single link, dendrogram) và K-means; chọn k bằng elbow/silhouette; hiểu BFR (DS/CS/RS, N–SUM–SUMSQ, Mahalanobis) và CURE cho dữ liệu lớn.</p>
 </section>
+<!--focus--><section class="card exam-focus"><h2>🎯 Trọng tâm thi (lời thầy)</h2><ul><li>“Clustering cũng là một bài quan trọng… đặt nặng vào phần <strong>K-means</strong>”: chọn tâm → gán điểm vào tâm gần nhất → tính lại tâm → lặp tới khi hai lần gần giống nhau. [B5 01:12]</li><li>K-means cùng ý tưởng lặp với Power Iteration. [B6 05:22]</li><li>BFR, CURE không có trong PDF ôn tập (nhưng có trong Quiz LMS chương 8).</li></ul><p class="muted">[B# mm:ss] = bản ghi âm số # (thứ tự 1–8) và mốc thời gian; [PDF tr.N] = PDF ôn tập. Chi tiết: <a href="../gioi-han-thi.html">Giới hạn thi</a> · <a href="../de-thi/de-1.html">Đề thi thử</a></p></section><!--/focus-->
 
 <section class="card">
   <h2>1. Phân cụm là gì và vì sao khó?</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-052.jpg" alt="PDF ôn tập – trang 52" loading="lazy"><figcaption>PDF ôn tập – trang 52</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-053.jpg" alt="PDF ôn tập – trang 53" loading="lazy"><figcaption>PDF ôn tập – trang 53</figcaption></figure></div><!--/slides-->
   <p><strong>Cụm (cluster)</strong>: tập đối tượng giống nhau bên trong cụm, khác các đối tượng ở cụm khác; “giống” được đo bằng hàm khoảng cách (Euclid, cosine, Jaccard, edit distance…). Phân cụm là <strong>học không giám sát</strong> – không có nhãn lớp cho trước.</p>
   <p>Ứng dụng: công cụ độc lập để hiểu phân phối dữ liệu, hoặc bước tiền xử lý (ví dụ: phân cụm khách hàng viễn thông rồi dự đoán chi tiêu theo cụm; phân loại 2 tỷ thiên thể SDSS trong 7 chiều; nhóm CD nhạc theo tập khách mua – mỗi khách là một chiều; nhóm tài liệu theo chủ đề; GPS xe buýt).</p>
   <div class="callout warn"><span class="ct">⚠️ Vì sao khó?</span>Phân cụm 2 chiều, ít dữ liệu thì dễ (nhìn là thấy). Nhưng ứng dụng thật có hàng chục đến hàng chục nghìn chiều; trong không gian nhiều chiều, <strong>hầu hết các cặp điểm có khoảng cách gần bằng nhau</strong> ⇒ khái niệm “gần” mất ý nghĩa.</div>
@@ -37,6 +39,7 @@
 
 <section class="card">
   <h2>2. Đo khoảng cách cho từng kiểu dữ liệu</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <h3>2.1. Chuẩn hoá dữ liệu số</h3>
   <p>Thuộc tính khác thang đo (tuổi 0–100, thu nhập 0–100.000) ⇒ thuộc tính lớn lấn át. Phải chuẩn hoá:</p>
   <dl class="kv">
@@ -66,6 +69,7 @@
 
 <section class="card">
   <h2>3. Hierarchical clustering</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-054.jpg" alt="PDF ôn tập – trang 54" loading="lazy"><figcaption>PDF ôn tập – trang 54</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-055.jpg" alt="PDF ôn tập – trang 55" loading="lazy"><figcaption>PDF ôn tập – trang 55</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-057.jpg" alt="PDF ôn tập – trang 57" loading="lazy"><figcaption>PDF ôn tập – trang 57</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-058.jpg" alt="PDF ôn tập – trang 58" loading="lazy"><figcaption>PDF ôn tập – trang 58</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-059.jpg" alt="PDF ôn tập – trang 59" loading="lazy"><figcaption>PDF ôn tập – trang 59</figcaption></figure></div><!--/slides-->
   <dl class="kv">
     <dt>Agglomerative<br>(AGNES)</dt><dd>Từ dưới lên: mỗi điểm là một cụm; <strong>liên tục gộp hai cụm gần nhất</strong> đến khi còn một cụm.</dd>
     <dt>Divisive<br>(DIANA)</dt><dd>Từ trên xuống: một cụm lớn, liên tục tách đến khi mỗi điểm một cụm.</dd>
@@ -94,6 +98,7 @@
 
 <section class="card">
   <h2>4. K-means</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-060.jpg" alt="PDF ôn tập – trang 60" loading="lazy"><figcaption>PDF ôn tập – trang 60</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-061.jpg" alt="PDF ôn tập – trang 61" loading="lazy"><figcaption>PDF ôn tập – trang 61</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch8-28-kmeans.jpg" alt="Slide bài giảng 8. Clustering – trang 28" loading="lazy"><figcaption>Slide bài giảng 8. Clustering – trang 28</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch8-36-elbow.jpg" alt="Slide bài giảng 8. Clustering – trang 36" loading="lazy"><figcaption>Slide bài giảng 8. Clustering – trang 36</figcaption></figure></div><!--/slides-->
   <ol class="steps">
     <li>Chọn k. Khởi tạo k centroid – ví dụ chọn 1 điểm ngẫu nhiên, rồi k−1 điểm lần lượt <em>xa nhất</em> các điểm đã chọn.</li>
     <li><strong>Gán:</strong> mỗi điểm vào cụm có centroid gần nhất.</li>
@@ -122,6 +127,7 @@
 
 <section class="card">
   <h2>5. BFR – K-means cho dữ liệu cực lớn trên đĩa</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <div class="callout idea"><span class="ct">💡 Ý tưởng</span>Không thể giữ mọi điểm trong RAM. Đọc dữ liệu từng “mẻ” vừa bộ nhớ; điểm nào đã chắc chắn thuộc cụm nào thì <strong>chỉ lưu vài con số thống kê</strong> rồi bỏ điểm đi ⇒ bộ nhớ $O(\text{số cụm})$ thay vì $O(\text{số điểm})$.</div>
   <p><strong>Giả định:</strong> Euclid; mỗi cụm có <strong>phân phối chuẩn</strong> quanh centroid; độ lệch chuẩn mỗi chiều có thể khác nhau nhưng các trục cố định ⇒ cụm là ellipse <em>song song trục toạ độ</em> (không xoay).</p>
   <h3>Ba tập điểm</h3>
@@ -154,6 +160,7 @@
 
 <section class="card">
   <h2>6. CURE – cụm hình dạng bất kỳ</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <p>BFR/K-means giả định cụm chuẩn, trục cố định ⇒ ellipse nghiêng hoặc cụm cong (hình chữ S, vành khuyên) không xử lý được. <strong>CURE (Clustering Using REpresentatives)</strong>: vẫn dùng Euclid nhưng cho phép cụm <strong>mọi hình dạng</strong>, mỗi cụm được đại diện bởi <strong>nhiều điểm</strong> thay vì một centroid.</p>
   <h3>Lượt 1 (trên mẫu)</h3>
   <ol class="steps">
@@ -169,6 +176,7 @@
 
 <section class="card">
   <h2>7. Phân cụm phân tán và deep clustering</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <dl class="kv">
     <dt>MapReduce K-Means</dt><dd>Map: mỗi node gán điểm của mình vào centroid gần nhất, phát (cụm, điểm); Shuffle: gom theo cụm; Reduce: tính centroid mới; lặp đến hội tụ. ✓ Khả mở tuyến tính. ✗ Cần k, kém với cụm phức tạp.</dd>
     <dt>DBDC</dt><dd>(Density-Based Distributed Clustering) Chạy DBSCAN trên từng partition → rút đại diện từng cụm cục bộ → phân cụm đại diện ở mức toàn cục → kết hợp. ✓ Cụm mọi hình dạng, không cần k. ✗ Nhạy tham số mật độ/khoảng cách, khó với mật độ thay đổi.</dd>
@@ -176,8 +184,21 @@
   </dl>
 </section>
 
+
+<!--apps--><section class="card apps"><h2>8. Ứng dụng thực tế</h2>
+  <div class="table-wrap"><table>
+   <tr><th class="l">Ứng dụng</th><th class="l">Điểm dữ liệu</th><th class="l">Độ đo / thuật toán</th></tr>
+   <tr><td class="l">Phân khúc khách hàng viễn thông để dự đoán chi tiêu <em>(slide bài giảng)</em></td><td class="l">Khách hàng (đặc trưng sử dụng dịch vụ)</td><td class="l">K-means (Euclid, đã chuẩn hoá)</td></tr>
+   <tr><td class="l">Gom tài liệu theo chủ đề <em>(slide; PDF tr.53)</em></td><td class="l">Tài liệu (tập từ/shingle)</td><td class="l">Cosine hoặc Jaccard; hierarchical</td></tr>
+   <tr><td class="l">Gom CD nhạc / sản phẩm theo tập khách mua <em>(slide bài giảng)</em></td><td class="l">Sản phẩm (vector 0/1 theo khách)</td><td class="l">Jaccard / cosine</td></tr>
+   <tr><td class="l">Phân loại thiên thể (SDSS, 2 tỷ đối tượng) <em>(slide bài giảng)</em></td><td class="l">Thiên thể 7 chiều</td><td class="l">K-means / BFR cho dữ liệu trên đĩa</td></tr>
+   <tr><td class="l">Gom điểm GPS / điểm nóng giao thông <em>(slide: GPS clustering)</em></td><td class="l">Vị trí, thời gian</td><td class="l">K-means hoặc phương pháp theo mật độ</td></tr>
+   <tr><td class="l">Nhóm sinh viên theo năng lực để Personalized Learning <em>(gợi ý của người soạn)</em></td><td class="l">Sinh viên (điểm từng chủ đề)</td><td class="l">K-means, chọn k bằng elbow</td></tr>
+  </table></div>
+  <div class="callout idea"><span class="ct">💡 Trả lời “hiệu quả ở đâu?”</span>K-means $O(tkn)$ – tuyến tính theo số điểm, chạy song song được (MapReduce-KMeans); nhưng phải chọn k (elbow), nhạy ngoại lai, chỉ tìm cụm lồi. Hierarchical không cần k nhưng $O(N^2\log N)$ – không hợp dữ liệu rất lớn.</div>
+</section><!--/apps-->
 <section class="card">
-  <h2>8. Tóm tắt &amp; tự kiểm tra</h2>
+  <h2>9. Tóm tắt &amp; tự kiểm tra</h2>
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
     Chuẩn hoá (min-max, z-score). Nhị phân đối xứng $(b+c)/(a+b+c+d)$, bất đối xứng $(b+c)/(a+b+c)$; nominal $(p-m)/p$; ordinal $(r-1)/(M-1)$; hỗn hợp = trung bình có trọng số. Hierarchical: single link (chaining), $O(N^2\log N)$. K-means: luôn hội tụ, tối ưu cục bộ, $O(tkn)$, cụm lồi; elbow, silhouette. BFR: cụm chuẩn trục cố định, DS/CS/RS, N–SUM–SUMSQ, Mahalanobis &lt; $3\sqrt d$. CURE: nhiều đại diện dịch 20% về tâm, cụm bất kỳ, 2 lượt.
   </div>

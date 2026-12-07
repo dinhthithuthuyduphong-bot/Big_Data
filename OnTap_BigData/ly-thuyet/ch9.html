@@ -25,6 +25,7 @@
   <h1>Chương 9. Graph computing – Community detection</h1>
   <p><strong>Mục tiêu:</strong> biết thế nào là một cộng đồng “tốt” (cut, volume, conductance); hiểu thuật toán tìm cụm quanh một seed bằng Personalized PageRank + sweep, cách tính PPR xấp xỉ bằng thao tác push; tính modularity; và cách xây k-NN graph nhanh bằng NN-Descent.</p>
 </section>
+<!--focus--><section class="card exam-focus"><h2>🎯 Trọng tâm thi (lời thầy)</h2><ul><li><strong>PPR khác PageRank ở chỗ nào?</strong> PageRank mỗi bước dùng mọi nút, mọi cạnh (ma trận M) ⇒ nặng; PPR chỉ tính các nút <em>đang có năng lượng</em> và hàng xóm của chúng ⇒ nhanh hơn rất nhiều. [B7 00:00–01:25]</li><li>Nguyên tắc Big Data: <strong>không đụng tới toàn bộ dữ liệu nếu không cần</strong>. [B7 01:25]</li><li>“Không kỳ vọng các anh chị hiểu quá sâu”; ai nghĩ ra <strong>ứng dụng</strong> thì hay. [B7 01:25]</li></ul><p class="muted">[B# mm:ss] = bản ghi âm số # (thứ tự 1–8) và mốc thời gian; [PDF tr.N] = PDF ôn tập. Chi tiết: <a href="../gioi-han-thi.html">Giới hạn thi</a> · <a href="../de-thi/de-1.html">Đề thi thử</a></p></section><!--/focus-->
 
 <section class="card">
   <h2>1. Cộng đồng trong mạng</h2>
@@ -47,6 +48,7 @@
 
 <section class="card">
   <h2>2. Thế nào là một cụm tốt?</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-091.jpg" alt="PDF ôn tập – trang 91" loading="lazy"><figcaption>PDF ôn tập – trang 91</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch9-16-conductance.jpg" alt="Slide bài giảng 9. Graph computing – trang 16" loading="lazy"><figcaption>Slide bài giảng 9. Graph computing – trang 16</figcaption></figure></div><!--/slides-->
   <p>Cụm tốt: <strong>nhiều cạnh bên trong</strong>, <strong>ít cạnh đi ra ngoài</strong>. Bài toán chia đôi: chia tập đỉnh thành A và B.</p>
   <dl class="kv">
     <dt>Cut</dt><dd>$cut(A) = \sum_{i\in A, j\notin A} w_{ij}$ – số (trọng số) cạnh có đúng một đầu trong A. Trong hình: cut(A) = 1.</dd>
@@ -62,6 +64,7 @@
 
 <section class="card">
   <h2>3. Tìm cụm quanh một seed: PPR + Sweep</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-089.jpg" alt="PDF ôn tập – trang 89" loading="lazy"><figcaption>PDF ôn tập – trang 89</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-090.jpg" alt="PDF ôn tập – trang 90" loading="lazy"><figcaption>PDF ôn tập – trang 90</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-092.jpg" alt="PDF ôn tập – trang 92" loading="lazy"><figcaption>PDF ôn tập – trang 92</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-093.jpg" alt="PDF ôn tập – trang 93" loading="lazy"><figcaption>PDF ôn tập – trang 93</figcaption></figure></div><!--/slides-->
   <div class="callout idea"><span class="ct">💡 Ý tưởng</span>Chọn một đỉnh <strong>seed s</strong> mà ta quan tâm. Cho người lướt ngẫu nhiên đi từ s và <em>thường xuyên nhảy về s</em>. Nếu s nằm trong một cụm tốt (ít cạnh ra ngoài), người lướt hầu như bị “nhốt” trong cụm đó ⇒ các đỉnh trong cụm có xác suất ghé thăm cao.</div>
   <h3>3.1. Personalized PageRank (PPR)</h3>
   <p>Giống PageRank (Chương 6) nhưng <strong>teleport set = {s}</strong>: thay vì nhảy tới trang ngẫu nhiên, luôn nhảy về s.</p>
@@ -93,6 +96,7 @@
 
 <section class="card">
   <h2>4. Tính PPR xấp xỉ bằng thao tác “push”</h2>
+  <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-094.jpg" alt="PDF ôn tập – trang 94" loading="lazy"><figcaption>PDF ôn tập – trang 94</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-095.jpg" alt="PDF ôn tập – trang 95" loading="lazy"><figcaption>PDF ôn tập – trang 95</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-096.jpg" alt="PDF ôn tập – trang 96" loading="lazy"><figcaption>PDF ôn tập – trang 96</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-097.jpg" alt="PDF ôn tập – trang 97" loading="lazy"><figcaption>PDF ôn tập – trang 97</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-098.jpg" alt="PDF ôn tập – trang 98" loading="lazy"><figcaption>PDF ôn tập – trang 98</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch9-24-push.jpg" alt="Slide bài giảng 9. Graph computing – trang 24" loading="lazy"><figcaption>Slide bài giảng 9. Graph computing – trang 24</figcaption></figure></div><!--/slides-->
   <p>Power iteration mỗi vòng phải chạm <em>mọi</em> đỉnh ⇒ không “cục bộ”. <strong>Approximate PageRank / PageRank-Nibble</strong> (Andersen, Chung, Lang 2007) chỉ chạm vùng quanh seed: <code>ApproxPageRank(s, β, ε)</code>.</p>
   <dl class="kv">
     <dt>r</dt><dd>Ước lượng PPR hiện tại (ban đầu 0).</dd>
@@ -115,6 +119,7 @@
 
 <section class="card">
   <h2>5. Modularity – đánh giá cả một phân hoạch</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <div class="callout idea"><span class="ct">💡 Ý tưởng</span>Một nhóm là cộng đồng nếu số cạnh bên trong <strong>nhiều hơn mức kỳ vọng</strong> khi nối cạnh ngẫu nhiên.
   $$Q \propto \sum_{s\in S}\big[(\#\text{cạnh trong nhóm } s) - (\#\text{cạnh kỳ vọng trong nhóm } s)\big]$$</div>
   <h3>Null model: configuration model</h3>
@@ -129,6 +134,7 @@
 
 <section class="card">
   <h2>6. Xây dựng k-NN graph</h2>
+  <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <p><strong>k-NN graph:</strong> đồ thị có hướng, mỗi đỉnh v có cạnh tới K đối tượng <em>giống v nhất</em> theo một độ đo (cosine, $\ell_2$, $\ell_1$…). Dùng cho tìm kiếm tương tự, gợi ý, phân cụm trên đồ thị. Brute force so mọi cặp: $O(n^2)$ – chỉ dùng được cho dữ liệu nhỏ.</p>
   <h3>NN-Descent (Dong, Charikar, Li 2011)</h3>
   <div class="callout idea"><span class="ct">💡 Nguyên lý</span>“<strong>Láng giềng của láng giềng cũng có thể là láng giềng của tôi.</strong>” Bắt đầu từ danh sách ngẫu nhiên, liên tục cải thiện bằng cách xét láng giềng của láng giềng.</div>
@@ -147,8 +153,20 @@
   <div class="callout ex"><span class="ct">📘 Ví dụ K = 2</span>B[a] = {b, c}, B[b] = {a, d}, B[c] = {d, e}. R[a] = {b}, R[c] = {a, d, e}… B*[a] = {b, c}; B*[b] = {a, d}; B*[c] = {a, d, e} ⇒ ứng viên mới cho a: {d, e}.</div>
 </section>
 
+
+<!--apps--><section class="card apps"><h2>7. Ứng dụng thực tế</h2>
+  <div class="table-wrap"><table>
+   <tr><th class="l">Ứng dụng</th><th class="l">Seed</th><th class="l">Cụm tìm được</th></tr>
+   <tr><td class="l">Vòng bạn bè / “circles” trên Facebook, Twitter <em>(slide bài giảng)</em></td><td class="l">Một người dùng</td><td class="l">Nhóm bạn thân của người đó</td></tr>
+   <tr><td class="l">Cụm phim – diễn viên <em>(slide bài giảng)</em></td><td class="l">Một diễn viên/phim</td><td class="l">Nhóm phim, diễn viên liên quan</td></tr>
+   <tr><td class="l">Gợi ý kết bạn / sản phẩm “cục bộ” <em>(gợi ý của người soạn)</em></td><td class="l">Người dùng hoặc sản phẩm</td><td class="l">Các đỉnh có PPR cao ⇒ gợi ý</td></tr>
+   <tr><td class="l">Phát hiện nhóm gian lận <em>(gợi ý của người soạn)</em></td><td class="l">Một tài khoản đã biết gian lận</td><td class="l">Các tài khoản giao dịch dày đặc với nó</td></tr>
+   <tr><td class="l">Phát hiện ổ dịch từ ca bệnh đầu tiên <em>(gợi ý của người soạn)</em></td><td class="l">Ca bệnh F0</td><td class="l">Nhóm tiếp xúc gần</td></tr>
+  </table></div>
+  <div class="callout idea"><span class="ct">💡 Trả lời “hiệu quả ở đâu?”</span>Thời gian chạy của Approximate PPR tỉ lệ $1/(\varepsilon(1-\beta))$ – theo kích thước cụm, <strong>không theo kích thước đồ thị</strong> (slide bài giảng Ch9 tr.25); sweep tính trong thời gian tuyến tính [PDF tr.93].</div>
+</section><!--/apps-->
 <section class="card">
-  <h2>7. Tóm tắt &amp; tự kiểm tra</h2>
+  <h2>8. Tóm tắt &amp; tự kiểm tra</h2>
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
     Cụm tốt: nhiều cạnh trong, ít cạnh ra. cut, vol = tổng bậc, conductance $\phi = cut/\min(vol, 2m - vol)$ – nhỏ là tốt. Seed s → PPR (teleport về s) → sắp xếp → sweep, cực tiểu φ; cập nhật cut/vol tuyến tính. PPR xấp xỉ: push khi $q_u/d_u \ge \varepsilon$. Modularity $Q = \frac1{2m}\sum(A_{ij} - k_ik_j/2m)$, 0,3–0,7 là rõ. NN-Descent: láng giềng của láng giềng, $O(n^{1.14})$.
   </div>

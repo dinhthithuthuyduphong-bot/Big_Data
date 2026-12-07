@@ -209,6 +209,8 @@
       </ul>
     </div>
   </div>
+
+  <!--app-ex--><div class="ex" data-title="Ứng dụng Bloom filter (không dùng ví dụ spam)" data-tag="Ứng dụng"><div class="stem">Thầy sẽ hỏi ứng dụng Bloom filter và đánh giá hiệu quả; dùng lại ví dụ spam mail sẽ <strong>không có điểm</strong> [B5 13:30]. Hãy cho một ứng dụng, mô tả cách làm, ưu điểm và hạn chế.</div><div class="sol"><p><strong>Ví dụ của thầy:</strong> blacklist nợ xấu chia sẻ giữa các ngân hàng qua số CCCD – chỉ gửi mảng bit nên không lộ danh tính [B5 14:40]; hoặc whitelist thành viên đã đóng phí. <em>Ví dụ khác (gợi ý):</em> crawler kiểm tra URL đã thăm; kiểm tra username đã tồn tại; chặn URL độc hại.</p><p><strong>Cách làm:</strong> mảng n bit + k hàm hash; thêm: bật k bit; kiểm tra: tất cả k bit = 1 ⇒ “có thể có”, có bit 0 ⇒ “chắc chắn không”.</p><p><strong>Ưu:</strong> O(1), tiết kiệm bộ nhớ, không có false negative, chia sẻ không lộ dữ liệu gốc. <strong>Hạn chế:</strong> false positive $\approx (1-e^{-km/n})^k$ – giảm bằng tăng n, chọn k ≤ n/m; không xoá được phần tử (bộ đếm thì tốn bộ nhớ) [B5 16:12].</p></div></div><!--/app-ex-->
 </div>
 </body>
 </html>
