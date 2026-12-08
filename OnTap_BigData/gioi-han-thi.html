@@ -102,7 +102,7 @@ Bản ghi là bản chuyển giọng nói thành chữ nên có thể nghe nhầ
 <li>Veracity: dữ liệu thiếu (“lỗ chỗ”) hoặc <strong>sai</strong> (outlier phải loại). [B1 09:20]</li>
 <li>Ví dụ ứng dụng thầy đưa: <strong>Personalized Learning</strong> (cá nhân hoá học tập) chính là bài toán <strong>Recommendation System</strong>. [B1 12:43]</li>
 <li><strong>Thầy nói không hỏi sâu / không cần:</strong></li>
-<li>Phần 4V và “dữ liệu lớn đi theo thống kê nhiều hơn logic”: “biết thôi… tôi cũng không hỏi đâu”. [B1 10:20]</li>
+<li>Ngay sau khi giảng xong 4V, thầy nói: <em>“Thôi cái này biết thôi chứ cũng không nhất thiết, tôi cũng không hỏi đâu… nguyên tắc của nó là dữ liệu lớn của mình là đi theo dạng thống kê nhiều hơn là logic.”</em> [B1 10:20]. <em>Ghi chú của người soạn:</em> bản ghi không rõ “cái này” là 4V hay slide “thống kê vs logic” (góc nhìn triết học) – đừng bỏ hẳn 4V.</li>
 <li>Scaling, Cloud, Serverless, Cloud Native: “không có nói trong cái course này”. [B1 04:58]</li>
 <li><strong>Có trong slide bài giảng nhưng không có trong PDF ôn tập:</strong> chữ V thứ 5 <em>Value</em>, chuỗi giá trị (value chain), nút thắt cổ chai.</li>
 </ul>
@@ -128,7 +128,7 @@ Bản ghi là bản chuyển giọng nói thành chữ nên có thể nghe nhầ
 <li>⚠️ <strong>Hai nguồn khác nhau về U của CUR:</strong> PDF ôn tập [tr.25] ghi $W^+ = YZ^+X^T$ và <strong>$U = Y(Z^+)^2X^T$</strong>; slide bài giảng Chương 4 ghi $U = W^+$. Thầy nói <strong>không cần quan tâm cách chọn C, R và cách tính U</strong> [B3 05:25]; nếu đề hỏi thì nên ghi theo PDF ôn tập và hỏi lại thầy.</li>
 <li><strong>Thầy nhấn mạnh:</strong></li>
 <li>Bài toán tổng quát n chiều → k chiều; chọn đường chiếu <strong>bảo toàn phân bố/khoảng cách</strong> (đường ngang làm nhiều điểm trùng nhau là lựa chọn tệ). [B3 00:00–00:50]</li>
-<li>SVD: tách $A = U\Sigma V^T$; bỏ thành phần ứng với giá trị đường chéo nhỏ; giữ khoảng 70–80% trọng số. [B3 01:30–03:50]</li>
+<li>SVD: tách $A = U\Sigma V^T$; bỏ thành phần ứng với giá trị đường chéo nhỏ; giữ khoảng 70–80% trọng số. [B3 01:30–03:50] <em>(Slide bài giảng Chương 4 ghi quy tắc giữ 80–90% “năng lượng” $\sum\sigma_i^2$.)</em></li>
 <li>CUR: lấy ngẫu nhiên cột/hàng <strong>theo trọng số</strong> (cột quan trọng xuất hiện nhiều hơn). [B3 03:50]</li>
 <li><strong>SVD khác CUR chỗ nào</strong> (nên quan tâm): SVD có U, V <strong>đặc</strong> và lớn, Σ thưa; CUR có C, R lấy từ A nên <strong>thưa</strong> (ví dụ ma trận gợi ý user × sản phẩm cực thưa) ⇒ CUR tính ít hơn, ít bộ nhớ hơn; SVD độ chính xác tăng nhanh hơn. “Trong thực chiến thì CUR sẽ tốt hơn SVD.” PCA là một giải pháp tốt. [B3 05:25–08:13]</li>
 <li>Dữ liệu lớn phải chú ý <strong>tiết kiệm tính toán, tiết kiệm lưu trữ</strong>. [B3 07:03]</li>
@@ -150,8 +150,8 @@ Bản ghi là bản chuyển giọng nói thành chữ nên có thể nghe nhầ
 <ul>
 <li><strong>PDF ôn tập có:</strong> mô hình utility matrix [PDF tr.38]; 3 vấn đề chính [PDF tr.39]; ma trận thưa, <strong>cold start</strong>, 3 hướng content-based / collaborative / latent factor [PDF tr.40]; <strong>content-based</strong> – ý tưởng, ưu, nhược [PDF tr.41–43]; <strong>collaborative filtering</strong> – tìm user tương tự (Jaccard, cosine, Pearson), dự đoán rating, item-item, ví dụ $r_{1,5} = 2{,}6$, common practice với baseline $b_{xi} = \mu + b_x + b_i$, item-item vs user-user, ưu/nhược [PDF tr.44–51].</li>
 <li><strong>Thầy nhấn mạnh:</strong></li>
-<li>Hai nguyên tắc Content-based và Collaborative Filtering; “về coi kỹ lại những giải pháp này”. <strong>Chắc chắn có câu ứng dụng</strong> – bài toán rất hot, công nghiệp ở đâu cũng cần. [B5 00:00]</li>
-<li>Nắm điểm chính: <strong>content-based khác collaborative chỗ nào</strong>; <strong>cold start là gì</strong>. [B5 00:00]</li>
+<li>Hai nguyên tắc Content-based và Collaborative Filtering (bản ghi: <em>“Content-based, rồi Item-based đúng không? Hay là cái Collaborative Filtering”</em>); “về coi kỹ lại những giải pháp này”. <strong>Chắc chắn có câu ứng dụng</strong> – bài toán rất hot, công nghiệp ở đâu cũng cần. [B5 00:00]</li>
+<li>Nắm điểm chính: <em>“Content-based hay Item-based khác gì Collaborative?”</em>; <strong>cold start là gì</strong>. [B5 00:00] <em>(Ghi chú của người soạn: trong slide, item-item là một biến thể của collaborative filtering.)</em></li>
 <li>Ví dụ: Personalized Learning = Recommendation System. [B1 12:43]</li>
 <li><strong>Thầy nói không hỏi sâu / không cần:</strong> “Không cần đi quá sâu vào từng công thức này”. [B5 00:00]</li>
 <li><strong>Có trong slide bài giảng nhưng không có trong PDF ôn tập:</strong> TF-IDF chi tiết, đánh giá (RMSE, Spearman…), interpolation weights, latent factor model chi tiết (regularization, SGD), Netflix Prize.</li>
@@ -169,7 +169,7 @@ Bản ghi là bản chuyển giọng nói thành chữ nên có thể nghe nhầ
 <li>Ứng dụng rất rộng. <strong>Vì sao không truyền dữ liệu trực tiếp từ nguồn đến ứng dụng?</strong> Truyền thẳng là point-to-point (1-1); mình cần <strong>N-to-N</strong> ⇒ cần <strong>Broker / Message Queue</strong>; thêm tầng vì sensor truyền tốn kém, cần gom lại; chia sẻ <strong>dữ liệu đã xử lý</strong> chứ không phải dữ liệu thô (tầng tiền xử lý). [B5 02:23]</li>
 <li>“Xem lại ý nghĩa của <strong>Kafka</strong> với <strong>Spark</strong>.” [B5 04:22]</li>
 <li>Phần <strong>giải thuật</strong> rất quan trọng: ý tưởng <strong>cấu trúc dữ liệu xác suất</strong> – từ tập D lớn → tập d nhỏ, áp $f'$ cho kết quả tương đương; đa phần dùng <strong>hashing</strong>. Hai lớp: (1) <strong>Sampling</strong> – <strong>Reservoir Sampling</strong> (kích thước mẫu cố định, phân bố giống nhau); (2) kỹ thuật dựa trên hashing. [B5 05:05–07:03]</li>
-<li><strong>Bloom filter</strong> (chắc chắn có câu): bài toán x có thuộc tập không; duyệt là O(n), cây là O(log n), Bloom là <strong>O(1)</strong>; có <strong>False Positive</strong> (không có false negative); giảm FP bằng <strong>tăng kích thước mảng</strong> và <strong>dùng nhiều hàm hash</strong>; có công thức FP theo số hàm hash và kích thước mảng. [B5 08:40–13:30]</li>
+<li><strong>Bloom filter</strong> (chắc chắn có câu): bài toán x có thuộc tập không; duyệt là O(n), cây là O(log n), Bloom là <strong>O(1)</strong>; có <strong>False Positive</strong> (không có false negative); giảm FP bằng <strong>tăng kích thước mảng</strong> và <strong>dùng nhiều hàm hash</strong>; có công thức FP theo số hàm hash và kích thước mảng. [B5 08:40–13:30] <em>(Lưu ý ký hiệu: trên lớp thầy gọi kích thước mảng là <strong>m</strong>; slide và PDF ôn tập [tr.77] gọi kích thước mảng là <strong>n</strong>, số phần tử của S là <strong>m</strong>.)</em></li>
 <li>Ứng dụng thầy đưa: Spam Mail (ví dụ kinh điển – <strong>không dùng lại</strong>); <strong>Blacklist ngân hàng</strong> (chia sẻ danh sách nợ xấu qua số CCCD mà không lộ danh tính); <strong>Whitelist</strong> (thành viên đã đóng tiền) – “chia sẻ dữ liệu mà không lộ dữ liệu”. Vấn đề mở: <strong>không xoá được phần tử</strong> bằng cách đặt bit về 0; dùng bộ đếm số nguyên thì tốn bộ nhớ hơn nhiều. [B5 13:30–17:20]</li>
 <li><strong>Thầy nói không hỏi sâu / không cần:</strong></li>
 <li>ThingsBoard “có thể tạm thời bỏ qua”. [B5 04:22]</li>
@@ -200,7 +200,7 @@ Bản ghi là bản chuyển giọng nói thành chữ nên có thể nghe nhầ
 </ul>
 <h3>Ch10 – Big data visualization &amp; Review <em>(đề cương: Chương 10)</em></h3>
 <ul>
-<li><strong>PDF ôn tập có:</strong> 6 kỹ thuật – (1) Pixel Oriented Visualization, (2) Aggregation &amp; Level of Details (LOD), (3) Distortion, (4) Clutter Reduction, (5) Query based Visualization, (6) <strong>Parallel Computing via GPU or GPGPU</strong> [PDF tr.99]. <em>(Mục 6 chỉ có trong PDF ôn tập, slide bài giảng không có.)</em></li>
+<li><strong>PDF ôn tập có:</strong> 6 kỹ thuật – (1) Pixel Oriented Visualization, (2) Aggregation &amp; Level of Details (LOD), (3) Distortion, (4) Clutter Reduction, (5) Query based Visualization, (6) <strong>Parallel Computing via GPU or GPGPU</strong> [PDF tr.99]. <em>(Phần chữ của slide bài giảng Chương 10 không nhắc tới GPU; mục 6 chỉ thấy trong PDF ôn tập.)</em></li>
 <li><strong>Thầy nhấn mạnh:</strong> chắc chắn có câu hỏi <strong>trực quan hoá dữ liệu nhỏ và dữ liệu lớn khác nhau chỗ nào</strong>. Visualize không phải vẽ hình cho đẹp: phải cho người dùng <strong>tương tác</strong> (interactive), thực hiện <strong>query</strong>, xử lý dữ liệu; <strong>không visualize dữ liệu thô</strong>, chỉ visualize dữ liệu <strong>đã xử lý/tổng hợp</strong>. [B7 02:50]</li>
 <li><strong>Có trong slide bài giảng nhưng không có trong PDF ôn tập:</strong> nguyên tắc Tufte (Lie Factor, data-ink ratio, chartjunk), lý do trực quan hoá, thách thức (số pixel), công cụ.</li>
 </ul>

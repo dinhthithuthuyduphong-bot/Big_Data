@@ -53,7 +53,7 @@ Thứ tự chương dưới đây theo **PDF ôn tập** (khác với đề cư�
   - Veracity: dữ liệu thiếu (“lỗ chỗ”) hoặc **sai** (outlier phải loại). [B1 09:20]
   - Ví dụ ứng dụng thầy đưa: **Personalized Learning** (cá nhân hoá học tập) chính là bài toán **Recommendation System**. [B1 12:43]
 - **Thầy nói không hỏi sâu / không cần:**
-  - Phần 4V và “dữ liệu lớn đi theo thống kê nhiều hơn logic”: “biết thôi… tôi cũng không hỏi đâu”. [B1 10:20]
+  - Ngay sau khi giảng xong 4V, thầy nói: *“Thôi cái này biết thôi chứ cũng không nhất thiết, tôi cũng không hỏi đâu… nguyên tắc của nó là dữ liệu lớn của mình là đi theo dạng thống kê nhiều hơn là logic.”* [B1 10:20]. *Ghi chú của người soạn:* bản ghi không rõ “cái này” là 4V hay slide “thống kê vs logic” (góc nhìn triết học) – đừng bỏ hẳn 4V.
   - Scaling, Cloud, Serverless, Cloud Native: “không có nói trong cái course này”. [B1 04:58]
 - **Có trong slide bài giảng nhưng không có trong PDF ôn tập:** chữ V thứ 5 *Value*, chuỗi giá trị (value chain), nút thắt cổ chai.
 
@@ -77,7 +77,7 @@ Thứ tự chương dưới đây theo **PDF ôn tập** (khác với đề cư�
 - ⚠️ **Hai nguồn khác nhau về U của CUR:** PDF ôn tập [tr.25] ghi $W^+ = YZ^+X^T$ và **$U = Y(Z^+)^2X^T$**; slide bài giảng Chương 4 ghi $U = W^+$. Thầy nói **không cần quan tâm cách chọn C, R và cách tính U** [B3 05:25]; nếu đề hỏi thì nên ghi theo PDF ôn tập và hỏi lại thầy.
 - **Thầy nhấn mạnh:**
   - Bài toán tổng quát n chiều → k chiều; chọn đường chiếu **bảo toàn phân bố/khoảng cách** (đường ngang làm nhiều điểm trùng nhau là lựa chọn tệ). [B3 00:00–00:50]
-  - SVD: tách $A = U\Sigma V^T$; bỏ thành phần ứng với giá trị đường chéo nhỏ; giữ khoảng 70–80% trọng số. [B3 01:30–03:50]
+  - SVD: tách $A = U\Sigma V^T$; bỏ thành phần ứng với giá trị đường chéo nhỏ; giữ khoảng 70–80% trọng số. [B3 01:30–03:50] *(Slide bài giảng Chương 4 ghi quy tắc giữ 80–90% “năng lượng” $\sum\sigma_i^2$.)*
   - CUR: lấy ngẫu nhiên cột/hàng **theo trọng số** (cột quan trọng xuất hiện nhiều hơn). [B3 03:50]
   - **SVD khác CUR chỗ nào** (nên quan tâm): SVD có U, V **đặc** và lớn, Σ thưa; CUR có C, R lấy từ A nên **thưa** (ví dụ ma trận gợi ý user × sản phẩm cực thưa) ⇒ CUR tính ít hơn, ít bộ nhớ hơn; SVD độ chính xác tăng nhanh hơn. “Trong thực chiến thì CUR sẽ tốt hơn SVD.” PCA là một giải pháp tốt. [B3 05:25–08:13]
   - Dữ liệu lớn phải chú ý **tiết kiệm tính toán, tiết kiệm lưu trữ**. [B3 07:03]
@@ -97,8 +97,8 @@ Thứ tự chương dưới đây theo **PDF ôn tập** (khác với đề cư�
 ### Ch5 – Recommender systems *(đề cương: Chương 7)*
 - **PDF ôn tập có:** mô hình utility matrix [PDF tr.38]; 3 vấn đề chính [PDF tr.39]; ma trận thưa, **cold start**, 3 hướng content-based / collaborative / latent factor [PDF tr.40]; **content-based** – ý tưởng, ưu, nhược [PDF tr.41–43]; **collaborative filtering** – tìm user tương tự (Jaccard, cosine, Pearson), dự đoán rating, item-item, ví dụ $r_{1,5} = 2{,}6$, common practice với baseline $b_{xi} = \mu + b_x + b_i$, item-item vs user-user, ưu/nhược [PDF tr.44–51].
 - **Thầy nhấn mạnh:**
-  - Hai nguyên tắc Content-based và Collaborative Filtering; “về coi kỹ lại những giải pháp này”. **Chắc chắn có câu ứng dụng** – bài toán rất hot, công nghiệp ở đâu cũng cần. [B5 00:00]
-  - Nắm điểm chính: **content-based khác collaborative chỗ nào**; **cold start là gì**. [B5 00:00]
+  - Hai nguyên tắc Content-based và Collaborative Filtering (bản ghi: *“Content-based, rồi Item-based đúng không? Hay là cái Collaborative Filtering”*); “về coi kỹ lại những giải pháp này”. **Chắc chắn có câu ứng dụng** – bài toán rất hot, công nghiệp ở đâu cũng cần. [B5 00:00]
+  - Nắm điểm chính: *“Content-based hay Item-based khác gì Collaborative?”*; **cold start là gì**. [B5 00:00] *(Ghi chú của người soạn: trong slide, item-item là một biến thể của collaborative filtering.)*
   - Ví dụ: Personalized Learning = Recommendation System. [B1 12:43]
 - **Thầy nói không hỏi sâu / không cần:** “Không cần đi quá sâu vào từng công thức này”. [B5 00:00]
 - **Có trong slide bài giảng nhưng không có trong PDF ôn tập:** TF-IDF chi tiết, đánh giá (RMSE, Spearman…), interpolation weights, latent factor model chi tiết (regularization, SGD), Netflix Prize.
@@ -114,7 +114,7 @@ Thứ tự chương dưới đây theo **PDF ôn tập** (khác với đề cư�
   - Ứng dụng rất rộng. **Vì sao không truyền dữ liệu trực tiếp từ nguồn đến ứng dụng?** Truyền thẳng là point-to-point (1-1); mình cần **N-to-N** ⇒ cần **Broker / Message Queue**; thêm tầng vì sensor truyền tốn kém, cần gom lại; chia sẻ **dữ liệu đã xử lý** chứ không phải dữ liệu thô (tầng tiền xử lý). [B5 02:23]
   - “Xem lại ý nghĩa của **Kafka** với **Spark**.” [B5 04:22]
   - Phần **giải thuật** rất quan trọng: ý tưởng **cấu trúc dữ liệu xác suất** – từ tập D lớn → tập d nhỏ, áp $f'$ cho kết quả tương đương; đa phần dùng **hashing**. Hai lớp: (1) **Sampling** – **Reservoir Sampling** (kích thước mẫu cố định, phân bố giống nhau); (2) kỹ thuật dựa trên hashing. [B5 05:05–07:03]
-  - **Bloom filter** (chắc chắn có câu): bài toán x có thuộc tập không; duyệt là O(n), cây là O(log n), Bloom là **O(1)**; có **False Positive** (không có false negative); giảm FP bằng **tăng kích thước mảng** và **dùng nhiều hàm hash**; có công thức FP theo số hàm hash và kích thước mảng. [B5 08:40–13:30]
+  - **Bloom filter** (chắc chắn có câu): bài toán x có thuộc tập không; duyệt là O(n), cây là O(log n), Bloom là **O(1)**; có **False Positive** (không có false negative); giảm FP bằng **tăng kích thước mảng** và **dùng nhiều hàm hash**; có công thức FP theo số hàm hash và kích thước mảng. [B5 08:40–13:30] *(Lưu ý ký hiệu: trên lớp thầy gọi kích thước mảng là **m**; slide và PDF ôn tập [tr.77] gọi kích thước mảng là **n**, số phần tử của S là **m**.)*
   - Ứng dụng thầy đưa: Spam Mail (ví dụ kinh điển – **không dùng lại**); **Blacklist ngân hàng** (chia sẻ danh sách nợ xấu qua số CCCD mà không lộ danh tính); **Whitelist** (thành viên đã đóng tiền) – “chia sẻ dữ liệu mà không lộ dữ liệu”. Vấn đề mở: **không xoá được phần tử** bằng cách đặt bit về 0; dùng bộ đếm số nguyên thì tốn bộ nhớ hơn nhiều. [B5 13:30–17:20]
 - **Thầy nói không hỏi sâu / không cần:**
   - ThingsBoard “có thể tạm thời bỏ qua”. [B5 04:22]
@@ -142,7 +142,7 @@ Thứ tự chương dưới đây theo **PDF ôn tập** (khác với đề cư�
 - **Có trong slide bài giảng nhưng không có trong PDF ôn tập:** modularity, configuration model, k-NN graph, NN-Descent.
 
 ### Ch10 – Big data visualization & Review *(đề cương: Chương 10)*
-- **PDF ôn tập có:** 6 kỹ thuật – (1) Pixel Oriented Visualization, (2) Aggregation & Level of Details (LOD), (3) Distortion, (4) Clutter Reduction, (5) Query based Visualization, (6) **Parallel Computing via GPU or GPGPU** [PDF tr.99]. *(Mục 6 chỉ có trong PDF ôn tập, slide bài giảng không có.)*
+- **PDF ôn tập có:** 6 kỹ thuật – (1) Pixel Oriented Visualization, (2) Aggregation & Level of Details (LOD), (3) Distortion, (4) Clutter Reduction, (5) Query based Visualization, (6) **Parallel Computing via GPU or GPGPU** [PDF tr.99]. *(Phần chữ của slide bài giảng Chương 10 không nhắc tới GPU; mục 6 chỉ thấy trong PDF ôn tập.)*
 - **Thầy nhấn mạnh:** chắc chắn có câu hỏi **trực quan hoá dữ liệu nhỏ và dữ liệu lớn khác nhau chỗ nào**. Visualize không phải vẽ hình cho đẹp: phải cho người dùng **tương tác** (interactive), thực hiện **query**, xử lý dữ liệu; **không visualize dữ liệu thô**, chỉ visualize dữ liệu **đã xử lý/tổng hợp**. [B7 02:50]
 - **Có trong slide bài giảng nhưng không có trong PDF ôn tập:** nguyên tắc Tufte (Lie Factor, data-ink ratio, chartjunk), lý do trực quan hoá, thách thức (số pixel), công cụ.
 
