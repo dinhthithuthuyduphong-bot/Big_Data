@@ -193,6 +193,43 @@
    <tr><td class="l">Phát hiện ổ dịch từ ca bệnh đầu tiên <em>(gợi ý của người soạn)</em></td><td class="l">Ca bệnh F0</td><td class="l">Nhóm tiếp xúc gần</td></tr>
   </table></div>
   <div class="callout idea"><span class="ct">💡 Trả lời “hiệu quả ở đâu?”</span>Thời gian chạy của Approximate PPR tỉ lệ $1/(\varepsilon(1-\beta))$ – theo kích thước cụm, <strong>không theo kích thước đồ thị</strong> (slide bài giảng Ch9 tr.25); sweep tính trong thời gian tuyến tính [PDF tr.93].</div>
+
+<!--exam-apps-->
+<h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
+<p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Tìm vòng bạn bè (circles) của một người <em>(slide bài giảng; ý tưởng PPR [B7 00:00])</em></span>
+<p class="q"><strong>Đề:</strong> Nêu ý tưởng PPR khác PageRank và một ứng dụng tìm cụm quanh một đỉnh.</p>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Mạng xã hội hàng tỷ người; với một người dùng s, tìm nhóm bạn gắn kết (cùng lớp, cùng công ty) để gợi ý chia sẻ/nhóm.</li>
+<li><strong>Đồ thị & tiêu chí.</strong> Đỉnh = người dùng, cạnh = quan hệ bạn bè. Cụm tốt = nhiều cạnh bên trong, ít cạnh đi ra ⇒ conductance $\phi(A) = cut(A)/\min(vol(A), 2m - vol(A))$ nhỏ.</li>
+<li><strong>Cách làm.</strong> Chạy Personalized PageRank với seed s (teleport luôn về s) bằng thuật toán push xấp xỉ: chỉ đẩy năng lượng từ đỉnh có $q_u/d_u \ge \varepsilon$. Sắp đỉnh giảm dần theo $r_u/d_u$, sweep các tập tiền tố, chọn tập có φ nhỏ nhất.</li>
+<li><strong>Vì sao hiệu quả.</strong> PageRank thường mỗi vòng duyệt toàn bộ đỉnh và cạnh; PPR xấp xỉ chỉ chạm vùng quanh s ⇒ thời gian ~ $1/(\varepsilon(1-\beta))$, theo kích thước cụm chứ <strong>không theo kích thước đồ thị</strong>; sweep tuyến tính [PDF tr.93].</li>
+<li><strong>Hạn chế.</strong> Kết quả phụ thuộc seed và ε (ε nhỏ ⇒ cụm lớn hơn nhưng chậm hơn); người thuộc nhiều nhóm khó tách.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> PageRank dùng toàn đồ thị vs PPR chỉ tính đỉnh có năng lượng · conductance + sweep · ứng dụng cụ thể.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Phát hiện nhóm tài khoản gian lận <em>(gợi ý của người soạn)</em></span>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Ngân hàng phát hiện một tài khoản lừa đảo; muốn tìm các tài khoản đồng phạm.</li>
+<li><strong>Đồ thị.</strong> Đỉnh = tài khoản; cạnh = có giao dịch với nhau (trọng số theo số lần/giá trị).</li>
+<li><strong>Cách làm.</strong> Seed = tài khoản đã biết; PPR + sweep tìm cụm conductance thấp quanh seed ⇒ nhóm tài khoản giao dịch dày đặc với nhau nhưng ít giao dịch ra ngoài ⇒ đưa vào danh sách kiểm tra.</li>
+<li><strong>Hiệu quả.</strong> Không phải phân cụm cả mạng hàng trăm triệu tài khoản; trả lời gần như tức thời khi có tài khoản bị báo cáo.</li>
+<li><strong>Hạn chế.</strong> Kẻ gian có thể giao dịch với nhiều tài khoản hợp lệ để “che”; kết quả cần người thẩm định.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> seed là gì, cụm tìm được nghĩa là gì, vì sao chỉ cần tính cục bộ.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Đánh giá phân nhóm khách hàng bằng modularity <em>(gợi ý của người soạn)</em></span>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Đã chia mạng khách hàng (cạnh = cùng mua/giới thiệu nhau) thành các nhóm; cần biết phân nhóm có tốt không.</li>
+<li><strong>Cách làm.</strong> Tính $Q = \sum_s[e_s/m - (vol(s)/2m)^2]$: so số cạnh thực tế trong nhóm với kỳ vọng nếu nối ngẫu nhiên. Ví dụ hai tam giác nối một cạnh: Q = 0,357.</li>
+<li><strong>Diễn giải.</strong> Q trong khoảng 0,3–0,7 ⇒ cấu trúc cộng đồng rõ; Q ≈ 0 ⇒ như ngẫu nhiên; Q &lt; 0 ⇒ phân nhóm tệ.</li>
+<li><strong>Hạn chế.</strong> Modularity khó phát hiện các nhóm rất nhỏ trong mạng lớn.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> nêu công thức và ý nghĩa ngưỡng Q.</p>
+</div>
+<!--/exam-apps-->
 </section><!--/apps-->
 <section class="card">
   <h2>8. Tóm tắt &amp; tự kiểm tra</h2>

@@ -260,6 +260,43 @@
    <li><strong>Chọn cách:</strong> content-based (dựa đặc trưng item, giải thích được, item mới vẫn gợi ý được) hay collaborative (dựa user/item tương tự, không cần đặc trưng) hay kết hợp.</li>
    <li><strong>Cold start:</strong> user mới/item mới chưa có dữ liệu ⇒ hybrid, dùng đặc trưng nội dung hoặc thông tin nhân khẩu học.</li>
    <li><strong>Big Data:</strong> tìm user/item tương tự nhanh bằng LSH, clustering, giảm chiều; tính trên Spark/MapReduce.</li></ol></div>
+
+<!--exam-apps-->
+<h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
+<p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Cá nhân hoá học tập (Personalized Learning) <em>(ví dụ của thầy [B1 12:43]; thầy “chắc chắn sẽ cho ứng dụng này” [B5 00:00])</em></span>
+<p class="q"><strong>Đề:</strong> Áp dụng hệ gợi ý cho một bài toán thực tế.</p>
+<ol class="steps">
+<li><strong>Mô hình hoá.</strong> User = sinh viên; item = bài học/bài tập; rating = điểm (explicit) hoặc mức hoàn thành, thời gian làm (implicit). Utility matrix sinh viên × bài rất thưa (mỗi SV làm một phần nhỏ).</li>
+<li><strong>Collaborative filtering.</strong> Tìm SV có kết quả tương tự (centered cosine/Pearson trên điểm) hoặc bài tương tự (item-item); dự đoán điểm bài chưa làm bằng trung bình có trọng số độ tương tự; gợi ý bài “vừa sức” (dự đoán ở mức khá) thuộc chủ đề còn yếu. Ví dụ: hai bài tương tự có sim 0,41 và 0,59, SV đạt 2 và 3 ⇒ dự đoán (0,41·2 + 0,59·3)/1 ≈ 2,6.</li>
+<li><strong>Content-based.</strong> Đặc trưng bài: chủ đề, độ khó, kỹ năng; profile SV = trung bình có trọng số đặc trưng các bài làm tốt (trừ trung bình để thấy chủ đề yếu/mạnh) ⇒ gợi ý được bài mới và <em>giải thích được</em>.</li>
+<li><strong>Cold start & Big Data.</strong> SV mới: bài kiểm tra đầu vào, thông tin ngành (hybrid). Bài mới: content-based. Hàng triệu SV: tìm láng giềng nhanh bằng LSH/clustering, tính trên Spark.</li>
+<li><strong>Đánh giá.</strong> RMSE trên điểm dự đoán; precision@k (bài gợi ý có được làm và đạt không).</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> user/item/rating + ma trận thưa · CF và content-based, mỗi cách 1 ưu/nhược · cold start và cách xử lý.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Gợi ý sản phẩm thương mại điện tử <em>(slide: Amazon, Netflix)</em></span>
+<ol class="steps">
+<li><strong>Mô hình hoá.</strong> User = khách; item = sản phẩm; rating = số sao (explicit) hoặc mua/xem/thêm giỏ (implicit). Hàng chục triệu khách × triệu sản phẩm.</li>
+<li><strong>Chọn item-item CF.</strong> Tính độ tương tự giữa sản phẩm (“khách mua A cũng mua B”); dự đoán theo k sản phẩm giống nhất mà khách đã đánh giá. Item-item thường tốt hơn user-user vì “items are simpler, users have multiple tastes”; độ tương tự giữa sản phẩm ổn định nên tính trước offline được.</li>
+<li><strong>Nâng cao.</strong> Latent factor $\hat r = \mu + b_x + b_i + q_i\cdot p_x$ học bằng SGD có regularization – bắt được khách khó tính ($b_x$), sản phẩm được ưa chuộng ($b_i$) và sở thích ẩn.</li>
+<li><strong>Hiệu quả.</strong> Gợi ý trúng tăng doanh thu; độ tương tự tính trước giúp trả lời theo thời gian thực.</li>
+<li><strong>Hạn chế.</strong> Cold start sản phẩm mới, popularity bias (chỉ gợi ý hàng bán chạy), ma trận thưa.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> giải thích vì sao chọn item-item · nêu công thức dự đoán · nêu nhược điểm.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Gợi ý tin tức <em>(slide bài giảng)</em></span>
+<ol class="steps">
+<li><strong>Đặc điểm.</strong> Bài báo mới xuất hiện liên tục và “hết hạn” sau vài ngày ⇒ hầu hết item chưa có ai đọc ⇒ CF bị cold start (first rater).</li>
+<li><strong>Chọn content-based.</strong> Mỗi bài → vector TF-IDF của từ khoá (từ hiếm như tên riêng có IDF cao ⇒ trọng số lớn); profile người đọc = trung bình vector các bài đã đọc; gợi ý bài mới có cosine cao với profile.</li>
+<li><strong>Hiệu quả.</strong> Gợi ý được bài vừa đăng; không cần dữ liệu người khác; giải thích được (“vì bạn đọc về …”).</li>
+<li><strong>Hạn chế & khắc phục.</strong> Overspecialization (chỉ gợi ý một chủ đề) ⇒ trộn thêm tin nổi bật/CF (hybrid); người đọc mới chưa có profile ⇒ dùng tin phổ biến.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> lập luận vì sao content-based hợp hơn CF ở bài toán này.</p>
+</div>
+<!--/exam-apps-->
 </section><!--/apps-->
 <section class="card">
   <h2>8. Tóm tắt &amp; tự kiểm tra</h2>

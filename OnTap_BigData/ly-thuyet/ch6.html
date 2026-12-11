@@ -202,6 +202,43 @@
    <tr><td class="l">Xếp hạng sản phẩm/cửa hàng theo liên kết giới thiệu <em>(gợi ý của người soạn)</em></td><td class="l">Sản phẩm, “mua A rồi mua B”</td><td class="l">Sản phẩm trung tâm</td></tr>
   </table></div>
   <div class="callout idea"><span class="ct">💡 Ý tưởng lặp dùng ở nhiều nơi [B6 05:22]</span>Power iteration (PageRank), K-means (gán điểm ↔ tính lại tâm), huấn luyện Machine Learning/Deep Learning đều là: khởi tạo → lặp → dừng khi hai bước liên tiếp gần như không đổi.</div>
+
+<!--exam-apps-->
+<h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
+<p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Xếp hạng bài báo trong mạng trích dẫn <em>(slide: citation networks; thầy sẽ hỏi ứng dụng PageRank [B6 07:03])</em></span>
+<p class="q"><strong>Đề:</strong> Nêu ứng dụng của PageRank ngoài máy tìm kiếm.</p>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Hàng chục triệu bài báo; muốn biết bài nào có ảnh hưởng nhất để xếp hạng, gợi ý đọc.</li>
+<li><strong>Mô hình đồ thị.</strong> Đỉnh = bài báo; cạnh có hướng P → Q khi P trích dẫn Q. Mỗi bài “chia đều” độ quan trọng của nó cho các bài nó trích dẫn: $r_Q = \sum_{P\to Q} r_P/d_P$.</li>
+<li><strong>Tính toán.</strong> Lập ma trận M (cột stochastic), lặp $r \leftarrow \beta Mr + (1-\beta)/N$ với β ≈ 0,85 đến khi $\|r^{(t+1)} - r^{(t)}\|_1 < \varepsilon$ (khoảng 50 vòng). Teleport cần thiết vì có bài không trích dẫn ai (dead end) và nhóm bài chỉ trích dẫn lẫn nhau (spider trap).</li>
+<li><strong>Vì sao tốt hơn đếm trích dẫn.</strong> Đếm trích dẫn coi mọi trích dẫn như nhau; PageRank cho trích dẫn từ bài quan trọng giá trị cao hơn, và khó bị “bơm” bằng nhiều bài kém trích dẫn nhau. Ma trận M thưa ⇒ mỗi vòng tuyến tính theo số cạnh, chạy được trên MapReduce/Spark.</li>
+<li><strong>Hạn chế.</strong> Bài mới chưa kịp được trích dẫn bị điểm thấp; PageRank đo “ảnh hưởng chung”, không theo chủ đề (cần topic-specific PageRank).</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> nêu rõ đỉnh, cạnh, hướng cạnh · ý nghĩa điểm PageRank cao · vì sao cần teleport.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Tìm người có ảnh hưởng trên mạng xã hội <em>(slide: social networks)</em></span>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Doanh nghiệp muốn chọn KOL để quảng bá sản phẩm.</li>
+<li><strong>Đồ thị.</strong> Đỉnh = tài khoản; cạnh u → v khi u follow v (u “bỏ phiếu” cho v).</li>
+<li><strong>Cách làm.</strong> Chạy PageRank có teleport; xếp hạng giảm dần; lọc theo lĩnh vực.</li>
+<li><strong>Vì sao hợp lý.</strong> Người được nhiều người <em>có ảnh hưởng</em> theo dõi sẽ có điểm cao, không chỉ người có nhiều follower ảo (follower ảo ít được ai theo dõi nên điểm thấp, đóng góp nhỏ).</li>
+<li><strong>Hạn chế.</strong> Mạng hàng tỷ cạnh ⇒ r không vừa RAM, phải dùng block-stripe update; vẫn có thể bị thao túng bằng link farm.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> giải thích “link từ trang quan trọng có giá trị hơn”.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Nút quan trọng trong mạng truyền thông <em>(slide: communication networks)</em></span>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Nhà mạng muốn biết router/trạm nào quan trọng nhất để ưu tiên bảo vệ, dự phòng.</li>
+<li><strong>Đồ thị.</strong> Đỉnh = router/trạm; cạnh = kết nối, hướng theo luồng lưu lượng.</li>
+<li><strong>Cách làm & ý nghĩa.</strong> PageRank cao = nhiều luồng từ các nút quan trọng đổ về ⇒ nút “trung tâm”; hỏng nút này ảnh hưởng lớn ⇒ cần dự phòng.</li>
+<li><strong>Hạn chế.</strong> PageRank không tính băng thông/trọng số cạnh nếu không mở rộng mô hình.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> ánh xạ đúng đỉnh/cạnh và nói được kết quả dùng để làm gì.</p>
+</div>
+<!--/exam-apps-->
 </section><!--/apps-->
 <section class="card">
   <h2>9. Tóm tắt &amp; tự kiểm tra</h2>

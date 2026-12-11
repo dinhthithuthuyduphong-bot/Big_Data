@@ -278,6 +278,42 @@
    <li><strong>Message queue (Kafka) + Spark:</strong> IoT, mạng xã hội, giám sát bệnh nhân, smart irrigation – mọi hệ thống có nhiều nguồn và nhiều bên dùng dữ liệu.</li>
    <li><strong>Count-Min Sketch</strong> (top sản phẩm được xem nhiều), <strong>HyperLogLog</strong> (số người dùng khác nhau mỗi ngày) – chỉ cần biết <em>(gợi ý của người soạn)</em>.</li>
   </ul>
+
+<!--exam-apps-->
+<h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
+<p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Bloom filter: blacklist nợ xấu giữa các ngân hàng <em>(ví dụ của thầy [B5 14:40]; không dùng spam mail [B5 13:30])</em></span>
+<p class="q"><strong>Đề:</strong> Cho một ứng dụng Bloom filter (không dùng spam), mô tả cách làm, đánh giá hiệu quả và hạn chế.</p>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Ngân hàng A có danh sách S gồm số CCCD của khách nợ xấu (ví dụ m = 10 triệu). Ngân hàng B muốn biết người đến vay có trong S không, nhưng A không được gửi danh tính khách.</li>
+<li><strong>Cách làm.</strong> A tạo mảng n bit = 0 và k hàm hash. <em>Thêm</em>: mỗi CCCD trong S → k vị trí → bật lên 1. A chỉ gửi <em>mảng bit</em> cho B. <em>Kiểm tra</em> tại B: hash CCCD người vay; có bit 0 ⇒ chắc chắn không nợ xấu; cả k bit = 1 ⇒ có thể nợ xấu ⇒ thẩm định thêm.</li>
+<li><strong>Đánh giá hiệu quả (có số).</strong> n = 100 triệu bit ≈ 12,5 MB (lưu chuỗi CCCD cần hơn 100 MB); k ≈ $\frac nm\ln2 \approx 7$ ⇒ FP ≈ $(1-e^{-km/n})^k = (1-e^{-0{,}7})^7 \approx 0{,}8\%$. Kiểm tra O(k) = O(1), không phụ thuộc số khách (duyệt O(n), cây O(log n)). Không lưu dữ liệu gốc ⇒ chia sẻ không lộ danh tính. Không có false negative ⇒ người nợ xấu không lọt.</li>
+<li><strong>Hạn chế.</strong> False positive (khách tốt bị nghi – xử lý bằng kiểm tra lại; giảm bằng tăng n, chọn k hợp lý, k ≤ n/m); <strong>không xoá được</strong> khi khách trả hết nợ (đặt bit về 0 ảnh hưởng người khác); counting Bloom filter xoá được nhưng tốn bộ nhớ hơn nhiều [B5 16:12].</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> ứng dụng khác spam, nói rõ tập S · cách thêm/kiểm tra · O(1) + tiết kiệm bộ nhớ + không lộ dữ liệu · FP và không xoá được.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Reservoir sampling cho log truy vấn <em>(ví dụ của thầy [B5 07:03]; PDF tr.67–70)</em></span>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Máy tìm kiếm nhận luồng truy vấn không ngừng (100 GB, 1 TB, 10 TB…), nhưng bộ nhớ chỉ giữ được mẫu cố định 2 GB. Cần mẫu đại diện để trả lời “bao nhiêu % truy vấn bị lặp lại”.</li>
+<li><strong>Cách làm.</strong> Giữ s phần tử đầu; phần tử thứ n được giữ với xác suất s/n và thay một phần tử ngẫu nhiên trong mẫu. (Để trả lời câu hỏi theo user: băm user_id vào bucket, giữ toàn bộ truy vấn của các user được chọn – lấy mẫu theo key.)</li>
+<li><strong>Hiệu quả.</strong> Bộ nhớ cố định dù luồng dài vô hạn; mỗi phần tử đã thấy nằm trong mẫu với cùng xác suất s/n ⇒ phân bố mẫu giống toàn bộ dữ liệu. Ví dụ s = 10, n = 50 ⇒ mỗi phần tử có xác suất 0,2.</li>
+<li><strong>Hạn chế.</strong> Kết quả xấp xỉ; nếu lấy mẫu theo truy vấn (không theo user) thì câu hỏi về “truy vấn lặp của một user” sẽ bị ước lượng sai.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> ý tưởng D lớn → mẫu d nhỏ · xác suất s/n · bộ nhớ cố định.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Hệ thống tưới thông minh (Agriculture 4.0) <em>(smart irrigation – slide bài giảng Ch5)</em></span>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Cảm biến độ ẩm đất/nhiệt độ trên nhiều cánh đồng; bật bơm đúng lúc, tiết kiệm nước.</li>
+<li><strong>Kiến trúc.</strong> Cảm biến (MQTT) → gateway (<em>edge</em>: bật bơm ngay khi đất quá khô, chạy cả khi mất mạng) → tầng thu thập → <em>Kafka</em> (topic theo loại cảm biến) → <em>Spark Streaming</em> trên <em>fog/cloud</em> (sliding window 10 phút, độ ẩm trung bình từng khu) → in-memory store (trạng thái hiện tại) + long-term store (lịch sử, batch analytics kết hợp dự báo thời tiết) → app cho nông dân.</li>
+<li><strong>Delivery semantics.</strong> Lệnh bật bơm dùng at-least-once + idempotent (“đặt bơm khu A = ON đến 10:30”) – không mất lệnh, nhận trùng không tưới gấp đôi.</li>
+<li><strong>Hiệu quả.</strong> Phản ứng tức thời tại edge, phân tích dài hạn ở cloud; Kafka tách nguồn và bên dùng nên thêm cảm biến/ứng dụng mới dễ dàng.</li>
+<li><strong>Hạn chế.</strong> Chi phí thiết bị, cảm biến hỏng (veracity), kết nối mạng ở nông thôn.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> nêu đủ các tầng · vai trò Kafka và Spark · edge/fog/cloud · chọn delivery semantics có lý do.</p>
+</div>
+<!--/exam-apps-->
 </section><!--/apps-->
 <section class="card">
   <h2>8. Tóm tắt &amp; tự kiểm tra</h2>

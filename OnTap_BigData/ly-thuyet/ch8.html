@@ -237,6 +237,42 @@
    <tr><td class="l">Nhóm sinh viên theo năng lực để Personalized Learning <em>(gợi ý của người soạn)</em></td><td class="l">Sinh viên (điểm từng chủ đề)</td><td class="l">K-means, chọn k bằng elbow</td></tr>
   </table></div>
   <div class="callout idea"><span class="ct">💡 Trả lời “hiệu quả ở đâu?”</span>K-means $O(tkn)$ – tuyến tính theo số điểm, chạy song song được (MapReduce-KMeans); nhưng phải chọn k (elbow), nhạy ngoại lai, chỉ tìm cụm lồi. Hierarchical không cần k nhưng $O(N^2\log N)$ – không hợp dữ liệu rất lớn.</div>
+
+<!--exam-apps-->
+<h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
+<p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Phân khúc khách hàng viễn thông bằng K-means <em>(slide bài giảng; thầy dặn “đặt nặng vào K-means” [B5 01:12])</em></span>
+<p class="q"><strong>Đề:</strong> Nêu một ứng dụng của K-means: dữ liệu, các bước, chọn k, hạn chế.</p>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Nhà mạng 10 triệu thuê bao muốn chia khách thành nhóm để thiết kế gói cước, dự đoán chi tiêu.</li>
+<li><strong>Dữ liệu.</strong> Mỗi khách là vector: phút gọi/tháng, GB data, số SMS, chi tiêu, thời gian dùng mạng. <em>Chuẩn hoá</em> (z-score hoặc min-max) vì các đặc trưng khác thang đo – không chuẩn hoá thì chi tiêu (hàng trăm nghìn) lấn át GB data.</li>
+<li><strong>Thuật toán.</strong> (1) Chọn k và k tâm ban đầu (chọn các điểm xa nhau). (2) Gán mỗi khách vào tâm gần nhất (Euclid). (3) Tính lại tâm = trung bình các điểm trong cụm. (4) Lặp đến khi không điểm nào đổi cụm.</li>
+<li><strong>Chọn k.</strong> Chạy k = 1, 2, 4, 8…; vẽ khoảng cách trung bình tới tâm: giảm nhanh đến k đúng rồi gần như không đổi ⇒ chọn k ở “khuỷu tay” (elbow) [PDF tr.61]; kiểm tra thêm bằng silhouette.</li>
+<li><strong>Hiệu quả & hạn chế.</strong> Độ phức tạp $O(tkn)$ – tuyến tính theo số khách (ví dụ t = 20, k = 5, n = $10^7$ ⇒ $10^9$ phép tính khoảng cách), bước gán chạy song song trên MapReduce/Spark. Hạn chế: phải chọn k, nhạy ngoại lai và tâm khởi tạo, chỉ tìm cụm lồi; dữ liệu không vừa RAM ⇒ dùng BFR.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> dữ liệu + chuẩn hoá · đủ 4 bước · elbow · ≥ 2 hạn chế.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Tìm điểm nóng giao thông từ dữ liệu GPS <em>(slide: GPS clustering)</em></span>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Hàng tỷ bản ghi GPS taxi; muốn biết khu vực hay ùn tắc theo giờ.</li>
+<li><strong>Cách làm.</strong> Lọc các điểm có tốc độ thấp (&lt; 10 km/h) trong giờ cao điểm; phân cụm theo (vĩ độ, kinh độ) bằng K-means; mỗi tâm cụm = một điểm nóng; kích thước cụm = mức độ nghiêm trọng.</li>
+<li><strong>Hiệu quả.</strong> Từ hàng tỷ điểm còn vài chục điểm nóng để cơ quan quản lý hành động (phân luồng, chỉnh đèn).</li>
+<li><strong>Hạn chế.</strong> Ùn tắc thường kéo dài theo tuyến đường (hình dài, cong) – K-means chỉ tìm cụm tròn/lồi ⇒ có thể dùng CURE hoặc phương pháp theo mật độ.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> nêu điểm dữ liệu và độ đo · biết giới hạn hình dạng cụm của K-means.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Phân loại thiên thể SDSS bằng BFR <em>(slide bài giảng)</em></span>
+<ol class="steps">
+<li><strong>Bài toán.</strong> ~2 tỷ thiên thể, mỗi thiên thể 7 chiều (cường độ bức xạ ở các dải tần); không vừa bộ nhớ.</li>
+<li><strong>Cách làm.</strong> BFR đọc từng “memory-load”; điểm gần cụm (Mahalanobis &lt; $3\sqrt d$) đưa vào Discard Set, chỉ lưu N, SUM, SUMSQ (2d + 1 = 15 số mỗi cụm); điểm còn lại gom thành mini-cluster (CS) hoặc để riêng (RS).</li>
+<li><strong>Hiệu quả.</strong> Mỗi điểm chỉ đọc một lần; bộ nhớ chỉ giữ thống kê tóm tắt thay vì 2 tỷ điểm.</li>
+<li><strong>Hạn chế.</strong> Giả định cụm phân bố chuẩn, trục song song trục toạ độ.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> giải thích vì sao K-means thường không dùng được (dữ liệu trên đĩa) và BFR khắc phục thế nào.</p>
+</div>
+<!--/exam-apps-->
 </section><!--/apps-->
 <section class="card">
   <h2>9. Tóm tắt &amp; tự kiểm tra</h2>

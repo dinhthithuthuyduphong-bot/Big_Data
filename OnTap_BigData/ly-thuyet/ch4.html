@@ -257,6 +257,42 @@ Năng lượng = $\sum_i \sigma_i^2$. Giữ k nhỏ nhất sao cho $\frac{\sum_{
    <tr><td class="l">Trực quan hoá dữ liệu nhiều chiều <em>(gợi ý của người soạn)</em></td><td class="l">Chiếu xuống 2–3 chiều để vẽ</td><td class="l">PCA</td></tr>
   </table></div>
   <div class="callout idea"><span class="ct">💡 Trả lời “hiệu quả ở đâu?”</span>Ít chiều ⇒ tính toán và lưu trữ ít hơn [B3 07:03], loại nhiễu/dư thừa, dễ trực quan. Với ma trận lớn và thưa: CUR tốt hơn SVD về bộ nhớ và thời gian [PDF tr.27–28].</div>
+
+<!--exam-apps-->
+<h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
+<p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Hệ gợi ý trên ma trận user × sản phẩm: SVD hay CUR? <em>([B3 05:25–08:13], [PDF tr.27–28])</em></span>
+<p class="q"><strong>Đề:</strong> Ma trận 10 triệu user × 1 triệu sản phẩm rất thưa. Dùng kỹ thuật giảm chiều nào? Giải thích.</p>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Muốn tìm “concept” ẩn (thể loại, sở thích) để dự đoán rating và tìm user tương tự trên ma trận $10^{13}$ ô nhưng phần lớn bằng 0.</li>
+<li><strong>Giảm chiều làm gì.</strong> Chiếu mỗi user từ 1 triệu chiều (sản phẩm) xuống k concept (ví dụ k = 50) ⇒ so sánh, dự đoán trong không gian nhỏ; hai user không có sản phẩm chung vẫn so được qua concept.</li>
+<li><strong>So sánh.</strong> SVD $A = U\Sigma V^T$: xấp xỉ hạng k <em>tối ưu</em> nhưng U, V <strong>đặc</strong> dù A thưa ⇒ $10^7\times50$ số khác 0 cho U – tốn bộ nhớ, tính lâu, concept khó diễn giải. CUR: C, R là cột/hàng <strong>thật</strong> của A (lấy mẫu theo bình phương chuẩn) ⇒ vẫn thưa, U nhỏ ⇒ ít bộ nhớ, nhanh; diễn giải được (cột = sản phẩm thật).</li>
+<li><strong>Kết luận.</strong> Chọn <strong>CUR</strong> cho ma trận rất lớn và thưa; chấp nhận sai số lớn hơn SVD một chút. Ví dụ slide: mạng tác giả – hội nghị DBLP 428K × 3659, CUR nhanh và ít bộ nhớ hơn SVD.</li>
+<li><strong>Hạn chế.</strong> CUR là ngẫu nhiên, độ chính xác tăng chậm hơn khi tăng số cột/hàng; có thể chọn trùng cột quan trọng.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> SVD đặc vs CUR thưa · CUR dùng cột/hàng thật · kết luận theo bộ nhớ/tính toán vs độ chính xác.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Nén ảnh / nhận dạng khuôn mặt bằng PCA <em>(slide bài giảng – ứng dụng PCA)</em></span>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Ảnh khuôn mặt 100×100 = 10 000 chiều; kho hàng triệu ảnh; cần lưu gọn và so khớp nhanh.</li>
+<li><strong>Giải pháp.</strong> Trừ ảnh trung bình, tính các vector riêng của ma trận hiệp phương sai (PCA); giữ k trục đầu (ví dụ k = 100) sao cho giữ 80–90% năng lượng (phương sai). Mỗi ảnh → 100 hệ số.</li>
+<li><strong>Hiệu quả.</strong> Lưu trữ giảm 10 000/100 = 100 lần; so khớp hai khuôn mặt trên 100 số thay vì 10 000; bỏ được nhiễu nằm ở các trục phương sai nhỏ.</li>
+<li><strong>Hạn chế.</strong> PCA tuyến tính – nhạy với ánh sáng, góc chụp; cần chọn k hợp lý (k lớn quá thì không nén được, nhỏ quá thì mất chi tiết).</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> nói được “giữ trục có phương sai lớn nhất” · quy tắc 80–90% năng lượng · lợi ích lưu trữ/tính toán có con số.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Phát hiện bất thường bằng lỗi tái tạo <em>(slide bài giảng – autoencoder; ngoài PDF ôn tập)</em></span>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Hàng nghìn cảm biến trong nhà máy; muốn phát hiện thiết bị hoạt động bất thường.</li>
+<li><strong>Giải pháp.</strong> Học không gian chiều thấp từ dữ liệu bình thường (PCA/SVD hoặc autoencoder). Với điểm mới: chiếu xuống rồi dựng lại; lỗi tái tạo $\|x - \hat x\|$ lớn ⇒ điểm không giống dữ liệu bình thường ⇒ bất thường.</li>
+<li><strong>Hiệu quả.</strong> Không cần nhãn “lỗi”; tính nhanh trên dữ liệu luồng.</li>
+<li><strong>Hạn chế.</strong> Phải chọn ngưỡng lỗi; nếu dữ liệu huấn luyện đã lẫn bất thường thì mô hình học sai.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> giải thích được vì sao lỗi tái tạo cao = bất thường.</p>
+</div>
+<!--/exam-apps-->
 </section><!--/apps-->
 <section class="card">
   <h2>8. Tóm tắt &amp; tự kiểm tra</h2>

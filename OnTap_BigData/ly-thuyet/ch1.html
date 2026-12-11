@@ -189,6 +189,46 @@
    <tr><td class="l">Nông nghiệp 4.0</td><td class="l">Tưới tiêu theo cảm biến độ ẩm/nhiệt</td><td class="l">Velocity</td><td class="l">Streaming + edge/fog (ví dụ smart irrigation trong slide bài giảng Ch5)</td></tr>
   </table></div>
   <p class="muted">Các dòng không ghi “ví dụ của thầy” là gợi ý của người soạn, dựa trên các lĩnh vực trong PDF tr.8.</p>
+
+<!--exam-apps-->
+<h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
+<p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Y tế: giám sát bệnh nhân ICU <em>(ví dụ của thầy [B1 01:32])</em></span>
+<p class="q"><strong>Đề:</strong> Nêu một ứng dụng Big Data trong y tế, phân tích theo các V và đề xuất giải pháp.</p>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Phòng ICU có nhiều giường, mỗi giường gắn monitor đo nhịp tim, SpO₂, huyết áp, nhịp thở… liên tục. Khi chỉ số bất thường phải báo bác sĩ trong vài giây; đồng thời bệnh viện muốn lưu lại để phân tích, dự báo diễn biến xấu.</li>
+<li><strong>Vì sao là Big Data (các V).</strong> <em>Velocity</em> – thách thức chính: dữ liệu đến từng giây, xử lý chậm là nguy hiểm tính mạng. <em>Volume</em>: chỉ 50 giường × 10 chỉ số × 1 mẫu/giây × 86 400 s ≈ 43 triệu mẫu/ngày, chưa kể tín hiệu ECG hàng trăm mẫu/giây. <em>Variety</em>: chuỗi số, sóng tín hiệu, ảnh chụp, ghi chú văn bản của bác sĩ. <em>Veracity</em>: cảm biến tuột, mất tín hiệu, giá trị sai gây báo động giả.</li>
+<li><strong>Giải pháp – kiến trúc streaming.</strong> Monitor → tầng thu thập (gateway của khoa) → message queue <em>Kafka</em> (mỗi loại chỉ số một topic; nhiều bên cùng dùng: màn hình trực, hệ cảnh báo, hồ sơ bệnh án) → <em>Spark Streaming</em> tính trên cửa sổ trượt (ví dụ trung bình 30 giây), so ngưỡng, loại outlier → cảnh báo bác sĩ. Lưu in-memory store để hiển thị tức thời, long-term store (HDFS) cho phân tích sau (phân cụm hồ sơ bệnh nhân, dự báo).</li>
+<li><strong>Vì sao hiệu quả.</strong> Xử lý luồng cho kết quả ngay khi dữ liệu đến thay vì chờ lưu rồi chạy batch; message queue tách nơi sinh và nơi dùng dữ liệu (N-to-N), thêm bên dùng mới không ảnh hưởng thiết bị; cửa sổ thời gian + lọc outlier giảm báo động giả.</li>
+<li><strong>Hạn chế / lưu ý.</strong> Cần đảm bảo không mất cảnh báo (delivery at-least-once), bảo mật dữ liệu bệnh nhân, và hệ thống dự phòng khi mạng lỗi (xử lý tại edge ngay đầu giường).</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> chỉ ra Velocity là cốt lõi · nêu ≥ 2 V khác có giải thích gắn bài toán · kiến trúc có Kafka + Spark · xử lý dữ liệu sai/thiếu.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Giáo dục: cá nhân hoá học tập <em>(ví dụ của thầy [B1 12:43])</em></span>
+<p class="q"><strong>Đề:</strong> Ứng dụng Big Data trong giáo dục.</p>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Mỗi sinh viên có năng lực khác nhau nhưng đang học chung một lộ trình. Mục tiêu: gợi ý cho từng người bài học/bài tập tiếp theo phù hợp (Personalized Learning).</li>
+<li><strong>Dữ liệu & các V.</strong> Dữ liệu quá khứ của người học (điểm, thời gian làm, số lần làm lại, video đã xem) + dữ liệu môn học (chủ đề, độ khó). <em>Volume</em>: hàng chục nghìn SV × hàng nghìn bài × nhiều năm; <em>Variety</em>: điểm số, log click, bài làm văn bản, video.</li>
+<li><strong>Giải pháp.</strong> Xây utility matrix sinh viên × bài (rất thưa). Dùng <em>Recommendation System</em>: collaborative filtering – tìm SV có kết quả tương tự (Pearson) để dự đoán bài phù hợp; content-based – profile SV theo chủ đề làm tốt/kém, gợi ý bài cùng chủ đề còn yếu. SV mới (cold start): bài kiểm tra đầu vào.</li>
+<li><strong>Vì sao hiệu quả.</strong> Mỗi người nhận lộ trình riêng thay vì một lộ trình chung; hệ thống tự cập nhật khi có điểm mới; tính toán trên Spark nên mở rộng được khi số SV tăng.</li>
+<li><strong>Hạn chế.</strong> Cold start; dữ liệu thưa; cần chọn rating hợp lý (điểm cao chưa chắc là “thích”); quyền riêng tư dữ liệu học tập.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> xác định user – item – rating · gọi đúng tên kỹ thuật (Recommender, CF/content-based) · nói được dữ liệu quá khứ của người học + dữ liệu môn học · nêu cold start.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Smart City: giao thông <em>(gợi ý của người soạn, lĩnh vực trong PDF tr.8)</em></span>
+<p class="q"><strong>Đề:</strong> Ứng dụng Big Data trong thành phố thông minh.</p>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Phát hiện ùn tắc sớm, điều khiển đèn tín hiệu thích ứng, gợi ý tuyến đường.</li>
+<li><strong>Các V.</strong> 1 triệu cảm biến × 200 B/giây ⇒ $10^6\times200\times86\,400 \approx 17$ TB/ngày (Volume), đến liên tục (Velocity), thêm camera và bài đăng mạng xã hội (Variety), cảm biến hỏng (Veracity).</li>
+<li><strong>Giải pháp.</strong> Streaming (Kafka → Spark) tính mật độ xe theo cửa sổ 5 phút; reservoir sampling giữ mẫu đại diện cho lưu trữ lâu dài; K-means trên toạ độ các điểm ùn tắc để tìm “điểm nóng”; dashboard bản đồ nhiệt tổng hợp theo mức chi tiết (LOD).</li>
+<li><strong>Vì sao hiệu quả.</strong> Quyết định trong vài giây; dữ liệu khổng lồ được tóm tắt thành vài cụm/điểm nóng để người quản lý hành động.</li>
+<li><strong>Hạn chế.</strong> Chi phí hạ tầng cảm biến, dữ liệu nhiễu, quyền riêng tư (camera, GPS).</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> có con số ước lượng Volume · mỗi nhu cầu ghép với một kỹ thuật cụ thể của môn và giải thích vì sao.</p>
+</div>
+<!--/exam-apps-->
 </section><!--/apps-->
 <section class="card">
   <h2>7. Tóm tắt &amp; tự kiểm tra</h2>

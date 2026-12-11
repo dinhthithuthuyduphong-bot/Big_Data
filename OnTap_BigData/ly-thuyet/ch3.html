@@ -278,6 +278,44 @@ Hyperplane có pháp tuyến $r = [0{,}5; -0{,}2]$; $h_r(v) = 1$ nếu $r\cdot v
    <tr><td class="l">Gộp hồ sơ khách hàng trùng giữa các hệ thống <em>(gợi ý của người soạn)</em></td><td class="l">Hồ sơ → tập shingle của tên/địa chỉ</td><td class="l">Jaccard + LSH, chọn r, b theo ngưỡng mong muốn</td></tr>
   </table></div>
   <div class="callout idea"><span class="ct">💡 Trả lời “hiệu quả ở đâu?”</span>MinHash nén vector dài thành ~100 số mà xác suất trùng = Jaccard ⇒ so nhanh. LSH chỉ sinh <em>cặp ứng viên</em> ⇒ tránh $N^2$. Chỉnh r, b để dời ngưỡng: muốn ít bỏ sót (FN) thì tăng b; muốn ít báo nhầm (FP) thì tăng r.</div>
+
+<!--exam-apps-->
+<h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
+<p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Phát hiện đạo văn giữa các luận văn <em>(ví dụ thầy nói [B2 00:00])</em></span>
+<p class="q"><strong>Đề:</strong> Nêu một ứng dụng của tìm đối tượng tương tự, mô tả cách áp dụng và đánh giá hiệu quả.</p>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Kho 1 triệu luận văn; cần tìm các cặp có nội dung gần giống nhau (sao chép).</li>
+<li><strong>Vì sao khó.</strong> So mọi cặp: $\binom{10^6}{2} \approx 5\cdot10^{11}$ cặp – với $10^6$ phép so/giây mất ~5 ngày, và mỗi văn bản rất dài.</li>
+<li><strong>Giải pháp 3 bước.</strong> (1) <em>Shingling</em>: mỗi luận văn → tập k-shingle (k ≈ 9 ký tự hoặc 3 từ liên tiếp); độ giống = <strong>Jaccard</strong>. (2) <em>MinHash</em>: nén mỗi tập thành chữ ký 100 số (~400 B/văn bản, cả kho ~400 MB vừa RAM), với tính chất $P[h(A) = h(B)] = J(A,B)$. (3) <em>LSH</em>: chia chữ ký b = 20 băng × r = 5 hàng, chỉ những cặp trùng ≥ 1 băng mới so Jaccard thật.</li>
+<li><strong>Hiệu quả (có số).</strong> Ngưỡng ≈ $(1/20)^{1/5} \approx 0{,}55$. Cặp giống 80% được phát hiện với xác suất $1-(1-0{,}8^5)^{20} \approx 99{,}96\%$; cặp chỉ giống 30% bị đưa vào kiểm tra nhầm ~4,7% – chỉ tốn thêm thời gian, không sai kết quả cuối. Số cặp phải so giảm từ $5\cdot10^{11}$ xuống còn số cặp ứng viên nhỏ.</li>
+<li><strong>Hạn chế & điều chỉnh.</strong> Có false negative/positive; muốn ít bỏ sót hơn thì tăng b (giảm r), muốn ít báo nhầm thì tăng r. Đạo văn có diễn đạt lại (paraphrase) thì shingle ký tự khó phát hiện.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> đối tượng → tập shingle · độ đo Jaccard · vì sao MinHash (nén, giữ Jaccard) · vì sao LSH (tránh $N^2$) · chọn r, b.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Khách hàng mua giống nhau để gợi ý <em>(slide bài giảng)</em></span>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Sàn thương mại điện tử có hàng chục triệu khách; muốn tìm nhanh những khách có giỏ hàng giống nhau để gợi ý sản phẩm.</li>
+<li><strong>Biểu diễn.</strong> Mỗi khách = tập sản phẩm đã mua; độ giống = Jaccard (chỉ quan tâm có mua hay không).</li>
+<li><strong>Giải pháp.</strong> MinHash mỗi tập thành chữ ký; LSH chia băng ⇒ mỗi khách chỉ cần so với các khách rơi cùng bucket; với các khách tương tự, gợi ý sản phẩm họ đã mua mà khách này chưa mua.</li>
+<li><strong>Hiệu quả.</strong> Tìm láng giềng gần đúng trong thời gian gần tuyến tính thay vì $N^2$; là bước tăng tốc cho Recommender (Ch.7).</li>
+<li><strong>Hạn chế.</strong> Jaccard bỏ qua số lượng/giá trị đánh giá; khách mua quá ít (cold start) khó tìm láng giềng.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> nêu rõ vector/tập đặc trưng · độ đo · liên hệ ứng dụng cuối (gợi ý).</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Tìm ảnh tương tự (scene completion) <em>(PDF tr.10)</em></span>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Muốn lấp vùng bị xoá trong ảnh bằng phần tương ứng của ảnh giống nhất trong kho hàng triệu ảnh.</li>
+<li><strong>Biểu diễn.</strong> Mỗi ảnh → vector đặc trưng nhiều chiều (hàng nghìn chiều); độ đo cosine (góc) hoặc Euclid – không phải tập nên không dùng Jaccard/MinHash.</li>
+<li><strong>Giải pháp.</strong> LSH tương ứng độ đo: cosine ⇒ random hyperplane (hash = phía của vector so với siêu phẳng ngẫu nhiên); Euclid ⇒ chiếu lên đường thẳng ngẫu nhiên, chia đoạn độ dài w. Ghép nhiều hàm bằng AND/OR (băng) để đạt ngưỡng mong muốn.</li>
+<li><strong>Hiệu quả.</strong> Chỉ so ảnh trong cùng bucket ⇒ truy vấn nhanh trên kho cực lớn.</li>
+<li><strong>Hạn chế.</strong> Chất lượng phụ thuộc vector đặc trưng; cần nhiều bảng băm để ít bỏ sót ⇒ tốn bộ nhớ.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> biết chọn họ LSH theo độ đo (Jaccard → MinHash; cosine → hyperplane; Euclid → chiếu).</p>
+</div>
+<!--/exam-apps-->
 </section><!--/apps-->
 <section class="card">
   <h2>9. Tóm tắt &amp; tự kiểm tra</h2>

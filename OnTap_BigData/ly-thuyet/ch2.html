@@ -278,6 +278,44 @@ counts.saveAsTextFile("hdfs://.../out")   # action</code></pre>
    <tr><td class="l">Người theo dõi chung trên mạng xã hội có hướng <em>(gợi ý, biến thể bài bạn chung)</em></td><td class="l">(người được theo dõi X, người theo dõi Y) → đảo thành (cặp, …)</td><td class="l">Giao</td></tr>
   </table></div>
   <p><strong>Vì sao hiệu quả?</strong> “Bring computation to data” [PDF tr.30]: mỗi máy xử lý phần dữ liệu trên đĩa của nó, song song; framework lo phân phối, shuffle, chịu lỗi.</p>
+
+<!--exam-apps-->
+<h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
+<p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Gợi ý kết bạn bằng bạn chung <em>(PDF tr.35–37; thầy nói chắc chắn có bài kiểu này [B4 05:20–12:40])</em></span>
+<p class="q"><strong>Đề:</strong> Mạng xã hội có danh sách bạn của mỗi người (hàng tỷ dòng). Thiết kế MapReduce tìm bạn chung của mọi cặp bạn bè.</p>
+<ol class="steps">
+<li><strong>Bài toán & vì sao cần MapReduce.</strong> Hàng tỷ người, mỗi người hàng trăm bạn ⇒ dữ liệu không vừa một máy; tính giao danh sách cho từng cặp trên một máy mất quá lâu.</li>
+<li><strong>Nghĩ Reduce trước.</strong> Bạn chung của (A, B) = bạn(A) ∩ bạn(B) ⇒ reducer phải nhận key = cặp (A, B) <em>đã sắp thứ tự</em>, values = [bạn(A), bạn(B)].</li>
+<li><strong>Map.</strong> <code>Map(person, friends): for f in friends: Emit(sorted(person, f), friends)</code>. Ví dụ A → B, C, D phát (A,B):{B,C,D}, (A,C):{B,C,D}, (A,D):{B,C,D}.</li>
+<li><strong>Reduce.</strong> <code>Reduce((x,y), [L1, L2]): Emit((x,y), L1 ∩ L2)</code>. Ví dụ (A,B) nhận {B,C,D} và {A,C,D} ⇒ bạn chung {C, D}.</li>
+<li><strong>Vì sao hiệu quả.</strong> Mỗi máy xử lý phần dữ liệu trên đĩa của mình (“bring computation to data” [PDF tr.30]); các cặp khác nhau được reduce song song; framework lo shuffle và chịu lỗi. <strong>Lưu ý:</strong> không sắp thứ tự cặp thì (B,A) và (A,B) về hai reducer khác nhau ⇒ sai.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> key là cặp đã sắp thứ tự · value là danh sách bạn · Reduce lấy giao · chạy đúng trên ví dụ nhỏ.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Đếm lượt truy cập mỗi URL từ log web <em>(biến thể word count, PDF tr.34)</em></span>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Log server hàng TB/ngày, mỗi dòng có một URL. Cần biết mỗi URL được truy cập bao nhiêu lần.</li>
+<li><strong>Map.</strong> Đọc từng dòng, phát <code>(URL, 1)</code>.</li>
+<li><strong>Combiner.</strong> Cộng các cặp cùng URL ngay trên máy mapper (cộng là phép distributive nên combiner = reducer) ⇒ thay hàng triệu cặp (/home, 1) bằng một cặp (/home, 1 000 000) ⇒ giảm mạnh dữ liệu shuffle qua mạng.</li>
+<li><strong>Reduce.</strong> Cộng các giá trị: <code>(URL, Σ)</code>.</li>
+<li><strong>Vì sao hiệu quả / hạn chế.</strong> Tuyến tính theo dữ liệu, thêm máy là chạy nhanh hơn. Nếu muốn <em>trung bình</em> thời gian phản hồi mỗi URL thì combiner không được tính trung bình trực tiếp – phải phát &lt;tổng, số lượng&gt;.</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> đúng key/value · biết dùng combiner và giải thích vì sao dùng được.</p>
+</div>
+
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Doanh thu trung bình mỗi cửa hàng <em>(gợi ý của người soạn)</em></span>
+<ol class="steps">
+<li><strong>Bài toán.</strong> Chuỗi bán lẻ có hàng tỷ hoá đơn (mã cửa hàng, số tiền) nằm trên nhiều máy; cần giá trị hoá đơn trung bình theo cửa hàng.</li>
+<li><strong>Map.</strong> Phát <code>(mã cửa hàng, &lt;số tiền, 1&gt;)</code>.</li>
+<li><strong>Combiner.</strong> Cộng từng thành phần: <code>&lt;Σ tiền, Σ đếm&gt;</code> – không tính trung bình ở đây vì “trung bình của trung bình” sai (ví dụ (95 + 80)/2 = 87,5 ≠ 90).</li>
+<li><strong>Reduce.</strong> Cộng tổng S và đếm C của các combiner, phát <code>S / C</code>.</li>
+<li><strong>Vì sao đúng & hiệu quả.</strong> Tổng và đếm đều distributive ⇒ combiner chạy 0, 1 hay nhiều lần đều đúng; lưu lượng mạng nhỏ (mỗi mapper chỉ gửi một cặp cho mỗi cửa hàng).</li>
+</ol>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> nhận ra trung bình không distributive · sửa bằng &lt;sum, count&gt;.</p>
+</div>
+<!--/exam-apps-->
 </section><!--/apps-->
 <section class="card">
   <h2>9. Tóm tắt &amp; tự kiểm tra</h2>
