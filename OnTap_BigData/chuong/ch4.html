@@ -81,7 +81,7 @@
   <div class="mcq" data-answer="C" data-tag="Quiz LMS">
     <div class="stem">Cho $M = \begin{bmatrix}1&amp;2\\2&amp;4\\3&amp;6\end{bmatrix}$. Có thể kết luận gì mà không cần tính $M^TM$?</div>
     <ol class="choices"><li>M có hạng 2</li><li>PCA không thể giảm M về 1 chiều mà không mất thông tin</li><li>M có hạng 1</li><li>Cả hai trị riêng của $M^TM$ đều dương</li></ol>
-    <div class="why">Cột 2 = 2 × cột 1 ⇒ rank = 1. Do đó $M^TM$ có một trị riêng bằng 0 và PCA giảm về 1 chiều <em>không mất thông tin</em>.</div>
+    <div class="why">Cột 2 = 2 × cột 1 ⇒ hai cột phụ thuộc tuyến tính ⇒ rank = 1. Khi đó $M^TM$ (2×2) có định thức 0 ⇒ một trị riêng bằng 0, nghĩa là theo hướng vector riêng thứ hai dữ liệu không biến thiên chút nào ⇒ chiếu lên vector riêng thứ nhất (PCA 1 chiều) giữ 100% năng lượng, <em>không mất thông tin</em>.</div>
   </div>
 
   <div class="mcq" data-answer="C" data-tag="Quiz LMS">
@@ -99,7 +99,7 @@
   <div class="mcq" data-answer="B" data-tag="Quiz LMS">
     <div class="stem">Ma trận có $\sigma = [10, 6, 3, 1]$. Muốn giữ ít nhất 90% năng lượng (tổng bình phương giá trị kỳ dị), k nhỏ nhất là:</div>
     <ol class="choices"><li>3</li><li>2</li><li>1</li><li>4</li></ol>
-    <div class="why">Năng lượng: 100, 36, 9, 1 (tổng 146). k = 1: 100/146 = 68,5%; k = 2: 136/146 = <strong>93,2%</strong> ≥ 90% ⇒ k = 2.</div>
+    <div class="why">Bước 1: năng lượng = bình phương giá trị kỳ dị: 100, 36, 9, 1 ⇒ tổng 146. Bước 2: k = 1 giữ 100/146 = 68,5% (&lt; 90%). Bước 3: k = 2 giữ (100 + 36)/146 = 136/146 = <strong>93,2%</strong> ≥ 90% ⇒ k nhỏ nhất là 2.</div>
   </div>
 
   <div class="mcq" data-answer="B" data-tag="Quiz LMS">
@@ -141,11 +141,16 @@
       <li data-ans="2" data-tol="0.001">Trị riêng nhỏ $\lambda_2$</li>
     </ul>
     <div class="sol">
-      <p>$\det(M-\lambda I) = (3-\lambda)(6-\lambda) - 4 = \lambda^2 - 9\lambda + 14 = 0 \Rightarrow \lambda_1 = 7,\ \lambda_2 = 2$.</p>
-      <p>λ = 7: $3x + 2y = 7x \Rightarrow y = 2x$ ⇒ $e_1 = \frac1{\sqrt5}[1, 2]^T \approx [0{,}447;\ 0{,}894]$.</p>
-      <p>λ = 2: $3x + 2y = 2x \Rightarrow x = -2y$ ⇒ $e_2 = \frac1{\sqrt5}[2, -1]^T$ (hoặc $[-2,1]/\sqrt5$).</p>
-      <p><strong>Power iteration:</strong> $Mx_0 = [5, 8]$, $\|\cdot\| = \sqrt{89} = 9{,}434$ ⇒ $x_1 = [0{,}530;\ 0{,}848]$. $Mx_1 = [3{,}286;\ 6{,}148]$, chuẩn 6,971 ⇒ $x_2 = [0{,}471;\ 0{,}882]$ → hội tụ về $[0{,}447;\ 0{,}894]$; $\lambda_1 = x^TMx \approx 7$.</p>
-      <p>Trị riêng thứ hai: lặp tiếp trên $M^* = M - \lambda_1 x x^T$.</p>
+      <p><strong>Bước 1 – Phương trình đặc trưng.</strong> Trị riêng là nghiệm của $\det(M-\lambda I) = 0$:
+$$\begin{aligned}\det\begin{bmatrix}3-\lambda & 2\\ 2 & 6-\lambda\end{bmatrix} &= (3-\lambda)(6-\lambda) - 2\cdot2\\ &= 18 - 9\lambda + \lambda^2 - 4\\ &= \lambda^2 - 9\lambda + 14.\end{aligned}$$
+Giải $\lambda^2 - 9\lambda + 14 = 0$: $\Delta = 81 - 56 = 25$ ⇒ $\lambda = (9\pm5)/2$ ⇒ <strong>$\lambda_1 = 7$, $\lambda_2 = 2$</strong>. Kiểm tra: tổng = 9 = vết (3+6), tích = 14 = định thức (18−4) ✔.</p>
+<p><strong>Bước 2 – Vector riêng của λ = 7.</strong> Giải $(M-7I)x = 0$: hàng 1: $-4x + 2y = 0 \Rightarrow y = 2x$. Chọn $x = 1$ ⇒ $[1, 2]$; chuẩn hoá chia $\sqrt{1^2+2^2} = \sqrt5$: $e_1 = [1/\sqrt5,\ 2/\sqrt5] \approx [0{,}447;\ 0{,}894]$.</p>
+<p><strong>Bước 3 – Vector riêng của λ = 2.</strong> $(M-2I)x = 0$: hàng 1: $x + 2y = 0 \Rightarrow x = -2y$. Chọn $y = -1$ ⇒ $[2, -1]$; chia $\sqrt5$: $e_2 = [2/\sqrt5,\ -1/\sqrt5] \approx [0{,}894;\ -0{,}447]$ (hoặc dấu ngược lại). Kiểm tra $e_1\cdot e_2 = (2-2)/5 = 0$ – trực giao vì M đối xứng ✔.</p>
+<p><strong>Bước 4 – Power iteration</strong> ($x_{k+1} = Mx_k/\|Mx_k\|$):</p>
+<ul><li>Lần 1: $Mx_0 = [3\cdot1 + 2\cdot1,\ 2\cdot1 + 6\cdot1] = [5, 8]$; $\|[5,8]\| = \sqrt{25+64} = \sqrt{89} \approx 9{,}434$ ⇒ $x_1 = [5/9{,}434;\ 8/9{,}434] \approx [0{,}530;\ 0{,}848]$.</li>
+<li>Lần 2: $Mx_1 = [3\cdot0{,}530 + 2\cdot0{,}848;\ 2\cdot0{,}530 + 6\cdot0{,}848] = [3{,}286;\ 6{,}148]$; chuẩn $\sqrt{3{,}286^2 + 6{,}148^2} \approx 6{,}971$ ⇒ $x_2 \approx [0{,}471;\ 0{,}882]$.</li></ul>
+<p><strong>Bước 5 – Ước lượng trị riêng.</strong> $\lambda \approx x_2^TMx_2 \approx 6{,}996 \to 7$. Dãy $x_k$ tiến dần về $e_1 = [0{,}447;\ 0{,}894]$ (sai số giảm theo tỉ lệ $\lambda_2/\lambda_1 = 2/7$ mỗi bước).</p>
+<p><strong>Bước 6 – Trị riêng thứ hai bằng power iteration:</strong> “xoá” thành phần đã tìm: $M^* = M - \lambda_1 x x^T$, rồi lặp lại trên $M^*$ ⇒ thu được $\lambda_2 = 2$ và $e_2$.</p>
     </div>
   </div>
 
@@ -157,18 +162,23 @@
       <li data-ans="5.827" data-tol="0.005">Toạ độ mới của hàng 2 [3, 5]</li>
     </ul>
     <div class="sol">
-      <p>$M^TM = \begin{bmatrix}1+9+25+0+1 &amp; 3+15+15+0+5\\ 38 &amp; 9+25+9+16+25\end{bmatrix} = \begin{bmatrix}36&amp;38\\38&amp;84\end{bmatrix}$.</p>
-      <p>$\det = (36-\lambda)(84-\lambda) - 38^2 = \lambda^2 - 120\lambda + 1580 = 0 \Rightarrow \lambda = 60 \pm \sqrt{2020} \Rightarrow \lambda_1 \approx 104{,}944,\ \lambda_2 \approx 15{,}056$.</p>
-      <p>λ₁: $36x + 38y = 104{,}944x \Rightarrow y = 1{,}8143x$ ⇒ $e_1 = [0{,}4827;\ 0{,}8758]$. λ₂: $e_2 = [-0{,}8758;\ 0{,}4827]$ (trực giao $e_1$).</p>
-      <p>(2) Chiếu lên $e_1$: $Me_1$:</p>
-      <ul>
-        <li>[1,3] → 0,4827 + 2,6274 = <strong>3,110</strong></li>
-        <li>[3,5] → 1,4481 + 4,3790 = <strong>5,827</strong></li>
-        <li>[5,3] → 2,4135 + 2,6274 = <strong>5,041</strong></li>
-        <li>[0,4] → <strong>3,503</strong></li>
-        <li>[1,5] → <strong>4,862</strong></li>
-      </ul>
-      <p>PC1 giữ $104{,}94/120 \approx 87{,}5\%$ năng lượng.</p>
+      <p><strong>Bước 1 – Tính $M^TM$</strong> (2×2, phần tử $(i,j)$ = tích vô hướng cột i và cột j của M). Cột 1 = [1,3,5,0,1], cột 2 = [3,5,3,4,5]:</p>
+<ul><li>$(1,1) = 1+9+25+0+1 = 36$</li>
+<li>$(1,2) = (2,1) = 1\cdot3 + 3\cdot5 + 5\cdot3 + 0\cdot4 + 1\cdot5 = 3+15+15+0+5 = 38$</li>
+<li>$(2,2) = 9+25+9+16+25 = 84$</li></ul>
+<p>⇒ $M^TM = \begin{bmatrix}36&38\\38&84\end{bmatrix}$.</p>
+<p><strong>Bước 2 – Trị riêng.</strong> $(36-\lambda)(84-\lambda) - 38^2 = \lambda^2 - 120\lambda + 3024 - 1444 = \lambda^2 - 120\lambda + 1580 = 0$.
+$\lambda = 60 \pm \sqrt{3600 - 1580} = 60 \pm \sqrt{2020} = 60 \pm 44{,}944$ ⇒ <strong>$\lambda_1 \approx 104{,}944$, $\lambda_2 \approx 15{,}056$</strong>.</p>
+<p><strong>Bước 3 – Vector riêng.</strong> Với $\lambda_1$: $36x + 38y = 104{,}944x \Rightarrow 38y = 68{,}944x \Rightarrow y = 1{,}8143x$. Vector $[1;\ 1{,}8143]$ có chuẩn $\sqrt{1 + 3{,}2917} = 2{,}0716$ ⇒ <strong>$e_1 = [0{,}4827;\ 0{,}8758]$</strong>. Với $\lambda_2$: vector trực giao $e_2 = [-0{,}8758;\ 0{,}4827]$.</p>
+<p><strong>Bước 4 – Giảm M về 1 chiều:</strong> chiếu mỗi hàng lên $e_1$ (tức tính $Me_1$), toạ độ mới = $0{,}4827\cdot a + 0{,}8758\cdot b$:</p>
+<ul>
+<li>[1,3] → 0,4827 + 2,6274 = <strong>3,110</strong></li>
+<li>[3,5] → 1,4481 + 4,3790 = <strong>5,827</strong></li>
+<li>[5,3] → 2,4135 + 2,6274 = <strong>5,041</strong></li>
+<li>[0,4] → 0 + 3,5032 = <strong>3,503</strong></li>
+<li>[1,5] → 0,4827 + 4,3790 = <strong>4,862</strong></li>
+</ul>
+<p><strong>Bước 5 – Đánh giá.</strong> Tổng trị riêng = 120 = tổng bình phương mọi phần tử của M. Trục mới giữ $104{,}944/120 \approx 87{,}5\%$ “năng lượng” ⇒ mất ~12,5% thông tin khi bỏ chiều thứ hai. Ma trận 5×2 được thay bằng vector 5×1 ở trên.</p>
     </div>
   </div>
 
@@ -182,10 +192,16 @@
       <li data-ans="1.0082" data-tol="0.002">(b) Rating dự đoán cho Titanic</li>
     </ul>
     <div class="sol">
-      <p>(a) $q' = qV = [4\cdot0{,}58 + 5\cdot0{,}58 + 0\cdot0{,}58,\ 2\cdot0{,}71] = [5{,}22;\ 1{,}42]$ – user thiên về concept Sci-fi.</p>
-      <p>(b) $q'' = q'V^T = [5{,}22\cdot0{,}58;\ 5{,}22\cdot0{,}58;\ 5{,}22\cdot0{,}58;\ 1{,}42\cdot0{,}71;\ 1{,}42\cdot0{,}71] = [3{,}0276;\ 3{,}0276;\ 3{,}0276;\ 1{,}0082;\ 1{,}0082]$.</p>
-      <p>⇒ Dự đoán user sẽ thích Star Wars (≈ 3,03) – phim chưa xem cùng thể loại Sci-fi; Casablanca chỉ ≈ 1,01.</p>
-      <p>(c) $q = [0,3,0,0,4]$: $q' = [3\cdot0{,}58;\ 4\cdot0{,}71] = [1{,}74;\ 2{,}84]$; $q'' = [1{,}0092;\ 1{,}0092;\ 1{,}0092;\ 2{,}0164;\ 2{,}0164]$ ⇒ thiên Romance.</p>
+      <p><strong>Ý nghĩa.</strong> Cột của V là “concept”: cột 1 có trọng số 0,58 ở 3 phim khoa học viễn tưởng (Sci-fi), cột 2 có 0,71 ở 2 phim tình cảm (Romance). Nhân $qV$ = chiếu user vào concept space; nhân tiếp $V^T$ = đưa ngược về không gian phim để dự đoán.</p>
+<p><strong>(a) Bước 1 – Tính $q' = qV$.</strong> Mỗi toạ độ là tích vô hướng q với một cột V:</p>
+<ul><li>Sci-fi: $4\cdot0{,}58 + 5\cdot0{,}58 + 0\cdot0{,}58 + 0\cdot0 + 2\cdot0 = 2{,}32 + 2{,}90 = 5{,}22$.</li>
+<li>Romance: $4\cdot0 + 5\cdot0 + 0\cdot0 + 0\cdot0{,}71 + 2\cdot0{,}71 = 1{,}42$.</li></ul>
+<p>⇒ <strong>$q' = [5{,}22;\ 1{,}42]$</strong>: user thiên mạnh về Sci-fi.</p>
+<p><strong>(b) Bước 2 – Tính $q'' = q'V^T$.</strong> Phim j nhận $5{,}22\cdot V_{j1} + 1{,}42\cdot V_{j2}$:</p>
+<ul><li>Matrix, Alien, Star Wars: $5{,}22\cdot0{,}58 + 1{,}42\cdot0 = $ <strong>3,0276</strong>.</li>
+<li>Casablanca, Titanic: $5{,}22\cdot0 + 1{,}42\cdot0{,}71 = $ <strong>1,0082</strong>.</li></ul>
+<p>⇒ $q'' = [3{,}0276;\ 3{,}0276;\ 3{,}0276;\ 1{,}0082;\ 1{,}0082]$. Diễn giải: user chưa xem Star Wars nhưng được dự đoán ≈ 3,03 vì cùng concept Sci-fi với Matrix, Alien ⇒ nên gợi ý Star Wars; Casablanca chỉ ≈ 1,01.</p>
+<p><strong>(c) $q = [0,3,0,0,4]$.</strong> Sci-fi: $3\cdot0{,}58 = 1{,}74$; Romance: $4\cdot0{,}71 = 2{,}84$ ⇒ $q' = [1{,}74;\ 2{,}84]$. Ngược lại: 3 phim Sci-fi: $1{,}74\cdot0{,}58 = 1{,}0092$; 2 phim Romance: $2{,}84\cdot0{,}71 = 2{,}0164$ ⇒ $q'' = [1{,}0092;\ 1{,}0092;\ 1{,}0092;\ 2{,}0164;\ 2{,}0164]$ – user này thiên Romance, nên gợi ý Casablanca.</p>
     </div>
   </div>
 
@@ -193,9 +209,16 @@
     <div class="stem">Leslie chấm Alien = 5, Titanic = 2 ⇒ $q = [0, 5, 0, 0, 2]$ trong “movie space”. Dùng V như bài trên, tìm biểu diễn của Leslie trong concept space và dự đoán Leslie thích các phim khác thế nào.</div>
     <ul class="checks"><li data-ans="2.9,1.42">Biểu diễn concept (2 số)</li></ul>
     <div class="sol">
-      <p>$qV = [5\cdot0{,}58;\ 2\cdot0{,}71] = [2{,}9;\ 1{,}42]$.</p>
-      <p>$qVV^T = [2{,}9\cdot0{,}58 \times 3;\ 1{,}42\cdot0{,}71 \times 2] = [1{,}682;\ 1{,}682;\ 1{,}682;\ 1{,}008;\ 1{,}008]$.</p>
-      <p>⇒ Leslie quan tâm Sci-fi nhiều hơn: dự đoán Matrix, Star Wars ≈ 1,68; Casablanca ≈ 1,01 (cùng mức với Titanic). Đây là cách SVD “gợi ý” dựa trên concept: hai user không có phim chung vẫn so sánh được.</p>
+      <p><strong>Bước 1 – Vector truy vấn.</strong> Thứ tự phim (Matrix, Alien, Star Wars, Casablanca, Titanic) ⇒ Leslie $q = [0, 5, 0, 0, 2]$.</p>
+<p><strong>Bước 2 – Chiếu vào concept space $qV$:</strong></p>
+<ul><li>Sci-fi: $0\cdot0{,}58 + 5\cdot0{,}58 + 0\cdot0{,}58 = 2{,}9$.</li>
+<li>Romance: $0\cdot0{,}71 + 2\cdot0{,}71 = 1{,}42$.</li></ul>
+<p>⇒ <strong>$qV = [2{,}9;\ 1{,}42]$</strong> – Leslie quan tâm Sci-fi khoảng gấp đôi Romance.</p>
+<p><strong>Bước 3 – Dự đoán lại trên các phim $qVV^T$:</strong></p>
+<ul><li>Matrix, Alien, Star Wars: $2{,}9\cdot0{,}58 = 1{,}682$.</li>
+<li>Casablanca, Titanic: $1{,}42\cdot0{,}71 = 1{,}008$.</li></ul>
+<p>⇒ $[1{,}682;\ 1{,}682;\ 1{,}682;\ 1{,}008;\ 1{,}008]$.</p>
+<p><strong>Bước 4 – Kết luận.</strong> Trong các phim Leslie chưa xem, Matrix và Star Wars (≈ 1,68) được dự đoán thích hơn Casablanca (≈ 1,01) ⇒ gợi ý Matrix/Star Wars. Ý nghĩa của bài: trong movie space Leslie và một user chỉ xem Matrix có tích vô hướng = 0 (không chung phim), nhưng trong concept space cả hai đều có toạ độ Sci-fi dương ⇒ so sánh được.</p>
     </div>
   </div>
 
@@ -207,10 +230,13 @@
       <li data-ans="1.3" data-tol="0.01">(c) $\|A-B\|_F$</li>
     </ul>
     <div class="sol">
-      <p>$\sigma^2 = [153{,}76;\ 90{,}25;\ 1{,}69]$, tổng 245,70.</p>
-      <p>(a) k = 1: 153,76/245,70 = <strong>62,6%</strong>; k = 2: 244,01/245,70 = <strong>99,3%</strong>.</p>
-      <p>(b) k = 1 chưa đạt 80% ⇒ giữ <strong>k = 2</strong> (concept Sci-fi và Romance), bỏ σ₃ = 1,3.</p>
-      <p>(c) $\|A-B\|_F = \sqrt{\sum_{i&gt;2}\sigma_i^2} = \sqrt{1{,}3^2} = 1{,}3$.</p>
+      <p><strong>Định nghĩa.</strong> “Năng lượng” của SVD = tổng bình phương các giá trị kỳ dị $\sum\sigma_i^2$ (= $\|A\|_F^2$). Giữ k thành phần đầu thì giữ được tỉ lệ $\sum_{i\le k}\sigma_i^2 / \sum_i\sigma_i^2$.</p>
+<p><strong>Bước 1 – Bình phương:</strong> $12{,}4^2 = 153{,}76$; $9{,}5^2 = 90{,}25$; $1{,}3^2 = 1{,}69$. Tổng $= 245{,}70$.</p>
+<p><strong>Bước 2 – (a) Tỉ lệ năng lượng.</strong></p>
+<ul><li>k = 1: $153{,}76 / 245{,}70 = 0{,}626$ ⇒ <strong>62,6%</strong>.</li>
+<li>k = 2: $(153{,}76 + 90{,}25)/245{,}70 = 244{,}01/245{,}70 = 0{,}993$ ⇒ <strong>99,3%</strong>.</li></ul>
+<p><strong>Bước 3 – (b) Chọn k.</strong> Quy tắc: giữ số thành phần nhỏ nhất sao cho năng lượng đạt 80–90%. k = 1 mới 62,6% (chưa đạt) ⇒ chọn <strong>k = 2</strong> (99,3%), tương ứng hai concept Sci-fi và Romance; bỏ $\sigma_3 = 1{,}3$ (chủ yếu là nhiễu).</p>
+<p><strong>Bước 4 – (c) Lỗi tái tạo.</strong> Định lý: với B là xấp xỉ hạng k tốt nhất (cắt SVD), $\|A-B\|_F = \sqrt{\sum_{i>k}\sigma_i^2}$. Với k = 2: $\|A-B\|_F = \sqrt{\sigma_3^2} = \sqrt{1{,}69} = $ <strong>1,3</strong>.</p>
     </div>
   </div>
 
@@ -223,15 +249,30 @@
       <li data-ans="0.3086" data-tol="0.01">(c) P(hàng [5,5,5,0,0])</li>
     </ul>
     <div class="sol">
-      <p>(a) Tổng bình phương: 3·(1+9+16+25) + 2·(16+25+4) = 3·51 + 2·45 = <strong>243</strong>.</p>
-      <p>(b) Cột 1–3: mỗi cột 1+9+16+25 = 51 ⇒ $51/243 = 0{,}210$. Cột 4–5: 16+25+4 = 45 ⇒ $45/243 = 0{,}185$.</p>
-      <p>(c) Hàng [5,5,5,0,0]: 75/243 = <strong>0,309</strong> (lớn nhất ⇒ dễ bị chọn trùng).</p>
-      <p>(d) Chia cho $\sqrt{c\cdot P(j)} = \sqrt{2\cdot0{,}210} \approx 0{,}648$ (tức nhân với ≈ 1,54).</p>
-      <p>Sau đó W = giao của các cột/hàng được chọn, $U = W^+$ (giả nghịch đảo qua SVD của W).</p>
+      <p><strong>Nguyên tắc CUR.</strong> Lấy mẫu cột/hàng với xác suất tỉ lệ với “năng lượng” của nó: $P(\text{cột } j) = \sum_i a_{ij}^2 / \|A\|_F^2$, tương tự cho hàng.</p>
+<p><strong>Bước 1 – (a) $\|A\|_F^2$</strong> = tổng bình phương mọi phần tử. Bốn hàng đầu (3 số khác 0 mỗi hàng): $3\cdot1 + 3\cdot9 + 3\cdot16 + 3\cdot25 = 3 + 27 + 48 + 75 = 153$. Ba hàng sau (2 số mỗi hàng): $2\cdot16 + 2\cdot25 + 2\cdot4 = 32 + 50 + 8 = 90$. Tổng = <strong>243</strong>.</p>
+<p><strong>Bước 2 – (b) Xác suất cột.</strong></p>
+<ul><li>Cột 1, 2, 3 (Matrix, Alien, Star Wars), mỗi cột = [1,3,4,5,0,0,0]: $1+9+16+25 = 51$ ⇒ $P = 51/243 \approx$ <strong>0,210</strong>.</li>
+<li>Cột 4, 5 (Casablanca, Titanic), mỗi cột = [0,0,0,0,4,5,2]: $16+25+4 = 45$ ⇒ $P = 45/243 \approx$ <strong>0,185</strong>.</li>
+<li>Kiểm tra: $3\cdot0{,}210 + 2\cdot0{,}185 = 0{,}630 + 0{,}370 = 1$ ✔.</li></ul>
+<p><strong>Bước 3 – (c) Hàng [5,5,5,0,0].</strong> Năng lượng $= 25\cdot3 = 75$ ⇒ $P = 75/243 \approx$ <strong>0,309</strong> – lớn nhất trong 7 hàng nên dễ bị chọn trùng nhiều lần.</p>
+<p><strong>Bước 4 – (d) Chuẩn hoá cột được chọn.</strong> Để kỳ vọng đúng, cột chọn được chia cho $\sqrt{c\cdot P(j)}$: $\sqrt{2\cdot0{,}210} = \sqrt{0{,}420} \approx$ <strong>0,648</strong>, tức nhân cột với $1/0{,}648 \approx 1{,}54$. Ví dụ cột Matrix [1,3,4,5,0,0,0] → [1,54; 4,63; 6,17; 7,72; 0; 0; 0].</p>
+<p><strong>Bước 5 – Phần còn lại của CUR.</strong> Làm tương tự cho r hàng (chia $\sqrt{r\cdot P(i)}$) được R. W = giao các hàng/cột đã chọn (r × c); tính SVD $W = XZY^T$ rồi $U = W^+ = YZ^+X^T$ (giả nghịch đảo: $Z^+_{ii} = 1/Z_{ii}$ nếu $Z_{ii}\ne0$, ngược lại 0; slide bài giảng ghi $U = W^+$, PDF ôn tập tr.25 ghi $U = Y(Z^+)^2X^T$). Kết quả $A \approx C\,U\,R$.</p>
     </div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Chọn kỹ thuật giảm chiều cho ứng dụng" data-tag="Ứng dụng"><div class="stem">Một hệ thống có ma trận user × sản phẩm 10 triệu × 1 triệu, rất thưa. (a) Nên dùng SVD hay CUR để giảm chiều? Giải thích. (b) Nêu một ứng dụng khác của giảm chiều.</div><div class="sol"><p>(a) <strong>CUR</strong>: C, R là các cột/hàng thật của A nên giữ tính <strong>thưa</strong>, U nhỏ ⇒ ít bộ nhớ và thời gian tính hơn nhiều; dễ diễn giải (cột thật = sản phẩm thật). SVD cho xấp xỉ chính xác nhất nhưng U, V <strong>đặc</strong> ⇒ tốn bộ nhớ và tính toán [B3 05:25–08:13], [PDF tr.27–28].</p><p>(b) PCA cho nén ảnh, nhận dạng khuôn mặt; trực quan hoá dữ liệu nhiều chiều xuống 2D; autoencoder phát hiện bất thường (lỗi tái tạo cao).</p></div></div><!--/app-ex-->
+  <!--app-ex--><div class="ex" data-title="Chọn kỹ thuật giảm chiều cho ứng dụng" data-tag="Ứng dụng"><div class="stem">Một hệ thống có ma trận user × sản phẩm 10 triệu × 1 triệu, rất thưa. (a) Nên dùng SVD hay CUR để giảm chiều? Giải thích. (b) Nêu một ứng dụng khác của giảm chiều.</div><div class="sol">
+      <p><strong>(a) Bước 1 – Đặc điểm dữ liệu.</strong> Ma trận $10^7 \times 10^6 = 10^{13}$ ô nhưng mỗi user chỉ tương tác vài trăm sản phẩm ⇒ rất thưa (phần lớn = 0). Lưu dạng thưa chỉ tốn bộ nhớ cho các số khác 0.</p>
+<p><strong>Bước 2 – So sánh hai phương pháp:</strong></p>
+<ul><li><strong>SVD</strong> $A \approx U\Sigma V^T$: xấp xỉ hạng k <em>tối ưu</em> (lỗi nhỏ nhất). Nhưng U ($10^7\times k$), V ($10^6\times k$) là ma trận <strong>đặc</strong> (hầu như không có số 0) dù A thưa ⇒ tốn bộ nhớ, chi phí tính lớn; các concept là tổ hợp tuyến tính khó diễn giải.</li>
+<li><strong>CUR</strong> $A \approx CUR$: C, R là các cột/hàng <strong>thật</strong> của A ⇒ vẫn <strong>thưa</strong>, U nhỏ (c × r) ⇒ ít bộ nhớ, tính nhanh; dễ diễn giải (cột = sản phẩm thật, hàng = khách hàng thật). Đổi lại lỗi lớn hơn SVD một chút (có cận lỗi xác suất).</li></ul>
+<p><strong>Bước 3 – Kết luận:</strong> chọn <strong>CUR</strong> cho ma trận rất lớn và thưa [B3 05:25–08:13], [PDF tr.27–28]. Nếu chỉ cần độ chính xác cao trên ma trận vừa phải thì SVD.</p>
+<p><strong>(b) Ứng dụng khác của giảm chiều:</strong></p>
+<ul><li>Nén ảnh / nhận dạng khuôn mặt (Eigenfaces – PCA).</li>
+<li>Trực quan hoá dữ liệu nhiều chiều xuống 2D/3D để quan sát cụm.</li>
+<li>Phát hiện bất thường: dữ liệu bất thường có lỗi tái tạo cao khi chiếu xuống không gian chiều thấp.</li>
+<li>Tìm concept ẩn trong văn bản (LSI = SVD trên ma trận từ × tài liệu).</li></ul>
+    </div></div><!--/app-ex-->
 </div>
 </body>
 </html>

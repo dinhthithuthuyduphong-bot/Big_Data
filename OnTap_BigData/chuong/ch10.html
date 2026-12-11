@@ -69,7 +69,7 @@
   <div class="mcq" data-answer="D">
     <div class="stem">Thách thức đặc thù khi trực quan hoá Big Data là:</div>
     <ol class="choices"><li>Thiếu màu sắc</li><li>Dữ liệu quá ít</li><li>Không có phần mềm</li><li>Hàng tỷ bản ghi nhưng chỉ ~2 triệu pixel; tránh chồng lấn, render thời gian thực, tránh quá tải thông tin</li></ol>
-    <div class="why">1600 × 1200 ≈ 2 triệu pixel – phải tổng hợp, lấy mẫu, giảm clutter.</div>
+    <div class="why">Màn hình 1600 × 1200 = 1.920.000 ≈ 2 triệu pixel, trong khi dữ liệu có hàng tỷ bản ghi ⇒ mỗi pixel phải biểu diễn hàng trăm–hàng nghìn bản ghi ⇒ vẽ thô sẽ chồng lấn, chậm, quá tải. Giải pháp: tổng hợp (aggregation/LOD), lấy mẫu, giảm clutter, render GPU.</div>
   </div>
 
   <div class="mcq" data-answer="B">
@@ -88,7 +88,7 @@
   <div class="mcq" data-answer="B" data-tag="Ôn tập">
     <div class="stem">Một công ty có 100 triệu tài liệu và muốn tìm các cặp gần trùng lặp. Pipeline phù hợp nhất là:</div>
     <ol class="choices"><li>So sánh Jaccard mọi cặp</li><li>Shingling → Min-Hashing → LSH (banding) → kiểm tra lại cặp ứng viên</li><li>PCA rồi K-means</li><li>PageRank trên đồ thị tài liệu</li></ol>
-    <div class="why">Mọi cặp: ~5·10¹⁵ phép so sánh. MinHash nén tập, LSH chỉ sinh cặp ứng viên (Chương 3).</div>
+    <div class="why">So mọi cặp: $\binom{N}{2} = N(N-1)/2 \approx (10^8)^2/2 = 5\cdot10^{15}$ phép so sánh – không khả thi. Pipeline Chương 3: Shingling biến tài liệu thành tập; MinHash nén tập thành chữ ký ngắn (giữ Jaccard); LSH chia băng chỉ sinh các cặp ứng viên; cuối cùng kiểm tra lại ứng viên để loại false positive.</div>
   </div>
 
   <div class="mcq" data-answer="A" data-tag="Ôn tập">
@@ -136,9 +136,12 @@
       <li data-ans="14.8" data-tol="0.01">Lie Factor</li>
     </ul>
     <div class="sol">
-      <p>Hiệu ứng dữ liệu = (27,5 − 18)/18 = 0,528 (52,8%).</p>
-      <p>Hiệu ứng đồ hoạ = (5,3 − 0,6)/0,6 = 7,83 (783%).</p>
-      <p>Lie Factor = 7,83/0,528 ≈ <strong>14,8</strong> ≫ 1 ⇒ đồ thị phóng đại gần 15 lần, vi phạm nghiêm trọng nguyên tắc graphical integrity (ví dụ kinh điển trong sách của Tufte – không có trong slide).</p>
+      <p><strong>Định nghĩa (Tufte).</strong> $\text{Lie Factor} = \dfrac{\text{độ lớn hiệu ứng thể hiện trong đồ hoạ}}{\text{độ lớn hiệu ứng trong dữ liệu}}$, với “hiệu ứng” = mức thay đổi tương đối $\dfrac{\text{mới} - \text{cũ}}{\text{cũ}}$. Đồ thị trung thực có Lie Factor ≈ 1 (chấp nhận khoảng 0,95–1,05).</p>
+<p><strong>Bước 1 – Hiệu ứng trong dữ liệu:</strong> $\dfrac{27{,}5 - 18}{18} = \dfrac{9{,}5}{18} \approx 0{,}528$ ⇒ dữ liệu tăng <strong>52,8%</strong>.</p>
+<p><strong>Bước 2 – Hiệu ứng trong đồ hoạ:</strong> $\dfrac{5{,}3 - 0{,}6}{0{,}6} = \dfrac{4{,}7}{0{,}6} \approx 7{,}83$ ⇒ đường kẻ dài thêm <strong>783%</strong>.</p>
+<p><strong>Bước 3 – Lie Factor:</strong> $\dfrac{7{,}83}{0{,}528} \approx$ <strong>14,8</strong>.</p>
+<p><strong>Nhận xét.</strong> 14,8 ≫ 1 ⇒ đồ thị phóng đại mức tăng gần 15 lần, người xem tưởng tiêu chuẩn tăng gấp ~9 lần trong khi thực tế chỉ tăng ~1,5 lần ⇒ vi phạm nghiêm trọng nguyên tắc <em>graphical integrity</em>: kích thước biểu diễn phải tỉ lệ trực tiếp với số liệu. Sửa: vẽ chiều dài tỉ lệ với giá trị (18 → 27,5 tức dài thêm 52,8%), trục bắt đầu từ 0.</p>
+<p class="muted">Ví dụ kinh điển trong sách của Tufte – không có trong slide.</p>
     </div>
   </div>
 
@@ -146,22 +149,29 @@
     <div class="stem">Một biểu đồ cột 3D có: 30 đơn vị mực cho các cột dữ liệu, 25 cho tường/sàn 3D, 20 cho lưới đậm, 15 cho hình nền trang trí, 10 cho nhãn trục và tiêu đề. (a) Tính data-ink ratio (coi nhãn/tiêu đề không phải data-ink). (b) Đề xuất cách thiết kế lại theo Tufte.</div>
     <ul class="checks"><li data-ans="0.3" data-tol="0.01">(a) Data-ink ratio</li></ul>
     <div class="sol">
-      <p>(a) Tổng mực = 30 + 25 + 20 + 15 + 10 = 100 ⇒ data-ink ratio = 30/100 = <strong>0,3</strong> – thấp, nhiều chartjunk.</p>
-      <p>(b) Bỏ 3D (tránh méo số liệu, tường/sàn), bỏ hình nền, làm lưới mảnh/nhạt hoặc bỏ, giữ nhãn trục cần thiết, ghi giá trị trực tiếp lên cột nếu ít cột, sắp xếp cột theo giá trị, dùng một màu nhấn cho điểm cần kể chuyện ⇒ data-ink ratio → 1, chart kể một câu chuyện rõ ràng. Nếu chỉ có vài giá trị, cân nhắc dùng bảng.</p>
+      <p><strong>Định nghĩa.</strong> Data-ink = phần mực thể hiện <em>trực tiếp</em> dữ liệu (xoá đi thì mất thông tin). $\text{Data-ink ratio} = \dfrac{\text{data-ink}}{\text{tổng mực dùng để in đồ thị}}$. Nguyên tắc Tufte: tối đa hoá tỉ lệ này, xoá mực không phải dữ liệu và mực dữ liệu thừa.</p>
+<p><strong>(a) Bước 1 – Phân loại mực.</strong> Data-ink: các cột dữ liệu = 30. Non-data-ink: tường/sàn 3D 25 + lưới đậm 20 + hình nền 15 + nhãn/tiêu đề 10 = 70 (theo giả thiết đề coi nhãn không phải data-ink).</p>
+<p><strong>Bước 2 – Tính:</strong> tổng mực = 30 + 70 = 100 ⇒ tỉ lệ = 30/100 = <strong>0,3</strong>. Chỉ 30% mực mang thông tin, 70% là “chartjunk” hoặc phụ trợ.</p>
+<p><strong>(b) Thiết kế lại theo Tufte – từng thành phần:</strong></p>
+<ul><li>Tường/sàn 3D (25): <em>xoá</em> – 3D không thêm thông tin và còn làm méo chiều cao cột (phối cảnh) ⇒ dùng cột 2D.</li>
+<li>Hình nền trang trí (15): <em>xoá</em> – chartjunk thuần tuý.</li>
+<li>Lưới đậm (20): làm mảnh, màu nhạt, hoặc bỏ hẳn nếu ghi giá trị trực tiếp trên cột.</li>
+<li>Nhãn trục, tiêu đề (10): giữ ở mức cần thiết; tiêu đề nên nói lên thông điệp (“Doanh số quý 4 tăng gấp đôi”).</li>
+<li>Thêm: sắp xếp cột theo giá trị, một màu nhấn cho cột cần chú ý, các cột còn lại màu xám.</li></ul>
+<p>Sau khi sửa: mực còn ≈ 30 (cột) + ~5 (lưới mảnh/nhãn) ⇒ tỉ lệ ≈ 30/35 ≈ 0,86, tiến về 1; đồ thị kể <em>một</em> câu chuyện rõ ràng. Nếu chỉ có vài giá trị, cân nhắc dùng bảng.</p>
     </div>
   </div>
 
   <div class="ex" data-title="Thiết kế trực quan cho dữ liệu lớn">
     <div class="stem">Bạn có 2 tỷ bản ghi GPS taxi (vĩ độ, kinh độ, thời gian, tốc độ). Đề xuất cách trực quan hoá trên màn hình 1600 × 1200 để phát hiện điểm nóng ùn tắc theo giờ, nêu rõ kỹ thuật big-data visualization dùng ở mỗi bước.</div>
     <div class="sol">
-      <ul>
-        <li><strong>Aggregation:</strong> chia bản đồ thành lưới ô (hoặc hexbin/geohash) và khung giờ; dùng Spark (Chương 2) tính tốc độ trung bình, số chuyến mỗi ô ⇒ từ 2 tỷ điểm còn vài trăm nghìn ô.</li>
-        <li><strong>Pixel-oriented / heatmap:</strong> mỗi ô ánh xạ thành pixel/màu (thang màu tuần tự cho tốc độ thấp = đỏ).</li>
-        <li><strong>Level of Detail:</strong> cây tổng hợp nhiều mức (quận → phường → ô 100 m); khi phóng to mới tải chi tiết.</li>
-        <li><strong>Clutter reduction:</strong> lọc theo ngưỡng, lấy mẫu khi hiển thị điểm thô; <strong>distortion</strong> (phóng to vùng quan trọng, co vùng khác) để xem chi tiết một khu mà vẫn giữ ngữ cảnh.</li>
-        <li><strong>Tương tác / query-based:</strong> thanh trượt thời gian (spatio-temporal), truy vấn khu vực; công cụ như Tableau/Power BI hoặc web map.</li>
-        <li>Tuân thủ Tufte: một câu chuyện (“điểm nóng giờ cao điểm”), không dùng 3D, chú thích thang màu trung thực.</li>
-      </ul>
+      <p><strong>Vấn đề.</strong> 2 tỷ điểm nhưng màn hình chỉ có 1600 × 1200 ≈ 1,9 triệu pixel ⇒ mỗi pixel “gánh” ~1000 điểm: vẽ thô sẽ chồng chéo (overplotting), chậm và không đọc được. Phải xử lý trước rồi mới vẽ.</p>
+<p><strong>Bước 1 – Aggregation (tổng hợp).</strong> Chia bản đồ thành lưới ô (ví dụ ô 100 m, hexbin hoặc geohash) × khung giờ (24 giờ). Dùng Spark (Ch.2) theo kiểu MapReduce: Map phát (ô, giờ) → (tốc độ, 1); Reduce tính tốc độ trung bình và số chuyến. Từ 2 tỷ điểm còn vài trăm nghìn ô×giờ – nhỏ hơn số pixel.</p>
+<p><strong>Bước 2 – Pixel-oriented / heatmap.</strong> Mỗi ô ánh xạ thành một pixel/ô màu; thang màu tuần tự (đỏ = tốc độ thấp = ùn tắc, xanh = thông thoáng), có chú giải thang màu.</p>
+<p><strong>Bước 3 – Level of Detail.</strong> Tính sẵn nhiều mức tổng hợp (quận → phường → ô 100 m); ở mức thu nhỏ chỉ tải mức quận, phóng to vùng nào mới tải chi tiết vùng đó ⇒ tốc độ tương tác cao.</p>
+<p><strong>Bước 4 – Giảm rối (clutter reduction) & distortion.</strong> Lọc theo ngưỡng (chỉ tô các ô tốc độ &lt; 15 km/h), lấy mẫu khi cần hiển thị điểm thô; dùng distortion (phóng to vùng trung tâm, co vùng ngoại ô) để xem chi tiết mà vẫn giữ ngữ cảnh.</p>
+<p><strong>Bước 5 – Tương tác & truy vấn.</strong> Thanh trượt thời gian để xem điểm nóng thay đổi theo giờ (spatio-temporal), chọn khu vực để truy vấn số liệu chi tiết (query-based); công cụ: Tableau/Power BI hoặc bản đồ web, render bằng GPU.</p>
+<p><strong>Bước 6 – Nguyên tắc Tufte.</strong> Kể một câu chuyện (“điểm nóng giờ cao điểm 7–9h”), không dùng 3D, thang màu trung thực (Lie Factor ≈ 1), bỏ trang trí thừa.</p>
     </div>
   </div>
 
@@ -175,31 +185,53 @@
       <li data-ans="0.5" data-tol="0.001">(e) cosine</li>
     </ul>
     <div class="sol">
-      <p>(a) $0{,}7^5 = 0{,}16807$; $1 - (1 - 0{,}16807)^{10} = 1 - 0{,}83193^{10} = 1 - 0{,}1588 \approx$ <strong>0,841</strong>.</p>
-      <p>(b) Năng lượng 64, 16, 4, 1 (tổng 85): k = 1: 75,3%; k = 2: 80/85 = 94,1% ⇒ <strong>k = 2</strong>.</p>
-      <p>(c) Ký hiệu slide: m = 10⁶ phần tử, n = 10⁷ bit, k = 2 ⇒ $km/n = 2\cdot10^6/10^7 = 0{,}2$ ⇒ $P(\text{bit}=1) = 1 - e^{-0{,}2} = 0{,}1813$ ⇒ FP = $0{,}1813^2 \approx$ <strong>0,0329</strong>.</p>
-      <p>(d) Đối xứng ⇒ $r_a = r_b =$ <strong>0,5</strong> (teleport không đổi kết quả nhưng đảm bảo hội tụ, phá tính tuần hoàn).</p>
-      <p>(e) $\frac{0+0+1}{\sqrt2\cdot\sqrt2} =$ <strong>0,5</strong>.</p>
+      <p><strong>(a) Ch3 – LSH.</strong> Công thức $P = 1-(1-s^r)^b$. Với s = 0,7, r = 5, b = 10:
+$0{,}7^5 = 0{,}16807$ (xác suất một băng trùng hoàn toàn); $1 - 0{,}16807 = 0{,}83193$; $0{,}83193^{10} \approx 0{,}1588$ (xác suất cả 10 băng đều không trùng) ⇒ $P = 1 - 0{,}1588 \approx$ <strong>0,841</strong>.</p>
+<p><strong>(b) Ch4 – năng lượng SVD.</strong> Bình phương: 64, 16, 4, 1 ⇒ tổng 85.
+k = 1: 64/85 = 75,3% (&lt; 90%); k = 2: (64+16)/85 = 80/85 = 94,1% (≥ 90%) ⇒ <strong>k = 2</strong>.</p>
+<p><strong>(c) Ch5 – Bloom filter.</strong> Ký hiệu slide: m = 10⁶ phần tử, n = 10⁷ bit, k = 2. Số “phi tiêu” = km = 2·10⁶ ⇒ $km/n = 0{,}2$.
+P(một bit vẫn = 0) = $e^{-0{,}2} = 0{,}8187$ ⇒ P(bit = 1) = 0,1813. False positive cần cả 2 bit = 1: $0{,}1813^2 \approx$ <strong>0,0329</strong> (≈ 3,3%).</p>
+<p><strong>(d) Ch6 – PageRank.</strong> M = [[0,1],[1,0]] (a → b, b → a). Phương trình: $r_a = 0{,}8\,r_b + 0{,}2/2$, $r_b = 0{,}8\,r_a + 0{,}1$. Trừ hai phương trình: $r_a - r_b = -0{,}8(r_a - r_b) \Rightarrow r_a = r_b$; với $r_a + r_b = 1$ ⇒ $r_a = r_b =$ <strong>0,5</strong>. Teleport không đổi kết quả nhưng phá tính tuần hoàn (không teleport, từ (1, 0) power iteration dao động (1,0) ↔ (0,1) mãi).</p>
+<p><strong>(e) Ch8 – cosine.</strong> Tích vô hướng: 1·0 + 0·1 + 1·1 = 1; độ dài: $\sqrt{1+0+1} = \sqrt2$ mỗi vector ⇒ $\cos = 1/(\sqrt2\cdot\sqrt2) = 1/2 =$ <strong>0,5</strong> (góc 60°).</p>
     </div>
   </div>
 
   <div class="ex" data-title="Ôn tập: thiết kế hệ thống end-to-end" data-tag="Ôn tập">
     <div class="stem">Thiết kế hệ thống Big Data cho một nền tảng nghe nhạc trực tuyến (50 triệu người dùng): thu thập sự kiện nghe nhạc theo thời gian thực, gợi ý bài hát, phát hiện nhóm người dùng có gu giống nhau, phát hiện bài hát gần trùng lặp, và dashboard cho quản lý. Chỉ rõ công nghệ/thuật toán từ các chương đã học.</div>
     <div class="sol">
-      <ul>
-        <li><strong>Thu thập (Ch1, Ch5):</strong> app gửi sự kiện (stream/publish-subscribe) → Kafka (topic “plays”, at-least-once + xử lý idempotent). Velocity cao, Variety (sự kiện, metadata, audio).</li>
-        <li><strong>Xử lý luồng (Ch5):</strong> Spark Streaming/Flink với sliding window: top bài hát 10 phút gần nhất (Count-Min sketch), số người nghe phân biệt (HyperLogLog), lọc bot (Bloom filter danh sách đen).</li>
-        <li><strong>Lưu trữ &amp; batch (Ch2):</strong> HDFS/data lake; Spark xử lý batch (RDD/DataFrame, cache).</li>
-        <li><strong>Gợi ý (Ch7, Ch4):</strong> latent factor $\hat r = \mu + b_x + b_i + q_i\cdot p_x$ học bằng SGD/ALS trên Spark MLlib; content-based (đặc trưng audio, thể loại) cho bài mới – hybrid giải quyết cold start; SVD/autoencoder giảm chiều đặc trưng.</li>
-        <li><strong>Tìm bài trùng (Ch3):</strong> fingerprint audio → shingles → MinHash → LSH; hoặc random hyperplanes trên embedding (cosine).</li>
-        <li><strong>Nhóm người dùng (Ch8, Ch9):</strong> K-means/BFR trên vector latent $p_x$; hoặc xây k-NN graph (NN-Descent) giữa user rồi tìm cộng đồng bằng modularity / PPR + sweep.</li>
-        <li><strong>Xếp hạng nghệ sĩ (Ch6):</strong> PageRank trên đồ thị “nghe tiếp” giữa nghệ sĩ.</li>
-        <li><strong>Dashboard (Ch10):</strong> aggregation + LOD, biểu đồ đơn giản, lie factor ≈ 1, không 3D; công cụ Power BI/Tableau.</li>
-      </ul>
+      <p><strong>Cách làm bài thiết kế end-to-end:</strong> đi theo dòng dữ liệu (thu thập → xử lý luồng → lưu trữ/batch → các bài toán phân tích → trình bày), mỗi khối ghi rõ <em>nhiệm vụ – kỹ thuật – chương</em>.</p>
+<p><strong>Bước 1 – Đặc điểm (Ch1).</strong> 50 triệu user × hàng chục lượt nghe/ngày ⇒ hàng tỷ sự kiện/ngày (Volume); sự kiện đến liên tục (Velocity); dữ liệu sự kiện, metadata bài hát, audio (Variety).</p>
+<p><strong>Bước 2 – Thu thập (Ch5).</strong> App gửi sự kiện “play” (user, song, time, duration) theo mô hình publish–subscribe vào Kafka (topic “plays”, partition theo user). Delivery semantics: at-least-once + xử lý idempotent (mỗi sự kiện có id, khử trùng khi ghi).</p>
+<p><strong>Bước 3 – Xử lý luồng (Ch5).</strong> Spark Streaming/Flink với sliding window:</p>
+<ul><li>Top bài hát 10 phút gần nhất: Count-Min sketch (bộ nhớ cố định, chỉ đếm dư).</li>
+<li>Số người nghe phân biệt mỗi bài: Flajolet–Martin/HyperLogLog.</li>
+<li>Lọc bot/tài khoản bị chặn: Bloom filter danh sách đen.</li></ul>
+<p><strong>Bước 4 – Lưu trữ & batch (Ch2).</strong> Lưu lịch sử vào HDFS/data lake; job Spark hằng đêm (RDD/DataFrame, cache dữ liệu dùng nhiều lần) xây utility matrix user × bài hát.</p>
+<p><strong>Bước 5 – Gợi ý (Ch7, Ch4).</strong> Latent factor $\hat r_{xi} = \mu + b_x + b_i + q_i\cdot p_x$ học bằng SGD/ALS trên Spark MLlib (rating ngầm = số lần nghe hết bài). Bài mới chưa ai nghe ⇒ content-based (thể loại, nhịp, đặc trưng audio) – hybrid giải quyết cold start. SVD/CUR để giảm chiều ma trận rất thưa.</p>
+<p><strong>Bước 6 – Bài hát gần trùng lặp (Ch3).</strong> Audio fingerprint → tập shingle → MinHash (Jaccard) → LSH chia băng; hoặc embedding audio + random hyperplane (cosine). Chỉ so kỹ các cặp ứng viên.</p>
+<p><strong>Bước 7 – Nhóm người dùng cùng gu (Ch8, Ch9).</strong> K-means (hoặc BFR khi không vừa RAM) trên vector latent $p_x$; hoặc xây đồ thị k-NN giữa user bằng NN-Descent rồi tìm cộng đồng (modularity), hoặc PPR + sweep quanh một user để tìm nhóm của riêng họ.</p>
+<p><strong>Bước 8 – Xếp hạng nghệ sĩ (Ch6).</strong> Đồ thị “nghe xong nghệ sĩ A thì nghe tiếp B”; PageRank có teleport ⇒ nghệ sĩ có ảnh hưởng.</p>
+<p><strong>Bước 9 – Dashboard (Ch10).</strong> Dữ liệu đã tổng hợp + level of detail, tương tác/query theo thời gian, vùng; biểu đồ đơn giản, không 3D, Lie Factor ≈ 1; Power BI/Tableau.</p>
     </div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Trực quan hoá dữ liệu lớn" data-tag="Ứng dụng"><div class="stem">Câu chắc chắn có [B7 02:50]: trực quan hoá dữ liệu nhỏ và dữ liệu lớn khác nhau chỗ nào? Cho ví dụ một dashboard dữ liệu lớn và các kỹ thuật dùng trong đó.</div><div class="sol"><p>Dữ liệu lớn: không vẽ dữ liệu thô mà vẽ dữ liệu <strong>đã xử lý/tổng hợp</strong>; phải <strong>tương tác</strong> và <strong>query</strong>; số bản ghi vượt số pixel ⇒ rối, cần giảm rối; cần tốc độ (GPU). Dữ liệu nhỏ vẽ trực tiếp được.</p><p><strong>Ví dụ:</strong> dashboard giao thông thành phố: bản đồ nhiệt theo khu (aggregation &amp; LOD – phóng to mới thấy chi tiết), query theo khung giờ (query-based), edge bundling cho luồng di chuyển (clutter reduction), render GPU [PDF tr.99].</p></div></div><!--/app-ex-->
+  <!--app-ex--><div class="ex" data-title="Trực quan hoá dữ liệu lớn" data-tag="Ứng dụng"><div class="stem">Câu chắc chắn có [B7 02:50]: trực quan hoá dữ liệu nhỏ và dữ liệu lớn khác nhau chỗ nào? Cho ví dụ một dashboard dữ liệu lớn và các kỹ thuật dùng trong đó.</div><div class="sol">
+      <p><strong>Bước 1 – So sánh dữ liệu nhỏ và dữ liệu lớn [B7 02:50].</strong></p>
+<div class="table-wrap"><table>
+<tr><th>Khía cạnh</th><th>Dữ liệu nhỏ</th><th>Dữ liệu lớn</th></tr>
+<tr><td>Dữ liệu được vẽ</td><td>Dữ liệu thô, vẽ trực tiếp</td><td>Dữ liệu <strong>đã xử lý/tổng hợp</strong> (aggregation, sampling)</td></tr>
+<tr><td>Số bản ghi so với pixel</td><td>Ít hơn – mỗi điểm thấy được</td><td>Nhiều hơn số pixel ⇒ chồng chéo, rối ⇒ cần <strong>giảm rối</strong></td></tr>
+<tr><td>Cách xem</td><td>Một hình tĩnh đủ</td><td>Phải <strong>tương tác</strong> và <strong>query</strong> (lọc, phóng to, level of detail)</td></tr>
+<tr><td>Hiệu năng</td><td>Không đáng kể</td><td>Cần tốc độ: tính trước, render GPU</td></tr>
+</table></div>
+<p><strong>Bước 2 – Ví dụ dashboard dữ liệu lớn: giao thông thành phố.</strong></p>
+<ul><li>Bản đồ nhiệt mật độ/tốc độ theo khu ⇒ <em>aggregation</em> (tổng hợp theo ô lưới).</li>
+<li>Phóng to quận → phường → tuyến đường mới tải chi tiết ⇒ <em>level of detail</em>.</li>
+<li>Chọn khung giờ, tuyến, loại phương tiện ⇒ <em>query-based / tương tác</em>.</li>
+<li>Luồng di chuyển giữa các khu gom thành bó ⇒ <em>edge bundling</em> (clutter reduction).</li>
+<li>Render hàng triệu điểm mượt ⇒ <em>GPU</em> [PDF tr.99].</li></ul>
+<p><strong>Kết luận.</strong> Ý chính cần nêu được: dữ liệu lớn không vẽ thô mà vẽ dữ liệu đã xử lý, và phải có tương tác/truy vấn.</p>
+    </div></div><!--/app-ex-->
 </div>
 </body>
 </html>

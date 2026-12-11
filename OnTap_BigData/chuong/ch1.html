@@ -144,11 +144,14 @@
       <li data-ans="22.2" data-tol="0.02">(d) 1000 máy HDD (phút)</li>
     </ul>
     <div class="sol">
-      <p>(a) $10^{10} \times 20\cdot10^3 = 2\cdot10^{14}$ B = <strong>200 TB</strong>.</p>
-      <p>(b) $\dfrac{2\cdot10^{14}}{150\cdot10^6} \approx 1{,}33\cdot10^6$ s $= \dfrac{1{,}33\cdot10^6}{86400} \approx$ <strong>15,4 ngày</strong>.</p>
-      <p>(c) $\dfrac{2\cdot10^{14}}{550\cdot10^6} \approx 3{,}64\cdot10^5$ s ≈ <strong>4,2 ngày</strong>.</p>
-      <p>(d) $1{,}33\cdot10^6/1000 = 1333$ s ≈ <strong>22,2 phút</strong>.</p>
-      <p>Kết luận: kiến trúc một node không đáp ứng ⇒ cần lưu trữ phân tán và <em>đưa tính toán đến dữ liệu</em> (Hadoop/HDFS).</p>
+      <p><strong>Bước 1 – Tóm tắt đề.</strong> Số trang $N = 10^{10}$; kích thước mỗi trang $s = 20\text{ KB} = 20\cdot10^3$ B. Tốc độ đọc HDD $v_H = 150\text{ MB/s} = 150\cdot10^6$ B/s, SSD $v_S = 550\cdot10^6$ B/s. Đổi: 1 ngày $= 24\cdot3600 = 86\,400$ s; 1 TB $= 10^{12}$ B.</p>
+<p><strong>Bước 2 – (a) Tổng dung lượng.</strong> $D = N\cdot s = 10^{10}\times 2\cdot10^{4} = 2\cdot10^{14}$ B. Chia cho $10^{12}$: $D = $ <strong>200 TB</strong>.</p>
+<p><strong>Bước 3 – (b) Thời gian đọc bằng 1 ổ HDD.</strong> Thời gian = dung lượng / tốc độ:
+$$t_H = \frac{2\cdot10^{14}}{150\cdot10^{6}} = \frac{2}{1{,}5}\cdot10^{6} \approx 1{,}333\cdot10^{6}\text{ s}.$$
+Đổi sang ngày: $1{,}333\cdot10^6 / 86\,400 \approx$ <strong>15,4 ngày</strong>.</p>
+<p><strong>Bước 4 – (c) SSD.</strong> $t_S = \dfrac{2\cdot10^{14}}{550\cdot10^{6}} \approx 3{,}636\cdot10^{5}$ s; $3{,}636\cdot10^5/86\,400 \approx$ <strong>4,2 ngày</strong>. SSD nhanh hơn ~3,7 lần nhưng vẫn mất hơn 4 ngày chỉ để <em>đọc</em>, chưa xử lý gì.</p>
+<p><strong>Bước 5 – (d) 1000 máy song song.</strong> Mỗi máy chỉ đọc $1/1000$ dữ liệu (200 GB) nên thời gian chia 1000: $t = 1{,}333\cdot10^{6}/1000 = 1333$ s; $1333/60 \approx$ <strong>22,2 phút</strong>.</p>
+<p><strong>Kết luận.</strong> Một máy (dù dùng SSD) không đáp ứng được; nút thắt là tốc độ I/O. Giải pháp là chia dữ liệu ra nhiều máy (lưu trữ phân tán – HDFS) và <em>đưa tính toán đến nơi có dữ liệu</em> (MapReduce/Spark), khi đó thời gian giảm gần tuyến tính theo số máy.</p>
     </div>
   </div>
 
@@ -156,41 +159,84 @@
     <div class="stem">Một thành phố thông minh lắp 1 triệu cảm biến giao thông, mỗi cảm biến gửi 1 bản ghi 200 byte mỗi giây; kèm camera, bài đăng mạng xã hội về tình hình giao thông. Hãy phân tích bài toán theo 5V và ước tính lượng dữ liệu cảm biến mỗi ngày (GB).</div>
     <ul class="checks"><li data-ans="17280" data-tol="0.01">Dữ liệu cảm biến / ngày (GB)</li></ul>
     <div class="sol">
-      <ul>
-        <li><strong>Volume:</strong> $10^6 \times 200 \times 86400 = 1{,}728\cdot10^{13}$ B ≈ <strong>17.280 GB ≈ 17,3 TB/ngày</strong> (chưa tính video camera).</li>
-        <li><strong>Velocity:</strong> 1 triệu bản ghi/giây, cần phát hiện ùn tắc gần thời gian thực ⇒ xử lý luồng (Chương 5).</li>
-        <li><strong>Variety:</strong> số liệu cảm biến (time series), video, văn bản mạng xã hội ⇒ dữ liệu không đồng nhất, cần tích hợp.</li>
-        <li><strong>Veracity:</strong> cảm biến hỏng/nhiễu, bài đăng sai lệch ⇒ cần làm sạch, đánh giá độ tin cậy.</li>
-        <li><strong>Value:</strong> điều khiển đèn tín hiệu, gợi ý tuyến đường, quy hoạch hạ tầng.</li>
-      </ul>
+      <p><strong>Bước 1 – Ước tính Volume (phần tính toán).</strong> Mỗi giây toàn hệ thống sinh: $10^6$ cảm biến $\times 200$ B $= 2\cdot10^{8}$ B/s (= 200 MB/s). Một ngày có $86\,400$ s nên:
+$$10^6\times200\times86\,400 = 1{,}728\cdot10^{13}\text{ B}.$$
+Đổi sang GB ($1\text{ GB}=10^9$ B): $1{,}728\cdot10^{13}/10^{9} =$ <strong>17.280 GB/ngày ≈ 17,3 TB/ngày</strong> – mới chỉ là số liệu cảm biến, chưa tính video camera (thường lớn hơn nhiều bậc). Một năm ≈ $17{,}3\times365 \approx 6{,}3$ PB.</p>
+<p><strong>Bước 2 – Phân tích từng V</strong> (theo định nghĩa: mỗi V là một đặc trưng khiến dữ liệu khó xử lý bằng công cụ truyền thống):</p>
+<ul>
+<li><strong>Volume (khối lượng):</strong> ~17 TB/ngày cảm biến + video ⇒ vượt quá một máy chủ; cần lưu trữ phân tán (HDFS) và xử lý song song.</li>
+<li><strong>Velocity (tốc độ):</strong> 1 triệu bản ghi/giây đến liên tục; muốn phát hiện ùn tắc <em>khi nó đang xảy ra</em> thì không thể đợi lưu hết rồi mới chạy batch ⇒ cần xử lý luồng (Chương 5: cửa sổ trượt, lấy mẫu, Bloom filter, DGIM).</li>
+<li><strong>Variety (đa dạng):</strong> ba loại dữ liệu khác nhau: chuỗi thời gian số (có cấu trúc), video (không cấu trúc), văn bản mạng xã hội (bán/không cấu trúc) ⇒ cần tích hợp, trích xuất đặc trưng trước khi phân tích chung.</li>
+<li><strong>Veracity (độ tin cậy):</strong> cảm biến có thể hỏng, gửi giá trị nhiễu; bài đăng có thể sai, trùng lặp ⇒ cần làm sạch, phát hiện ngoại lai, đánh giá độ tin cậy nguồn.</li>
+<li><strong>Value (giá trị):</strong> dữ liệu chỉ có ích khi biến thành hành động: điều khiển đèn tín hiệu thích ứng, gợi ý tuyến đường tránh kẹt, quy hoạch hạ tầng dài hạn.</li>
+</ul>
+<p><strong>Kết luận.</strong> Đáp số kiểm tra: <strong>17.280 GB</strong>. Bài toán có đủ 5V nên là bài toán Big Data điển hình, cần kiến trúc lưu trữ phân tán + xử lý luồng.</p>
     </div>
   </div>
 
   <div class="ex" data-title="Chuỗi giá trị Big Data">
     <div class="stem">Mô tả 4 giai đoạn của chuỗi giá trị Big Data (Generation, Acquisition, Storage, Analysis) cho một hệ thống thương mại điện tử. Ở mỗi giai đoạn, nêu ít nhất một ví dụ/công nghệ cụ thể.</div>
     <div class="sol">
-      <ul>
-        <li><strong>Generation:</strong> passive recording (đơn hàng, thanh toán – có cấu trúc), active generation (đánh giá, bình luận sản phẩm), automatic production (log click, vị trí app di động).</li>
-        <li><strong>Acquisition:</strong> collection – push (click stream từ web/app), pull (crawler giá đối thủ); transmission về data center; preprocessing – tích hợp, làm sạch, loại trùng.</li>
-        <li><strong>Storage:</strong> HDFS cho log, Cassandra (cột) cho lịch sử sự kiện, MongoDB (document) cho catalog, Memcached (key-value) cho cache; mô hình lập trình MapReduce/Spark, stream processing.</li>
-        <li><strong>Analysis:</strong> descriptive (báo cáo doanh số), predictive (dự báo nhu cầu), prescriptive (định giá, gợi ý sản phẩm – Chương 7), clustering khách hàng (Chương 8).</li>
-      </ul>
+      <p><strong>Ý tưởng.</strong> Chuỗi giá trị Big Data đi theo dòng chảy của dữ liệu: <em>sinh ra → thu thập → lưu trữ → phân tích</em>. Với mỗi giai đoạn ta nêu (1) nó làm gì, (2) trong thương mại điện tử cụ thể là gì, (3) công nghệ.</p>
+<ol>
+<li><strong>Generation (sinh dữ liệu)</strong> – dữ liệu xuất hiện từ ba nguồn:
+<ul><li><em>Passive recording</em>: hệ thống nghiệp vụ ghi lại giao dịch – đơn hàng, thanh toán, tồn kho (dữ liệu có cấu trúc, nằm trong CSDL quan hệ).</li>
+<li><em>Active generation</em>: người dùng chủ động tạo – đánh giá sao, bình luận, ảnh sản phẩm (bán/không cấu trúc).</li>
+<li><em>Automatic production</em>: máy tự sinh – clickstream, log server, vị trí GPS từ app di động (khối lượng lớn, tốc độ cao).</li></ul></li>
+<li><strong>Acquisition (thu nhận)</strong> – gồm ba bước:
+<ul><li><em>Collection</em>: push (web/app gửi sự kiện click về server, ví dụ qua Kafka) và pull (crawler lấy giá đối thủ).</li>
+<li><em>Transmission</em>: chuyển dữ liệu từ nguồn về data center (mạng, hàng đợi thông điệp).</li>
+<li><em>Pre-processing</em>: tích hợp nhiều nguồn, làm sạch (lỗi, thiếu), loại trùng (cùng một sự kiện bị gửi 2 lần) để giảm dung lượng và tăng chất lượng.</li></ul></li>
+<li><strong>Storage (lưu trữ)</strong> – chọn hệ lưu trữ theo kiểu dữ liệu:
+<ul><li>HDFS: log click thô dung lượng lớn.</li>
+<li>Cassandra (column-family): lịch sử sự kiện theo người dùng, ghi nhiều.</li>
+<li>MongoDB (document): catalog sản phẩm có thuộc tính khác nhau.</li>
+<li>Memcached/Redis (key-value): cache giỏ hàng, phiên đăng nhập.</li>
+<li>Mô hình xử lý trên kho: MapReduce/Spark (batch), stream processing (thời gian thực).</li></ul></li>
+<li><strong>Analysis (phân tích)</strong> – từ mô tả đến hành động:
+<ul><li>Descriptive: báo cáo doanh số theo ngày/vùng.</li>
+<li>Predictive: dự báo nhu cầu để nhập hàng.</li>
+<li>Prescriptive: định giá động, gợi ý sản phẩm (Chương 7).</li>
+<li>Phân cụm khách hàng để marketing (Chương 8).</li></ul></li>
+</ol>
+<p><strong>Kết luận.</strong> Mỗi giai đoạn phải có ít nhất một ví dụ + một công nghệ; trả lời đủ 4 giai đoạn với ví dụ cụ thể như trên là đạt.</p>
     </div>
   </div>
 
   <div class="ex" data-title="Ba góc nhìn về Big Data">
     <div class="stem">Trình bày ba góc nhìn (triết học, kinh doanh, kỹ thuật) về Big Data. Vì sao nói “dữ liệu tự nó im lặng” (data alone is silent)?</div>
     <div class="sol">
-      <ul>
-        <li><strong>Triết học:</strong> chuyển từ “trí tuệ” (logic, xây mô hình rồi trả lời từ mô hình) sang “kinh nghiệm” (thống kê – trả lời từ dữ liệu, “người khác đã làm gì”). Mô hình khoa học thứ 4: thu thập dữ liệu → sinh giả thuyết → kiểm định → lặp.</li>
-        <li><strong>Kinh doanh:</strong> mô hình kinh doanh mới – người dùng “trả bằng dữ liệu” (Facebook, Google bán quảng cáo) hoặc vừa trả tiền vừa cho dữ liệu (Amazon dùng dữ liệu cải thiện dịch vụ). Ẩn dụ Databank – giữ và “cho dữ liệu sinh lời”.</li>
-        <li><strong>Kỹ thuật:</strong> thu thập mọi dữ liệu (càng nhiều càng có ý nghĩa thống kê, long tail; giữ hết rẻ hơn chọn lọc), quyết định độc lập sẽ làm gì khi có câu hỏi.</li>
-      </ul>
-      <p>“Data alone is silent”: dữ liệu không tự đưa ra câu trả lời – cần <strong>đặt đúng câu hỏi</strong>, và cần công nghệ + tổ chức giúp tập trung vào việc đặt câu hỏi đúng; ngoài ra thường cần nhiều dữ liệu hơn kho dữ liệu hiện có (log, Twitter, blog, khảo sát…).</p>
+      <p><strong>Bước 1 – Góc nhìn triết học (cách ta “biết”).</strong> Trước đây tri thức đến từ “trí tuệ”: dùng logic xây mô hình rồi trả lời câu hỏi từ mô hình. Big Data chuyển sang “kinh nghiệm”: trả lời bằng thống kê trên dữ liệu thật – “những người khác đã làm gì trong tình huống này”. Đây là <em>mô hình khoa học thứ 4</em> (data-intensive): thu thập dữ liệu → sinh giả thuyết từ dữ liệu → kiểm định → lặp lại.</p>
+<p><strong>Bước 2 – Góc nhìn kinh doanh (dữ liệu tạo ra tiền thế nào).</strong> Xuất hiện mô hình kinh doanh mới:
+<ul><li>Người dùng “trả bằng dữ liệu”: dịch vụ miễn phí, công ty khai thác dữ liệu để bán quảng cáo (Facebook, Google).</li>
+<li>Vừa trả tiền vừa cho dữ liệu: Amazon dùng lịch sử mua để cải thiện dịch vụ, gợi ý.</li>
+<li>Ẩn dụ <em>Databank</em>: như ngân hàng giữ tiền và cho tiền sinh lời, tổ chức giữ dữ liệu và “cho dữ liệu sinh lời”.</li></ul></p>
+<p><strong>Bước 3 – Góc nhìn kỹ thuật (làm thế nào).</strong> Thu thập <em>mọi</em> dữ liệu có thể (càng nhiều càng có ý nghĩa thống kê, thấy được “long tail”; lưu hết lại rẻ hơn ngồi chọn lọc trước), và <em>tách rời</em> việc thu thập khỏi việc quyết định sẽ phân tích gì – khi có câu hỏi mới thì dữ liệu đã sẵn.</p>
+<p><strong>Bước 4 – Giải thích “data alone is silent”.</strong></p>
+<ul><li>Dữ liệu tự nó không nói ra câu trả lời: một kho log hàng PB vô giá trị nếu không ai hỏi “vì sao khách bỏ giỏ hàng?”. Giá trị nằm ở việc <strong>đặt đúng câu hỏi</strong>.</li>
+<li>Vì vậy cần công nghệ + tổ chức giúp con người tập trung vào việc đặt câu hỏi (thay vì loay hoay hạ tầng).</li>
+<li>Ngoài ra để trả lời câu hỏi tốt thường cần <em>nhiều dữ liệu hơn</em> những gì kho hiện có: log, Twitter, blog, khảo sát… được kết hợp thêm.</li></ul>
+<p><strong>Kết luận.</strong> Ba góc nhìn = “biết bằng dữ liệu” (triết học) + “kiếm tiền từ dữ liệu” (kinh doanh) + “thu hết, hỏi sau” (kỹ thuật); câu nói “data alone is silent” nhấn mạnh vai trò của câu hỏi và con người.</p>
     </div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Ứng dụng Big Data trong một lĩnh vực" data-tag="Ứng dụng"><div class="stem">Theo thầy, đề <strong>chắc chắn</strong> có câu ứng dụng [B1 10:50]. Chọn một lĩnh vực trong PDF ôn tập tr.8 (ví dụ giao thông Smart City hoặc nông nghiệp 4.0). (a) Mô tả bài toán dữ liệu lớn trong lĩnh vực đó và các V nổi bật. (b) Đề xuất kỹ thuật đã học để giải.</div><div class="sol"><p><strong>Ví dụ – giao thông Smart City:</strong> hàng triệu cảm biến/camera gửi dữ liệu liên tục (Volume, Velocity), gồm số liệu, video, bài đăng mạng xã hội (Variety), cảm biến có thể hỏng/sai (Veracity).</p><p><strong>Giải pháp:</strong> kiến trúc streaming (thu thập → Kafka → Spark) để phát hiện ùn tắc gần thời gian thực; lấy mẫu (reservoir) cho lưu trữ; K-means/clustering để tìm điểm nóng; PageRank trên đồ thị đường để tìm nút giao quan trọng (gợi ý); trực quan hoá bằng dữ liệu tổng hợp (aggregation, LOD) kèm tương tác/query.</p><p class='muted'>Chấm: nêu đúng bài toán + V (0,5); giải pháp hợp lý gắn với kỹ thuật cụ thể (0,5). Đây là gợi ý của người soạn; lĩnh vực khác (y tế ICU, giáo dục cá nhân hoá) đều được.</p></div></div><!--/app-ex-->
+  <!--app-ex--><div class="ex" data-title="Ứng dụng Big Data trong một lĩnh vực" data-tag="Ứng dụng"><div class="stem">Theo thầy, đề <strong>chắc chắn</strong> có câu ứng dụng [B1 10:50]. Chọn một lĩnh vực trong PDF ôn tập tr.8 (ví dụ giao thông Smart City hoặc nông nghiệp 4.0). (a) Mô tả bài toán dữ liệu lớn trong lĩnh vực đó và các V nổi bật. (b) Đề xuất kỹ thuật đã học để giải.</div><div class="sol">
+      <p><strong>Cách làm bài ứng dụng (khung 3 bước):</strong> (1) mô tả bối cảnh & dữ liệu, (2) chỉ ra các V để chứng minh đây là bài toán dữ liệu lớn, (3) ghép từng nhu cầu với một kỹ thuật cụ thể đã học và giải thích vì sao.</p>
+<p><strong>Bước 1 – Bối cảnh (ví dụ giao thông Smart City).</strong> Thành phố có hàng triệu cảm biến vòng từ, camera tại nút giao, GPS từ xe buýt/taxi, và bài đăng mạng xã hội về kẹt xe. Mục tiêu: phát hiện ùn tắc sớm, điều khiển đèn, gợi ý tuyến đường.</p>
+<p><strong>Bước 2 – Các V nổi bật.</strong></p>
+<ul><li><em>Volume</em>: hàng chục TB/ngày (xem bài 5V ở trên: riêng cảm biến ~17 TB/ngày).</li>
+<li><em>Velocity</em>: dữ liệu đến liên tục từng giây, quyết định phải gần thời gian thực.</li>
+<li><em>Variety</em>: số liệu, video, văn bản.</li>
+<li><em>Veracity</em>: cảm biến hỏng, bài đăng sai.</li></ul>
+<p><strong>Bước 3 – Ghép kỹ thuật với nhu cầu.</strong></p>
+<ul><li><em>Thu thập & xử lý thời gian thực</em>: kiến trúc streaming (nguồn → Kafka → Spark Streaming); dùng cửa sổ trượt để tính mật độ xe 5 phút gần nhất (Ch.5).</li>
+<li><em>Giảm lưu trữ</em>: lấy mẫu reservoir giữ mẫu đại diện cố định kích thước (Ch.5).</li>
+<li><em>Tìm điểm nóng</em>: K-means trên tọa độ các sự kiện kẹt xe ⇒ các cụm là vùng hay ùn tắc (Ch.8).</li>
+<li><em>Nút giao quan trọng</em>: coi mạng đường là đồ thị, chạy PageRank để tìm nút giao “trung tâm” cần ưu tiên (Ch.6 – gợi ý mở rộng).</li>
+<li><em>Trình bày</em>: dashboard tổng hợp (aggregation, level-of-detail) có tương tác/query (Ch.10).</li></ul>
+<p><strong>Kết luận.</strong> Câu trả lời đạt khi nêu đúng bài toán + các V (0,5đ) và giải pháp gắn kỹ thuật cụ thể, có giải thích vì sao phù hợp (0,5đ).</p>
+<p class='muted'>Đây là gợi ý của người soạn; lĩnh vực khác (y tế ICU, nông nghiệp 4.0, giáo dục cá nhân hoá) đều được nếu làm đủ 3 bước.</p>
+    </div></div><!--/app-ex-->
 </div>
 </body>
 </html>

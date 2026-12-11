@@ -37,7 +37,7 @@
   <div class="mcq" data-answer="B" data-src="PDF tr.12">
     <div class="stem">Điều kiện nào <strong>không</strong> thuộc định nghĩa một độ đo khoảng cách d(x, y)?</div>
     <ol class="choices"><li>$d(x,y) \ge 0$</li><li>$d(x,y) \le d(x,z) \cdot d(z,y)$</li><li>$d(x,y) = d(y,x)$</li><li>$d(x,y) = 0$ khi và chỉ khi $x = y$</li></ol>
-    <div class="why">Bất đẳng thức tam giác là $d(x,y) \le d(x,z) + d(z,y)$ (tổng, không phải tích).</div>
+    <div class="why">Định nghĩa độ đo khoảng cách có 4 tiên đề: (1) $d(x,y) \ge 0$; (2) $d(x,y) = 0 \Leftrightarrow x = y$; (3) đối xứng $d(x,y) = d(y,x)$; (4) bất đẳng thức tam giác $d(x,y) \le d(x,z) + d(z,y)$ – là <em>tổng</em>, không phải tích ⇒ phương án B không thuộc định nghĩa.</div>
   </div>
   <div class="mcq" data-answer="A" data-src="[B2 02:35]; PDF tr.14">
     <div class="stem">Min-Hashing bảo toàn độ tương tự theo độ đo nào?</div>
@@ -87,7 +87,7 @@
   <div class="mcq" data-answer="D" data-src="PDF tr.48">
     <div class="stem">Item-item CF với |N| = 2: sim(1,3) = 0,41, sim(1,6) = 0,59; user 5 chấm phim 3 là 2 và phim 6 là 3. Dự đoán rating của user 5 cho phim 1:</div>
     <ol class="choices"><li>2,5</li><li>2,41</li><li>3</li><li>2,6</li></ol>
-    <div class="why">$(0{,}41\cdot2 + 0{,}59\cdot3)/(0{,}41+0{,}59) = 2{,}59 \approx 2{,}6$.</div>
+    <div class="why">Công thức item-item: $\hat r_{xi} = \dfrac{\sum_{j\in N} s_{ij} r_{xj}}{\sum_{j\in N} s_{ij}}$. Thay số: tử = 0,41·2 + 0,59·3 = 0,82 + 1,77 = 2,59; mẫu = 0,41 + 0,59 = 1,00 ⇒ $\hat r = 2{,}59 \approx 2{,}6$. (2,5 là trung bình không trọng số – sai.)</div>
   </div>
   <div class="mcq" data-answer="B" data-src="PDF tr.60; [B5 01:12]">
     <div class="stem">Thuật toán K-means dừng khi nào?</div>
@@ -134,8 +134,22 @@
   <div class="essay" data-src="[B1 10:50] (chắc chắn có câu ứng dụng); [B1 01:32]; PDF tr.8">
     <div class="stem"><strong>(Ứng dụng Big Data)</strong> Một bệnh viện muốn theo dõi bệnh nhân trong phòng ICU: mỗi giường có nhiều thiết bị gửi chỉ số sinh tồn liên tục; bất thường phải báo bác sĩ ngay. Hãy (a) phân tích bài toán theo các chiều V của Big Data, (b) đề xuất kiến trúc và kỹ thuật đã học để giải quyết.</div>
     <div class="sol">
-      <p>(a) <strong>Velocity</strong>: dữ liệu đến liên tục từ nhiều thiết bị, phải xử lý trong mili-giây đến giây – chậm là nguy hiểm tính mạng. <strong>Volume</strong>: nhiều giường × nhiều chỉ số × mỗi giây ⇒ số mẫu rất lớn. <strong>Variety</strong>: số đo, tín hiệu sóng, ảnh, ghi chú bác sĩ. <strong>Veracity</strong>: cảm biến lỗi, mất tín hiệu, giá trị sai (outlier) phải loại.</p>
-      <p>(b) Thiết bị → <strong>tầng thu thập</strong> (gom dữ liệu từ các thiết bị) → <strong>message queue (Kafka)</strong> để nhiều nguồn – nhiều bên dùng (màn hình trực, hệ cảnh báo, lưu hồ sơ) → <strong>Spark Streaming</strong> phân tích trên cửa sổ thời gian (ngưỡng, xu hướng), loại outlier → cảnh báo bác sĩ; lưu vào in-memory store để xem nhanh và long-term store để phân tích lâu dài (ví dụ phân cụm hồ sơ bệnh nhân, dự báo). Nếu cần lấy mẫu dữ liệu lưu trữ thì dùng reservoir sampling.</p>
+      <p><strong>Hướng làm:</strong> (a) với mỗi V, nêu <em>đặc điểm cụ thể của ICU</em> → <em>vì sao khó</em>; (b) đi theo dòng dữ liệu từ thiết bị tới bác sĩ, mỗi tầng một kỹ thuật.</p>
+<p><strong>(a) Phân tích theo các V.</strong></p>
+<ul>
+<li><strong>Velocity – thách thức chính:</strong> thiết bị gửi chỉ số (nhịp tim, SpO₂, huyết áp…) liên tục từng giây hoặc nhanh hơn; cảnh báo phải trong mili-giây đến giây – chậm là nguy hiểm tính mạng ⇒ không thể “lưu rồi chạy batch”, phải xử lý luồng.</li>
+<li><strong>Volume:</strong> ví dụ 50 giường × 10 chỉ số × 1 mẫu/giây × 86 400 s ≈ 43 triệu mẫu/ngày, chưa kể tín hiệu sóng (ECG hàng trăm mẫu/giây) ⇒ lưu trữ lâu dài rất lớn.</li>
+<li><strong>Variety:</strong> số đo dạng chuỗi thời gian, tín hiệu sóng, ảnh chụp, ghi chú văn bản của bác sĩ ⇒ nhiều định dạng phải tích hợp.</li>
+<li><strong>Veracity:</strong> cảm biến lỏng, mất tín hiệu, giá trị sai (outlier) ⇒ nếu không lọc sẽ báo động giả làm bác sĩ “nhờn” cảnh báo.</li>
+</ul>
+<p><strong>(b) Kiến trúc đề xuất</strong> (theo các tầng của kiến trúc streaming):</p>
+<ol>
+<li><strong>Nguồn + tầng thu thập:</strong> thiết bị đầu giường → gateway của khoa gom dữ liệu (một điểm thu thập thay vì mỗi thiết bị tự kết nối tới từng hệ thống).</li>
+<li><strong>Message queue (Kafka):</strong> mỗi loại chỉ số một topic; nhiều bên dùng cùng lúc (màn hình trực, hệ cảnh báo, hồ sơ bệnh án) – mô hình N-to-N, tách nơi sinh và nơi dùng dữ liệu.</li>
+<li><strong>Phân tích luồng (Spark Streaming):</strong> cửa sổ trượt (ví dụ 30 giây) tính trung bình, xu hướng; so ngưỡng ⇒ cảnh báo bác sĩ; loại outlier (giá trị phi sinh lý, đột biến 1 mẫu) để xử lý Veracity.</li>
+<li><strong>Lưu trữ:</strong> in-memory store cho trạng thái hiện tại (xem nhanh trên màn hình trực); long-term store (HDFS) cho lịch sử; nếu cần giới hạn dung lượng thì giữ mẫu đại diện bằng reservoir sampling.</li>
+<li><strong>Phân tích tiếp (batch):</strong> phân cụm hồ sơ bệnh nhân (K-means), dự báo diễn biến xấu; dashboard cho bác sĩ.</li>
+</ol>
     </div>
     <ul class="rubric">
       <li data-pt="0.25">Nêu được Velocity là thách thức chính (thời gian xử lý)</li>
@@ -148,12 +162,23 @@
   <div class="essay" data-src="[B4 05:20–12:40] (chắc chắn có bài MapReduce kiểu bạn chung); PDF tr.35–37">
     <div class="stem"><strong>(MapReduce)</strong> Cho danh sách bạn bè (quan hệ hai chiều):<br><code>A → B, C, D</code> · <code>B → A, C, E</code> · <code>C → A, B, D, E</code> · <code>D → A, C</code> · <code>E → B, C</code><br>Viết hàm Map và Reduce để tìm <strong>bạn chung</strong> của mọi cặp đang là bạn. Ghi rõ output của Map cho dòng của A, và kết quả Reduce cho các cặp (A,C), (B,C), (C,E).</div>
     <div class="sol">
-      <p><strong>Reduce (nghĩ trước):</strong> cần key = cặp (X,Y) đã sắp thứ tự, values = [bạn của X, bạn của Y] ⇒ trả về giao hai danh sách.</p>
-      <p><strong>Map(person, friends):</strong> với mỗi f trong friends: <code>emit(sorted(person, f), friends)</code>.</p>
-      <p>Map dòng A: <code>(A,B) → {B,C,D}</code>, <code>(A,C) → {B,C,D}</code>, <code>(A,D) → {B,C,D}</code>.</p>
-      <p>Shuffle: (A,C) nhận {B,C,D} (từ A) và {A,B,D,E} (từ C); (B,C) nhận {A,C,E} và {A,B,D,E}; (C,E) nhận {A,B,D,E} và {B,C}.</p>
-      <p>Reduce: <strong>(A,C) → {B, D}</strong>; <strong>(B,C) → {A, E}</strong>; <strong>(C,E) → {B}</strong>.</p>
-      <p>Lưu ý: phải sắp thứ tự cặp để (C,A) và (A,C) có <strong>cùng key</strong>, nếu không sẽ không về cùng reducer.</p>
+      <p><strong>Bước 1 – Nghĩ Reduce trước.</strong> Để tính bạn chung của X và Y cần cả danh sách bạn của X lẫn của Y tại cùng một reducer ⇒ <strong>key = cặp (X,Y) đã sắp thứ tự</strong>, value = danh sách bạn; Reduce trả về giao hai danh sách.</p>
+<p><strong>Bước 2 – Viết hàm.</strong></p>
+<pre><code>Map(person, friends):
+    for f in friends:
+        Emit(sorted(person, f), friends)      # (A,C) và (C,A) thành cùng key (A,C)
+Reduce(pair, [L1, L2]):
+    Emit(pair, L1 ∩ L2)</code></pre>
+<p><strong>Bước 3 – Output Map cho dòng A</strong> (A → B, C, D): <code>(A,B) → {B,C,D}</code>, <code>(A,C) → {B,C,D}</code>, <code>(A,D) → {B,C,D}</code>.</p>
+<p><strong>Bước 4 – Shuffle cho các cặp được hỏi</strong> (mỗi key nhận đúng 2 danh sách, một từ mỗi người):</p>
+<ul><li>(A,C): từ A {B,C,D}; từ C {A,B,D,E}.</li>
+<li>(B,C): từ B {A,C,E}; từ C {A,B,D,E}.</li>
+<li>(C,E): từ C {A,B,D,E}; từ E {B,C}.</li></ul>
+<p><strong>Bước 5 – Reduce (lấy giao):</strong></p>
+<ul><li>(A,C): {B,C,D} ∩ {A,B,D,E} = <strong>{B, D}</strong>.</li>
+<li>(B,C): {A,C,E} ∩ {A,B,D,E} = <strong>{A, E}</strong>.</li>
+<li>(C,E): {A,B,D,E} ∩ {B,C} = <strong>{B}</strong>.</li></ul>
+<p><strong>Lưu ý:</strong> nếu không sắp thứ tự cặp thì (C,A) và (A,C) là hai key khác nhau, về hai reducer khác nhau, mỗi reducer chỉ có 1 danh sách ⇒ không giao được.</p>
     </div>
     <ul class="rubric">
       <li data-pt="0.25">Map phát key là cặp đã sắp thứ tự, value là danh sách bạn</li>
@@ -166,10 +191,21 @@
   <div class="essay" data-src="[B5 08:40–17:20], [B8 00:00]; PDF tr.72–78">
     <div class="stem"><strong>(Bloom filter)</strong> Cho một ứng dụng thực tế của Bloom filter (<em>không dùng ví dụ lọc thư rác</em>). Mô tả cách áp dụng, đánh giá hiệu quả (vì sao tốt hơn cách thông thường) và nêu hạn chế.</div>
     <div class="sol">
-      <p><strong>Ví dụ (thầy nêu trên lớp):</strong> ngân hàng A có danh sách khách nợ xấu và muốn chia sẻ cho ngân hàng B mà không lộ danh tính. A băm số CCCD của mọi khách nợ xấu bằng k hàm hash vào mảng n bit rồi gửi mảng bit cho B. Khi một người đến B vay tiền, B băm số CCCD của họ: nếu cả k bit đều là 1 ⇒ có thể thuộc blacklist (kiểm tra thêm); có bit 0 ⇒ chắc chắn không thuộc.</p>
-      <p><strong>Hiệu quả:</strong> kiểm tra O(1), không phụ thuộc số khách (duyệt danh sách là O(n), cây là O(log n)); chỉ lưu bit nên rất tiết kiệm bộ nhớ; không chứa dữ liệu gốc nên chia sẻ được mà không lộ thông tin; không có false negative – khách nợ xấu không lọt.</p>
-      <p><strong>Hạn chế:</strong> false positive $\approx (1-e^{-km/n})^k$ (m khách, n bit) – giảm bằng tăng n, chọn k hợp lý; <strong>không xoá được</strong> phần tử (khách trả hết nợ) vì đặt bit về 0 ảnh hưởng người khác – dùng bộ đếm thì tốn bộ nhớ hơn nhiều.</p>
-      <p class="muted">Ví dụ khác cũng chấp nhận: whitelist thành viên, URL đã thăm của crawler, username đã tồn tại, URL độc hại…</p>
+      <p><strong>Bước 1 – Chọn ứng dụng (khác spam): chia sẻ blacklist nợ xấu giữa ngân hàng</strong> (thầy nêu trên lớp). Tập S = số CCCD của các khách nợ xấu ở ngân hàng A (m người). Ngân hàng B cần kiểm tra khách đến vay có thuộc S không, nhưng A không được gửi danh tính khách.</p>
+<p><strong>Bước 2 – Cách áp dụng.</strong></p>
+<ul><li>A tạo mảng n bit = 0 và chọn k hàm hash.</li>
+<li><em>Thêm</em>: với mỗi CCCD trong S, tính k giá trị hash, bật k bit tương ứng lên 1.</li>
+<li>A gửi <em>mảng bit</em> cho B (không gửi CCCD).</li>
+<li><em>Kiểm tra</em> tại B: hash CCCD của người vay ra k vị trí. Nếu <strong>có bit = 0</strong> ⇒ chắc chắn không thuộc blacklist; nếu <strong>mọi bit = 1</strong> ⇒ có thể thuộc ⇒ thẩm định thêm.</li></ul>
+<p><strong>Bước 3 – Đánh giá hiệu quả.</strong></p>
+<ul><li>Thời gian kiểm tra O(k) = O(1), không phụ thuộc số khách (duyệt danh sách O(n), cây tìm kiếm O(log n)).</li>
+<li>Bộ nhớ: chỉ n bit; ví dụ 10 triệu CCCD với n = 100 triệu bit ≈ 12,5 MB, nhỏ hơn nhiều so với lưu chuỗi.</li>
+<li>Không chứa dữ liệu gốc ⇒ chia sẻ được mà không lộ danh tính.</li>
+<li>Không có false negative ⇒ khách nợ xấu không lọt.</li></ul>
+<p><strong>Bước 4 – Hạn chế và cách giảm.</strong></p>
+<ul><li>False positive $\approx (1-e^{-km/n})^k$ (m phần tử, n bit) – khách tốt có thể bị nghi; giảm bằng tăng n, chọn k ≈ $\frac{n}{m}\ln 2$ (ví dụ n/m = 10, k = 7 ⇒ FP ≈ 0,8%).</li>
+<li><strong>Không xoá được</strong> phần tử (khách trả hết nợ): đặt bit về 0 có thể xoá luôn người khác dùng chung bit; dùng counting Bloom filter (bộ đếm thay bit) thì tốn bộ nhớ hơn nhiều.</li></ul>
+<p class="muted">Ví dụ khác cũng chấp nhận: whitelist thành viên, URL đã thăm của crawler, username đã tồn tại, URL độc hại…</p>
     </div>
     <ul class="rubric">
       <li data-pt="0.25">Ứng dụng hợp lý, khác spam mail, nêu rõ tập S là gì</li>
@@ -182,9 +218,21 @@
   <div class="essay" data-src="[B5 00:00], [B1 12:43], [B8 00:00]; PDF tr.38–51">
     <div class="stem"><strong>(Recommendation System)</strong> Một trường đại học muốn xây dựng hệ thống <em>cá nhân hoá học tập</em>: gợi ý cho mỗi sinh viên bài học/bài tập nên làm tiếp. (a) Mô hình hoá bài toán (user, item, utility matrix). (b) So sánh content-based và collaborative filtering cho bài toán này. (c) Xử lý cold start thế nào?</div>
     <div class="sol">
-      <p>(a) User = sinh viên; item = bài học/bài tập; rating = điểm, mức hoàn thành, thời gian làm (implicit). Utility matrix sinh viên × bài rất thưa. Mục tiêu: ước lượng ô trống, chọn bài có giá trị “phù hợp” cao.</p>
-      <p>(b) <strong>Content-based:</strong> mô tả bài bằng đặc trưng (chủ đề, độ khó, kỹ năng); profile sinh viên từ các bài đã làm tốt/kém ⇒ gợi ý bài tương tự; giải thích được, gợi ý được bài mới; nhược: cần đặc trưng tốt, dễ overspecialization. <strong>Collaborative:</strong> tìm sinh viên có kết quả tương tự (Pearson) hoặc bài tương tự (item-item) ⇒ dự đoán; không cần đặc trưng; nhược: cold start, sparsity, first rater, popularity bias.</p>
-      <p>(c) Sinh viên mới: dùng bài kiểm tra đầu vào hoặc thông tin ngành/khoá (hybrid, nhân khẩu học); bài mới: dùng đặc trưng nội dung (content-based) đến khi có đủ đánh giá.</p>
+      <p><strong>(a) Mô hình hoá.</strong></p>
+<ul><li>User = sinh viên; item = bài học/bài tập.</li>
+<li>Rating: điểm bài tập (explicit) hoặc mức hoàn thành, thời gian làm, số lần làm lại (implicit).</li>
+<li>Utility matrix sinh viên × bài: mỗi sinh viên chỉ làm một phần nhỏ ⇒ <strong>rất thưa</strong>. Mục tiêu: ước lượng các ô trống và gợi ý bài có giá trị dự đoán “phù hợp” nhất (ví dụ bài vừa sức, chủ đề còn yếu).</li></ul>
+<p><strong>(b) So sánh hai cách tiếp cận.</strong></p>
+<div class="table-wrap"><table>
+<tr><th></th><th>Content-based</th><th>Collaborative filtering</th></tr>
+<tr><td>Ý tưởng</td><td>Mô tả bài bằng đặc trưng (chủ đề, độ khó, kỹ năng); profile SV = trung bình có trọng số đặc trưng các bài SV làm tốt; gợi ý bài có cosine cao với profile</td><td>Tìm SV có kết quả tương tự (Pearson/centered cosine) hoặc bài tương tự (item-item), dự đoán bằng trung bình có trọng số</td></tr>
+<tr><td>Ưu</td><td>Không cần dữ liệu SV khác; gợi ý được bài mới; giải thích được (“vì bạn làm tốt chủ đề X”)</td><td>Không cần đặc trưng nội dung; phát hiện được quan hệ ngầm (SV giỏi A thường cần luyện B)</td></tr>
+<tr><td>Nhược</td><td>Cần đặc trưng tốt; dễ overspecialization (chỉ gợi ý mãi một chủ đề)</td><td>Cold start, ma trận thưa, first rater (bài mới), popularity bias</td></tr>
+</table></div>
+<p><strong>(c) Cold start.</strong></p>
+<ul><li><em>Sinh viên mới</em> (chưa có hàng trong ma trận): cho làm bài kiểm tra đầu vào để có rating ban đầu; dùng thông tin ngành/khoá (hybrid/nhân khẩu học).</li>
+<li><em>Bài mới</em> (cột trống – first rater): dùng content-based theo đặc trưng bài cho đến khi đủ người làm.</li>
+<li>Kết hợp hai cách (hybrid) là giải pháp thực tế nhất.</li></ul>
     </div>
     <ul class="rubric">
       <li data-pt="0.25">Xác định đúng user, item, rating, ma trận thưa</li>
@@ -197,13 +245,21 @@
   <div class="essay" data-src="[B7 02:50]; PDF tr.99">
     <div class="stem"><strong>(Visualization)</strong> Trực quan hoá dữ liệu nhỏ và trực quan hoá dữ liệu lớn khác nhau ở những điểm nào? Kể tên các kỹ thuật trực quan hoá dữ liệu lớn.</div>
     <div class="sol">
-      <ul>
-        <li>Dữ liệu lớn <strong>không trực quan dữ liệu thô</strong> mà trực quan dữ liệu đã xử lý/tổng hợp (aggregation, level of detail).</li>
-        <li>Phải cho người dùng <strong>tương tác</strong> (phóng to, lọc) và thực hiện <strong>query</strong> để chỉ lấy phần dữ liệu cần.</li>
-        <li>Số bản ghi vượt xa số pixel màn hình ⇒ chồng lấn, rối, cần giảm rối; cần render nhanh (tính song song GPU).</li>
-        <li>Dữ liệu nhỏ có thể vẽ trực tiếp toàn bộ, biểu đồ tĩnh thường đủ.</li>
-      </ul>
-      <p>6 kỹ thuật [PDF tr.99]: Pixel Oriented Visualization; Aggregation &amp; Level of Details; Distortion; Clutter Reduction; Query based Visualization; Parallel Computing via GPU/GPGPU.</p>
+      <p><strong>Bước 1 – Khác biệt giữa dữ liệu nhỏ và lớn.</strong></p>
+<ul>
+<li><strong>Dữ liệu được vẽ:</strong> dữ liệu nhỏ vẽ trực tiếp toàn bộ dữ liệu thô; dữ liệu lớn <strong>không trực quan dữ liệu thô</strong> mà trực quan dữ liệu đã xử lý/tổng hợp (aggregation, level of detail).</li>
+<li><strong>Cách dùng:</strong> dữ liệu nhỏ một biểu đồ tĩnh thường đủ; dữ liệu lớn phải cho người dùng <strong>tương tác</strong> (phóng to, lọc) và thực hiện <strong>query</strong> để chỉ lấy phần dữ liệu cần.</li>
+<li><strong>Giới hạn hiển thị & hiệu năng:</strong> số bản ghi vượt xa số pixel màn hình (màn hình ~2 triệu pixel, dữ liệu hàng tỷ điểm) ⇒ chồng lấn, rối, cần giảm rối; cần render nhanh (tính song song trên GPU).</li>
+</ul>
+<p><strong>Bước 2 – 6 kỹ thuật trực quan hoá dữ liệu lớn</strong> [PDF tr.99] (mỗi kỹ thuật một dòng giải thích):</p>
+<ol>
+<li><strong>Pixel Oriented Visualization</strong> – mỗi giá trị là một pixel màu, tận dụng tối đa số pixel.</li>
+<li><strong>Aggregation &amp; Level of Details</strong> – tổng hợp theo nhóm/ô; phóng to mới hiện chi tiết.</li>
+<li><strong>Distortion</strong> – phóng to vùng quan tâm, co vùng khác, vẫn giữ ngữ cảnh.</li>
+<li><strong>Clutter Reduction</strong> – lọc, lấy mẫu, gom cạnh (edge bundling) để bớt rối.</li>
+<li><strong>Query based Visualization</strong> – chỉ truy vấn và vẽ phần dữ liệu người dùng hỏi.</li>
+<li><strong>Parallel Computing via GPU/GPGPU</strong> – render và tính toán song song để tương tác mượt.</li>
+</ol>
     </div>
     <ul class="rubric">
       <li data-pt="0.25">Nêu ý: không vẽ dữ liệu thô, vẽ dữ liệu đã xử lý/tổng hợp</li>

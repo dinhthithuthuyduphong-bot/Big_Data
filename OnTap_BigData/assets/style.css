@@ -196,7 +196,7 @@ main { min-width: 0; }
 .check-row input.ok { border-color: var(--ok); background: var(--ok-soft); }
 .check-row input.bad { border-color: var(--bad); background: var(--bad-soft); }
 .check-row .res { font-size: .9rem; }
-.solution { display: none; margin-top: 12px; padding: 14px 16px; border-radius: 10px; background: var(--ok-soft); border: 1px solid var(--ok); }
+.solution { display: none; margin-top: 12px; padding: 14px 16px; border-radius: 10px; background: var(--ok-soft); border: 1px solid var(--ok); overflow-x: hidden; }
 .solution.show { display: block; }
 .solution h4 { margin: 0 0 6px; color: var(--ok); }
 .result-card { text-align: center; }

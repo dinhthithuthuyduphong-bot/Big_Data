@@ -183,12 +183,19 @@
       <li data-ans="8" data-tol="0">(c) Số cặp có combiner</li>
     </ul>
     <div class="sol">
-      <p><strong>Map</strong> (key = từ, value = 1):<br>
-      M1: (Deer,1) (Beer,1) (River,1)<br>M2: (Car,1) (Car,1) (River,1)<br>M3: (Deer,1) (Car,1) (Beer,1)</p>
-      <p><strong>Shuffle/Sort:</strong> Beer → [1,1]; Car → [1,1,1]; Deer → [1,1]; River → [1,1].</p>
-      <p><strong>Reduce</strong> (key = từ, value = tổng): (Beer,2) (Car,3) (Deer,2) (River,2).</p>
-      <p>(b) Combiner ở M2 gộp cục bộ: (Car,2) (River,1).</p>
-      <p>(c) Không combiner: 3+3+3 = <strong>9</strong> cặp. Có combiner: 3 + 2 + 3 = <strong>8</strong> cặp (chỉ M2 có khoá lặp). Với dữ liệu thật (từ lặp rất nhiều), combiner giảm lưu lượng rất đáng kể.</p>
+      <p><strong>Bước 1 – Xác định key/value.</strong> Bài đếm từ: mỗi lần gặp một từ, mapper phát cặp <code>(từ, 1)</code>. Key = từ (để các lần xuất hiện của cùng một từ gặp nhau ở cùng reducer), value = 1 (một lần xuất hiện).</p>
+<p><strong>Bước 2 – Pha Map</strong> (mỗi split một mapper, đọc lần lượt từng từ):</p>
+<ul><li>M1 “Deer Beer River”: (Deer,1) (Beer,1) (River,1)</li>
+<li>M2 “Car Car River”: (Car,1) (Car,1) (River,1)</li>
+<li>M3 “Deer Car Beer”: (Deer,1) (Car,1) (Beer,1)</li></ul>
+<p><strong>Bước 3 – Shuffle & Sort.</strong> Framework gom mọi value có cùng key về một reducer và sắp xếp theo key (thứ tự chữ cái):
+Beer → [1,1]; Car → [1,1,1]; Deer → [1,1]; River → [1,1].</p>
+<p><strong>Bước 4 – Pha Reduce.</strong> Reducer cộng danh sách value: (Beer, 1+1=2), (Car, 1+1+1=3), (Deer, 2), (River, 2).</p>
+<p><strong>Bước 5 – (b) Combiner.</strong> Combiner chạy <em>trên máy mapper</em>, cộng trước các cặp trùng key trong output cục bộ. Ở M2 có hai cặp (Car,1) ⇒ gộp thành (Car,2); (River,1) giữ nguyên. Output M2 sau combiner: <strong>(Car,2) (River,1)</strong>. M1, M3 không có key lặp nên không đổi.</p>
+<p><strong>Bước 6 – (c) Đếm cặp truyền qua mạng</strong> (mọi cặp output của mapper đều phải shuffle tới reducer):</p>
+<ul><li>Không combiner: M1 3 + M2 3 + M3 3 = <strong>9</strong> cặp.</li>
+<li>Có combiner: M1 3 + M2 2 + M3 3 = <strong>8</strong> cặp.</li></ul>
+<p><strong>Kết luận.</strong> Combiner dùng được vì phép cộng có tính giao hoán – kết hợp (tổng của các tổng cục bộ = tổng toàn cục). Ở ví dụ nhỏ chỉ giảm 1 cặp, nhưng với văn bản thật (từ “the” lặp hàng triệu lần trên một mapper) combiner giảm lưu lượng mạng rất lớn.</p>
     </div>
   </div>
 
@@ -199,34 +206,51 @@
       <li data-ans="90" data-tol="0.001">(b) Kết quả đúng năm 2007</li>
     </ul>
     <div class="sol">
+      <p><strong>Bước 1 – Đọc dữ liệu.</strong> Mỗi tuple (YYYYMM, nhiệt độ): 4 chữ số đầu là năm. Ba mapper:
+M1: (2007,100), (2007,90); M2: (2005,90), (2006,100); M3: (2007,80), (2006,80).</p>
+<p><strong>Bước 2 – (a) Map/Reduce tìm nhiệt độ cao nhất.</strong> Key = năm (để mọi bản ghi cùng năm về một reducer), value = nhiệt độ.</p>
 <pre><code>Map(key = số dòng, value = các tuple):
   for each tuple t in value: Emit(t.year, t.temperature)
 Reduce(key = year, values):
   max_temp = -100
   for v in values: max_temp = max(v, max_temp)
   Emit(key, max_temp)</code></pre>
-      <p>(a) Max là hàm <em>phân phối</em> ⇒ combiner = reducer. Kết quả: (2005,90), (2006,100), (2007,100).</p>
-      <p>(b) Combiner M1: (2007, (100+90)/2 = 95); M3: (2007,80). Reducer: (95+80)/2 = <strong>87,5</strong> ≠ trung bình thật (100+90+80)/3 = <strong>90</strong>.</p>
-      <p>(c) Combiner phát cặp &lt;sum, count&gt;: M1 → (2007, &lt;190,2&gt;), M3 → (2007, &lt;80,1&gt;). Reducer cộng: &lt;270, 3&gt; ⇒ 270/3 = 90. Mapper cũng có thể phát &lt;t, 1&gt; để combiner và reducer có cùng kiểu dữ liệu.</p>
-<pre><code>Combine(year, values): s = sum(values); Emit(year, &lt;s, len(values)&gt;)
-Reduce(year, pairs):  S = Σ p.sum; C = Σ p.count; Emit(year, S / C)</code></pre>
+<p>Shuffle: 2005 → [90]; 2006 → [100, 80]; 2007 → [100, 90, 80]. Reduce: <strong>(2005,90), (2006,100), (2007,100)</strong>.</p>
+<p><em>Combiner?</em> Có, vì max là hàm phân phối: $\max(\max(A),\max(B)) = \max(A\cup B)$. Ví dụ M1 gộp (2007,100),(2007,90) thành (2007,100); reducer nhận [100, 80] ⇒ 100, vẫn đúng. Combiner = chính hàm Reduce.</p>
+<p><strong>Bước 3 – (b) Dùng reducer “trung bình” làm combiner.</strong></p>
+<ul><li>Combiner M1: năm 2007 có [100, 90] ⇒ phát (2007, (100+90)/2 = 95).</li>
+<li>M2 không có năm 2007. Combiner M3: (2007, 80/1 = 80).</li>
+<li>Reducer nhận 2007 → [95, 80] ⇒ (95+80)/2 = <strong>87,5</strong>.</li>
+<li>Giá trị đúng: (100+90+80)/3 = 270/3 = <strong>90</strong>.</li></ul>
+<p>Sai vì “trung bình của các trung bình” chỉ đúng khi các nhóm cùng kích thước; ở đây nhóm M1 có 2 phần tử, M3 có 1 phần tử nhưng được tính trọng số như nhau. Average <em>không</em> phải hàm phân phối.</p>
+<p><strong>Bước 4 – (c) Sửa:</strong> truyền thông tin đủ để gộp được – cặp &lt;tổng, số lượng&gt; (cả hai đều cộng được):</p>
+<pre><code>Map(line, tuples):       for t in tuples: Emit(t.year, &lt;t.temp, 1&gt;)
+Combine(year, pairs):    Emit(year, &lt;Σ p.sum, Σ p.count&gt;)
+Reduce(year, pairs):     S = Σ p.sum; C = Σ p.count; Emit(year, S / C)</code></pre>
+<p>Kiểm tra: M1 → (2007, &lt;190, 2&gt;); M3 → (2007, &lt;80, 1&gt;). Reducer: S = 190+80 = 270, C = 2+1 = 3 ⇒ 270/3 = <strong>90</strong> ✔. Mapper phát &lt;t, 1&gt; để input/output của combiner cùng kiểu, nên combiner chạy 0, 1 hay nhiều lần đều đúng.</p>
     </div>
   </div>
 
   <div class="ex" data-title="Tìm bạn chung (Common friends)">
     <div class="stem">Cho danh sách bạn: A → B, C, D; B → A, C, D; C → A, B; D → A, B. Viết Mapper/Reducer tìm bạn chung của mọi cặp bạn bè và đưa ra kết quả cho từng cặp.</div>
     <div class="sol">
-      <p><strong>Map</strong>(person, friends): với mỗi f ∈ friends phát (cặp sắp thứ tự (person, f), friends).</p>
-      <p>Ví dụ: A → (A,B):{B,C,D}, (A,C):{B,C,D}, (A,D):{B,C,D}; B → (A,B):{A,C,D}, (B,C):{A,C,D}, (B,D):{A,C,D}; C → (A,C):{A,B}, (B,C):{A,B}; D → (A,D):{A,B}, (B,D):{A,B}.</p>
-      <p><strong>Reduce</strong>((x,y), [L1, L2]) phát (x,y) → L1 ∩ L2:</p>
-      <ul>
-        <li>(A,B) → {B,C,D} ∩ {A,C,D} = <strong>{C, D}</strong></li>
-        <li>(A,C) → {B,C,D} ∩ {A,B} = <strong>{B}</strong></li>
-        <li>(A,D) → {B,C,D} ∩ {A,B} = <strong>{B}</strong></li>
-        <li>(B,C) → {A,C,D} ∩ {A,B} = <strong>{A}</strong></li>
-        <li>(B,D) → {A,C,D} ∩ {A,B} = <strong>{A}</strong></li>
-      </ul>
-      <p>Lưu ý: phải sắp thứ tự cặp (A,B) = (B,A) để hai danh sách về cùng một reducer.</p>
+      <p><strong>Bước 1 – Nghĩ ngược từ Reduce.</strong> Muốn biết bạn chung của cặp (X, Y) thì cần cả danh sách bạn của X và danh sách bạn của Y ở cùng một reducer ⇒ key phải là <em>cặp (X,Y)</em>, value là danh sách bạn. Kết quả = giao hai danh sách.</p>
+<p><strong>Bước 2 – Map.</strong> <code>Map(person, friends)</code>: với mỗi f ∈ friends phát <code>(sorted(person, f), friends)</code>. Phải sắp thứ tự cặp để (B,A) và (A,B) là cùng một key.</p>
+<ul><li>A → B,C,D: (A,B):{B,C,D}, (A,C):{B,C,D}, (A,D):{B,C,D}</li>
+<li>B → A,C,D: (A,B):{A,C,D}, (B,C):{A,C,D}, (B,D):{A,C,D}</li>
+<li>C → A,B: (A,C):{A,B}, (B,C):{A,B}</li>
+<li>D → A,B: (A,D):{A,B}, (B,D):{A,B}</li></ul>
+<p><strong>Bước 3 – Shuffle.</strong> Gom theo key, mỗi key nhận đúng 2 danh sách (một từ mỗi người):
+(A,B) → [{B,C,D}, {A,C,D}]; (A,C) → [{B,C,D}, {A,B}]; (A,D) → [{B,C,D}, {A,B}]; (B,C) → [{A,C,D}, {A,B}]; (B,D) → [{A,C,D}, {A,B}].</p>
+<p><strong>Bước 4 – Reduce</strong> <code>((x,y), [L1, L2]) → (x,y): L1 ∩ L2</code>:</p>
+<ul>
+<li>(A,B): {B,C,D} ∩ {A,C,D} = <strong>{C, D}</strong></li>
+<li>(A,C): {B,C,D} ∩ {A,B} = <strong>{B}</strong></li>
+<li>(A,D): {B,C,D} ∩ {A,B} = <strong>{B}</strong></li>
+<li>(B,C): {A,C,D} ∩ {A,B} = <strong>{A}</strong></li>
+<li>(B,D): {A,C,D} ∩ {A,B} = <strong>{A}</strong></li>
+</ul>
+<p><strong>Kết luận.</strong> Không có cặp (C,D) vì C và D không là bạn (không ai phát key đó). Mẹo chung: dữ liệu cần cho cùng một kết quả phải mang <strong>cùng key</strong>.</p>
     </div>
   </div>
 
@@ -234,9 +258,20 @@ Reduce(year, pairs):  S = Σ p.sum; C = Σ p.count; Emit(year, S / C)</code></pr
     <div class="stem">(a) Viết Map/Reduce đếm số từ theo từng độ dài trong tập tài liệu; áp dụng cho câu “This is a test data for the word length distribution problem” (đếm số từ có độ dài 4). (b) Viết Map/Reduce tạo, với mỗi từ, danh sách trang chứa từ đó sắp xếp theo PageRank giảm dần.</div>
     <ul class="checks"><li data-ans="4" data-tol="0">(a) Số từ có độ dài 4</li></ul>
     <div class="sol">
-      <p>(a) Map(doc, words): <code>for w in words: Emit(len(w), w)</code>; Reduce(len, words): <code>Emit(len, size_of(words))</code> (combiner có thể phát (len, 1) và cộng).</p>
-      <p>Độ dài: This 4, is 2, a 1, test 4, data 4, for 3, the 3, word 4, length 6, distribution 12, problem 7 ⇒ độ dài 4: This, test, data, word = <strong>4 từ</strong>. Kết quả đầy đủ: 1:1, 2:1, 3:2, 4:4, 6:1, 7:1, 12:1.</p>
-      <p>(b) Map(page_id, &lt;text, rank&gt;): <code>for w in text: Emit(w, &lt;page_id, rank&gt;)</code>; Reduce(w, pages): <code>Emit(w, sort(pages, by rank desc))</code>.</p>
+      <p><strong>(a) Bước 1 – Thiết kế.</strong> Muốn đếm theo độ dài ⇒ key = độ dài từ. Value có thể là chính từ (reducer đếm số phần tử) hoặc 1 (reducer cộng – cho phép dùng combiner).</p>
+<pre><code>Map(doc_id, text):  for w in text.split(): Emit(len(w), 1)
+Reduce(len, ones):  Emit(len, sum(ones))      # combiner = reducer</code></pre>
+<p><strong>Bước 2 – Áp dụng cho câu.</strong> Map phát độ dài từng từ:
+This → 4, is → 2, a → 1, test → 4, data → 4, for → 3, the → 3, word → 4, length → 6, distribution → 12, problem → 7.</p>
+<p><strong>Bước 3 – Shuffle & Reduce.</strong> 1:[1] ⇒ 1; 2:[1] ⇒ 1; 3:[1,1] ⇒ 2; <strong>4:[1,1,1,1] ⇒ 4</strong> (This, test, data, word); 6 ⇒ 1; 7 ⇒ 1; 12 ⇒ 1. Kiểm tra: 1+1+2+4+1+1+1 = 11 = số từ trong câu ✔.</p>
+<p>Đáp số: có <strong>4 từ</strong> độ dài 4.</p>
+<p><strong>(b) Bước 1 – Nghĩ Reduce trước.</strong> Kết quả cần: mỗi từ → danh sách trang sắp theo PageRank ⇒ reducer phải nhận key = từ, value = (trang, PageRank của trang).</p>
+<p><strong>Bước 2 – Map.</strong> Input mỗi bản ghi là một trang có nội dung và rank:</p>
+<pre><code>Map(page_id, &lt;text, rank&gt;):
+  for w in set(text.split()): Emit(w, &lt;page_id, rank&gt;)   # set(): mỗi trang chỉ phát 1 lần/từ
+Reduce(w, pages):
+  Emit(w, sort(pages, key = rank, descending))</code></pre>
+<p><strong>Bước 3 – Ví dụ nhỏ.</strong> P1 (rank 0,5) chứa “data”, P2 (rank 0,2) chứa “data”, P3 (rank 0,3) chứa “data” ⇒ reducer “data” nhận [(P1,0,5),(P2,0,2),(P3,0,3)], sắp giảm dần ⇒ data: P1, P3, P2. Đây chính là chỉ mục ngược (inverted index) có xếp hạng mà máy tìm kiếm dùng.</p>
     </div>
   </div>
 
@@ -250,14 +285,35 @@ messages.filter(lambda s: "mysql" in s).count()
 messages.filter(lambda s: "php" in s).count()</code></pre>
     (a) Dòng nào là transformation, dòng nào là action? (b) Khi nào dữ liệu thực sự được đọc từ HDFS? (c) Vai trò của <code>cache()</code>? (d) Nếu một worker chết sau khi cache, Spark khôi phục thế nào?</div>
     <div class="sol">
-      <p>(a) Transformation: <code>textFile</code> (tạo RDD), <code>filter</code>, <code>map</code>, các <code>filter</code> “mysql”/“php”. Action: hai lệnh <code>count()</code>. <code>cache()</code> chỉ đánh dấu lưu trữ.</p>
-      <p>(b) Lazy evaluation: chỉ khi gặp action đầu tiên <code>count()</code>, driver mới gửi task tới worker, worker đọc block HDFS, lọc, map và cache kết quả.</p>
-      <p>(c) Lần <code>count()</code> thứ hai xử lý trực tiếp từ cache trong RAM (không đọc lại HDFS) ⇒ rất nhanh (ví dụ Wikipedia 60 GB: 0,5 s so với 20 s).</p>
-      <p>(d) Nhờ <strong>lineage</strong>: driver biết messages = textFile → filter → map, nên chỉ tính lại các partition bị mất từ block HDFS tương ứng, không cần nhân bản dữ liệu trung gian.</p>
+      <p><strong>(a) Phân loại.</strong> Quy tắc: <em>transformation</em> tạo RDD mới từ RDD cũ (lười, chưa chạy); <em>action</em> trả kết quả về driver hoặc ghi ra ngoài (kích hoạt tính toán).</p>
+<ul><li><code>textFile</code> – tạo RDD gốc <code>lines</code> (chưa đọc dữ liệu).</li>
+<li><code>filter(startswith("ERROR"))</code> → RDD <code>errors</code>: transformation.</li>
+<li><code>map(split("\t")[2])</code> → RDD <code>messages</code>: transformation.</li>
+<li><code>cache()</code>: không phải transformation hay action, chỉ <em>đánh dấu</em> “khi tính xong thì giữ trong RAM”.</li>
+<li>Hai <code>filter("mysql")</code>, <code>filter("php")</code>: transformation.</li>
+<li>Hai <code>count()</code>: <strong>action</strong> (trả một con số về driver).</li></ul>
+<p><strong>(b) Khi nào đọc HDFS?</strong> Do lazy evaluation, các dòng trước chỉ xây đồ thị lineage. Chỉ khi gặp action đầu tiên <code>messages.filter("mysql").count()</code>, driver mới chia job thành task gửi tới worker; mỗi worker đọc block HDFS gần nó, lọc ERROR, tách cột, lưu partition <code>messages</code> vào RAM (vì có cache), lọc “mysql”, đếm và gửi kết quả về driver.</p>
+<p><strong>(c) Vai trò cache.</strong> Ở <code>count()</code> thứ hai, Spark thấy <code>messages</code> đã nằm trong RAM nên bỏ qua toàn bộ bước đọc HDFS + filter + map, chỉ chạy filter “php” trên cache. Không có cache thì phải tính lại từ đầu. Ví dụ trong bài giảng: truy vấn 60 GB Wikipedia mất ~0,5 s khi dữ liệu đã cache so với ~20 s khi đọc từ đĩa.</p>
+<p><strong>(d) Khôi phục lỗi.</strong> Spark không nhân bản dữ liệu trung gian mà nhớ <strong>lineage</strong>: messages = textFile(HDFS) → filter → map. Khi worker chết, mất các partition cache của nó; driver giao cho worker khác đọc lại đúng các block HDFS tương ứng và chạy lại filter, map để dựng lại chỉ những partition bị mất. Các partition khác không bị ảnh hưởng.</p>
     </div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Thiết kế MapReduce cho bài toán thực tế" data-tag="Ứng dụng"><div class="stem">Một trang thương mại điện tử có log dạng <code>(user_id, product_id)</code> mỗi lần xem sản phẩm. Viết Map và Reduce để tìm, với mỗi cặp sản phẩm, <strong>số người dùng đã xem cả hai</strong> (dùng cho gợi ý “người xem A cũng xem B”). Gợi ý: nghĩ Reduce trước [B4 01:00].</div><div class="sol"><p><strong>Vòng 1</strong> – gom sản phẩm theo user: Map <code>(user, product)</code>; Reduce <code>(user, [p1, p2, …])</code> → danh sách sản phẩm (bỏ trùng).</p><p><strong>Vòng 2</strong> – Reduce cần key = cặp (pi, pj) đã sắp thứ tự, values = [1, 1, …]. Map: với danh sách của mỗi user, phát <code>((pi, pj), 1)</code> cho mọi cặp i &lt; j. Reduce: cộng ⇒ số người xem cả hai. Combiner = reducer (phép cộng là distributive).</p><p>Giống bài bạn chung: điều quan trọng là các dữ liệu cần cho cùng một kết quả phải có <strong>cùng key</strong>.</p></div></div><!--/app-ex-->
+  <!--app-ex--><div class="ex" data-title="Thiết kế MapReduce cho bài toán thực tế" data-tag="Ứng dụng"><div class="stem">Một trang thương mại điện tử có log dạng <code>(user_id, product_id)</code> mỗi lần xem sản phẩm. Viết Map và Reduce để tìm, với mỗi cặp sản phẩm, <strong>số người dùng đã xem cả hai</strong> (dùng cho gợi ý “người xem A cũng xem B”). Gợi ý: nghĩ Reduce trước [B4 01:00].</div><div class="sol">
+      <p><strong>Bước 1 – Nghĩ Reduce trước [B4 01:00].</strong> Kết quả cuối: với mỗi cặp sản phẩm (pi, pj) → số người đã xem cả hai. Vậy reducer cuối phải nhận key = cặp (pi, pj) và một danh sách “mỗi người xem cả hai đóng góp 1”. Nhưng log gốc là (user, product) – một dòng chỉ chứa một sản phẩm, không thể sinh cặp ngay ⇒ cần hai vòng MapReduce.</p>
+<p><strong>Bước 2 – Vòng 1: gom sản phẩm theo user.</strong></p>
+<pre><code>Map1(line):            Emit(user_id, product_id)
+Reduce1(user, prods):  Emit(user, sorted(set(prods)))     # bỏ trùng: xem 2 lần vẫn tính 1</code></pre>
+<p><strong>Bước 3 – Vòng 2: sinh cặp và đếm.</strong></p>
+<pre><code>Map2(user, plist):
+  for i in range(len(plist)):
+    for j in range(i+1, len(plist)): Emit((plist[i], plist[j]), 1)   # cặp đã sắp thứ tự
+Reduce2(pair, ones):   Emit(pair, sum(ones))             # combiner = reducer</code></pre>
+<p><strong>Bước 4 – Chạy thử.</strong> Log: (u1,A),(u1,B),(u1,C),(u2,A),(u2,B),(u3,B),(u3,C).
+Vòng 1: u1 → [A,B,C]; u2 → [A,B]; u3 → [B,C].
+Map2: u1 → (A,B),(A,C),(B,C); u2 → (A,B); u3 → (B,C).
+Reduce2: (A,B)=2, (A,C)=1, (B,C)=2 ⇒ “người xem A cũng xem B” có 2 người.</p>
+<p><strong>Kết luận.</strong> Giống bài bạn chung: điểm mấu chốt là các dữ liệu góp vào cùng một kết quả phải mang <strong>cùng key</strong>; cặp phải sắp thứ tự (A,B) ≡ (B,A); phép cộng có tính phân phối nên dùng được combiner để giảm lưu lượng.</p>
+    </div></div><!--/app-ex-->
 </div>
 </body>
 </html>

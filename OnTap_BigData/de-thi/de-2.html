@@ -41,7 +41,7 @@
   <div class="mcq" data-answer="A" data-src="[B2 00:40]">
     <div class="stem">So sánh tương đồng từng cặp trong N đối tượng có độ phức tạp:</div>
     <ol class="choices"><li>$O(N^2)$</li><li>$O(N)$</li><li>$O(\log N)$</li><li>$O(1)$</li></ol>
-    <div class="why">Mỗi đối tượng so với N còn lại, có N đối tượng ⇒ $N^2$. LSH giúp tránh việc này.</div>
+    <div class="why">Số cặp $\binom N2 = N(N-1)/2$ ⇒ $O(N^2)$. Ví dụ N = 10⁶ ⇒ ~5·10¹¹ cặp. LSH giúp tránh việc này bằng cách chỉ so các cặp ứng viên rơi cùng bucket.</div>
   </div>
   <div class="mcq" data-answer="C" data-src="[B2 07:35]">
     <div class="stem">Trên đường cong S của LSH, vùng gồm các cặp <em>thật sự giống</em> (trên ngưỡng) nhưng <em>không</em> trở thành ứng viên là:</div>
@@ -61,7 +61,7 @@
   <div class="mcq" data-answer="A" data-src="PDF tr.26; [B3 03:50]">
     <div class="stem">Trong CUR, hàng [3,4,5] có độ quan trọng 50, hàng [3,0,1] có độ quan trọng 10. Khi lấy mẫu:</div>
     <ol class="choices"><li>Hàng thứ nhất được chọn thường gấp 5 lần hàng thứ hai</li><li>Hai hàng có xác suất như nhau</li><li>Chỉ chọn hàng thứ nhất</li><li>Hàng thứ hai được chọn nhiều hơn vì thưa hơn</li></ol>
-    <div class="why">Xác suất tỉ lệ với bình phương chuẩn (tổng bình phương phần tử): 50/10 = 5 lần (ví dụ trong PDF tr.26).</div>
+    <div class="why">Trong CUR, $P(\text{hàng } i) = \sum_j a_{ij}^2/\|A\|_F^2$ – tỉ lệ với bình phương chuẩn (tổng bình phương các phần tử). Hàng [3,4,5]: 9 + 16 + 25 = 50; hàng [3,0,1]: 9 + 0 + 1 = 10 ⇒ tỉ lệ xác suất 50/10 = 5 lần (ví dụ trong PDF tr.26). Lấy mẫu có hoàn lại nên vẫn có thể chọn hàng thứ hai.</div>
   </div>
   <div class="mcq" data-answer="C" data-src="PDF tr.30">
     <div class="stem">Ý tưởng cốt lõi của MapReduce &amp; HDFS là:</div>
@@ -76,7 +76,7 @@
   <div class="mcq" data-answer="D" data-src="PDF tr.34">
     <div class="stem">Trong word count, output của pha Map với đầu vào “Car Car River” là:</div>
     <ol class="choices"><li>(Car, 2), (River, 1)</li><li>(Car River, 1)</li><li>(2, Car), (1, River)</li><li>(Car, 1), (Car, 1), (River, 1)</li></ol>
-    <div class="why">Map phát (từ, 1) cho mỗi từ; (Car, 2) là kết quả sau combine/reduce.</div>
+    <div class="why">Map xử lý từng từ độc lập, mỗi lần gặp một từ phát (từ, 1): “Car” → (Car, 1), “Car” → (Car, 1), “River” → (River, 1). Việc cộng thành (Car, 2) chỉ xảy ra ở combiner (cục bộ) hoặc reducer, không phải ở Map.</div>
   </div>
   <div class="mcq" data-answer="A" data-src="PDF tr.45">
     <div class="stem">Nhược điểm của cosine similarity (chưa chuẩn hoá) khi so sánh vector rating hai user:</div>
@@ -111,7 +111,7 @@
   <div class="mcq" data-answer="B" data-src="PDF tr.76–78">
     <div class="stem">1 tỷ địa chỉ hợp lệ, mảng 8 tỷ bit, 1 hàm hash. Tỉ lệ bit bằng 1 (cũng là xác suất false positive) xấp xỉ:</div>
     <ol class="choices"><li>0,125</li><li>0,1175</li><li>0,0489</li><li>0,37</li></ol>
-    <div class="why">$1 - e^{-1/8} \approx 0{,}1175$ (hơi nhỏ hơn 1/8). 0,0489 là khi dùng 2 hàm hash.</div>
+    <div class="why">Mô hình ném phi tiêu: 1 tỷ phi tiêu (1 hàm hash × 1 tỷ địa chỉ) vào 8 tỷ ô ⇒ P(một bit vẫn 0) = $(1 - 1/n)^{m} \approx e^{-m/n} = e^{-1/8} = 0{,}8825$ ⇒ tỉ lệ bit 1 = $1 - 0{,}8825 = 0{,}1175$ (hơi nhỏ hơn 1/8 = 0,125 vì có phi tiêu trúng trùng ô). Với 1 hàm hash, FP = tỉ lệ bit 1. (0,0489 = $(1-e^{-1/4})^2$ là khi dùng 2 hàm hash.)</div>
   </div>
   <div class="mcq" data-answer="A" data-src="[B5 16:12]">
     <div class="stem">Vì sao không thể xoá một phần tử khỏi Bloom filter bằng cách đặt các bit của nó về 0?</div>
@@ -121,7 +121,7 @@
   <div class="mcq" data-answer="D" data-src="PDF tr.82; [B6 00:46]">
     <div class="stem">Trang i có PageRank 6 và 2 out-link. Mỗi trang đích nhận từ i (mô hình flow, không teleport):</div>
     <ol class="choices"><li>6</li><li>12</li><li>2</li><li>3</li></ol>
-    <div class="why">Chia đều năng lượng cho out-link: 6/2 = 3 (ví dụ thầy nói trong lớp).</div>
+    <div class="why">Mô hình flow: mỗi trang chia đều PageRank của mình cho các out-link, $r_j = \sum_{i\to j} r_i/d_i$. Trang i có $r_i = 6$, $d_i = 2$ ⇒ mỗi trang đích nhận 6/2 = 3 (ví dụ thầy nói trong lớp).</div>
   </div>
   <div class="mcq" data-answer="C" data-src="[B7 00:00–01:25]; PDF tr.94">
     <div class="stem">Vì sao Approximate Personalized PageRank nhanh hơn chạy PageRank bằng power iteration?</div>
@@ -133,11 +133,21 @@
   <div class="essay" data-src="[B1 10:50] – câu ứng dụng: cho vấn đề, đề xuất lời giải">
     <div class="stem"><strong>(Ứng dụng – đề xuất giải pháp)</strong> Một sàn thương mại điện tử có 50 triệu khách, 5 triệu sản phẩm. Họ muốn: (1) gợi ý sản phẩm cho từng khách, (2) phát hiện các tin đăng sản phẩm gần như trùng nhau, (3) chia khách thành các nhóm để làm khuyến mãi. Với mỗi yêu cầu, đề xuất kỹ thuật đã học và giải thích ngắn gọn vì sao phù hợp với dữ liệu lớn.</div>
     <div class="sol">
-      <ol>
-        <li><strong>Gợi ý:</strong> Recommendation System – collaborative filtering (item-item) trên ma trận khách × sản phẩm rất thưa; content-based cho sản phẩm mới (cold start); có thể giảm chiều (SVD/CUR – CUR giữ tính thưa) để tìm “concept” ẩn.</li>
-        <li><strong>Tin đăng trùng:</strong> biến tin đăng thành vector đặc trưng/tập shingle → <strong>MinHash</strong> (chữ ký ngắn, giữ Jaccard) → <strong>LSH</strong> (chỉ so cặp ứng viên, tránh $N^2$); chọn r, b theo ngưỡng giống mong muốn.</li>
-        <li><strong>Nhóm khách:</strong> <strong>K-means</strong> trên đặc trưng mua sắm (chuẩn hoá), chọn k bằng khoảng cách trung bình tới tâm (elbow); chạy song song bằng MapReduce/Spark.</li>
-      </ol>
+      <p><strong>Hướng làm:</strong> mỗi yêu cầu trả lời 3 ý – <em>kỹ thuật</em>, <em>cách làm</em>, <em>vì sao hợp với dữ liệu lớn</em>.</p>
+<p><strong>(1) Gợi ý sản phẩm → Recommendation System.</strong></p>
+<ul><li>Utility matrix 50 triệu khách × 5 triệu sản phẩm, rất thưa (mỗi khách mua/xem vài trăm sản phẩm).</li>
+<li>Collaborative filtering item-item: tính độ tương tự giữa sản phẩm (centered cosine) rồi dự đoán bằng trung bình có trọng số của k sản phẩm tương tự mà khách đã đánh giá. Item-item ổn định hơn user-user vì sản phẩm “đơn giản” hơn người, và số sản phẩm ít hơn số khách.</li>
+<li>Sản phẩm mới (cold start) ⇒ content-based theo mô tả, danh mục, giá ⇒ hybrid.</li>
+<li>Có thể giảm chiều ma trận để tìm “concept” ẩn: SVD chính xác nhưng U, V đặc; CUR giữ tính thưa nên hợp ma trận cực lớn.</li></ul>
+<p><strong>(2) Tin đăng gần trùng → MinHash + LSH.</strong></p>
+<ul><li>Biến mỗi tin (tiêu đề + mô tả) thành tập shingle; độ giống = Jaccard.</li>
+<li>MinHash nén mỗi tập thành chữ ký ~100 số, $P[h(A) = h(B)] = J(A,B)$.</li>
+<li>LSH chia chữ ký b băng × r hàng, chỉ so kỹ các cặp trùng ≥ 1 băng. Lý do: 5 triệu tin ⇒ $\binom{5\cdot10^6}{2} \approx 1{,}25\cdot10^{13}$ cặp – so hết ($N^2$) là bất khả thi.</li>
+<li>Chọn r, b theo ngưỡng mong muốn $s \approx (1/b)^{1/r}$.</li></ul>
+<p><strong>(3) Nhóm khách → K-means.</strong></p>
+<ul><li>Mỗi khách là vector đặc trưng mua sắm (tần suất, giá trị đơn, danh mục ưa thích), <em>chuẩn hoá</em> trước.</li>
+<li>Gán điểm vào tâm gần nhất, cập nhật tâm, lặp đến hội tụ; chọn k bằng đường khoảng cách trung bình tới tâm (elbow).</li>
+<li>Hợp dữ liệu lớn: độ phức tạp tuyến tính theo số điểm $O(tkn)$, bước gán chạy song song bằng MapReduce/Spark; nếu không vừa RAM dùng BFR.</li></ul>
     </div>
     <ul class="rubric">
       <li data-pt="0.3">Gợi ý: Recommender (CF/content-based) có lý do</li>
@@ -149,11 +159,26 @@
   <div class="essay" data-src="[B4 05:20–12:40] (bài tương tự bạn chung, “có thể khó hơn chút xíu”)">
     <div class="stem"><strong>(MapReduce)</strong> Trên mạng xã hội, mỗi dòng là một người và danh sách bạn: <code>A → B, C</code> · <code>B → A, C, D</code> · <code>C → A, B, D</code> · <code>D → B, C</code>. Với mỗi cặp <strong>chưa là bạn</strong>, ta muốn đếm số bạn chung để gợi ý kết bạn (“người bạn có thể biết”). Viết Map và Reduce, và cho kết quả.</div>
     <div class="sol">
-      <p><strong>Reduce cần:</strong> key = cặp (X,Y) đã sắp thứ tự; values = các “người trung gian” Z là bạn của cả X và Y, cùng dấu hiệu X–Y đã là bạn hay chưa.</p>
-      <p><strong>Map(Z, friends):</strong> với mỗi cặp (X,Y) trong friends của Z: <code>emit(sorted(X,Y), Z)</code> (X, Y có bạn chung Z); với mỗi bạn F của Z: <code>emit(sorted(Z,F), "ĐÃ_LÀ_BẠN")</code>.</p>
-      <p><strong>Reduce((X,Y), values):</strong> nếu có "ĐÃ_LÀ_BẠN" thì bỏ qua; ngược lại phát <code>((X,Y), số Z)</code>.</p>
-      <p>Map từ A: (B,C)→A. Từ B: (A,C)→B, (A,D)→B, (C,D)→B. Từ C: (A,B)→C, (A,D)→C, (B,D)→C. Từ D: (B,C)→D. Cộng các dấu ĐÃ_LÀ_BẠN cho (A,B), (A,C), (B,C), (B,D), (C,D).</p>
-      <p>Cặp chưa là bạn duy nhất là <strong>(A,D)</strong>, với các giá trị B và C ⇒ <strong>(A,D) → 2 bạn chung (B, C)</strong> ⇒ gợi ý A và D kết bạn.</p>
+      <p><strong>Bước 1 – Nghĩ Reduce trước.</strong> Kết quả cần: với cặp (X,Y) chưa là bạn → số bạn chung. Vậy reducer phải nhận key = <strong>cặp (X,Y) đã sắp thứ tự</strong>, values = (i) mỗi người trung gian Z là bạn của cả X và Y, (ii) dấu hiệu X–Y đã là bạn hay chưa.</p>
+<p><strong>Bước 2 – Map.</strong> Quan sát: nếu Z có X và Y trong danh sách bạn thì Z là bạn chung của X và Y.</p>
+<pre><code>Map(Z, friends):
+    for each pair (X, Y) in friends, X &lt; Y:
+        Emit((X, Y), Z)                    # X, Y có bạn chung Z
+    for each F in friends:
+        Emit(sorted(Z, F), "ĐÃ_LÀ_BẠN")    # đánh dấu cặp đã là bạn
+Reduce((X, Y), values):
+    if "ĐÃ_LÀ_BẠN" in values: return       # bỏ cặp đã là bạn
+    Emit((X, Y), count(values))            # số bạn chung</code></pre>
+<p><strong>Bước 3 – Chạy Map.</strong></p>
+<ul><li>Từ A (bạn: B, C): cặp (B,C) → A; đánh dấu (A,B), (A,C).</li>
+<li>Từ B (bạn: A, C, D): (A,C) → B, (A,D) → B, (C,D) → B; đánh dấu (A,B), (B,C), (B,D).</li>
+<li>Từ C (bạn: A, B, D): (A,B) → C, (A,D) → C, (B,D) → C; đánh dấu (A,C), (B,C), (C,D).</li>
+<li>Từ D (bạn: B, C): (B,C) → D; đánh dấu (B,D), (C,D).</li></ul>
+<p><strong>Bước 4 – Shuffle & Reduce.</strong></p>
+<ul><li>(A,B): [C, ĐÃ_LÀ_BẠN, ĐÃ_LÀ_BẠN] ⇒ bỏ.</li>
+<li>(A,C): [B, ĐÃ_LÀ_BẠN…] ⇒ bỏ. Tương tự (B,C), (B,D), (C,D) đều có dấu ⇒ bỏ.</li>
+<li>(A,D): [B, C] – không có dấu ⇒ phát <strong>((A,D), 2)</strong>.</li></ul>
+<p><strong>Kết luận.</strong> Cặp chưa là bạn duy nhất là (A,D) với <strong>2 bạn chung (B, C)</strong> ⇒ gợi ý A và D kết bạn.</p>
     </div>
     <ul class="rubric">
       <li data-pt="0.25">Key là cặp đã sắp thứ tự (cùng key về cùng reducer)</li>
@@ -166,8 +191,17 @@
   <div class="essay" data-src="[B5 02:23–07:03]; PDF tr.63–64, 66–71">
     <div class="stem"><strong>(Data streaming)</strong> (a) Trong kiến trúc xử lý luồng, vì sao không truyền dữ liệu trực tiếp từ nguồn đến ứng dụng? Nêu vai trò của Kafka và Spark. (b) Giải thích ý tưởng “cấu trúc dữ liệu xác suất” và cho ví dụ Reservoir sampling.</div>
     <div class="sol">
-      <p>(a) Truyền thẳng là point-to-point (1-1); thực tế một nguồn có nhiều bên dùng và một bên dùng nhận từ nhiều nguồn (N-to-N) ⇒ cần <strong>broker / message queue</strong>. Thêm tầng thu thập vì để sensor tự truyền cho từng bên thì tốn kém, cần gom lại; và chỉ chia sẻ dữ liệu đã tiền xử lý. <strong>Kafka</strong> = tầng message queuing (publish/subscribe, tách nơi sinh dữ liệu với nơi dùng). <strong>Spark</strong> = tầng phân tích (xử lý luồng/batch song song, trong bộ nhớ).</p>
-      <p>(b) Từ tập D rất lớn, tạo tập/biểu diễn d nhỏ (thường bằng hashing hoặc lấy mẫu) và áp hàm f′ cho kết quả gần tương đương f(D) ⇒ tiết kiệm tính toán và bộ nhớ. <strong>Reservoir sampling:</strong> giữ mẫu kích thước cố định s (ví dụ vừa 2 GB) dù luồng tăng tới hàng TB; giữ s phần tử đầu, phần tử thứ n được giữ với xác suất s/n và thay một phần tử ngẫu nhiên ⇒ mỗi phần tử có xác suất s/n nằm trong mẫu (phân bố giống tập lớn).</p>
+      <p><strong>(a) Bước 1 – Vì sao không truyền thẳng nguồn → ứng dụng.</strong></p>
+<ul><li>Truyền thẳng là point-to-point (1-1). Thực tế một nguồn có nhiều bên dùng, một bên dùng nhận từ nhiều nguồn (<strong>N-to-N</strong>) ⇒ số kết nối bùng nổ, nguồn phải biết mọi bên nhận ⇒ cần <strong>broker / message queue</strong> ở giữa.</li>
+<li>Thêm tầng thu thập: để từng sensor tự truyền cho từng bên thì tốn kém (năng lượng, băng thông) ⇒ gom lại một chỗ; và chỉ chia sẻ dữ liệu đã tiền xử lý.</li>
+<li>Bên dùng chậm hoặc tạm dừng không được làm nghẽn nguồn (backpressure) ⇒ hàng đợi đệm ở giữa.</li></ul>
+<p><strong>Bước 2 – Vai trò:</strong> <strong>Kafka</strong> = tầng message queuing: publish/subscribe theo topic, lưu đệm, tách nơi sinh dữ liệu khỏi nơi dùng. <strong>Spark</strong> (Streaming) = tầng phân tích: xử lý luồng/batch song song trong bộ nhớ, tính theo cửa sổ thời gian.</p>
+<p><strong>(b) Bước 3 – Cấu trúc dữ liệu xác suất.</strong> Từ tập D rất lớn, tạo tập/biểu diễn d nhỏ (thường bằng hashing hoặc lấy mẫu) và áp hàm f′ trên d sao cho kết quả gần đúng f(D) ⇒ đổi một chút độ chính xác lấy rất nhiều bộ nhớ và thời gian. Ví dụ: Bloom filter (thành viên), Count-Min (tần suất), Flajolet–Martin (đếm phân biệt), reservoir sampling (lấy mẫu).</p>
+<p><strong>Bước 4 – Reservoir sampling.</strong></p>
+<ul><li>Mục tiêu: giữ mẫu kích thước cố định s (ví dụ vừa 2 GB RAM) dù luồng tăng tới hàng TB và không biết trước độ dài.</li>
+<li>Thuật toán: giữ s phần tử đầu; phần tử thứ n (n &gt; s) được giữ với xác suất s/n, nếu giữ thì thay một phần tử ngẫu nhiên trong mẫu.</li>
+<li>Tính chất: sau n phần tử, <em>mỗi</em> phần tử nằm trong mẫu với xác suất s/n (chứng minh quy nạp: phần tử cũ bị thay ở bước n với xác suất $\frac sn\cdot\frac1s = \frac1n$, nên còn lại $\frac{s}{n-1}\cdot\frac{n-1}{n} = \frac sn$) ⇒ mẫu có phân bố giống tập lớn.</li>
+<li>Ví dụ: s = 10, đã thấy 50 phần tử ⇒ mỗi phần tử có xác suất 10/50 = 0,2 nằm trong mẫu.</li></ul>
     </div>
     <ul class="rubric">
       <li data-pt="0.25">Giải thích N-to-N / cần broker (message queue)</li>
@@ -180,9 +214,18 @@
   <div class="essay" data-src="[B6 00:46–07:03]; PDF tr.81–87">
     <div class="stem"><strong>(PageRank)</strong> Đồ thị 3 trang: y → y, y → a; a → y, a → m; m → m. (a) Chạy 2 bước power iteration (không teleport) từ (1/3, 1/3, 1/3) và nhận xét. (b) Hiện tượng này tên gì, khắc phục ra sao? (c) Nêu 2 ứng dụng của PageRank ngoài máy tìm kiếm.</div>
     <div class="sol">
-      <p>(a) $r_y = r_y/2 + r_a/2$, $r_a = r_y/2$, $r_m = r_a/2 + r_m$. Bước 1: (1/3, 1/6, 1/2). Bước 2: (1/4, 1/6, 7/12). Năng lượng dồn dần về m → hội tụ (0, 0, 1).</p>
-      <p>(b) <strong>Spider trap</strong> (m chỉ trỏ vào chính nó, hút hết importance). Khắc phục: <strong>teleport</strong> – với xác suất β đi theo link, 1 − β nhảy tới trang ngẫu nhiên (β ≈ 0,8–0,9): $A = \beta M + (1-\beta)[1/N]$. (Phân biệt dead end: trang không có out-link làm rò rỉ importance – luôn teleport từ dead end.)</p>
-      <p>(c) Ví dụ: xếp hạng bài báo trong mạng trích dẫn; tìm người có ảnh hưởng trong mạng xã hội; tìm nút quan trọng trong mạng truyền thông; (PPR) gợi ý/tìm cụm quanh một người dùng.</p>
+      <p><strong>(a) Bước 1 – Ma trận M</strong> (cột y, a, m): y → y, a ⇒ (1/2, 1/2, 0); a → y, m ⇒ (1/2, 0, 1/2); m → m ⇒ (0, 0, 1). Phương trình: $r_y = r_y/2 + r_a/2$, $r_a = r_y/2$, $r_m = r_a/2 + r_m$.</p>
+<p><strong>Bước 2 – Lặp từ (1/3, 1/3, 1/3).</strong></p>
+<ul><li>Bước 1: $r_y = \frac16 + \frac16 = \frac13$; $r_a = \frac16$; $r_m = \frac16 + \frac13 = \frac12$ ⇒ <strong>(1/3, 1/6, 1/2)</strong>.</li>
+<li>Bước 2: $r_y = \frac16 + \frac1{12} = \frac14$; $r_a = \frac16$; $r_m = \frac1{12} + \frac12 = \frac7{12}$ ⇒ <strong>(1/4, 1/6, 7/12)</strong>.</li></ul>
+<p><strong>Nhận xét:</strong> tổng vẫn = 1 nhưng $r_m$ tăng 1/3 → 1/2 → 7/12, còn y, a giảm dần: năng lượng vào m không bao giờ ra ⇒ hội tụ về (0, 0, 1) – sai lệch, m “ăn” hết importance.</p>
+<p><strong>(b) Bước 3 – Tên và cách khắc phục.</strong> Đây là <strong>spider trap</strong> (nhóm trang chỉ có link nội bộ – ở đây m tự trỏ chính nó). Khắc phục bằng <strong>teleport</strong>: mỗi bước, với xác suất β đi theo link, với xác suất 1 − β nhảy tới trang ngẫu nhiên (β ≈ 0,8–0,9):
+$$A = \beta M + (1-\beta)\left[\tfrac1N\right]_{N\times N},\qquad r = Ar.$$
+Surfer sẽ thoát khỏi bẫy sau vài bước. (Với β = 0,8 nghiệm là (7/33, 5/33, 21/33).) Phân biệt <em>dead end</em>: trang không có out-link làm importance rò rỉ (tổng → 0) – xử lý bằng luôn teleport từ dead end.</p>
+<p><strong>(c) Bước 4 – Hai ứng dụng ngoài máy tìm kiếm.</strong></p>
+<ul><li>Mạng trích dẫn: đỉnh = bài báo, cạnh = trích dẫn ⇒ xếp hạng bài có ảnh hưởng.</li>
+<li>Mạng xã hội: đỉnh = người dùng, cạnh = follow ⇒ tìm người có ảnh hưởng (KOL).</li>
+<li>(Khác: nút quan trọng trong mạng truyền thông; PPR để gợi ý/tìm cụm quanh một người dùng.)</li></ul>
     </div>
     <ul class="rubric">
       <li data-pt="0.3">Tính đúng 2 bước và nhận xét năng lượng dồn về m</li>
@@ -194,8 +237,11 @@
   <div class="essay" data-src="[B7 00:00–01:25]; [B3 05:25–08:13]">
     <div class="stem"><strong>(Ý tưởng giải bài toán dữ liệu lớn)</strong> (a) Personalized PageRank khác PageRank ở ý tưởng nào, vì sao nhanh hơn? (b) SVD và CUR khác nhau thế nào, vì sao “thực chiến” CUR thường tốt hơn với dữ liệu lớn?</div>
     <div class="sol">
-      <p>(a) PageRank: mỗi vòng lặp nhân với ma trận M, dùng <strong>tất cả</strong> nút và cạnh ⇒ mỗi bước rất nặng khi đồ thị lớn. PPR (teleport về seed s): chỉ những nút <strong>đang có năng lượng</strong> (residual khác 0) mới được tính cùng hàng xóm của chúng (thao tác push) ⇒ chỉ chạm vùng quanh seed; không đụng tới toàn bộ dữ liệu khi không cần. Ứng dụng: tìm cộng đồng quanh một người dùng.</p>
-      <p>(b) Cả hai phân tích A thành 3 ma trận. SVD: $A = U\Sigma V^T$, U và V <strong>đặc</strong> (lớn), Σ đường chéo; chính xác (xấp xỉ hạng k tốt nhất). CUR: C, R là các cột/hàng thật lấy ngẫu nhiên theo trọng số từ A ⇒ nếu A thưa (ví dụ user × sản phẩm) thì C, R cũng <strong>thưa</strong>, U nhỏ ⇒ ít bộ nhớ, ít tính toán, dễ diễn giải; độ chính xác tăng chậm hơn SVD. Với dữ liệu lớn cần tiết kiệm tính toán và lưu trữ ⇒ CUR thường thực tế hơn.</p>
+      <p><strong>(a) Bước 1 – PageRank.</strong> Mỗi vòng power iteration tính $r \leftarrow \beta Mr + (1-\beta)/N$: nhân với toàn bộ ma trận M ⇒ dùng <strong>tất cả</strong> nút và cạnh. Với đồ thị hàng tỷ cạnh, mỗi bước rất nặng, và cần hàng chục bước.</p>
+<p><strong>Bước 2 – Personalized PageRank.</strong> Teleport luôn quay về seed s (thay vì trang ngẫu nhiên) ⇒ điểm đo mức liên quan tới s. Bản xấp xỉ dùng thao tác <em>push</em>: chỉ những nút <strong>đang có năng lượng</strong> (residual $q_u/d_u \ge \varepsilon$) mới được xử lý cùng hàng xóm của chúng. Năng lượng giảm dần khi lan xa s ⇒ chỉ chạm vùng nhỏ quanh seed, không đụng toàn bộ đồ thị ⇒ thời gian phụ thuộc kích thước cụm cần tìm chứ không phụ thuộc kích thước đồ thị. Ứng dụng: tìm cộng đồng/vòng bạn bè quanh một người dùng (sweep theo PPR, chọn conductance nhỏ nhất).</p>
+<p><strong>(b) Bước 3 – SVD.</strong> $A = U\Sigma V^T$: U, V trực giao, Σ đường chéo chứa giá trị kỳ dị. Ưu: cắt k thành phần cho xấp xỉ hạng k <strong>tốt nhất</strong> (lỗi Frobenius nhỏ nhất). Nhược: U, V là ma trận <strong>đặc</strong> dù A thưa ⇒ tốn bộ nhớ và tính toán; concept là tổ hợp tuyến tính, khó diễn giải.</p>
+<p><strong>Bước 4 – CUR.</strong> $A \approx CUR$: C là c cột <em>thật</em>, R là r hàng <em>thật</em> của A, lấy mẫu ngẫu nhiên với xác suất tỉ lệ bình phương chuẩn; U = giả nghịch đảo của giao W. Nếu A thưa (user × sản phẩm) thì C, R cũng <strong>thưa</strong>, U nhỏ ⇒ ít bộ nhớ, ít tính toán; cột/hàng thật nên dễ diễn giải. Nhược: lỗi lớn hơn SVD một chút, độ chính xác tăng chậm hơn khi tăng số cột/hàng.</p>
+<p><strong>Bước 5 – Kết luận.</strong> Với dữ liệu lớn, bộ nhớ và thời gian là ràng buộc chính, còn sai số nhỏ chấp nhận được ⇒ CUR thường thực tế hơn; SVD dùng khi ma trận vừa phải và cần chính xác tối đa.</p>
     </div>
     <ul class="rubric">
       <li data-pt="0.25">PageRank dùng toàn đồ thị mỗi bước</li>

@@ -33,7 +33,7 @@
   <div class="mcq" data-answer="B">
     <div class="stem">Cho $C_1 = 10111$, $C_2 = 10011$ (bit vector). Khoảng cách Jaccard $d(C_1,C_2)$ bằng:</div>
     <ol class="choices"><li>3/4</li><li>1/4</li><li>1/2</li><li>3/5</li></ol>
-    <div class="why">Giao (AND) = 10011 ⇒ 3; hợp (OR) = 10111 ⇒ 4. $sim = 3/4$ ⇒ $d = 1 - 3/4 = 1/4$.</div>
+    <div class="why">Bước 1: giao = AND từng bit: 10111 AND 10011 = 10011 ⇒ có 3 bit 1 ⇒ $|C_1\cap C_2| = 3$. Bước 2: hợp = OR: 10111 OR 10011 = 10111 ⇒ 4 bit 1 ⇒ $|C_1\cup C_2| = 4$. Bước 3: $sim = 3/4$ ⇒ khoảng cách $d = 1 - sim = 1/4$. (Đáp án 3/4 là <em>độ tương tự</em>, không phải khoảng cách.)</div>
   </div>
 
   <div class="mcq" data-answer="C">
@@ -67,7 +67,7 @@
   <div class="mcq" data-answer="B">
     <div class="stem">LSH với b = 20 băng, r = 5 hàng. Hai tài liệu có độ tương tự 0,8. Xác suất chúng <strong>không</strong> trở thành cặp ứng viên (false negative) xấp xỉ:</div>
     <ol class="choices"><li>0,328</li><li>0,00035</li><li>0,0474</li><li>0,672</li></ol>
-    <div class="why">Một băng trùng: $0{,}8^5 = 0{,}328$. Không băng nào trùng: $(1-0{,}328)^{20} \approx 0{,}00035 \approx 1/3000$.</div>
+    <div class="why">Bước 1: một hàng chữ ký trùng với xác suất 0,8 ⇒ một băng 5 hàng trùng hết: $0{,}8^5 = 0{,}328$. Bước 2: một băng <em>không</em> trùng: $1 - 0{,}328 = 0{,}672$. Bước 3: cả 20 băng đều không trùng (bỏ sót cặp – false negative): $0{,}672^{20} \approx 0{,}00035 \approx 1/3000$. ⇒ Xác suất cặp sim 0,8 thành ứng viên ≈ 99,965%.</div>
   </div>
 
   <div class="mcq" data-answer="C">
@@ -151,20 +151,26 @@
       <li data-ans="2,0,1,2">(b) Chữ ký theo h4 (S1,S2,S3,S4)</li>
     </ul>
     <div class="sol">
-      <p>Tính giá trị băm cho từng hàng x = 0…5:</p>
-      <div class="table-wrap"><table>
-        <tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
-        <tr><th>$h_3=(2x+1)\bmod5$</th><td>1</td><td>3</td><td>0</td><td>2</td><td>4</td><td>1</td></tr>
-        <tr><th>$h_4=(3x+2)\bmod5$</th><td>2</td><td>0</td><td>3</td><td>1</td><td>4</td><td>2</td></tr>
-      </table></div>
-      <p>Mỗi cột lấy min trên các hàng có giá trị 1:</p>
-      <ul>
-        <li>S1 (hàng 2, 5): $h_3 = \min(0, 1) = 0$; $h_4 = \min(3, 2) = 2$.</li>
-        <li>S2 (hàng 0, 1): $h_3 = \min(1, 3) = 1$; $h_4 = \min(2, 0) = 0$.</li>
-        <li>S3 (hàng 3, 4): $h_3 = \min(2, 4) = 2$; $h_4 = \min(1, 4) = 1$.</li>
-        <li>S4 (hàng 0, 2, 4): $h_3 = \min(1, 0, 4) = 0$; $h_4 = \min(2, 3, 4) = 2$.</li>
-      </ul>
-      <p>⇒ $h_3$: <strong>[0, 1, 2, 0]</strong>, $h_4$: <strong>[2, 0, 1, 2]</strong>. Nhận xét: S1 và S4 trùng ở cả 2 hàm (Jaccard thật S1–S4 = |{2}|/|{0,2,4,5}| = 1/4 – với chỉ 2 hàm băm, ước lượng còn sai số lớn).</p>
+      <p><strong>Nhắc lại cách tính MinHash bằng hàm băm.</strong> Thay vì hoán vị hàng thật, ta dùng hàm băm $h(x)$ làm “vị trí mới” của hàng $x$. Giá trị MinHash của một cột = <em>giá trị băm nhỏ nhất trong các hàng mà cột đó có số 1</em>.</p>
+<p><strong>Bước 1 – Tính $h_3(x) = (2x+1)\bmod 5$ cho từng hàng:</strong>
+x=0: 1 mod 5 = 1; x=1: 3 → 3; x=2: 5 → 0; x=3: 7 → 2; x=4: 9 → 4; x=5: 11 → 1.</p>
+<p><strong>Bước 2 – Tính $h_4(x) = (3x+2)\bmod 5$:</strong>
+x=0: 2 → 2; x=1: 5 → 0; x=2: 8 → 3; x=3: 11 → 1; x=4: 14 → 4; x=5: 17 → 2.</p>
+<div class="table-wrap"><table>
+<tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th>$h_3$</th><td>1</td><td>3</td><td>0</td><td>2</td><td>4</td><td>1</td></tr>
+<tr><th>$h_4$</th><td>2</td><td>0</td><td>3</td><td>1</td><td>4</td><td>2</td></tr>
+</table></div>
+<p><strong>Bước 3 – Xác định các hàng có số 1 của mỗi cột</strong> (đọc từ bảng đề): S1 = {2, 5}; S2 = {0, 1}; S3 = {3, 4}; S4 = {0, 2, 4}.</p>
+<p><strong>Bước 4 – Lấy min cho từng cột:</strong></p>
+<ul>
+<li>S1 (hàng 2, 5): $h_3 = \min(0, 1) = 0$; $h_4 = \min(3, 2) = 2$.</li>
+<li>S2 (hàng 0, 1): $h_3 = \min(1, 3) = 1$; $h_4 = \min(2, 0) = 0$.</li>
+<li>S3 (hàng 3, 4): $h_3 = \min(2, 4) = 2$; $h_4 = \min(1, 4) = 1$.</li>
+<li>S4 (hàng 0, 2, 4): $h_3 = \min(1, 0, 4) = 0$; $h_4 = \min(2, 3, 4) = 2$.</li>
+</ul>
+<p><strong>Kết luận.</strong> $h_3$: <strong>[0, 1, 2, 0]</strong>; $h_4$: <strong>[2, 0, 1, 2]</strong>.</p>
+<p><strong>Nhận xét.</strong> Theo 2 hàm này S1 và S4 trùng 2/2 vị trí (ước lượng sim = 1), nhưng Jaccard thật $= |S1\cap S4|/|S1\cup S4| = |\{2\}|/|\{0,2,4,5\}| = 1/4$. Với quá ít hàm băm (và hàm mod 5 kém ngẫu nhiên) ước lượng sai số lớn – thực tế dùng hàng trăm hàm.</p>
     </div>
   </div>
 
@@ -172,14 +178,21 @@
     <div class="stem">Ba tài liệu có chữ ký $S_1 = [1,4,3,2,7,6]$, $S_2 = [1,4,3,8,5,6]$, $S_3 = [2,9,5,3,4,0]$. Chọn b = 3, r = 2, hàm băm băng $h(\text{band}) = (\text{tổng các phần tử}) \bmod 10$. Tìm các cặp ứng viên.</div>
     <ul class="checks"><li data-ans="1" data-tol="0">Số cặp ứng viên</li></ul>
     <div class="sol">
-      <div class="table-wrap"><table>
-        <tr><th></th><th>Băng 1 (hàng 1–2)</th><th>Băng 2 (hàng 3–4)</th><th>Băng 3 (hàng 5–6)</th></tr>
-        <tr><th>S1</th><td>(1,4) → 5</td><td>(3,2) → 5</td><td>(7,6) → 13 mod 10 = 3</td></tr>
-        <tr><th>S2</th><td>(1,4) → 5</td><td>(3,8) → 11 → 1</td><td>(5,6) → 11 → 1</td></tr>
-        <tr><th>S3</th><td>(2,9) → 11 → 1</td><td>(5,3) → 8</td><td>(4,0) → 4</td></tr>
-      </table></div>
-      <p>Băng 1: S1 và S2 cùng bucket 5 ⇒ (S1, S2) là cặp ứng viên. Băng 2: bucket 5, 1, 8 – khác nhau. Băng 3: 3, 1, 4 – khác nhau.</p>
-      <p>⇒ Chỉ <strong>1 cặp ứng viên: (S1, S2)</strong>. Kiểm tra lại: chữ ký S1, S2 trùng 4/6 vị trí ⇒ sim ước lượng ≈ 0,67. (Chú ý: hàm “tổng mod 10” có thể gây va chạm giả, ví dụ (3,8) và (2,9) cùng 1 dù khác nhau; trên thực tế dùng số bucket rất lớn.)</p>
+      <p><strong>Nguyên tắc LSH chia băng.</strong> Chia chữ ký dài $b\cdot r$ thành $b$ băng, mỗi băng $r$ hàng. Với mỗi băng, băm phần chữ ký trong băng đó vào bucket. Hai tài liệu là <em>cặp ứng viên</em> nếu ở <strong>ít nhất một băng</strong> chúng rơi vào cùng bucket.</p>
+<p><strong>Bước 1 – Chia băng (b = 3, r = 2):</strong> băng 1 = hàng 1–2, băng 2 = hàng 3–4, băng 3 = hàng 5–6.</p>
+<p><strong>Bước 2 – Băm từng băng bằng (tổng) mod 10:</strong></p>
+<div class="table-wrap"><table>
+<tr><th></th><th>Băng 1 (hàng 1–2)</th><th>Băng 2 (hàng 3–4)</th><th>Băng 3 (hàng 5–6)</th></tr>
+<tr><th>S1</th><td>1+4 = 5 → <b>5</b></td><td>3+2 = 5 → 5</td><td>7+6 = 13 → 3</td></tr>
+<tr><th>S2</th><td>1+4 = 5 → <b>5</b></td><td>3+8 = 11 → 1</td><td>5+6 = 11 → 1</td></tr>
+<tr><th>S3</th><td>2+9 = 11 → 1</td><td>5+3 = 8 → 8</td><td>4+0 = 4 → 4</td></tr>
+</table></div>
+<p><strong>Bước 3 – So bucket trong từng băng:</strong></p>
+<ul><li>Băng 1: S1 → 5, S2 → 5, S3 → 1 ⇒ S1, S2 cùng bucket ⇒ (S1, S2) là ứng viên.</li>
+<li>Băng 2: 5, 1, 8 – không ai trùng.</li>
+<li>Băng 3: 3, 1, 4 – không ai trùng.</li></ul>
+<p><strong>Kết luận.</strong> Chỉ có <strong>1 cặp ứng viên: (S1, S2)</strong>. Kiểm tra hợp lý: chữ ký S1, S2 trùng 4/6 vị trí (hàng 1, 2, 3, 6) ⇒ sim ước lượng ≈ 0,67 – đúng là khá giống. S3 không trùng ai ở vị trí nào.</p>
+<p class="muted">Lưu ý: “tổng mod 10” chỉ có 10 bucket nên dễ va chạm giả – ví dụ băng 2 của S2 (3,8) và băng 1 của S3 (2,9) đều ra 1 dù khác nhau (may là khác băng nên không tính). Thực tế dùng số bucket rất lớn để chỉ những băng <em>giống hệt</em> mới cùng bucket.</p>
     </div>
   </div>
 
@@ -191,19 +204,24 @@
       <li data-ans="0.3333" data-tol="0.01" data-show="1/3">Jaccard thật J(D1, D2)</li>
     </ul>
     <div class="sol">
-      <p>Tập 2-shingle: D1 = {ab, bc, cd, da}; D2 = {ab, bc, ce, ea}.</p>
-      <div class="table-wrap"><table>
-        <tr><th>Shingle</th><th>x</th><th>$h_1$</th><th>$h_2$</th><th>$h_3$</th></tr>
-        <tr><td>ab</td><td>101</td><td>203→3</td><td>305→5</td><td>509→9</td></tr>
-        <tr><td>bc</td><td>205</td><td>411→1</td><td>617→7</td><td>1029→9</td></tr>
-        <tr><td>cd</td><td>309</td><td>619→9</td><td>929→9</td><td>1549→9</td></tr>
-        <tr><td>da</td><td>401</td><td>803→3</td><td>1205→5</td><td>2009→9</td></tr>
-        <tr><td>ce</td><td>503</td><td>1007→7</td><td>1511→1</td><td>2519→9</td></tr>
-        <tr><td>ea</td><td>607</td><td>1215→5</td><td>1823→3</td><td>3039→9</td></tr>
-      </table></div>
-      <p>sig(D1) = [min(3,1,9,3), min(5,7,9,5), 9] = <strong>[1, 5, 9]</strong>; sig(D2) = [min(3,1,7,5), min(5,7,1,3), 9] = <strong>[1, 1, 9]</strong>.</p>
-      <p>b = 3, r = 1: mỗi hàng là một băng. Băng 1: 1 = 1 ✔; băng 2: 5 ≠ 1; băng 3: 9 = 9 ✔ ⇒ trùng ít nhất 1 băng ⇒ <strong>(D1, D2) là cặp ứng viên</strong> (được coi là tương tự, cần kiểm tra lại).</p>
-      <p>Độ tương tự chữ ký = 2/3 ≈ 0,67, trong khi Jaccard thật = |{ab, bc}| / |{ab, bc, cd, da, ce, ea}| = 2/6 = <strong>1/3</strong>. Ước lượng lệch nhiều vì chỉ có 3 hàm băm và $h_3$ luôn cho 9 (vì 5x lẻ ⇒ 5x mod 10 = 5) – một hàm băm kém. Với r = 1, b = 3, LSH rất “dễ dãi” (nhiều false positive).</p>
+      <p><strong>Bước 1 – Tạo tập 2-shingle</strong> (mọi chuỗi con 2 ký tự liên tiếp, bỏ trùng):
+D1 = “abcdab” → ab, bc, cd, da, ab ⇒ <strong>{ab, bc, cd, da}</strong>; D2 = “abceab” → ab, bc, ce, ea, ab ⇒ <strong>{ab, bc, ce, ea}</strong>.</p>
+<p><strong>Bước 2 – Băm từng shingle bằng 3 hàm</strong> (thay mã x vào, lấy chữ số hàng đơn vị vì mod 10):</p>
+<div class="table-wrap"><table>
+<tr><th>Shingle</th><th>x</th><th>$h_1=2x+1$</th><th>$h_2=3x+2$</th><th>$h_3=5x+4$</th></tr>
+<tr><td>ab</td><td>101</td><td>203→3</td><td>305→5</td><td>509→9</td></tr>
+<tr><td>bc</td><td>205</td><td>411→1</td><td>617→7</td><td>1029→9</td></tr>
+<tr><td>cd</td><td>309</td><td>619→9</td><td>929→9</td><td>1549→9</td></tr>
+<tr><td>da</td><td>401</td><td>803→3</td><td>1205→5</td><td>2009→9</td></tr>
+<tr><td>ce</td><td>503</td><td>1007→7</td><td>1511→1</td><td>2519→9</td></tr>
+<tr><td>ea</td><td>607</td><td>1215→5</td><td>1823→3</td><td>3039→9</td></tr>
+</table></div>
+<p><strong>Bước 3 – Chữ ký MinHash = min theo từng hàm trên các shingle của tài liệu:</strong></p>
+<ul><li>D1 {ab, bc, cd, da}: $h_1$: min(3,1,9,3) = 1; $h_2$: min(5,7,9,5) = 5; $h_3$: min(9,9,9,9) = 9 ⇒ <strong>[1, 5, 9]</strong>.</li>
+<li>D2 {ab, bc, ce, ea}: $h_1$: min(3,1,7,5) = 1; $h_2$: min(5,7,1,3) = 1; $h_3$ = 9 ⇒ <strong>[1, 1, 9]</strong>.</li></ul>
+<p><strong>Bước 4 – LSH với b = 3, r = 1</strong> (mỗi hàng chữ ký là một băng): băng 1: 1 = 1 ✔; băng 2: 5 ≠ 1 ✘; băng 3: 9 = 9 ✔. Trùng ít nhất một băng ⇒ <strong>(D1, D2) là cặp ứng viên</strong> (LSH coi là có thể giống, đưa sang bước kiểm tra kỹ).</p>
+<p><strong>Bước 5 – Jaccard thật để kiểm tra.</strong> $D1\cap D2 = \{ab, bc\}$ (2 phần tử); $D1\cup D2 = \{ab, bc, cd, da, ce, ea\}$ (6 phần tử) ⇒ $J = 2/6 =$ <strong>1/3 ≈ 0,33</strong>.</p>
+<p><strong>Nhận xét.</strong> Chữ ký trùng 2/3 ⇒ ước lượng 0,67, lệch xa 0,33 vì: (i) chỉ 3 hàm băm; (ii) $h_3$ là hàm tồi – x lẻ ⇒ 5x tận cùng 5 ⇒ 5x+4 tận cùng 9, luôn ra 9 với mọi shingle. Với r = 1, b = 3 thì chỉ cần trùng 1 hàng đã thành ứng viên ⇒ rất nhiều false positive; bước kiểm tra Jaccard thật sẽ loại nếu ngưỡng là, chẳng hạn, 0,5.</p>
     </div>
   </div>
 
@@ -216,14 +234,18 @@
       <li data-ans="0.8785" data-tol="0.005">(d) Giá trị tại s = 0,8</li>
     </ul>
     <div class="sol">
-      <p>(a) $0{,}3^5 = 0{,}00243$; $1-(1-0{,}00243)^{20} \approx$ <strong>0,0474</strong> (4,74% false positive).</p>
-      <p>(b) $0{,}6^5 = 0{,}07776$; $1-(0{,}92224)^{20} \approx$ <strong>0,802</strong>.</p>
-      <p>(c) $s \approx (1/20)^{1/5} = e^{-\ln 20/5} \approx$ <strong>0,549</strong>.</p>
-      <p>(d) $0{,}8^4 = 0{,}4096$; $1-(0{,}5904)^4 = 1-0{,}1215 =$ <strong>0,8785</strong>. Tương tự tại s = 0,2: $1-(1-0{,}0016)^4 = 0{,}0064$ ⇒ họ (.2,.8,.8,.2) trở thành (.2,.8,.8785,.0064).</p>
-      <div class="table-wrap"><table>
-        <tr><th>t</th><td>.2</td><td>.3</td><td>.4</td><td>.5</td><td>.6</td><td>.7</td><td>.8</td></tr>
-        <tr><th>$1-(1-t^5)^{20}$</th><td>.006</td><td>.047</td><td>.186</td><td>.470</td><td>.802</td><td>.975</td><td>.9996</td></tr>
-      </table></div>
+      <p><strong>Công thức.</strong> Với hai tài liệu có độ tương tự $t$: một hàng chữ ký trùng với xác suất $t$ ⇒ một băng (r hàng) trùng hoàn toàn với xác suất $t^r$ ⇒ băng đó <em>không</em> trùng: $1-t^r$ ⇒ cả b băng đều không trùng: $(1-t^r)^b$ ⇒ thành ứng viên (≥ 1 băng trùng):
+$$P(t) = 1-(1-t^r)^b.$$</p>
+<p><strong>(a) t = 0,3, r = 5, b = 20.</strong> $t^5 = 0{,}3^5 = 0{,}00243$; $1 - 0{,}00243 = 0{,}99757$; $0{,}99757^{20} \approx 0{,}9525$; $P = 1-0{,}9525 =$ <strong>0,0475</strong>. Nghĩa là cặp khác nhau (sim 0,3) chỉ có ~4,75% khả năng bị lấy nhầm (false positive).</p>
+<p><strong>(b) t = 0,6.</strong> $0{,}6^5 = 0{,}07776$; $1-0{,}07776 = 0{,}92224$; $0{,}92224^{20} \approx 0{,}1981$; $P = 1-0{,}1981 \approx$ <strong>0,802</strong>.</p>
+<p><strong>(c) Ngưỡng.</strong> Điểm “gãy” của đường S xấp xỉ $s \approx (1/b)^{1/r}$:
+$$s \approx (1/20)^{1/5} = e^{-\ln 20/5} = e^{-2{,}996/5} = e^{-0{,}599} \approx \mathbf{0{,}549}.$$
+Cặp có sim trên ~0,55 hầu như được giữ, dưới thì hầu như bị loại.</p>
+<p><strong>(d) AND r = 4 rồi OR b = 4.</strong> AND: cả 4 hàng trùng: $s^4$; OR 4 nhóm: $1-(1-s^4)^4$. Tại s = 0,8: $0{,}8^4 = 0{,}4096$; $1-0{,}4096 = 0{,}5904$; $0{,}5904^4 \approx 0{,}1215$; kết quả $1-0{,}1215 =$ <strong>0,8785</strong>. Tại s = 0,2: $0{,}2^4 = 0{,}0016$; $1-(0{,}9984)^4 \approx 0{,}0064$. ⇒ Họ hàm (0,2; 0,8; 0,8; 0,2)-nhạy cảm trở thành (0,2; 0,8; 0,8785; 0,0064): xác suất đúng tăng, xác suất sai giảm mạnh.</p>
+<div class="table-wrap"><table>
+<tr><th>t</th><td>.2</td><td>.3</td><td>.4</td><td>.5</td><td>.6</td><td>.7</td><td>.8</td></tr>
+<tr><th>$1-(1-t^5)^{20}$</th><td>.006</td><td>.047</td><td>.186</td><td>.470</td><td>.802</td><td>.975</td><td>.9996</td></tr>
+</table></div>
     </div>
   </div>
 
@@ -232,19 +254,32 @@
     <br>(b) (Slide 84) $v_1 = [2,3]$, $v_2 = [3,4]$, $v_3 = [8,1]$; hash 1: $a_1 = [0{,}5; -0{,}2]$, $b_1 = 1$; hash 2: $a_2 = [-0{,}3; 0{,}7]$, $b_2 = 0{,}5$; hash 3: $a_3 = [0{,}8; 0{,}1]$, $b_3 = 1{,}2$. Với $h(v) = \lfloor (a\cdot v + b)/w\rfloor$ và giả sử <strong>w = 1</strong>, tính ma trận chữ ký (nhập chữ ký của $v_3$).</div>
     <ul class="checks"><li data-ans="4,-2,7">(b) Chữ ký của v3 (h1,h2,h3)</li></ul>
     <div class="sol">
-      <p>(a) $r\cdot v_1 = 0{,}5 - 0{,}2 = 0{,}3 \ge 0 ⇒ 1$; $r\cdot v_2 = 0{,}5 - 0{,}18 = 0{,}32 ⇒ 1$; $r\cdot v_3 = -0{,}3 ⇒ 0$. ⇒ <strong>v1, v2 cùng bucket</strong>, v3 khác (đúng trực giác: v1, v2 gần cùng hướng, v3 ngược hướng).</p>
-      <p>(b) Tính $a\cdot v + b$:</p>
-      <div class="table-wrap"><table>
-        <tr><th></th><th>v1 = [2,3]</th><th>v2 = [3,4]</th><th>v3 = [8,1]</th></tr>
-        <tr><th>h1</th><td>1 − 0,6 + 1 = 1,4 → 1</td><td>1,5 − 0,8 + 1 = 1,7 → 1</td><td>4 − 0,2 + 1 = 4,8 → 4</td></tr>
-        <tr><th>h2</th><td>−0,6 + 2,1 + 0,5 = 2,0 → 2</td><td>−0,9 + 2,8 + 0,5 = 2,4 → 2</td><td>−2,4 + 0,7 + 0,5 = −1,2 → −2</td></tr>
-        <tr><th>h3</th><td>1,6 + 0,3 + 1,2 = 3,1 → 3</td><td>2,4 + 0,4 + 1,2 = 4,0 → 4</td><td>6,4 + 0,1 + 1,2 = 7,7 → 7</td></tr>
-      </table></div>
-      <p>Ma trận chữ ký (w = 1): v1 = [1, 2, 3], v2 = [1, 2, 4], <strong>v3 = [4, −2, 7]</strong>. v1, v2 trùng ở h1, h2 (khoảng cách Euclid $\sqrt2 \approx 1{,}41$), v3 khác hoàn toàn (xa: $d(v_1,v_3) = \sqrt{40} \approx 6{,}3$). Lưu ý $\lfloor -1{,}2\rfloor = -2$. (Nếu chọn w = 2: v1 = [0,1,1], v2 = [0,1,2], v3 = [2,−1,3].)</p>
+      <p><strong>(a) Random hyperplane (LSH cho cosine).</strong> Vector $r$ là pháp tuyến của một siêu phẳng qua gốc; $h_r(v)$ cho biết $v$ nằm phía nào của siêu phẳng. Hai vector có góc nhỏ thường cùng phía ⇒ cùng bucket.</p>
+<ul><li>$r\cdot v_1 = 0{,}5\cdot1 + (-0{,}2)\cdot1 = 0{,}3 \ge 0$ ⇒ $h = 1$.</li>
+<li>$r\cdot v_2 = 0{,}5\cdot1 + (-0{,}2)\cdot0{,}9 = 0{,}5 - 0{,}18 = 0{,}32 \ge 0$ ⇒ $h = 1$.</li>
+<li>$r\cdot v_3 = 0{,}5\cdot(-1) + (-0{,}2)\cdot(-1) = -0{,}5 + 0{,}2 = -0{,}3 < 0$ ⇒ $h = 0$.</li></ul>
+<p>⇒ <strong>v1, v2 cùng bucket</strong> (gần cùng hướng, góc rất nhỏ), v3 khác bucket (ngược hướng, góc 180°).</p>
+<p><strong>(b) LSH cho khoảng cách Euclid.</strong> $h(v) = \lfloor (a\cdot v + b)/w\rfloor$: chiếu $v$ lên đường thẳng hướng $a$, dịch $b$, rồi chia đường thẳng thành các đoạn dài $w$; số thứ tự đoạn là giá trị băm. Với w = 1 thì $h = \lfloor a\cdot v + b\rfloor$.</p>
+<div class="table-wrap"><table>
+<tr><th></th><th>v1 = [2,3]</th><th>v2 = [3,4]</th><th>v3 = [8,1]</th></tr>
+<tr><th>h1: 0,5x − 0,2y + 1</th><td>1 − 0,6 + 1 = 1,4 → 1</td><td>1,5 − 0,8 + 1 = 1,7 → 1</td><td>4 − 0,2 + 1 = 4,8 → 4</td></tr>
+<tr><th>h2: −0,3x + 0,7y + 0,5</th><td>−0,6 + 2,1 + 0,5 = 2,0 → 2</td><td>−0,9 + 2,8 + 0,5 = 2,4 → 2</td><td>−2,4 + 0,7 + 0,5 = −1,2 → −2</td></tr>
+<tr><th>h3: 0,8x + 0,1y + 1,2</th><td>1,6 + 0,3 + 1,2 = 3,1 → 3</td><td>2,4 + 0,4 + 1,2 = 4,0 → 4</td><td>6,4 + 0,1 + 1,2 = 7,7 → 7</td></tr>
+</table></div>
+<p>Chú ý phép sàn với số âm: $\lfloor -1{,}2\rfloor = -2$ (số nguyên lớn nhất ≤ −1,2), không phải −1.</p>
+<p><strong>Kết luận.</strong> Chữ ký: v1 = [1, 2, 3], v2 = [1, 2, 4], <strong>v3 = [4, −2, 7]</strong>. v1 và v2 trùng 2/3 hàm vì gần nhau ($d = \sqrt{1^2+1^2} \approx 1{,}41$); v3 không trùng hàm nào vì xa ($d(v_1,v_3) = \sqrt{36+4} \approx 6{,}3$). (Nếu chọn w = 2: v1 = [0,1,1], v2 = [0,1,2], v3 = [2,−1,3].)</p>
     </div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Ứng dụng tìm đối tượng tương tự" data-tag="Ứng dụng"><div class="stem">Nêu một ứng dụng của bài toán tìm đối tượng tương tự (MinHash + LSH) mà bạn tự chọn. Mô tả: đối tượng được biến thành vector/tập đặc trưng nào, dùng độ đo gì, vì sao cần LSH, và cách chọn r, b nếu muốn ít bỏ sót.</div><div class="sol"><p><strong>Ví dụ:</strong> phát hiện đạo văn giữa hàng triệu luận văn (thầy nêu ví dụ so hai thesis [B2 00:00]). Mỗi văn bản → tập shingle (độ đo <strong>Jaccard</strong>) → MinHash (chữ ký ~100 số, xác suất trùng = Jaccard) → LSH chia b băng × r hàng: chỉ các cặp trùng ≥ 1 băng mới so kỹ ⇒ tránh $N^2$ phép so sánh.</p><p>Muốn ít bỏ sót (false negative) ⇒ tăng b / giảm r (đường S dịch trái), chấp nhận nhiều false positive hơn (chỉ tốn thêm thời gian kiểm tra). Ứng dụng khác: ảnh tương tự (vector đặc trưng – Cosine/Euclid với LSH khác), trang web trùng, khách hàng mua giống nhau.</p></div></div><!--/app-ex-->
+  <!--app-ex--><div class="ex" data-title="Ứng dụng tìm đối tượng tương tự" data-tag="Ứng dụng"><div class="stem">Nêu một ứng dụng của bài toán tìm đối tượng tương tự (MinHash + LSH) mà bạn tự chọn. Mô tả: đối tượng được biến thành vector/tập đặc trưng nào, dùng độ đo gì, vì sao cần LSH, và cách chọn r, b nếu muốn ít bỏ sót.</div><div class="sol">
+      <p><strong>Khung trả lời 4 ý:</strong> (1) đối tượng → biểu diễn gì, (2) độ đo, (3) vì sao cần LSH (con số), (4) chọn r, b.</p>
+<p><strong>Ví dụ: phát hiện đạo văn giữa hàng triệu luận văn</strong> (thầy nêu ví dụ so hai thesis [B2 00:00]).</p>
+<ol><li><strong>Biểu diễn:</strong> mỗi luận văn → tập k-shingle (ví dụ k = 9 ký tự, hoặc chuỗi 3 từ liên tiếp). Hai văn bản chép của nhau sẽ chung rất nhiều shingle.</li>
+<li><strong>Độ đo:</strong> độ tương tự <strong>Jaccard</strong> $J(A,B) = |A\cap B|/|A\cup B|$. Vì tập shingle rất lớn, nén bằng <strong>MinHash</strong> thành chữ ký ~100 số; tính chất then chốt $P[h(A) = h(B)] = J(A,B)$ nên tỉ lệ vị trí trùng của chữ ký ước lượng được Jaccard.</li>
+<li><strong>Vì sao cần LSH:</strong> với $N = 10^6$ văn bản phải so $\binom{N}{2} \approx 5\cdot10^{11}$ cặp – quá nhiều dù đã có chữ ký. LSH chia chữ ký thành b băng × r hàng, băm từng băng; chỉ các cặp trùng ≥ 1 băng mới được so kỹ ⇒ số cặp cần kiểm tra giảm hàng nghìn lần.</li>
+<li><strong>Chọn r, b:</strong> ngưỡng $s \approx (1/b)^{1/r}$. Muốn ít bỏ sót (false negative) ⇒ <strong>tăng b / giảm r</strong> để đường S dịch sang trái (ngưỡng thấp hơn), chấp nhận nhiều false positive hơn (chỉ tốn thêm thời gian kiểm tra Jaccard thật). Ví dụ với 100 hàng: b = 20, r = 5 ⇒ ngưỡng ≈ 0,55; b = 50, r = 2 ⇒ ngưỡng ≈ 0,14.</li></ol>
+<p><strong>Ứng dụng khác tương tự:</strong> ảnh gần giống (vector đặc trưng, cosine – LSH random hyperplane), trang web trùng lặp, khách hàng có giỏ hàng giống nhau (Jaccard trên tập sản phẩm).</p>
+    </div></div><!--/app-ex-->
 </div>
 </body>
 </html>

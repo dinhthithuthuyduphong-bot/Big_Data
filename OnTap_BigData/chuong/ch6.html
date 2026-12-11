@@ -51,7 +51,7 @@
   <div class="mcq" data-answer="D">
     <div class="stem">Trong ví dụ y, a, m với $r_y = r_y/2 + r_a/2$, $r_a = r_y/2 + r_m$, $r_m = r_a/2$ và $r_y + r_a + r_m = 1$, nghiệm là:</div>
     <ol class="choices"><li>(1/3, 1/3, 1/3)</li><li>(1/2, 1/4, 1/4)</li><li>(2/5, 1/5, 2/5)</li><li>(2/5, 2/5, 1/5)</li></ol>
-    <div class="why">Từ phương trình 1: $r_y = r_a$; phương trình 3: $r_m = r_a/2$. Tổng: $r_a + r_a + r_a/2 = 1 ⇒ r_a = 2/5$.</div>
+    <div class="why">Flow equations: (1) $r_y = r_y/2 + r_a/2 \Rightarrow r_y/2 = r_a/2 \Rightarrow r_y = r_a$; (3) $r_m = r_a/2$. Ràng buộc tổng $r_y + r_a + r_m = 1 \Rightarrow r_a + r_a + r_a/2 = \tfrac52 r_a = 1 \Rightarrow r_a = 2/5$ ⇒ $r = (2/5, 2/5, 1/5)$.</div>
   </div>
 
   <div class="mcq" data-answer="B">
@@ -81,7 +81,7 @@
   <div class="mcq" data-answer="B">
     <div class="stem">Điều kiện dừng thường dùng của power iteration là:</div>
     <ol class="choices"><li>Sau đúng N vòng</li><li>$\|r^{(t+1)} - r^{(t)}\|_1 &lt; \varepsilon$</li><li>Khi mọi $r_i$ bằng nhau</li><li>Khi $r$ = 0</li></ol>
-    <div class="why">Dừng khi thay đổi theo chuẩn L1 nhỏ hơn ε; khoảng 50 vòng thường đủ.</div>
+    <div class="why">Power iteration lặp $r^{(t+1)} = Mr^{(t)}$ đến khi vector gần như không đổi: $\|r^{(t+1)} - r^{(t)}\|_1 = \sum_i |r_i^{(t+1)} - r_i^{(t)}| &lt; \varepsilon$. Thực tế khoảng 50 vòng thường đủ. Các phương án khác sai: số vòng cố định không đảm bảo hội tụ; r không bằng nhau hay bằng 0.</div>
   </div>
 
   <div class="mcq" data-answer="C">
@@ -116,9 +116,16 @@
       <li data-ans="0.2" data-tol="0.01" data-show="1/5">(c) $r_m$</li>
     </ul>
     <div class="sol">
-      <p>(a) $M = \begin{bmatrix}1/2&amp;1/2&amp;0\\1/2&amp;0&amp;1\\0&amp;1/2&amp;0\end{bmatrix}$ (cột y, a, m).</p>
-      <p>(b) $r^{(1)} = (1/3,\ 1/2,\ 1/6)$; $r^{(2)} = (5/12,\ 1/3,\ 1/4)$; $r^{(3)} = (3/8,\ 11/24,\ 1/6)$ ≈ (0,375; 0,458; 0,167).</p>
-      <p>(c) Hội tụ về $(2/5,\ 2/5,\ 1/5)$ – trùng với nghiệm giải flow equations bằng khử Gauss.</p>
+      <p><strong>Bước 1 – Lập ma trận M.</strong> Quy tắc: cột j là trang nguồn; nếu j có $d_j$ out-link thì mỗi trang đích i nhận $M_{ij} = 1/d_j$. y có 2 out-link (y, a) ⇒ cột y = (1/2, 1/2, 0); a có 2 out-link (y, m) ⇒ cột a = (1/2, 0, 1/2); m có 1 out-link (a) ⇒ cột m = (0, 1, 0).
+$$M = \begin{bmatrix}1/2&1/2&0\\1/2&0&1\\0&1/2&0\end{bmatrix}\quad(\text{hàng/cột theo thứ tự } y, a, m).$$
+Mỗi cột cộng lại bằng 1 (column stochastic) ✔.</p>
+<p><strong>Bước 2 – Power iteration $r^{(t+1)} = Mr^{(t)}$:</strong></p>
+<ul><li>Vòng 1: $r_y = \tfrac12\cdot\tfrac13 + \tfrac12\cdot\tfrac13 = \tfrac13$; $r_a = \tfrac12\cdot\tfrac13 + 1\cdot\tfrac13 = \tfrac12$; $r_m = \tfrac12\cdot\tfrac13 = \tfrac16$ ⇒ $r^{(1)} = (1/3,\ 1/2,\ 1/6)$.</li>
+<li>Vòng 2: $r_y = \tfrac12(\tfrac13 + \tfrac12) = \tfrac5{12}$; $r_a = \tfrac12\cdot\tfrac13 + \tfrac16 = \tfrac13$; $r_m = \tfrac12\cdot\tfrac12 = \tfrac14$ ⇒ $r^{(2)} = (5/12,\ 1/3,\ 1/4)$.</li>
+<li>Vòng 3: $r_y = \tfrac12(\tfrac5{12} + \tfrac13) = \tfrac38$; $r_a = \tfrac12\cdot\tfrac5{12} + \tfrac14 = \tfrac{11}{24}$; $r_m = \tfrac12\cdot\tfrac13 = \tfrac16$ ⇒ $r^{(3)} \approx (0{,}375;\ 0{,}458;\ 0{,}167)$.</li></ul>
+<p>Tổng mỗi vòng luôn = 1 (không có dead end).</p>
+<p><strong>Bước 3 – Nghiệm hội tụ bằng flow equations.</strong> $r_y = r_y/2 + r_a/2 \Rightarrow r_y = r_a$; $r_m = r_a/2$; ràng buộc $r_y + r_a + r_m = 1 \Rightarrow r_a + r_a + r_a/2 = 1 \Rightarrow r_a = 2/5$.</p>
+<p><strong>Kết luận:</strong> $r = (r_y, r_a, r_m) = $ <strong>(2/5, 2/5, 1/5)</strong> = (0,4; 0,4; 0,2). Các vòng lặp dao động quanh và tiến dần về nghiệm này.</p>
     </div>
   </div>
 
@@ -130,9 +137,19 @@
       <li data-ans="0.6364" data-tol="0.01" data-show="21/33">(c) $r_m$</li>
     </ul>
     <div class="sol">
-      <p>(a) $A = 0{,}8\begin{bmatrix}1/2&amp;1/2&amp;0\\1/2&amp;0&amp;0\\0&amp;1/2&amp;1\end{bmatrix} + 0{,}2\begin{bmatrix}1/3&amp;1/3&amp;1/3\\1/3&amp;1/3&amp;1/3\\1/3&amp;1/3&amp;1/3\end{bmatrix} = \begin{bmatrix}7/15&amp;7/15&amp;1/15\\7/15&amp;1/15&amp;1/15\\1/15&amp;7/15&amp;13/15\end{bmatrix}$.</p>
-      <p>(b) $r^{(1)} = (0{,}33;\ 0{,}20;\ 0{,}46)$; $r^{(2)} = (0{,}28;\ 0{,}20;\ 0{,}52)$; $r^{(3)} = (0{,}26;\ 0{,}18;\ 0{,}56)$ …</p>
-      <p>(c) Giải $r = Ar$: $r = (7/33,\ 5/33,\ 21/33) \approx (0{,}212;\ 0{,}152;\ 0{,}636)$. m vẫn cao nhất nhưng không hút <em>toàn bộ</em> importance như khi không teleport (khi đó → (0, 0, 1)).</p>
+      <p><strong>Bước 1 – Ma trận M</strong> (cột y, a, m): y → y, a ⇒ (1/2, 1/2, 0); a → y, m ⇒ (1/2, 0, 1/2); m → m ⇒ (0, 0, 1). m chỉ trỏ về chính nó ⇒ spider trap.</p>
+<p><strong>Bước 2 – (a) Google matrix</strong> $A = \beta M + (1-\beta)\frac1N\mathbf{1}\mathbf{1}^T$ với β = 0,8, N = 3 ⇒ phần teleport mỗi ô $= 0{,}2/3 = 1/15$. Phần link: $0{,}8\cdot\tfrac12 = 0{,}4 = 6/15$; $0{,}8\cdot1 = 12/15$. Cộng:</p>
+Ô có link 1/2: $6/15 + 1/15 = 7/15$; ô có link 1: $12/15 + 1/15 = 13/15$; ô không có link: $0 + 1/15 = 1/15$. Do đó
+$$A = \begin{bmatrix}7/15&7/15&1/15\\7/15&1/15&1/15\\1/15&7/15&13/15\end{bmatrix}.$$
+<p><strong>Bước 3 – (b) Lặp $r \leftarrow Ar$</strong> từ (1/3, 1/3, 1/3):</p>
+<ul><li>Vòng 1: $r_y = \frac{7+7+1}{15}\cdot\frac13 = \frac13$; $r_a = \frac{7+1+1}{45} = \frac15$; $r_m = \frac{1+7+13}{45} = \frac7{15}$ ⇒ (0,333; 0,200; 0,467).</li>
+<li>Vòng 2: $r_y = \frac{7\cdot\frac13 + 7\cdot\frac15 + 1\cdot\frac7{15}}{15} = \frac{7}{25} = 0{,}28$; $r_a = \frac{7\cdot\frac13 + \frac15 + \frac7{15}}{15} = 0{,}20$; $r_m = 0{,}52$.</li>
+<li>Vòng 3: (0,259; 0,179; 0,563) … m tăng dần nhưng chững lại.</li></ul>
+<p><strong>Bước 4 – (c) Giải hệ $r = Ar$</strong> (viết theo dạng $r = \beta Mr + (1-\beta)/N$):</p>
+<ul><li>$r_a = 0{,}8\cdot\tfrac{r_y}{2} + \tfrac1{15} = 0{,}4r_y + \tfrac1{15}$.</li>
+<li>$r_y = 0{,}8(\tfrac{r_y}2 + \tfrac{r_a}2) + \tfrac1{15} \Rightarrow 0{,}6r_y = 0{,}4r_a + \tfrac1{15} = 0{,}16r_y + \tfrac{0{,}4}{15} + \tfrac1{15} \Rightarrow 0{,}44r_y = \tfrac{1{,}4}{15} \Rightarrow r_y = \tfrac{7}{33}$.</li>
+<li>$r_a = 0{,}4\cdot\tfrac7{33} + \tfrac1{15} = \tfrac{2{,}8}{33} + \tfrac{2{,}2}{33} = \tfrac5{33}$; $r_m = 1 - \tfrac{12}{33} = \tfrac{21}{33}$.</li></ul>
+<p><strong>Kết luận:</strong> $r = (7/33,\ 5/33,\ 21/33) \approx$ <strong>(0,212; 0,152; 0,636)</strong>. m vẫn cao nhất (vì là bẫy) nhưng nhờ teleport, y và a vẫn giữ được importance; không teleport thì r → (0, 0, 1) – m hút toàn bộ.</p>
     </div>
   </div>
 
@@ -145,17 +162,18 @@
       <li data-ans="0.05" data-tol="0.01">(c) $r_D$</li>
     </ul>
     <div class="sol">
-      <p>(a) Cột (nguồn) A, B, C, D: $M = \begin{bmatrix}0&amp;0&amp;1&amp;0\\1/2&amp;0&amp;0&amp;0\\1/2&amp;1&amp;0&amp;1\\0&amp;0&amp;0&amp;0\end{bmatrix}$.</p>
-      <p>(b) Không teleport: D không có in-link ⇒ $r_D \to 0$; còn lại $r_A = r_C$, $r_B = r_A/2$ ⇒ $(0{,}4;\ 0{,}2;\ 0{,}4;\ 0)$.</p>
-      <p>(c) Với β = 0,8, mỗi trang nhận thêm $0{,}2/4 = 0{,}05$:</p>
-      <ul>
-        <li>$r_D = 0{,}05$ (không có in-link)</li>
-        <li>$r_B = 0{,}8\cdot r_A/2 + 0{,}05 = 0{,}4r_A + 0{,}05$</li>
-        <li>$r_C = 0{,}8(r_A/2 + r_B + r_D) + 0{,}05 = 0{,}72r_A + 0{,}13$</li>
-        <li>$r_A = 0{,}8r_C + 0{,}05 = 0{,}576r_A + 0{,}154 \Rightarrow r_A = 0{,}154/0{,}424 = 0{,}3632$</li>
-      </ul>
-      <p>⇒ $r = (0{,}3632;\ 0{,}1953;\ 0{,}3915;\ 0{,}05)$, tổng = 1.</p>
-      <p>(d) D chỉ có PageRank từ teleport $(1-\beta)/N$. C cao nhất vì nhận link từ A, B, D.</p>
+      <p><strong>Bước 1 – (a) Ma trận M</strong> (cột nguồn A, B, C, D): A có 2 out-link (B, C) ⇒ cột A = (0, 1/2, 1/2, 0); B → C ⇒ (0, 0, 1, 0); C → A ⇒ (1, 0, 0, 0); D → C ⇒ (0, 0, 1, 0).
+$$M = \begin{bmatrix}0&0&1&0\\1/2&0&0&0\\1/2&1&0&1\\0&0&0&0\end{bmatrix}.$$</p>
+<p><strong>Bước 2 – (b) Không teleport.</strong> Hàng D toàn 0 (không ai trỏ tới D) ⇒ sau vòng 1, $r_D = 0$ mãi mãi. Với A, B, C: $r_A = r_C$; $r_B = r_A/2$; $r_C = r_A/2 + r_B + r_D = r_A/2 + r_A/2 = r_A$ ✔. Ràng buộc $r_A + r_A/2 + r_A = 1 \Rightarrow r_A = 0{,}4$ ⇒ <strong>(0,4; 0,2; 0,4; 0)</strong>.</p>
+<p><strong>Bước 3 – (c) Có teleport β = 0,8.</strong> Mỗi trang nhận thêm $(1-\beta)/N = 0{,}2/4 = 0{,}05$. Viết phương trình từng trang (in-link của trang đó × β + 0,05):</p>
+<ul>
+<li>D không có in-link: $r_D = 0{,}05$.</li>
+<li>B nhận một nửa của A: $r_B = 0{,}8\cdot\tfrac{r_A}{2} + 0{,}05 = 0{,}4r_A + 0{,}05$.</li>
+<li>C nhận nửa A, toàn bộ B, toàn bộ D: $r_C = 0{,}8(\tfrac{r_A}2 + r_B + r_D) + 0{,}05 = 0{,}8(0{,}5r_A + 0{,}4r_A + 0{,}05 + 0{,}05) + 0{,}05 = 0{,}72r_A + 0{,}13$.</li>
+<li>A nhận toàn bộ C: $r_A = 0{,}8r_C + 0{,}05 = 0{,}8(0{,}72r_A + 0{,}13) + 0{,}05 = 0{,}576r_A + 0{,}154$.</li>
+</ul>
+<p>Giải: $r_A(1-0{,}576) = 0{,}154 \Rightarrow r_A = 0{,}154/0{,}424 \approx$ <strong>0,3632</strong>. Thay ngược: $r_B = 0{,}4\cdot0{,}3632 + 0{,}05 =$ <strong>0,1953</strong>; $r_C = 0{,}72\cdot0{,}3632 + 0{,}13 =$ <strong>0,3915</strong>; $r_D =$ <strong>0,05</strong>. Kiểm tra tổng: 0,3632 + 0,1953 + 0,3915 + 0,05 = 1,0000 ✔.</p>
+<p><strong>Bước 4 – (d) Nhận xét.</strong> D không có in-link nên PageRank chỉ đến từ teleport: $(1-\beta)/N = 0{,}05$ (không teleport thì = 0). C cao nhất vì nhận link từ ba trang A, B, D; A cao thứ hai vì nhận <em>toàn bộ</em> importance của C quan trọng – minh hoạ “link từ trang quan trọng có giá trị hơn”.</p>
     </div>
   </div>
 
@@ -163,9 +181,19 @@
     <div class="stem">Đồ thị: y → y, y → a; a → y, a → m; m không có out-link (dead end). (a) Tính 2 vòng $r' = Mr$ từ (1/3, 1/3, 1/3) và tổng PageRank sau mỗi vòng. (b) Sửa M bằng cách “luôn teleport” từ dead end. (c) Nếu dùng công thức $r'^{new} = \beta M r^{old}$ rồi bù $(1-S)/N$, với β = 0,8 và $r^{old} = (1/3,1/3,1/3)$ thì $r^{new}$ bằng bao nhiêu?</div>
     <ul class="checks"><li data-ans="0.6667" data-tol="0.01" data-show="2/3">(a) Tổng PageRank sau vòng 1</li></ul>
     <div class="sol">
-      <p>(a) $M = \begin{bmatrix}1/2&amp;1/2&amp;0\\1/2&amp;0&amp;0\\0&amp;1/2&amp;0\end{bmatrix}$. $r^{(1)} = (1/3,\ 1/6,\ 1/6)$ – tổng 2/3. $r^{(2)} = (1/4,\ 1/6,\ 1/12)$ – tổng 1/2 ⇒ importance “rò rỉ” dần về 0.</p>
-      <p>(b) Cột m thay bằng (1/3, 1/3, 1/3): $M' = \begin{bmatrix}1/2&amp;1/2&amp;1/3\\1/2&amp;0&amp;1/3\\0&amp;1/2&amp;1/3\end{bmatrix}$ – column stochastic.</p>
-      <p>(c) $\beta M r^{old} = 0{,}8\cdot(1/3, 1/6, 1/6) = (0{,}2667;\ 0{,}1333;\ 0{,}1333)$, S = 0,5333 ⇒ bù $(1-0{,}5333)/3 = 0{,}1556$ cho mỗi trang ⇒ $r^{new} = (0{,}4222;\ 0{,}2889;\ 0{,}2889)$, tổng = 1.</p>
+      <p><strong>Bước 1 – Ma trận M</strong> (cột y, a, m): y → y, a ⇒ (1/2, 1/2, 0); a → y, m ⇒ (1/2, 0, 1/2); m không có out-link ⇒ cột m = (0, 0, 0). Cột m cộng bằng 0 ⇒ M <em>không</em> column stochastic.</p>
+<p><strong>Bước 2 – (a) Lặp $r' = Mr$:</strong></p>
+<ul><li>Vòng 1: $r_y = \tfrac12\cdot\tfrac13 + \tfrac12\cdot\tfrac13 = \tfrac13$; $r_a = \tfrac12\cdot\tfrac13 = \tfrac16$; $r_m = \tfrac12\cdot\tfrac13 = \tfrac16$ ⇒ tổng $= \tfrac13 + \tfrac16 + \tfrac16 = $ <strong>2/3</strong>. Phần 1/3 của m “đi mất” vì m không chuyển cho ai.</li>
+<li>Vòng 2: $r_y = \tfrac12(\tfrac13 + \tfrac16) = \tfrac14$; $r_a = \tfrac12\cdot\tfrac13 = \tfrac16$; $r_m = \tfrac12\cdot\tfrac16 = \tfrac1{12}$ ⇒ tổng $= \tfrac{3+2+1}{12} = \tfrac12$.</li></ul>
+<p>Tổng giảm dần 1 → 2/3 → 1/2 → … → 0: importance “rò rỉ” qua dead end.</p>
+<p><strong>Bước 3 – (b) Sửa: luôn teleport từ dead end.</strong> Thay cột m bằng phân phối đều (1/3, 1/3, 1/3) (surfer ở m sẽ nhảy ngẫu nhiên):
+$$M' = \begin{bmatrix}1/2&1/2&1/3\\1/2&0&1/3\\0&1/2&1/3\end{bmatrix}$$ – mọi cột cộng bằng 1.</p>
+<p><strong>Bước 4 – (c) Cách tổng quát (không sửa M).</strong></p>
+<ul><li>Tính $\beta Mr^{old} = 0{,}8\cdot(1/3,\ 1/6,\ 1/6) = (0{,}2667;\ 0{,}1333;\ 0{,}1333)$.</li>
+<li>Tổng $S = 0{,}2667 + 0{,}1333 + 0{,}1333 = 0{,}5333$ – phần bị mất do teleport (0,2) và dead end (0,2667).</li>
+<li>Bù đều phần thiếu: $(1-S)/N = (1-0{,}5333)/3 = 0{,}1556$ cộng vào mỗi trang.</li>
+<li>$r^{new} = (0{,}2667+0{,}1556;\ 0{,}1333+0{,}1556;\ 0{,}1333+0{,}1556) = $ <strong>(0,4222; 0,2889; 0,2889)</strong>, tổng = 1 ✔.</li></ul>
+<p>Ưu điểm cách (c): không cần biết trước trang nào là dead end, M vẫn thưa (không thêm cột đặc).</p>
     </div>
   </div>
 
@@ -177,13 +205,27 @@
       <li data-ans="64" data-tol="0.01">(c) Block-stripe (GB)</li>
     </ul>
     <div class="sol">
-      <p>(a) $2|r| + |M| = 8 + 40 =$ <strong>48 GB</strong> (đọc $r^{old}$ và M, ghi $r^{new}$).</p>
-      <p>(b) Chia $r^{new}$ thành $k = 4$ khối 1 GB: $k|M| + (k+1)|r| = 160 + 20 =$ <strong>180 GB</strong> – đọc M 4 lần, rất tốn.</p>
-      <p>(c) $|M|(1+\varepsilon) + (k+1)|r| = 44 + 20 =$ <strong>64 GB</strong> – mỗi stripe chỉ chứa các đích thuộc khối tương ứng, nên M gần như chỉ đọc một lần.</p>
+      <p><strong>Bước 1 – Số liệu.</strong> $|r| = N\times4$ B $= 10^9\times4 = 4$ GB (mỗi vector $r^{old}$, $r^{new}$). $|M| \approx 40$ GB (lưu thưa: mỗi trang ~10 link). RAM chứa 1 GB của $r^{new}$ ⇒ phải chia $r^{new}$ thành $k = 4\text{ GB}/1\text{ GB} = 4$ khối.</p>
+<p><strong>Bước 2 – (a) Basic update (đủ RAM cho $r^{new}$).</strong> Mỗi vòng: đọc $r^{old}$ (4 GB) + đọc M một lần (40 GB) + ghi $r^{new}$ (4 GB):
+$$2|r| + |M| = 8 + 40 = \mathbf{48\ GB}.$$</p>
+<p><strong>Bước 3 – (b) Block-based update.</strong> Với mỗi khối $r^{new}$ (1 GB): phải quét <em>toàn bộ</em> M và $r^{old}$ để tìm các link trỏ vào khối đó. Có k = 4 khối ⇒ đọc M 4 lần, đọc $r^{old}$ 4 lần, ghi $r^{new}$ 1 lần:
+$$k|M| + (k+1)|r| = 4\cdot40 + 5\cdot4 = 160 + 20 = \mathbf{180\ GB}$$ – gấp gần 4 lần basic.</p>
+<p><strong>Bước 4 – (c) Block-stripe update.</strong> Chia sẵn M thành k “stripe”, stripe i chỉ chứa các link có đích thuộc khối i. Mỗi khối chỉ đọc stripe của nó ⇒ tổng cộng đọc M khoảng 1 lần, cộng thêm phần trùng lặp ε (mỗi stripe phải lưu lại degree của nguồn) = 10%:
+$$|M|(1+\varepsilon) + (k+1)|r| = 40\cdot1{,}1 + 20 = 44 + 20 = \mathbf{64\ GB}.$$</p>
+<p><strong>Kết luận.</strong> Block-stripe (64 GB) gần với basic (48 GB) dù RAM ít, tốt hơn nhiều block-based (180 GB); vì vậy là cách dùng khi $r^{new}$ không vừa bộ nhớ.</p>
     </div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Ứng dụng PageRank" data-tag="Ứng dụng"><div class="stem">Thầy sẽ hỏi ứng dụng của PageRank [B6 07:03]. Nêu 2 ứng dụng ngoài máy tìm kiếm: mô tả đỉnh, cạnh của đồ thị và ý nghĩa điểm PageRank. Nêu thêm vì sao cần teleport.</div><div class="sol"><p>(1) <strong>Mạng trích dẫn khoa học</strong>: đỉnh = bài báo, cạnh = trích dẫn; PageRank cao = bài có ảnh hưởng (được bài quan trọng trích dẫn). (2) <strong>Mạng xã hội</strong>: đỉnh = người dùng, cạnh = follow; PageRank cao = người có ảnh hưởng. (Khác: nút quan trọng trong mạng truyền thông.)</p><p><strong>Teleport</strong> cần vì dead end (trang không có out-link làm rò rỉ importance) và spider trap (nhóm khép kín hút hết importance): với xác suất 1 − β nhảy tới trang ngẫu nhiên, β ≈ 0,8–0,9.</p></div></div><!--/app-ex-->
+  <!--app-ex--><div class="ex" data-title="Ứng dụng PageRank" data-tag="Ứng dụng"><div class="stem">Thầy sẽ hỏi ứng dụng của PageRank [B6 07:03]. Nêu 2 ứng dụng ngoài máy tìm kiếm: mô tả đỉnh, cạnh của đồ thị và ý nghĩa điểm PageRank. Nêu thêm vì sao cần teleport.</div><div class="sol">
+      <p><strong>Khung trả lời:</strong> với mỗi ứng dụng nêu (1) đỉnh, (2) cạnh + hướng, (3) điểm PageRank cao nghĩa là gì, (4) dùng kết quả làm gì.</p>
+<p><strong>Ứng dụng 1 – Mạng trích dẫn khoa học.</strong> Đỉnh = bài báo; cạnh có hướng P → Q khi P trích dẫn Q. PageRank cao = bài được nhiều bài <em>quan trọng</em> trích dẫn (không chỉ đếm số trích dẫn – một trích dẫn từ bài kinh điển giá trị hơn 10 trích dẫn từ bài ít ai đọc). Dùng: xếp hạng bài báo, gợi ý tài liệu đọc, đánh giá ảnh hưởng.</p>
+<p><strong>Ứng dụng 2 – Mạng xã hội.</strong> Đỉnh = người dùng; cạnh u → v khi u follow v. PageRank cao = người có ảnh hưởng (được nhiều người có ảnh hưởng theo dõi). Dùng: chọn KOL cho marketing, gợi ý “who to follow”, phát hiện tài khoản quan trọng.</p>
+<p class="muted">Khác: nút giao quan trọng trong mạng đường, nút quan trọng trong mạng truyền thông, gen/protein quan trọng trong mạng sinh học.</p>
+<p><strong>Vì sao cần teleport.</strong></p>
+<ul><li><em>Dead end</em>: trang không có out-link ⇒ M không còn stochastic, importance rò rỉ, tổng PageRank → 0 (xem bài dead end).</li>
+<li><em>Spider trap</em>: nhóm trang chỉ trỏ vào nhau ⇒ hút hết importance (r → (0, 0, 1)).</li>
+<li>Giải pháp: mỗi bước với xác suất β đi theo link, với xác suất 1 − β nhảy tới trang ngẫu nhiên (β ≈ 0,8–0,9); ở dead end luôn teleport. Khi đó $r = \beta Mr + \frac{1-\beta}{N}\mathbf 1$ có nghiệm duy nhất và power iteration hội tụ.</li></ul>
+    </div></div><!--/app-ex-->
 </div>
 </body>
 </html>
