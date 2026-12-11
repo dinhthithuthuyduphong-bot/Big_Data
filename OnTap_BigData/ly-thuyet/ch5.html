@@ -173,7 +173,16 @@
     </ul>
     ⇒ <strong>Không có false negative</strong> (đã thêm thì luôn “có”), <strong>có thể có false positive</strong> (các bit tình cờ được phần tử khác bật).
   </div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ nhỏ</span>Mảng 10 bit, k = 2, $h_1(x) = x \bmod 10$, $h_2(x) = (3x) \bmod 10$. Thêm 7: bật bit 7 và 1. Thêm 12: bật bit 2 và 6. Kiểm tra 22: $h_1 = 2$ (1), $h_2 = 6$ (1) ⇒ trả lời “có” – nhưng 22 chưa từng được thêm ⇒ <strong>false positive</strong>. Kiểm tra 5: bit 5 = 0 ⇒ “không” (chắc chắn đúng).</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ nhỏ</span>
+<p>Mảng 10 bit (vị trí 0–9) ban đầu toàn 0; k = 2 hàm: $h_1(x) = x \bmod 10$, $h_2(x) = 3x \bmod 10$.</p>
+<ol class="steps">
+<li><strong>Thêm 7:</strong> $h_1 = 7$, $h_2 = 21 \bmod 10 = 1$ ⇒ bật bit 7 và 1. Mảng: bit {1, 7} = 1.</li>
+<li><strong>Thêm 12:</strong> $h_1 = 2$, $h_2 = 36 \bmod 10 = 6$ ⇒ bật bit 2 và 6. Mảng: bit {1, 2, 6, 7} = 1.</li>
+<li><strong>Kiểm tra 22:</strong> $h_1 = 2$ (đang = 1), $h_2 = 66 \bmod 10 = 6$ (đang = 1) ⇒ cả 2 bit đều 1 ⇒ trả lời “có thể có” – nhưng 22 chưa từng được thêm ⇒ <strong>false positive</strong> (hai bit này do 12 bật).</li>
+<li><strong>Kiểm tra 5:</strong> $h_1 = 5$ ⇒ bit 5 = 0 ⇒ “chắc chắn không” (luôn đúng: nếu 5 đã được thêm thì bit 5 phải là 1).</li>
+</ol>
+</div>
   <div class="callout def"><span class="ct">Công thức xác suất (mô hình “ném phi tiêu”)</span>
     Ném y phi tiêu ngẫu nhiên vào x mục tiêu ⇒ P(một mục tiêu không bị trúng) $= (1-\frac1x)^y \approx e^{-y/x}$.
     <br>Theo slide 46: S có <strong>m</strong> phần tử, mảng <strong>n</strong> bit, k hàm băm ⇒ số phi tiêu y = km, số mục tiêu x = n:
@@ -191,7 +200,15 @@
     </ul>
     Mỗi ô ≥ tần suất thật (va chạm chỉ <em>cộng thêm</em>) ⇒ <strong>không bao giờ đếm thiếu, có thể đếm dư</strong>; lấy min để giảm phần dư. Ví dụ thực nghiệm: bảng 8 × 128 cho sai số tương đối ~1,5% với xác suất 99,6%.
   </div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ</span>2 hàng × 3 cột; $h_1$: a→0, b→1, c→0; $h_2$: a→2, b→2, c→1. Luồng a, b, a, c, a, b (thật: a = 3, b = 2, c = 1). Hàng 1: [4, 2, 0]; hàng 2: [0, 1, 5]. Ước lượng a = min(4, 5) = 4 (dư 1); b = min(2, 5) = 2; c = min(4, 1) = 1.</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ</span>
+<p>2 hàng × 3 cột; $h_1$: a→0, b→1, c→0; $h_2$: a→2, b→2, c→1. Luồng a, b, a, c, a, b (thật: a = 3, b = 2, c = 1).</p>
+<ol class="steps">
+<li><strong>Cập nhật:</strong> mỗi phần tử đến, tăng 1 ô ở mỗi hàng. Hàng 1: ô 0 nhận a (3 lần) + c (1 lần) = 4; ô 1 nhận b (2 lần) = 2; ô 2 = 0 ⇒ [4, 2, 0]. Hàng 2: ô 1 nhận c = 1; ô 2 nhận a (3) + b (2) = 5 ⇒ [0, 1, 5].</li>
+<li><strong>Truy vấn = min các ô của phần tử:</strong> a: hàng 1 ô 0 = 4, hàng 2 ô 2 = 5 ⇒ min(4, 5) = 4 (dư 1 do đụng c ở hàng 1, đụng b ở hàng 2). b: min(2, 5) = 2 ✔. c: min(4, 1) = 1 ✔.</li>
+<li><strong>Nhận xét:</strong> mỗi ô chỉ có thể bị cộng thêm bởi phần tử khác ⇒ Count-Min chỉ đếm dư, không bao giờ thiếu; lấy min để chọn ô bị đụng ít nhất.</li>
+</ol>
+</div>
   <p>Loại truy vấn: <em>point query</em> (tần suất một phần tử), <em>range query</em> (tổng tần suất trong khoảng), <em>inner product query</em> (kích thước phép join giữa hai sketch – ví dụ “sản phẩm nào được xem sau khi quảng cáo hiển thị?”).</p>
 
   <h3>5.4. Counting distinct – Flajolet–Martin</h3>
@@ -206,7 +223,17 @@
     </ol>
     Với m phần tử phân biệt, P(không phần tử nào có tail ≥ r) $= (1 - 2^{-r})^m \approx e^{-m2^{-r}}$: nếu $m \gg 2^r$ thì xác suất này ≈ 0 (chắc chắn thấy), nếu $m \ll 2^r$ thì ≈ 1 (khó thấy) ⇒ $2^R$ thường cùng cỡ với m.
   </div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ</span>Luồng 3, 1, 4, 1, 5, 9, 2, 6, 5; $h(x) = (3x+7) \bmod 32$ ⇒ 16, 10, 19, 10, 22, 2, 13, 25, 22. 16 = 10000 có tail 4 (lớn nhất) ⇒ R = 4 ⇒ ước lượng $2^4 = 16$ (thật là 7). Một hàm băm dao động rất lớn ⇒ thực tế dùng nhiều hàm, gom nhóm, lấy trung vị của trung bình; các thuật toán hiện đại: LogLog, <strong>HyperLogLog</strong>, HyperLogLog++ (dựa trên bit-pattern), MinCount, Bar-Yossef (dựa trên thống kê thứ tự – giá trị nhỏ nhất).</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ</span>
+<p>Luồng 3, 1, 4, 1, 5, 9, 2, 6, 5; $h(x) = (3x+7) \bmod 32$ (5 bit).</p>
+<ol class="steps">
+<li><strong>Băm:</strong> 3 → 16; 1 → 10; 4 → 19; 1 → 10; 5 → 22; 9 → 34 mod 32 = 2; 2 → 13; 6 → 25; 5 → 22.</li>
+<li><strong>Đổi nhị phân, đếm số 0 cuối (tail):</strong> 16 = 10000 → 4; 10 = 01010 → 1; 19 = 10011 → 0; 22 = 10110 → 1; 2 = 00010 → 1; 13 = 01101 → 0; 25 = 11001 → 0.</li>
+<li><strong>Ước lượng:</strong> R = tail lớn nhất = 4 ⇒ số phần tử phân biệt ≈ $2^R = 2^4 = 16$.</li>
+<li><strong>So sánh:</strong> thật là 7 ({3,1,4,5,9,2,6}). Một hàm băm dao động rất lớn (chỉ ra được lũy thừa của 2; một phần tử “may mắn” đẩy ước lượng lên cao).</li>
+</ol>
+<p>Thực tế dùng nhiều hàm, gom nhóm, lấy trung vị của trung bình; các thuật toán hiện đại: LogLog, <strong>HyperLogLog</strong>, HyperLogLog++ (dựa trên bit-pattern), MinCount, Bar-Yossef (dựa trên thống kê thứ tự – giá trị nhỏ nhất).</p>
+</div>
 </section>
 
 <section class="card">
@@ -257,10 +284,10 @@
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
     Kiến trúc: collection → message queue (Kafka: topic, partition, offset, broker, ZooKeeper) → analysis → in-memory/long-term store. Semantics: at-most-once (commit trước, có thể mất), at-least-once (commit sau, có thể trùng), exactly-once (Streams API). Window: sliding (chồng lấn) vs tumbling (không chồng lấn); trigger vs eviction. Thuật toán: reservoir ($s/n$), Bloom ($(1-e^{-km/n})^k$ – m phần tử, n bit; không FN), Count-Min (min, không đếm thiếu), FM ($2^R$). Edge – Fog – Cloud.
   </div>
-  <details class="qa"><summary>Ứng dụng gửi email xác nhận đơn hàng, chọn at-most-once hay at-least-once?</summary>At-least-once (không được mất email) + chống trùng bằng idempotent (đánh dấu đơn đã gửi email).</details>
-  <details class="qa"><summary>Bloom filter trả lời “không có” – có thể sai không?</summary>Không. Chỉ câu trả lời “có” mới có thể sai (false positive).</details>
-  <details class="qa"><summary>Count-Min ước lượng 10 cho phần tử x. Tần suất thật có thể là 12 không?</summary>Không – Count-Min không bao giờ đếm thiếu, nên thật ≤ 10.</details>
-  <details class="qa"><summary>Sliding window dài 1 giờ, trượt 15 phút: mỗi sự kiện được tính trong bao nhiêu cửa sổ?</summary>60/15 = 4 cửa sổ.</details>
+  <details class="qa"><summary>Ứng dụng gửi email xác nhận đơn hàng, chọn at-most-once hay at-least-once?</summary><strong>At-least-once.</strong> At-most-once có thể làm mất email (khách không nhận được xác nhận) – không chấp nhận được. At-least-once đảm bảo không mất nhưng có thể gửi trùng khi retry ⇒ làm thao tác <em>idempotent</em>: lưu cờ “đơn X đã gửi email”, lần sau gặp lại thì bỏ qua ⇒ hiệu quả như exactly-once.</details>
+  <details class="qa"><summary>Bloom filter trả lời “không có” – có thể sai không?</summary><strong>Không thể sai.</strong> Khi thêm x, cả k bit của x đã được bật lên 1, và Bloom filter không bao giờ tắt bit. Nên nếu kiểm tra thấy có bit = 0 thì chắc chắn x chưa từng được thêm. Chỉ câu “có” mới có thể sai: k bit đều = 1 có thể do <em>các phần tử khác</em> bật (false positive).</details>
+  <details class="qa"><summary>Count-Min ước lượng 10 cho phần tử x. Tần suất thật có thể là 12 không?</summary><strong>Không.</strong> Mỗi lần x xuất hiện, mọi ô của x (mỗi hàng một ô) đều tăng 1 ⇒ mỗi ô ≥ tần suất thật của x (có thể lớn hơn do phần tử khác đụng ô). Ước lượng = min các ô ≥ tần suất thật ⇒ tần suất thật ≤ 10. Count-Min chỉ đếm dư, không bao giờ đếm thiếu.</details>
+  <details class="qa"><summary>Sliding window dài 1 giờ, trượt 15 phút: mỗi sự kiện được tính trong bao nhiêu cửa sổ?</summary>Mỗi 15 phút mở một cửa sổ mới dài 60 phút ⇒ tại mọi thời điểm có 60/15 = <strong>4</strong> cửa sổ chồng lên nhau. Ví dụ sự kiện lúc 10:50 thuộc các cửa sổ bắt đầu 10:00, 10:15, 10:30, 10:45.</details>
   <div class="btn-row"><a class="btn" href="ch4.html">← Lý thuyết Chương 4</a><a class="btn primary" href="../chuong/ch5.html">📝 Làm bài tập Chương 5</a><a class="btn" href="ch6.html">Lý thuyết Chương 6 →</a></div>
 </section>
 </main>

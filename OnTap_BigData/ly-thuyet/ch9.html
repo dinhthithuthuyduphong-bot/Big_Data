@@ -59,7 +59,15 @@
     $$\phi(A) = \frac{cut(A)}{\min\big(vol(A),\ 2m - vol(A)\big)}$$
     m = số cạnh của đồ thị (2m = tổng bậc). Đo “kết nối ra ngoài so với độ dày của nhóm”. <strong>φ càng nhỏ, cụm càng tốt</strong>; cho phân hoạch cân bằng hơn.
   </div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ</span>Đồ thị hai tam giác: m = 7, 2m = 14. A = {1,2,3}: cut = 1, vol = 7, 14 − 7 = 7 ⇒ φ = 1/7 ≈ 0,143 (tốt). A = {1}: cut = 2, vol = 2 ⇒ φ = 1 (tệ). Slide có ví dụ: φ = 2/4 = 0,5 (kém) và φ = 6/92 = 0,065 (tốt).</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ</span>
+<p>Đồ thị hai tam giác {1,2,3}, {4,5,6} nối bằng cạnh 3–4: bậc d = (2, 2, 3, 3, 2, 2), m = 7, 2m = 14.</p>
+<ol class="steps">
+<li><strong>A = {1,2,3}:</strong> cut = số cạnh ra ngoài = 1 (cạnh 3–4); vol = 2 + 2 + 3 = 7; phần bù 14 − 7 = 7 ⇒ $\phi = 1/\min(7,7) = 1/7 \approx 0{,}143$ (tốt – ít cạnh ra so với bên trong).</li>
+<li><strong>A = {1}:</strong> cut = 2 (cạnh 1–2, 1–3), vol = 2 ⇒ $\phi = 2/\min(2, 12) = 1$ (tệ – mọi cạnh đều đi ra).</li>
+<li>Slide có ví dụ: φ = 2/4 = 0,5 (kém) và φ = 6/92 = 0,065 (tốt).</li>
+</ol>
+</div>
 </section>
 
 <section class="card">
@@ -81,17 +89,19 @@
     $$vol(A_{i+1}) = vol(A_i) + d_{i+1},\qquad cut(A_{i+1}) = cut(A_i) + d_{i+1} - 2\cdot\#(\text{cạnh từ } u_{i+1} \text{ tới } A_i)$$
     Giải thích: mọi cạnh của $u_{i+1}$ thoạt đầu tính là cạnh cắt (+$d_{i+1}$); nhưng cạnh nối $u_{i+1}$ với $A_i$ vốn đã được tính là cạnh cắt (từ phía $A_i$), nay thành cạnh bên trong ⇒ trừ 2 lần mỗi cạnh như vậy.
   </div>
-  <div class="callout ex"><span class="ct">📘 Sweep trên đồ thị hai tam giác, thứ tự 1, 2, 3, 4, 5</span>
-    <div class="table-wrap"><table>
-      <tr><th>i</th><th>thêm</th><th>cạnh tới $A_{i-1}$</th><th>vol</th><th>cut</th><th>φ</th></tr>
-      <tr><td>1</td><td>1</td><td>0</td><td>2</td><td>2</td><td>1</td></tr>
-      <tr><td>2</td><td>2</td><td>1</td><td>4</td><td>2 + 2 − 2 = 2</td><td>0,5</td></tr>
-      <tr><td>3</td><td>3</td><td>2</td><td>7</td><td>2 + 3 − 4 = 1</td><td><strong>0,143</strong></td></tr>
-      <tr><td>4</td><td>4</td><td>1</td><td>10</td><td>1 + 3 − 2 = 2</td><td>2/4 = 0,5</td></tr>
-      <tr><td>5</td><td>5</td><td>1</td><td>12</td><td>2 + 2 − 2 = 2</td><td>2/2 = 1</td></tr>
-    </table></div>
-    Cực tiểu tại i = 3 ⇒ cụm {1, 2, 3}.
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 Sweep trên đồ thị hai tam giác, thứ tự 1, 2, 3, 4, 5</span>
+<p>Cập nhật khi thêm node u: vol += $d_u$; cut += $d_u$ − 2·(số cạnh từ u tới tập cũ). φ = cut / min(vol, 14 − vol).</p>
+<div class="table-wrap"><table>
+<tr><th>i</th><th>thêm</th><th>cạnh tới $A_{i-1}$</th><th>vol</th><th>cut</th><th>φ</th></tr>
+<tr><td>1</td><td>1 (d = 2)</td><td>0</td><td>0 + 2 = 2</td><td>0 + 2 − 0 = 2</td><td>2/2 = 1</td></tr>
+<tr><td>2</td><td>2 (d = 2)</td><td>1 (1–2)</td><td>2 + 2 = 4</td><td>2 + 2 − 2 = 2</td><td>2/4 = 0,5</td></tr>
+<tr><td>3</td><td>3 (d = 3)</td><td>2 (1–3, 2–3)</td><td>4 + 3 = 7</td><td>2 + 3 − 4 = 1</td><td>1/7 = <strong>0,143</strong></td></tr>
+<tr><td>4</td><td>4 (d = 3)</td><td>1 (3–4)</td><td>7 + 3 = 10</td><td>1 + 3 − 2 = 2</td><td>2/min(10,4) = 0,5</td></tr>
+<tr><td>5</td><td>5 (d = 2)</td><td>1 (4–5)</td><td>10 + 2 = 12</td><td>2 + 2 − 2 = 2</td><td>2/min(12,2) = 1</td></tr>
+</table></div>
+<p>Cực tiểu tại i = 3 ⇒ cụm {1, 2, 3}.</p>
+</div>
 </section>
 
 <section class="card">
@@ -108,13 +118,15 @@
     (dùng $q_u$ <em>trước</em> khi cập nhật). Lặp push đến khi mọi đỉnh có $q_u/d_u &lt; \varepsilon$.
   </div>
   <div class="callout idea"><span class="ct">💡 Trực giác</span>$q_u$ lớn nghĩa là ta đang <em>đánh giá thấp</em> u. Ta chuyển phần $(1-\beta)q_u$ vào $r_u$ (phần “teleport về”), giữ lại $\frac12\beta q_u$ (lazy: ở lại), và chia đều $\frac12\beta q_u$ cho các hàng xóm. Tổng r + q luôn bảo toàn. ε càng nhỏ ⇒ lan càng xa ⇒ tìm được cụm lớn/xa hơn (nhưng tốn thời gian hơn).</div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ: đường a – b – c, seed a, β = 0,5</span>
-    Ban đầu r = (0, 0, 0), q = (1, 0, 0).
-    <ol class="steps">
-      <li>push(a), $q_a = 1$, $d_a = 1$: $r_a = 0{,}5$; $q_a = 0{,}25$; $q_b = 0{,}25$. ⇒ r = (0,5; 0; 0), q = (0,25; 0,25; 0).</li>
-      <li>push(b), $q_b = 0{,}25$, $d_b = 2$: $r_b = 0{,}125$; $q_b = \frac12\cdot0{,}5\cdot0{,}25 = 0{,}0625$; mỗi hàng xóm (a và c) nhận $\frac12\cdot0{,}5\cdot\frac{0{,}25}{2} = 0{,}03125$ ⇒ $q_a = 0{,}28125$, $q_c = 0{,}03125$.</li>
-    </ol>
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ: đường a – b – c, seed a, β = 0,5</span>
+<p>push(u): $r_u \mathrel{+}= (1-\beta)q_u$; $q_u \leftarrow \frac12\beta q_u$; mỗi hàng xóm v: $q_v \mathrel{+}= \frac12\beta q_u/d_u$ (dùng $q_u$ cũ). Ban đầu r = (0, 0, 0), q = (1, 0, 0).</p>
+<ol class="steps">
+<li><strong>push(a)</strong>, $q_a = 1$, $d_a = 1$: $r_a = 0 + 0{,}5\cdot1 = 0{,}5$; $q_a = \frac12\cdot0{,}5\cdot1 = 0{,}25$; b nhận $\frac12\cdot0{,}5\cdot1/1 = 0{,}25$ ⇒ r = (0,5; 0; 0), q = (0,25; 0,25; 0). Tổng r + q = 1 ✔.</li>
+<li><strong>push(b)</strong> ($q_b/d_b = 0{,}125 \ge \varepsilon$), $q_b = 0{,}25$, $d_b = 2$: $r_b = 0{,}5\cdot0{,}25 = 0{,}125$; $q_b = \frac12\cdot0{,}5\cdot0{,}25 = 0{,}0625$; mỗi hàng xóm (a và c) nhận $\frac12\cdot0{,}5\cdot\frac{0{,}25}{2} = 0{,}03125$ ⇒ $q_a = 0{,}25 + 0{,}03125 = 0{,}28125$, $q_c = 0{,}03125$. Tổng: 0,625 + 0,375 = 1 ✔.</li>
+<li>Tiếp tục push các node còn $q_u/d_u \ge \varepsilon$ (ở đây a); dừng khi không còn node nào.</li>
+</ol>
+</div>
 </section>
 
 <section class="card">
@@ -129,7 +141,16 @@
     $A_{ij} = 1$ nếu có cạnh i–j. Dạng tính nhanh: $Q = \sum_{s}\left[\dfrac{e_s}{m} - \left(\dfrac{vol(s)}{2m}\right)^2\right]$ ($e_s$ = số cạnh trong nhóm s).
     <ul><li>$Q \in [-1, 1]$; dương khi số cạnh trong nhóm vượt kỳ vọng.</li><li><strong>Q khoảng 0,3–0,7</strong> ⇒ cấu trúc cộng đồng rõ rệt.</li><li>Phát hiện cộng đồng = tìm phân hoạch <strong>cực đại hoá Q</strong> (ví dụ thuật toán Louvain – bổ sung ngoài slide).</li></ul>
   </div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ hai tam giác</span>m = 7. Mỗi nhóm: $e_s = 3$, vol = 7 ⇒ $Q = 2\left[\frac37 - \left(\frac{7}{14}\right)^2\right] = 2(0{,}429 - 0{,}25) = 0{,}357$ ⇒ có cấu trúc cộng đồng. Gộp tất cả một nhóm: $Q = 7/7 - 1^2 = 0$.</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ hai tam giác</span>
+<p>$Q = \sum_s\left[\frac{e_s}{m} - \left(\frac{vol(s)}{2m}\right)^2\right]$, m = 7.</p>
+<ol class="steps">
+<li>Nhóm {1,2,3}: cạnh trong 1–2, 1–3, 2–3 ⇒ $e_s = 3$; vol = 2 + 2 + 3 = 7 ⇒ đóng góp $3/7 - (7/14)^2 = 0{,}429 - 0{,}25 = 0{,}179$.</li>
+<li>Nhóm {4,5,6}: tương tự 0,179.</li>
+<li>$Q = 0{,}179 + 0{,}179 = 0{,}357$ ⇒ có cấu trúc cộng đồng (0,3–0,7).</li>
+<li>Gộp tất cả một nhóm: $Q = 7/7 - (14/14)^2 = 0$.</li>
+</ol>
+</div>
 </section>
 
 <section class="card">
@@ -150,7 +171,15 @@
     <li>Lặp đến khi c = 0 (không còn cập nhật).</li>
   </ol>
   <p>Chi phí thực nghiệm ≈ $O(n^{1.14})$; phù hợp chạy phân tán (MapReduce).</p>
-  <div class="callout ex"><span class="ct">📘 Ví dụ K = 2</span>B[a] = {b, c}, B[b] = {a, d}, B[c] = {d, e}. R[a] = {b}, R[c] = {a, d, e}… B*[a] = {b, c}; B*[b] = {a, d}; B*[c] = {a, d, e} ⇒ ứng viên mới cho a: {d, e}.</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ K = 2</span>
+<p>B[a] = {b, c}, B[b] = {a, d}, B[c] = {d, e}, B[d] = {c, e}, B[e] = {c, d}.</p>
+<ol class="steps">
+<li><strong>Reverse neighbors</strong> R[v] = {u : v ∈ B[u]}: a nằm trong B[b] ⇒ R[a] = {b}; b trong B[a] ⇒ R[b] = {a}; c trong B[a], B[d], B[e] ⇒ R[c] = {a, d, e}.</li>
+<li><strong>B* = B ∪ R:</strong> B*[a] = {b, c} ∪ {b} = {b, c}; B*[b] = {a, d} ∪ {a} = {a, d}; B*[c] = {d, e} ∪ {a, d, e} = {a, d, e}.</li>
+<li><strong>Ứng viên cho a</strong> = láng giềng của láng giềng: B*[b] ∪ B*[c] = {a, d, e}; bỏ a và láng giềng hiện tại {b, c} ⇒ <strong>{d, e}</strong>. Tính σ(a,d), σ(a,e); nếu tốt hơn láng giềng kém nhất thì thay vào.</li>
+</ol>
+</div>
 </section>
 
 
@@ -170,9 +199,9 @@
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
     Cụm tốt: nhiều cạnh trong, ít cạnh ra. cut, vol = tổng bậc, conductance $\phi = cut/\min(vol, 2m - vol)$ – nhỏ là tốt. Seed s → PPR (teleport về s) → sắp xếp → sweep, cực tiểu φ; cập nhật cut/vol tuyến tính. PPR xấp xỉ: push khi $q_u/d_u \ge \varepsilon$. Modularity $Q = \frac1{2m}\sum(A_{ij} - k_ik_j/2m)$, 0,3–0,7 là rõ. NN-Descent: láng giềng của láng giềng, $O(n^{1.14})$.
   </div>
-  <details class="qa"><summary>vol(A) = 10, cut(A) = 2, m = 20. φ(A)?</summary>min(10, 40 − 10) = 10 ⇒ φ = 0,2.</details>
-  <details class="qa"><summary>Q âm nghĩa là gì?</summary>Số cạnh trong các nhóm còn ít hơn kỳ vọng ngẫu nhiên ⇒ phân hoạch tệ.</details>
-  <details class="qa"><summary>Muốn PPR xấp xỉ khám phá cụm lớn hơn, chỉnh ε thế nào?</summary>Giảm ε.</details>
+  <details class="qa"><summary>vol(A) = 10, cut(A) = 2, m = 20. φ(A)?</summary>Bước 1: 2m = 40 ⇒ vol phần bù = 40 − 10 = 30. Bước 2: mẫu = min(vol(A), 2m − vol(A)) = min(10, 30) = 10. Bước 3: φ = cut/mẫu = 2/10 = <strong>0,2</strong>.</details>
+  <details class="qa"><summary>Q âm nghĩa là gì?</summary>Mỗi nhóm đóng góp $e_s/m - (vol(s)/2m)^2$ = (tỉ lệ cạnh thực tế trong nhóm) − (tỉ lệ kỳ vọng nếu nối ngẫu nhiên). Q &lt; 0 ⇒ số cạnh trong các nhóm còn <em>ít hơn</em> kỳ vọng ngẫu nhiên ⇒ phân hoạch tệ (nhóm đang tách những node gắn kết với nhau).</details>
+  <details class="qa"><summary>Muốn PPR xấp xỉ khám phá cụm lớn hơn, chỉnh ε thế nào?</summary><strong>Giảm ε.</strong> Node chỉ được push khi $q_u/d_u \ge \varepsilon$. ε nhỏ ⇒ năng lượng còn rất ít vẫn được đẩy tiếp ⇒ random walk lan xa hơn khỏi seed ⇒ phát hiện được cụm lớn/xa hơn (đổi lại tốn thời gian hơn). ε lớn ⇒ dừng sớm, chỉ thấy vùng sát seed.</details>
   <div class="btn-row"><a class="btn" href="ch8.html">← Lý thuyết Chương 8</a><a class="btn primary" href="../chuong/ch9.html">📝 Làm bài tập Chương 9</a><a class="btn" href="ch10.html">Lý thuyết Chương 10 →</a></div>
 </section>
 </main>

@@ -162,9 +162,15 @@
   <p>Hai nhóm thách thức: <strong>công nghệ &amp; hạ tầng</strong> (cần kiến trúc, mô hình lập trình mới) và <strong>quản lý &amp; phân tích dữ liệu</strong> (khoa học dữ liệu).</p>
   <h3>Nút thắt cổ chai (bottleneck)</h3>
   <p>CPU xử lý dữ liệu, ổ đĩa lưu dữ liệu ⇒ phải <em>chuyển dữ liệu từ đĩa đến CPU</em>, và bước này chậm nhất.</p>
-  <div class="callout ex"><span class="ct">📘 Tính thử</span>
-    10 tỷ trang web × 20 KB = 200 TB. Ổ HDD đọc 150 MB/s ⇒ $\dfrac{200\cdot10^{12}}{150\cdot10^6} \approx 1{,}33\cdot10^6$ giây ≈ <strong>15 ngày</strong> chỉ để <em>đọc</em>, chưa xử lý gì. Nếu chia cho 1000 máy, mỗi máy đọc 1/1000 dữ liệu trên đĩa của chính nó ⇒ ~22 phút.
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 Tính thử – từng bước</span>
+<ol class="steps">
+<li><strong>Dung lượng:</strong> $10^{10}$ trang × $20\cdot10^3$ B $= 2\cdot10^{14}$ B $=$ <strong>200 TB</strong> (1 TB = $10^{12}$ B).</li>
+<li><strong>Thời gian đọc bằng 1 ổ HDD 150 MB/s:</strong> thời gian = dung lượng / tốc độ $= \dfrac{2\cdot10^{14}}{150\cdot10^6} \approx 1{,}33\cdot10^6$ giây. Một ngày có $24\cdot3600 = 86\,400$ s ⇒ $1{,}33\cdot10^6/86\,400 \approx$ <strong>15,4 ngày</strong> – chỉ để <em>đọc</em>, chưa xử lý gì.</li>
+<li><strong>Chia cho 1000 máy:</strong> mỗi máy đọc 1/1000 dữ liệu (200 GB) trên đĩa của chính nó, song song ⇒ $1{,}33\cdot10^6/1000 = 1333$ s ≈ <strong>22 phút</strong>.</li>
+<li><strong>Kết luận:</strong> nút thắt là tốc độ đọc đĩa của một máy ⇒ phải lưu trữ phân tán và đưa tính toán đến nơi có dữ liệu (ý tưởng của Hadoop).</li>
+</ol>
+</div>
   <div class="callout sum"><span class="ct">✅ Giải pháp</span>
     <strong>Chuyển năng lực xử lý đến chỗ dữ liệu</strong> (thay vì chuyển dữ liệu đến chỗ xử lý): chia dữ liệu ra nhiều đĩa phân tán, mỗi đĩa giữ một phần, các máy xử lý <em>song song</em> phần dữ liệu nằm trên đĩa của mình. Đây chính là ý tưởng của Hadoop/HDFS/MapReduce ở Chương 2.
   </div>
@@ -189,10 +195,10 @@
   <div class="callout sum"><span class="ct">📌 Tóm tắt 1 phút</span>
     Big Data = dữ liệu mà cách cũ không xử lý nổi. 5V: Volume, Variety, Velocity, Veracity, Value. Ba góc nhìn: triết học (dữ liệu thay mô hình), kinh doanh (trả bằng dữ liệu), kỹ thuật (thu hết, hỏi sau). Chuỗi giá trị: Generation → Acquisition → Storage → Analysis. Nút thắt là I/O ⇒ mang tính toán đến dữ liệu, xử lý song song.
   </div>
-  <details class="qa"><summary>Hệ thống chấm điểm tín dụng phải kết hợp bảng giao dịch, ảnh CMND và lịch sử mạng xã hội – chữ V nào nổi bật?</summary>Variety – nhiều kiểu dữ liệu khác nhau cần tích hợp.</details>
-  <details class="qa"><summary>Web crawler thuộc giai đoạn nào của chuỗi giá trị?</summary>Acquisition – Collection kiểu pull-based.</details>
-  <details class="qa"><summary>Vì sao “thêm CPU mạnh hơn” không giải quyết được bài toán đọc 200 TB?</summary>Vì nút thắt là tốc độ đọc đĩa / truyền dữ liệu, không phải CPU. Phải chia dữ liệu ra nhiều đĩa và đọc song song.</details>
-  <details class="qa"><summary>Prescriptive analytics khác predictive analytics thế nào?</summary>Predictive dự đoán điều gì sẽ xảy ra; prescriptive đề xuất nên làm gì (hành động tối ưu).</details>
+  <details class="qa"><summary>Hệ thống chấm điểm tín dụng phải kết hợp bảng giao dịch, ảnh CMND và lịch sử mạng xã hội – chữ V nào nổi bật?</summary><strong>Variety.</strong> Ba nguồn có ba kiểu khác nhau: bảng giao dịch (có cấu trúc, CSDL quan hệ), ảnh CMND (không cấu trúc, cần xử lý ảnh/OCR), lịch sử mạng xã hội (văn bản bán/không cấu trúc). Thách thức chính là <em>tích hợp</em> các kiểu dữ liệu này về một hồ sơ khách hàng – đúng định nghĩa Variety.</details>
+  <details class="qa"><summary>Web crawler thuộc giai đoạn nào của chuỗi giá trị?</summary><strong>Acquisition</strong> (thu nhận), bước <strong>Collection</strong>. Lý do: crawler không sinh ra dữ liệu (Generation) mà chủ động đi <em>lấy</em> dữ liệu đã có trên web về ⇒ kiểu <em>pull-based</em> (hệ thống kéo dữ liệu), khác push-based (nguồn tự đẩy dữ liệu tới, như cảm biến gửi lên).</details>
+  <details class="qa"><summary>Vì sao “thêm CPU mạnh hơn” không giải quyết được bài toán đọc 200 TB?</summary>Tính thử: 200 TB / 150 MB/s ≈ $1{,}33\cdot10^6$ s ≈ 15 ngày – đây là thời gian <em>đọc đĩa</em>, CPU nhanh đến đâu cũng phải chờ dữ liệu. Nút thắt là I/O (tốc độ đọc đĩa / truyền dữ liệu), không phải CPU. Giải pháp: chia dữ liệu ra nhiều đĩa trên nhiều máy, đọc song song (1000 máy ⇒ ~22 phút) và đưa tính toán đến nơi có dữ liệu.</details>
+  <details class="qa"><summary>Prescriptive analytics khác predictive analytics thế nào?</summary>Ba mức phân tích: <em>descriptive</em> – chuyện gì đã xảy ra (báo cáo doanh số); <em>predictive</em> – chuyện gì <strong>sẽ</strong> xảy ra (dự báo nhu cầu tháng sau); <em>prescriptive</em> – <strong>nên làm gì</strong> (đề xuất hành động tối ưu, ví dụ đặt bao nhiêu hàng, giá bao nhiêu). Prescriptive dùng kết quả dự đoán để ra quyết định.</details>
   <div class="btn-row"><a class="btn primary" href="../chuong/ch1.html">📝 Làm bài tập Chương 1</a><a class="btn" href="ch2.html">Lý thuyết Chương 2 →</a></div>
 </section>
 </main>

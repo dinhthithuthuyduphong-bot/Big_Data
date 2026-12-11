@@ -31,9 +31,15 @@
   <h2>1. Vì sao cần thuật toán đặc biệt?</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-010.jpg" alt="PDF ôn tập – trang 10" loading="lazy"><figcaption>PDF ôn tập – trang 10</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-011.jpg" alt="PDF ôn tập – trang 11" loading="lazy"><figcaption>PDF ôn tập – trang 11</figcaption></figure></div><!--/slides-->
   <p>Cho N điểm dữ liệu và hàm khoảng cách $d$. Muốn tìm mọi cặp có $d(x_i, x_j) \le s$.</p>
-  <div class="callout ex"><span class="ct">📘 So sánh ngây thơ tốn bao lâu?</span>
-    N = 1 triệu tài liệu ⇒ số cặp $\frac{N(N-1)}{2} \approx 5\cdot10^{11}$. Với $10^6$ phép so sánh/giây và ~$10^5$ giây/ngày ⇒ ≈ <strong>5 ngày</strong>. N = 10 triệu ⇒ hơn 1 năm (số cặp tăng theo $N^2$).
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 So sánh ngây thơ tốn bao lâu?</span>
+<ol class="steps">
+<li><strong>Số cặp:</strong> mỗi tài liệu so với mọi tài liệu khác, mỗi cặp tính một lần ⇒ $\binom N2 = \frac{N(N-1)}{2}$. Với $N = 10^6$: $\frac{10^6\cdot(10^6-1)}{2} \approx 5\cdot10^{11}$ cặp.</li>
+<li><strong>Thời gian:</strong> giả sử so được $10^6$ cặp/giây ⇒ $5\cdot10^{11}/10^6 = 5\cdot10^5$ giây. Một ngày ≈ $86\,400 \approx 10^5$ giây ⇒ ≈ <strong>5 ngày</strong>.</li>
+<li><strong>N = 10 triệu:</strong> số cặp ≈ $5\cdot10^{13}$ (gấp 100 lần vì tăng theo $N^2$) ⇒ ≈ 500 ngày – hơn 1 năm.</li>
+<li><strong>Kết luận:</strong> cần MinHash (nén tài liệu) + LSH (chỉ so cặp ứng viên).</li>
+</ol>
+</div>
   <div class="callout idea"><span class="ct">💡 Ý tưởng</span>
     <strong>Lượt 1:</strong> băm (hash) các tài liệu vào bucket sao cho tài liệu <em>giống nhau</em> có xác suất cao rơi vào <em>cùng bucket</em>. <strong>Lượt 2:</strong> chỉ so sánh các tài liệu cùng bucket (gọi là <em>cặp ứng viên – candidate pairs</em>). ⇒ Từ $O(N^2)$ xuống xấp xỉ $O(N)$.
   </div>
@@ -45,10 +51,16 @@
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-012.jpg" alt="PDF ôn tập – trang 12" loading="lazy"><figcaption>PDF ôn tập – trang 12</figcaption></figure></div><!--/slides-->
   <h3>2.1. Jaccard – dùng cho tập hợp (quan trọng nhất chương này)</h3>
   $$sim(C_1, C_2) = \frac{|C_1 \cap C_2|}{|C_1 \cup C_2|},\qquad d(C_1, C_2) = 1 - sim(C_1, C_2)$$
-  <div class="callout ex"><span class="ct">📘 Ví dụ</span>
-    $C_1 = \{a, c, d, e\}$, $C_2 = \{a, d, e\}$ dưới dạng bit vector (thứ tự a b c d e): $C_1 = 10111$, $C_2 = 10011$.
-    Giao = AND = 10011 ⇒ 3 phần tử. Hợp = OR = 10111 ⇒ 4 phần tử. $sim = 3/4$, $d = 1/4$.
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ</span>
+$C_1 = \{a, c, d, e\}$, $C_2 = \{a, d, e\}$.
+<ol class="steps">
+<li><strong>Viết dạng bit vector</strong> (thứ tự a b c d e, có = 1): $C_1$: a✔ b✘ c✔ d✔ e✔ ⇒ 10111; $C_2$: a✔ b✘ c✘ d✔ e✔ ⇒ 10011.</li>
+<li><strong>Giao</strong> = AND từng bit: 10111 AND 10011 = 10011 ⇒ 3 bit 1 (a, d, e) ⇒ $|C_1\cap C_2| = 3$.</li>
+<li><strong>Hợp</strong> = OR từng bit: 10111 OR 10011 = 10111 ⇒ 4 bit 1 (a, c, d, e) ⇒ $|C_1\cup C_2| = 4$.</li>
+<li><strong>Kết quả:</strong> $sim = 3/4 = 0{,}75$; khoảng cách Jaccard $d = 1 - sim = 1/4$.</li>
+</ol>
+</div>
   <h3>2.2. Các độ đo khác</h3>
   <div class="table-wrap"><table>
     <tr><th>Độ đo</th><th>Công thức</th><th class="l">Dùng khi</th></tr>
@@ -66,10 +78,15 @@
 <section class="card">
   <h2>3. Bước 1 – Shingling: biến tài liệu thành tập hợp</h2>
   <p><strong>k-shingle (k-gram)</strong> = một chuỗi k ký tự (hoặc k từ) liên tiếp xuất hiện trong tài liệu. Tài liệu được đại diện bởi <strong>tập</strong> các k-shingle của nó.</p>
-  <div class="callout ex"><span class="ct">📘 Ví dụ</span>
-    D = “abcdabd”, k = 2. Trượt cửa sổ độ dài 2: ab, bc, cd, da, ab, bd.
-    <ul><li><strong>Tập</strong> (bỏ trùng): {ab, bc, cd, da, bd}.</li><li><strong>Bag/multiset</strong> (giữ trùng): {ab, bc, cd, da, ab, bd}.</li></ul>
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ</span>
+D = “abcdabd” (7 ký tự), k = 2.
+<ol class="steps">
+<li><strong>Trượt cửa sổ độ dài 2</strong> bắt đầu tại vị trí 1, 2, …, 6 (7 − 2 + 1 = 6 cửa sổ): <u>ab</u>cdabd → ab; a<u>bc</u>dabd → bc; ab<u>cd</u>abd → cd; abc<u>da</u>bd → da; abcd<u>ab</u>d → ab; abcda<u>bd</u> → bd.</li>
+<li><strong>Tập</strong> (bỏ trùng – “ab” xuất hiện 2 lần chỉ giữ 1): {ab, bc, cd, da, bd} – 5 phần tử.</li>
+<li><strong>Bag/multiset</strong> (giữ trùng): {ab, bc, cd, da, ab, bd} – 6 phần tử.</li>
+</ol>
+</div>
   <ul>
     <li><strong>Vì sao không dùng tập các từ?</strong> Vì mất thứ tự từ. Shingle giữ được một phần thứ tự ⇒ hai tài liệu có nhiều shingle chung thì văn bản giống nhau, kể cả khi các đoạn bị đảo vị trí.</li>
     <li><strong>Chọn k:</strong> k quá nhỏ ⇒ shingle nào cũng xuất hiện ở hầu hết tài liệu ⇒ mọi tài liệu đều “giống nhau”. Quy tắc: <strong>k = 5</strong> cho tài liệu ngắn (email), <strong>k = 10</strong> cho tài liệu dài.</li>
@@ -107,27 +124,30 @@
     Khởi tạo $SIG(i, C) = \infty$ cho mọi hàm i, cột C. Duyệt lần lượt từng hàng r:
     <ol><li>Tính $h_1(r), h_2(r), \dots$</li><li>Với mỗi cột C có giá trị 1 ở hàng r: $SIG(i, C) \leftarrow \min(SIG(i, C), h_i(r))$.</li></ol>
   </div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ từng bước</span>
-    Ma trận 5 hàng × 4 tập; $h_1(x) = (x+1) \bmod 5$, $h_2(x) = (3x+1) \bmod 5$.
-    <div class="table-wrap"><table>
-      <tr><th>Hàng</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>$h_1$</th><th>$h_2$</th></tr>
-      <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
-      <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>2</td><td>4</td></tr>
-      <tr><td>2</td><td>0</td><td>1</td><td>0</td><td>1</td><td>3</td><td>2</td></tr>
-      <tr><td>3</td><td>1</td><td>0</td><td>1</td><td>1</td><td>4</td><td>0</td></tr>
-      <tr><td>4</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>3</td></tr>
-    </table></div>
-    Cập nhật chữ ký (hàng trên: $h_1$, hàng dưới: $h_2$; ∞ = chưa có):
-    <div class="table-wrap"><table>
-      <tr><th>Sau hàng</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th class="l">Giải thích</th></tr>
-      <tr><td>0</td><td>1 / 1</td><td>∞ / ∞</td><td>∞ / ∞</td><td>1 / 1</td><td class="l">S1, S4 có 1 ⇒ nhận (1, 1)</td></tr>
-      <tr><td>1</td><td>1 / 1</td><td>∞ / ∞</td><td>2 / 4</td><td>1 / 1</td><td class="l">S3 nhận (2, 4)</td></tr>
-      <tr><td>2</td><td>1 / 1</td><td>3 / 2</td><td>2 / 4</td><td>1 / 1</td><td class="l">S2 nhận (3, 2); S4: min(1,3)=1, min(1,2)=1</td></tr>
-      <tr><td>3</td><td>1 / 0</td><td>3 / 2</td><td>2 / 0</td><td>1 / 0</td><td class="l">$h = (4, 0)$: hàng $h_2$ của S1, S3, S4 giảm về 0</td></tr>
-      <tr><td>4</td><td><strong>1 / 0</strong></td><td><strong>3 / 2</strong></td><td><strong>0 / 0</strong></td><td><strong>1 / 0</strong></td><td class="l">S3: min(2, 0) = 0</td></tr>
-    </table></div>
-    So sánh: chữ ký S1 = S4 = (1, 0) ⇒ ước lượng sim = 1; Jaccard thật S1–S4 = |{0,3}|/|{0,2,3}| = 2/3. Chỉ 2 hàm băm nên sai số lớn – thực tế dùng ~100 hàm.
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ từng bước</span>
+Ma trận 5 hàng × 4 tập; $h_1(x) = (x+1) \bmod 5$, $h_2(x) = (3x+1) \bmod 5$.
+<p><strong>Bước 1 – Tính giá trị băm từng hàng.</strong> $h_1$: 0→1, 1→2, 2→3, 3→4, 4→5 mod 5 = 0. $h_2$: 0→1, 1→4, 2→7 mod 5 = 2, 3→10 mod 5 = 0, 4→13 mod 5 = 3.</p>
+<div class="table-wrap"><table>
+<tr><th>Hàng</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>$h_1$</th><th>$h_2$</th></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>2</td><td>4</td></tr>
+<tr><td>2</td><td>0</td><td>1</td><td>0</td><td>1</td><td>3</td><td>2</td></tr>
+<tr><td>3</td><td>1</td><td>0</td><td>1</td><td>1</td><td>4</td><td>0</td></tr>
+<tr><td>4</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>3</td></tr>
+</table></div>
+<p><strong>Bước 2 – Duyệt từng hàng, cập nhật chữ ký.</strong> Khởi tạo mọi ô = ∞. Ở hàng x, với mỗi cột có số 1: thay ô bằng $\min(\text{giá trị hiện tại},\ h_i(x))$. (Ô ghi “$h_1$ / $h_2$”.)</p>
+<div class="table-wrap"><table>
+<tr><th>Sau hàng</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th class="l">Giải thích</th></tr>
+<tr><td>0</td><td>1 / 1</td><td>∞ / ∞</td><td>∞ / ∞</td><td>1 / 1</td><td class="l">h = (1, 1); S1, S4 có 1 ⇒ min(∞,1) = 1</td></tr>
+<tr><td>1</td><td>1 / 1</td><td>∞ / ∞</td><td>2 / 4</td><td>1 / 1</td><td class="l">h = (2, 4); chỉ S3 có 1 ⇒ (2, 4)</td></tr>
+<tr><td>2</td><td>1 / 1</td><td>3 / 2</td><td>2 / 4</td><td>1 / 1</td><td class="l">h = (3, 2); S2 ⇒ (3, 2); S4: min(1,3) = 1, min(1,2) = 1</td></tr>
+<tr><td>3</td><td>1 / 0</td><td>3 / 2</td><td>2 / 0</td><td>1 / 0</td><td class="l">h = (4, 0); S1, S3, S4: $h_1$ giữ nguyên (4 lớn hơn), $h_2$ giảm về 0</td></tr>
+<tr><td>4</td><td><strong>1 / 0</strong></td><td><strong>3 / 2</strong></td><td><strong>0 / 0</strong></td><td><strong>1 / 0</strong></td><td class="l">h = (0, 3); chỉ S3: min(2, 0) = 0, min(0, 3) = 0</td></tr>
+</table></div>
+<p><strong>Bước 3 – Kiểm tra bằng cách tính trực tiếp.</strong> S1 có 1 ở hàng {0, 3} ⇒ $h_1 = \min(1, 4) = 1$, $h_2 = \min(1, 0) = 0$ ✔. S3 ở hàng {1, 3, 4} ⇒ $h_1 = \min(2,4,0) = 0$, $h_2 = \min(4,0,3) = 0$ ✔.</p>
+<p><strong>Bước 4 – So sánh.</strong> Chữ ký S1 = S4 = (1, 0) ⇒ trùng 2/2 ⇒ ước lượng sim = 1. Jaccard thật S1–S4 $= |\{0,3\}|/|\{0,2,3\}| = 2/3$. Chỉ 2 hàm băm nên sai số lớn – thực tế dùng ~100 hàm.</p>
+</div>
 </section>
 
 <section class="card">
@@ -169,12 +189,15 @@
     </ul>
     Ngưỡng (điểm đường cong dốc nhất): $s \approx (1/b)^{1/r}$.
   </div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ slide: 100.000 tài liệu, chữ ký 100 số, b = 20, r = 5, muốn tìm cặp ≥ 80%</span>
-    <ul>
-      <li><strong>Cặp giống 80%:</strong> $0{,}8^5 = 0{,}328$; không băng nào trùng: $(1-0{,}328)^{20} = 0{,}00035$ ⇒ chỉ bỏ sót ~1/3000 cặp (false negative), tìm được 99,965%.</li>
-      <li><strong>Cặp giống 30%:</strong> $0{,}3^5 = 0{,}00243$; thành ứng viên: $1 - (1-0{,}00243)^{20} = 0{,}0474$ ⇒ ~4,74% cặp không giống bị đưa vào kiểm tra (false positive) – chỉ tốn thời gian, không sai kết quả cuối.</li>
-    </ul>
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ slide: 100.000 tài liệu, chữ ký 100 số, b = 20, r = 5, muốn tìm cặp ≥ 80%</span>
+<p>Công thức: cặp có độ tương tự s trở thành ứng viên với xác suất $1-(1-s^r)^b$ (một băng trùng: $s^r$; băng không trùng: $1-s^r$; cả b băng không trùng: $(1-s^r)^b$).</p>
+<ul>
+<li><strong>Cặp giống 80% (s = 0,8):</strong> một băng trùng hết 5 hàng: $0{,}8^5 = 0{,}328$ ⇒ không trùng: $1 - 0{,}328 = 0{,}672$ ⇒ cả 20 băng không trùng: $0{,}672^{20} \approx 0{,}00035$. Vậy chỉ bỏ sót ~1/3000 cặp giống (false negative), tìm được 99,965%.</li>
+<li><strong>Cặp giống 30% (s = 0,3):</strong> $0{,}3^5 = 0{,}00243$ ⇒ $1 - 0{,}00243 = 0{,}99757$ ⇒ $0{,}99757^{20} \approx 0{,}9526$ ⇒ thành ứng viên: $1 - 0{,}9526 = 0{,}0474$. Tức ~4,74% cặp không giống bị đưa vào kiểm tra (false positive) – chỉ tốn thêm thời gian kiểm tra, không làm sai kết quả cuối.</li>
+<li><strong>Ngưỡng:</strong> $(1/b)^{1/r} = (1/20)^{1/5} \approx 0{,}55$ – đường S dốc nhất quanh đây.</li>
+</ul>
+</div>
   <figure class="fig">
     <svg viewBox="0 0 560 270" role="img" aria-label="Đường cong S">
       <g fill="none" stroke="currentColor"><path d="M40 230H545M40 230V20"/></g>
@@ -227,7 +250,16 @@
   <p>Khoảng cách cosine = góc $\theta$ giữa hai vector (0 đến π, hoặc chia π để về 0..1). Chọn vector ngẫu nhiên r (pháp tuyến của một siêu phẳng qua gốc):</p>
   $$h_r(v) = \begin{cases}1 & r\cdot v \ge 0\\ 0 & r\cdot v &lt; 0\end{cases}\qquad\Pr[h_r(x) = h_r(y)] = 1 - \frac{\theta}{\pi}$$
   <div class="callout idea"><span class="ct">💡 Trực giác</span>Siêu phẳng ngẫu nhiên “cắt ngang” giữa hai vector với xác suất $\theta/\pi$ (góc càng lớn càng dễ bị cắt). Không bị cắt ⇒ hai vector cùng phía ⇒ cùng hash. Họ này là $(d_1, d_2, 1-d_1/\pi, 1-d_2/\pi)$-sensitive.</div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ</span>$r = [0{,}5; -0{,}2]$: $v_1 = [1,1]$ ⇒ $r\cdot v_1 = 0{,}3$ ⇒ 1; $v_2 = [1; 0{,}9]$ ⇒ 0,32 ⇒ 1; $v_3 = [-1,-1]$ ⇒ −0,3 ⇒ 0. ⇒ $v_1, v_2$ cùng bucket.</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ</span>
+Hyperplane có pháp tuyến $r = [0{,}5; -0{,}2]$; $h_r(v) = 1$ nếu $r\cdot v \ge 0$, ngược lại 0.
+<ul>
+<li>$v_1 = [1, 1]$: $r\cdot v_1 = 0{,}5\cdot1 + (-0{,}2)\cdot1 = 0{,}3 \ge 0$ ⇒ 1.</li>
+<li>$v_2 = [1; 0{,}9]$: $0{,}5 - 0{,}18 = 0{,}32 \ge 0$ ⇒ 1.</li>
+<li>$v_3 = [-1, -1]$: $-0{,}5 + 0{,}2 = -0{,}3 < 0$ ⇒ 0.</li>
+</ul>
+⇒ $v_1, v_2$ cùng bucket (cùng phía siêu phẳng, góc giữa chúng rất nhỏ); $v_3$ ngược hướng nên khác bucket.
+</div>
   <h3>7.2. Euclid – chiếu lên đường thẳng ngẫu nhiên</h3>
   $$h_{a,b}(v) = \left\lfloor\frac{a\cdot v + b}{w}\right\rfloor,\quad a \sim \mathcal N(0,1),\ b \in [0, w),\ w = \text{độ rộng bucket}$$
   <p>Chiếu mọi điểm lên một đường thẳng ngẫu nhiên, chia đường thẳng thành các đoạn dài w; mỗi đoạn là một bucket. Hai điểm gần nhau thường rơi cùng đoạn; hai điểm xa hiếm khi cùng đoạn. “Không may” có thể xảy ra: điểm gần nằm ngay hai bên ranh giới (unlucky quantization), hoặc điểm xa nhưng chiếu xuống lại gần nhau (unlucky projection) – vì vậy cần nhiều hàm + AND/OR. Nếu khoảng cách $d \ll w$ thì xác suất cùng bucket ít nhất $1 - d/w$.</p>
@@ -255,10 +287,10 @@
     <li><strong>LSH:</strong> b băng × r hàng; ứng viên nếu trùng ≥ 1 băng; $P = 1-(1-t^r)^b$; ngưỡng $(1/b)^{1/r}$.</li>
     <li>Họ $(d_1,d_2,p_1,p_2)$; AND ⇒ $p^r$; OR ⇒ $1-(1-p)^b$. Cosine: random hyperplanes ($1-\theta/\pi$); Euclid: $\lfloor(a\cdot v+b)/w\rfloor$.</li></ol>
   </div>
-  <details class="qa"><summary>Hai tài liệu có Jaccard 0,6. Dùng 1 hàm min-hash, xác suất chữ ký trùng?</summary>0,6 – đúng bằng Jaccard.</details>
-  <details class="qa"><summary>b = 10, r = 5, t = 0,5: xác suất thành ứng viên?</summary>$0{,}5^5 = 0{,}03125$; $1-(0{,}96875)^{10} \approx 0{,}272$.</details>
-  <details class="qa"><summary>Muốn giảm false negative mà không đổi tổng số hàng chữ ký, nên tăng b hay r?</summary>Tăng b (giảm r): nhiều băng ngắn hơn ⇒ dễ trùng ít nhất một băng.</details>
-  <details class="qa"><summary>Vì sao chọn k = 1 cho shingle là tệ?</summary>Mọi tài liệu đều chứa gần đủ các ký tự ⇒ Jaccard của mọi cặp đều cao, không phân biệt được.</details>
+  <details class="qa"><summary>Hai tài liệu có Jaccard 0,6. Dùng 1 hàm min-hash, xác suất chữ ký trùng?</summary><strong>0,6.</strong> Tính chất then chốt của MinHash: $\Pr[h(C_1) = h(C_2)] = J(C_1, C_2)$. Lý do: xét hàng đầu tiên (theo hoán vị) có số 1 ở ít nhất một trong hai cột – nó là một phần tử ngẫu nhiên của hợp; hai chữ ký trùng khi phần tử đó nằm trong giao ⇒ xác suất = |giao|/|hợp| = Jaccard.</details>
+  <details class="qa"><summary>b = 10, r = 5, t = 0,5: xác suất thành ứng viên?</summary>Công thức $1-(1-t^r)^b$. Bước 1: một băng trùng hết: $0{,}5^5 = 0{,}03125$. Bước 2: băng không trùng: $1 - 0{,}03125 = 0{,}96875$. Bước 3: cả 10 băng không trùng: $0{,}96875^{10} \approx 0{,}728$. Bước 4: thành ứng viên: $1 - 0{,}728 \approx$ <strong>0,272</strong>.</details>
+  <details class="qa"><summary>Muốn giảm false negative mà không đổi tổng số hàng chữ ký, nên tăng b hay r?</summary><strong>Tăng b (giảm r).</strong> Với b·r cố định, ví dụ 100 hàng: b = 20, r = 5 ⇒ ngưỡng $(1/20)^{1/5} \approx 0{,}55$; b = 50, r = 2 ⇒ ngưỡng $(1/50)^{1/2} \approx 0{,}14$. Băng ngắn hơn (r nhỏ) dễ trùng hoàn toàn hơn, và có nhiều băng hơn để “thử vận may” ⇒ cặp giống ít bị bỏ sót; đổi lại nhiều false positive hơn.</details>
+  <details class="qa"><summary>Vì sao chọn k = 1 cho shingle là tệ?</summary>k = 1 nghĩa là mỗi shingle là một ký tự ⇒ tập shingle chỉ là tập các chữ cái xuất hiện. Văn bản tiếng Anh bình thường chứa gần đủ 26 chữ cái ⇒ hầu như mọi cặp tài liệu có Jaccard ≈ 1, không phân biệt được. Cần k đủ lớn để xác suất một shingle bất kỳ xuất hiện trong tài liệu là nhỏ (k ≈ 5 cho văn bản ngắn, ≈ 10 cho tài liệu dài).</details>
   <div class="btn-row"><a class="btn" href="ch2.html">← Lý thuyết Chương 2</a><a class="btn primary" href="../chuong/ch3.html">📝 Làm bài tập Chương 3</a><a class="btn" href="ch4.html">Lý thuyết Chương 4 →</a></div>
 </section>
 </main>

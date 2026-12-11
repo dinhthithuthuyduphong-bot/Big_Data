@@ -88,11 +88,16 @@
     <li>Lặp $r^{(t+1)} = M\cdot r^{(t)}$.</li>
     <li>Dừng khi $\|r^{(t+1)} - r^{(t)}\|_1 = \sum_i |r^{(t+1)}_i - r^{(t)}_i| &lt; \varepsilon$. Khoảng 50 vòng là đủ.</li>
   </ol>
-  <div class="callout ex"><span class="ct">📘 Chạy tay</span>
-    $r^{(0)} = (1/3, 1/3, 1/3)$
-    <br>$r^{(1)}$: $r_y = \frac12\cdot\frac13 + \frac12\cdot\frac13 = \frac13$; $r_a = \frac12\cdot\frac13 + 1\cdot\frac13 = \frac12$; $r_m = \frac12\cdot\frac13 = \frac16$ ⇒ (1/3, 1/2, 1/6)
-    <br>$r^{(2)} = (5/12,\ 1/3,\ 1/4)$, $r^{(3)} = (3/8,\ 11/24,\ 1/6)$, … → <strong>(2/5, 2/5, 1/5)</strong>.
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 Chạy tay</span>
+<p>$r^{(t+1)} = Mr^{(t)}$, mỗi trang nhận phần chia từ các trang trỏ vào nó; bắt đầu $r^{(0)} = (1/3, 1/3, 1/3)$.</p>
+<ol class="steps">
+<li>$r^{(1)}$: $r_y = \frac12\cdot\frac13 + \frac12\cdot\frac13 = \frac13$ (nửa của y + nửa của a); $r_a = \frac12\cdot\frac13 + 1\cdot\frac13 = \frac12$ (nửa của y + toàn bộ m); $r_m = \frac12\cdot\frac13 = \frac16$ (nửa của a) ⇒ (1/3, 1/2, 1/6). Tổng = 1 ✔.</li>
+<li>$r^{(2)}$: $r_y = \frac12(\frac13 + \frac12) = \frac5{12}$; $r_a = \frac12\cdot\frac13 + \frac16 = \frac13$; $r_m = \frac12\cdot\frac12 = \frac14$ ⇒ (5/12, 1/3, 1/4).</li>
+<li>$r^{(3)}$: $r_y = \frac12(\frac5{12} + \frac13) = \frac38$; $r_a = \frac12\cdot\frac5{12} + \frac14 = \frac{11}{24}$; $r_m = \frac12\cdot\frac13 = \frac16$ ⇒ (3/8, 11/24, 1/6).</li>
+<li>Tiếp tục dao động nhỏ dần → <strong>(2/5, 2/5, 1/5)</strong> – trùng nghiệm khử Gauss.</li>
+</ol>
+</div>
   <h3>Trực giác random surfer</h3>
   <p>Một người lướt web bắt đầu ở trang ngẫu nhiên, mỗi bước bấm ngẫu nhiên một out-link. $r^{(t)}$ = phân phối xác suất người đó đang ở mỗi trang sau t bước; $r^{(t+1)} = Mr^{(t)}$. PageRank = <strong>phân phối dừng (stationary distribution)</strong> – xác suất về lâu dài đang ở mỗi trang. Lý thuyết chuỗi Markov: nếu đồ thị thoả một số điều kiện thì phân phối dừng là <em>duy nhất</em> và luôn đạt được bất kể khởi tạo.</p>
 </section>
@@ -109,7 +114,15 @@
     <dt>Dead end</dt><dd>Trang <strong>không có out-link</strong>. Người lướt “không có đường đi” ⇒ độ quan trọng <strong>rò rỉ</strong> ra ngoài, tổng r giảm dần về 0. Cột của dead end toàn 0 ⇒ M <em>không còn</em> stochastic theo cột ⇒ giả thiết toán học bị phá vỡ. <strong>Đây là vấn đề thật.</strong></dd>
     <dt>Spider trap</dt><dd>Nhóm trang mà <strong>mọi out-link đều nằm trong nhóm</strong> (ví dụ m → m). Người lướt bị kẹt; trap dần <strong>hút hết</strong> độ quan trọng. Về toán không sai (M vẫn stochastic) nhưng kết quả không như mong muốn.</dd>
   </dl>
-  <div class="callout ex"><span class="ct">📘 Spider trap: m → m</span>Với y → y, a; a → y, m; m → m, power iteration cho (1/3,1/3,1/3) → (2/6, 1/6, 3/6) → (3/12, 2/12, 7/12) → … → (0, 0, 1): m chiếm hết.</div>
+  <div class="callout ex">
+<span class="ct">📘 Spider trap: m → m</span>
+<p>y → y, a; a → y, m; m → m. Phương trình: $r_y = r_y/2 + r_a/2$; $r_a = r_y/2$; $r_m = r_a/2 + r_m$.</p>
+<ol class="steps">
+<li>Từ (1/3, 1/3, 1/3): $r_y = \frac16+\frac16 = \frac26$; $r_a = \frac16$; $r_m = \frac16 + \frac13 = \frac36$ ⇒ (2/6, 1/6, 3/6).</li>
+<li>Tiếp: $r_y = \frac{2}{12} + \frac1{12} = \frac3{12}$; $r_a = \frac2{12}$; $r_m = \frac1{12} + \frac6{12} = \frac7{12}$ ⇒ (3/12, 2/12, 7/12).</li>
+<li>Mỗi vòng m nhận thêm nhưng không cho ai ⇒ … → (0, 0, 1): m chiếm hết importance.</li>
+</ol>
+</div>
 </section>
 
 <section class="card">
@@ -156,7 +169,15 @@
     <dt>Block-based</dt><dd>$r^{new}$ không vừa RAM ⇒ chia thành k khối, mỗi khối quét lại toàn bộ M và $r^{old}$ (giống nested-loop join). <strong>Chi phí: $k(|M| + |r|) + |r| = k|M| + (k+1)|r|$</strong>. Tệ vì M lớn hơn r 10–20 lần mà phải đọc k lần.</dd>
     <dt>Block-stripe</dt><dd>Chia M thành k <strong>stripe</strong>: stripe thứ t chỉ chứa các cạnh có đích thuộc khối t của $r^{new}$. Mỗi khối chỉ đọc stripe của nó. <strong>Chi phí: $|M|(1+\varepsilon) + (k+1)|r|$</strong> (ε: overhead lặp lại source/degree ở nhiều stripe).</dd>
   </dl>
-  <div class="callout ex"><span class="ct">📘 So sánh</span>|r| = 4 GB, |M| = 40 GB, k = 4, ε = 0,1: basic 48 GB; block-based 4·40 + 5·4 = 180 GB; block-stripe 44 + 20 = 64 GB mỗi vòng.</div>
+  <div class="callout ex">
+<span class="ct">📘 So sánh</span>
+<p>|r| = 4 GB, |M| = 40 GB, RAM chứa 1 GB của $r^{new}$ ⇒ k = 4 khối, ε = 0,1. I/O mỗi vòng:</p>
+<ol class="steps">
+<li><strong>Basic</strong> (giả sử đủ RAM): đọc $r^{old}$ + đọc M + ghi $r^{new}$ = $2|r| + |M| = 8 + 40 =$ <strong>48 GB</strong>.</li>
+<li><strong>Block-based:</strong> mỗi khối phải đọc lại toàn bộ M và $r^{old}$ ⇒ $k|M| + (k+1)|r| = 4\cdot40 + 5\cdot4 = 160 + 20 =$ <strong>180 GB</strong>.</li>
+<li><strong>Block-stripe:</strong> M chia sẵn theo khối đích, mỗi stripe chỉ đọc một lần, tốn thêm ε cho bậc lặp lại ⇒ $|M|(1+\varepsilon) + (k+1)|r| = 44 + 20 =$ <strong>64 GB</strong>.</li>
+</ol>
+</div>
 </section>
 
 <section class="card">
@@ -187,10 +208,10 @@
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
     $r_j = \sum_{i\to j} r_i/d_i$ ⇔ $r = Mr$ (M stochastic theo cột, $M_{ji} = 1/d_i$); r là vector riêng chính (λ = 1); power iteration từ $1/N$. Dead end làm rò rỉ (luôn teleport), spider trap hút hết (teleport với 1−β). Google: $r = \beta Mr + (1-\beta)/N$. Tính lớn: M thưa, basic $2|r|+|M|$, block $k|M|+(k+1)|r|$, block-stripe $|M|(1+\varepsilon)+(k+1)|r|$.
   </div>
-  <details class="qa"><summary>Trang có 4 out-link và PageRank 0,2. Mỗi trang đích nhận bao nhiêu (không teleport)?</summary>0,2/4 = 0,05. Có teleport β = 0,8 thì nhận 0,8 · 0,05 = 0,04 qua link.</details>
-  <details class="qa"><summary>Với N = 4, β = 0,8, một trang không có in-link nào có PageRank bao nhiêu?</summary>Chỉ nhận từ teleport: (1 − 0,8)/4 = 0,05.</details>
-  <details class="qa"><summary>Spider trap có làm M hết stochastic không?</summary>Không – mỗi cột vẫn tổng 1. Chỉ dead end mới làm cột tổng 0.</details>
-  <details class="qa"><summary>Vì sao block-based update kém?</summary>Phải đọc toàn bộ M (rất lớn) k lần mỗi vòng.</details>
+  <details class="qa"><summary>Trang có 4 out-link và PageRank 0,2. Mỗi trang đích nhận bao nhiêu (không teleport)?</summary>Mô hình flow: trang chia đều PageRank cho các out-link ⇒ mỗi đích nhận 0,2/4 = <strong>0,05</strong>. Có teleport β = 0,8: chỉ với xác suất 0,8 surfer đi theo link ⇒ phần đi qua link là 0,8 · 0,05 = 0,04 (phần 0,2 · 0,2 = 0,04 còn lại được rải đều cho mọi trang qua teleport).</details>
+  <details class="qa"><summary>Với N = 4, β = 0,8, một trang không có in-link nào có PageRank bao nhiêu?</summary>Công thức $r_j = \sum_{i\to j}\beta\frac{r_i}{d_i} + \frac{1-\beta}{N}$. Không có in-link ⇒ tổng đầu bằng 0 ⇒ $r_j = (1-0{,}8)/4 = 0{,}2/4 =$ <strong>0,05</strong> – chỉ nhận từ teleport.</details>
+  <details class="qa"><summary>Spider trap có làm M hết stochastic không?</summary><strong>Không.</strong> Spider trap (như m → m) vẫn có out-link nên cột của nó vẫn tổng bằng 1 ⇒ M vẫn column stochastic; vấn đề là importance bị “nhốt” trong bẫy. Chỉ <em>dead end</em> (không có out-link) mới làm cột tổng 0 ⇒ M không còn stochastic, importance rò rỉ.</details>
+  <details class="qa"><summary>Vì sao block-based update kém?</summary>Khi $r^{new}$ không vừa RAM, chia thành k khối. Với mỗi khối phải quét <em>toàn bộ</em> M để tìm link trỏ vào khối đó ⇒ đọc M k lần mỗi vòng: I/O = $k|M| + (k+1)|r|$. Ví dụ |M| = 40 GB, |r| = 4 GB, k = 4 ⇒ 180 GB, so với block-stripe 64 GB.</details>
   <div class="btn-row"><a class="btn" href="ch5.html">← Lý thuyết Chương 5</a><a class="btn primary" href="../chuong/ch6.html">📝 Làm bài tập Chương 6</a><a class="btn" href="ch7.html">Lý thuyết Chương 7 →</a></div>
 </section>
 </main>

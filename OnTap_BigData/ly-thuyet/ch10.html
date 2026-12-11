@@ -66,7 +66,15 @@
     $$\text{Lie Factor} = \frac{\text{độ lớn hiệu ứng thể hiện trong đồ hoạ}}{\text{độ lớn hiệu ứng trong dữ liệu}},\qquad \text{hiệu ứng} = \frac{|\text{mới} - \text{cũ}|}{\text{cũ}}$$
     Nên ≈ 1. &gt; 1: <strong>phóng đại</strong>; &lt; 1: <strong>giảm nhẹ</strong>.
   </div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ kinh điển (từ sách của Tufte, không có trong slide)</span>Tiêu chuẩn tiết kiệm xăng tăng từ 18 lên 27,5 mpg: hiệu ứng dữ liệu = 9,5/18 = 53%. Hình vẽ: đường dài từ 0,6 lên 5,3 inch: hiệu ứng = 4,7/0,6 = 783%. Lie Factor = 783/53 ≈ <strong>14,8</strong> – phóng đại gần 15 lần.</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ kinh điển (từ sách của Tufte, không có trong slide)</span>
+<p>Lie Factor = hiệu ứng trong hình / hiệu ứng trong dữ liệu; hiệu ứng = (mới − cũ)/cũ.</p>
+<ol class="steps">
+<li><strong>Dữ liệu:</strong> tiêu chuẩn tiết kiệm xăng tăng từ 18 lên 27,5 mpg ⇒ (27,5 − 18)/18 = 9,5/18 ≈ 0,53 = 53%.</li>
+<li><strong>Hình vẽ:</strong> đường dài từ 0,6 lên 5,3 inch ⇒ (5,3 − 0,6)/0,6 = 4,7/0,6 ≈ 7,83 = 783%.</li>
+<li><strong>Lie Factor</strong> = 7,83/0,528 ≈ <strong>14,8</strong> – phóng đại gần 15 lần (trung thực khi ≈ 1).</li>
+</ol>
+</div>
   <p>Nguyên nhân hay gặp: trục không bắt đầu từ 0, dùng diện tích/thể tích (hình 2D/3D) để biểu diễn đại lượng 1 chiều, phối cảnh 3D.</p>
   <h3>Nguyên tắc 3 – Tối thiểu độ phức tạp đồ hoạ</h3>
   <div class="callout def"><span class="ct">Data-ink ratio</span>
@@ -78,7 +86,14 @@
     <li><strong>Quy tắc vàng: không dùng 3D</strong> – vừa làm méo số (vi phạm integrity), vừa thêm phần tử thừa như tường, sàn (vi phạm complexity).</li>
     <li><strong>Đôi khi bảng tốt hơn biểu đồ</strong>: khi chỉ có vài số liệu, hoặc người đọc cần giá trị chính xác. Ví dụ “box score” thể thao: rất nhiều thông tin trong không gian nhỏ – hiệu quả vì người đọc đã quen dữ liệu.</li>
   </ul>
-  <div class="callout ex"><span class="ct">📘 Tính data-ink ratio</span>Biểu đồ dùng 100 đơn vị mực, trong đó chỉ 30 đơn vị vẽ các cột dữ liệu (còn lại: nền, lưới, hiệu ứng 3D, khung) ⇒ ratio = 0,3 ⇒ cần lược bỏ.</div>
+  <div class="callout ex">
+<span class="ct">📘 Tính data-ink ratio</span>
+<ol class="steps">
+<li>Tổng mực của biểu đồ: 100 đơn vị.</li>
+<li>Data-ink (mực vẽ trực tiếp dữ liệu – các cột): 30 đơn vị. Phần còn lại (nền, lưới, hiệu ứng 3D, khung) = 70 là non-data-ink.</li>
+<li>Data-ink ratio = 30/100 = <strong>0,3</strong> ⇒ quá thấp; xoá nền, 3D, khung, làm lưới nhạt để tỉ lệ tiến về 1.</li>
+</ol>
+</div>
 </section>
 
 <section class="card">
@@ -149,10 +164,10 @@
 </section><!--/apps-->
 <section class="card">
   <h2>6. Tự kiểm tra</h2>
-  <details class="qa"><summary>Dữ liệu tăng 20% nhưng cột trong biểu đồ cao gấp đôi. Lie Factor?</summary>Hiệu ứng đồ hoạ 100% / hiệu ứng dữ liệu 20% = 5.</details>
-  <details class="qa"><summary>Chỉ có 4 con số cần so sánh chính xác – vẽ biểu đồ hay dùng bảng?</summary>Bảng thường tốt hơn.</details>
-  <details class="qa"><summary>Kỹ thuật nào cho phép phóng to một khu vực mà vẫn thấy toàn cảnh?</summary>Distortion (ví dụ co bản đồ theo lưới có trọng số như slide 67).</details>
-  <details class="qa"><summary>Vì sao 3D vi phạm cả nguyên tắc 2 và 3?</summary>Méo số liệu (Lie Factor ≠ 1) và thêm phần tử không phải dữ liệu (giảm data-ink ratio).</details>
+  <details class="qa"><summary>Dữ liệu tăng 20% nhưng cột trong biểu đồ cao gấp đôi. Lie Factor?</summary>Bước 1: hiệu ứng dữ liệu = 20% = 0,2. Bước 2: cột cao gấp đôi ⇒ tăng (2 − 1)/1 = 100% = 1,0. Bước 3: Lie Factor = 1,0/0,2 = <strong>5</strong> – hình phóng đại 5 lần (trung thực ≈ 1).</details>
+  <details class="qa"><summary>Chỉ có 4 con số cần so sánh chính xác – vẽ biểu đồ hay dùng bảng?</summary><strong>Bảng</strong> thường tốt hơn. Với ít số liệu và cần đọc giá trị chính xác, bảng cho số trực tiếp; biểu đồ chỉ thêm mực (giảm data-ink ratio) mà không thêm thông tin. Biểu đồ có lợi khi cần thấy xu hướng/mẫu trong nhiều điểm dữ liệu.</details>
+  <details class="qa"><summary>Kỹ thuật nào cho phép phóng to một khu vực mà vẫn thấy toàn cảnh?</summary><strong>Distortion</strong> (ví dụ co bản đồ theo lưới có trọng số như slide 67): phóng to vùng quan tâm, co các vùng xung quanh nhưng không bỏ chúng ⇒ vừa thấy chi tiết vừa giữ ngữ cảnh (khác với zoom thường làm mất toàn cảnh).</details>
+  <details class="qa"><summary>Vì sao 3D vi phạm cả nguyên tắc 2 và 3?</summary>Nguyên tắc 2 (graphical integrity): phối cảnh 3D làm cột xa trông nhỏ hơn, độ cao khó đọc ⇒ kích thước hình không tỉ lệ với số liệu (Lie Factor ≠ 1). Nguyên tắc 3 (data-ink): tường, sàn, mặt bên 3D là mực không mang dữ liệu ⇒ giảm data-ink ratio (chartjunk).</details>
   <div class="btn-row"><a class="btn" href="ch9.html">← Lý thuyết Chương 9</a><a class="btn primary" href="../chuong/ch10.html">📝 Làm bài tập Chương 10</a><a class="btn" href="../index.html">Trang chủ ↑</a></div>
 </section>
 </main>

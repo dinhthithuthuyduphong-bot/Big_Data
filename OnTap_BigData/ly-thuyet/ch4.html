@@ -38,10 +38,17 @@
   <p>Lợi ích: phát hiện tương quan/chủ đề ẩn (các từ hay đi cùng nhau), loại đặc trưng dư thừa và nhiễu, dễ trực quan hoá và diễn giải, lưu trữ – xử lý nhanh hơn.</p>
   <h3>Hạng (rank) của ma trận</h3>
   <p>Rank = số hàng (hay cột) <strong>độc lập tuyến tính</strong>. Ma trận hạng r có thể viết bằng r vector cơ sở ⇒ thực chất chỉ “r chiều”.</p>
-  <div class="callout ex"><span class="ct">📘 Ví dụ</span>
-    $A = \begin{bmatrix}1&amp;2&amp;1\\-2&amp;-3&amp;1\\3&amp;5&amp;0\end{bmatrix}$: hàng 1 = hàng 2 + hàng 3 ⇒ rank = 2. Chọn cơ sở [1 2 1] và [−2 −3 1] ⇒ toạ độ mới của 3 hàng: [1 0], [0 1], [1 −1]… (mỗi hàng chỉ cần 2 số).
-    <br>Ma trận $\begin{bmatrix}1&amp;2\\2&amp;4\\3&amp;6\end{bmatrix}$: cột 2 = 2 × cột 1 ⇒ rank 1 ⇒ giảm về 1 chiều <em>không mất thông tin</em>.
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ</span>
+<p>$A = \begin{bmatrix}1&2&1\\-2&-3&1\\3&5&0\end{bmatrix}$.</p>
+<ol class="steps">
+<li><strong>Tìm quan hệ giữa các hàng:</strong> hàng 2 + hàng 3 $= [-2+3,\ -3+5,\ 1+0] = [1, 2, 1]$ = hàng 1 ⇒ chỉ có 2 hàng độc lập tuyến tính ⇒ <strong>rank = 2</strong>.</li>
+<li><strong>Chọn cơ sở</strong> gồm 2 vector: $b_1 = [1\ 2\ 1]$, $b_2 = [-2\ -3\ 1]$.</li>
+<li><strong>Viết mỗi hàng theo cơ sở:</strong> hàng 1 $= 1\cdot b_1 + 0\cdot b_2$ ⇒ [1 0]; hàng 2 $= 0\cdot b_1 + 1\cdot b_2$ ⇒ [0 1]; hàng 3 $= b_1 - b_2 = [1+2,\ 2+3,\ 1-1] = [3, 5, 0]$ ✔ ⇒ [1 −1].</li>
+<li><strong>Kết luận:</strong> mỗi hàng chỉ cần 2 số thay vì 3, không mất thông tin.</li>
+</ol>
+<p>Ma trận $\begin{bmatrix}1&2\\2&4\\3&6\end{bmatrix}$: cột 2 = 2 × cột 1 (2 = 2·1, 4 = 2·2, 6 = 2·3) ⇒ rank 1 ⇒ mỗi hàng chỉ cần 1 số (toạ độ theo [1 2]: 1, 2, 3) ⇒ giảm về 1 chiều <em>không mất thông tin</em>.</p>
+</div>
 </section>
 
 <section class="card">
@@ -59,13 +66,15 @@
     <br>Cách tìm: $Me = \lambda e \iff (M - \lambda I)e = 0$ có nghiệm khác 0 $\iff \det(M - \lambda I) = 0$.
     <br>Quy ước: e là <strong>vector đơn vị</strong> ($\sum e_i^2 = 1$), thành phần đầu dương – vì ce cũng là vector riêng, chuẩn hoá giúp chỉ giữ <em>hướng</em>.
   </div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ từng bước: $M = \begin{bmatrix}3&amp;2\\2&amp;6\end{bmatrix}$</span>
-    <ol class="steps">
-      <li>$\det\begin{bmatrix}3-\lambda&amp;2\\2&amp;6-\lambda\end{bmatrix} = (3-\lambda)(6-\lambda) - 4 = \lambda^2 - 9\lambda + 14 = 0$ ⇒ $\lambda = 7$ hoặc $\lambda = 2$.</li>
-      <li>λ = 7: $3x + 2y = 7x$ ⇒ $y = 2x$ ⇒ e = (1, 2); chuẩn hoá chia $\sqrt{1^2+2^2} = \sqrt5$ ⇒ $e_1 = (1/\sqrt5,\ 2/\sqrt5) \approx (0{,}447;\ 0{,}894)$.</li>
-      <li>λ = 2: $3x + 2y = 2x$ ⇒ $x = -2y$ ⇒ $e_2 = (2/\sqrt5,\ -1/\sqrt5)$. Kiểm tra: $e_1 \cdot e_2 = 0$ (trực giao – luôn đúng với ma trận đối xứng).</li>
-    </ol>
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ từng bước: $M = \begin{bmatrix}3&2\\2&6\end{bmatrix}$</span>
+<ol class="steps">
+<li><strong>Phương trình đặc trưng:</strong> $\det(M - \lambda I) = (3-\lambda)(6-\lambda) - 2\cdot2 = 18 - 9\lambda + \lambda^2 - 4 = \lambda^2 - 9\lambda + 14 = 0$.</li>
+<li><strong>Giải:</strong> $\Delta = 81 - 4\cdot14 = 25$ ⇒ $\lambda = (9 \pm 5)/2$ ⇒ $\lambda_1 = 7$, $\lambda_2 = 2$. Kiểm tra: tổng 9 = vết (3 + 6); tích 14 = định thức (3·6 − 2·2).</li>
+<li><strong>λ = 7:</strong> giải $(M - 7I)x = 0$: hàng 1 cho $-4x + 2y = 0$ ⇒ $y = 2x$ ⇒ e = (1, 2); chuẩn hoá chia $\sqrt{1^2+2^2} = \sqrt5$ ⇒ $e_1 = (1/\sqrt5,\ 2/\sqrt5) \approx (0{,}447;\ 0{,}894)$. Thử lại: $M e = (3+4,\ 2+12) = (7, 14) = 7\cdot(1,2)$ ✔.</li>
+<li><strong>λ = 2:</strong> $(M - 2I)x = 0$: $x + 2y = 0$ ⇒ $x = -2y$ ⇒ e = (2, −1) ⇒ $e_2 = (2/\sqrt5,\ -1/\sqrt5)$. Kiểm tra: $e_1\cdot e_2 = (2 - 2)/5 = 0$ (trực giao – luôn đúng với ma trận đối xứng).</li>
+</ol>
+</div>
 </section>
 
 <section class="card">
@@ -83,14 +92,16 @@
     <li>Tìm vector riêng đơn vị cho từng trị riêng ⇒ ma trận E (mỗi cột là một vector riêng; E là một <em>phép quay</em>).</li>
     <li>Giữ k cột đầu $E_k$; toạ độ mới = $M E_k$ (m × k).</li>
   </ol>
-  <div class="callout ex"><span class="ct">📘 Ví dụ (slide 20): $M = \begin{bmatrix}1&amp;2\\2&amp;1\\3&amp;4\\4&amp;3\end{bmatrix}$</span>
-    <ol class="steps">
-      <li>$M^TM = \begin{bmatrix}1+4+9+16 &amp; 2+2+12+12\\ 28 &amp; 4+1+16+9\end{bmatrix} = \begin{bmatrix}30&amp;28\\28&amp;30\end{bmatrix}$.</li>
-      <li>$(30-\lambda)^2 - 28^2 = 0$ ⇒ $30 - \lambda = \pm 28$ ⇒ $\lambda_1 = 58$, $\lambda_2 = 2$.</li>
-      <li>$e_1 = (1/\sqrt2,\ 1/\sqrt2)$, $e_2 = (-1/\sqrt2,\ 1/\sqrt2)$.</li>
-      <li>Chiếu lên $e_1$ (1 chiều): $Me_1 = (3/\sqrt2,\ 3/\sqrt2,\ 7/\sqrt2,\ 7/\sqrt2) \approx (2{,}12;\ 2{,}12;\ 4{,}95;\ 4{,}95)$. PC1 giữ $58/60 \approx 96{,}7\%$ phương sai.</li>
-    </ol>
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ (slide 20): $M = \begin{bmatrix}1&2\\2&1\\3&4\\4&3\end{bmatrix}$</span>
+<ol class="steps">
+<li><strong>Tính $M^TM$:</strong> cột 1 = (1, 2, 3, 4), cột 2 = (2, 1, 4, 3). Ô (1,1) = $1+4+9+16 = 30$; ô (1,2) = $1\cdot2 + 2\cdot1 + 3\cdot4 + 4\cdot3 = 2+2+12+12 = 28$; ô (2,2) = $4+1+16+9 = 30$ ⇒ $M^TM = \begin{bmatrix}30&28\\28&30\end{bmatrix}$.</li>
+<li><strong>Trị riêng:</strong> $(30-\lambda)^2 - 28^2 = 0$ ⇒ $30 - \lambda = \pm 28$ ⇒ $\lambda_1 = 58$, $\lambda_2 = 2$.</li>
+<li><strong>Vector riêng:</strong> λ = 58: $30x + 28y = 58x$ ⇒ $y = x$ ⇒ $e_1 = (1/\sqrt2,\ 1/\sqrt2)$. λ = 2: $30x + 28y = 2x$ ⇒ $y = -x$ ⇒ $e_2 = (-1/\sqrt2,\ 1/\sqrt2)$.</li>
+<li><strong>Chiếu lên $e_1$</strong> (mỗi hàng [a, b] → $(a+b)/\sqrt2$): [1,2] → $3/\sqrt2$; [2,1] → $3/\sqrt2$; [3,4] → $7/\sqrt2$; [4,3] → $7/\sqrt2$ ⇒ $Me_1 \approx (2{,}12;\ 2{,}12;\ 4{,}95;\ 4{,}95)$.</li>
+<li><strong>Phần giữ lại:</strong> PC1 giữ $58/(58+2) = 58/60 \approx 96{,}7\%$ năng lượng ⇒ giảm từ 2 xuống 1 chiều gần như không mất thông tin.</li>
+</ol>
+</div>
   <h3>Power iteration – tìm vector riêng lớn nhất cho ma trận lớn</h3>
   <ol class="steps">
     <li>Chọn $x_0$ bất kỳ (ví dụ toàn 1).</li>
@@ -98,7 +109,16 @@
     <li>Dừng khi $\|x_{k+1} - x_k\| &lt; \varepsilon$. Khi đó x ≈ vector riêng chính, $\lambda_1 = x^T M x$.</li>
     <li>Muốn cặp thứ hai: “trừ” thành phần vừa tìm $M^* = M - \lambda_1 x x^T$ rồi lặp lại trên $M^*$.</li>
   </ol>
-  <div class="callout ex"><span class="ct">📘 Ví dụ</span>$M = \begin{bmatrix}3&amp;2\\2&amp;6\end{bmatrix}$, $x_0 = (1,1)$: $Mx_0 = (5, 8)$, chuẩn $\sqrt{89} = 9{,}43$ ⇒ $x_1 = (0{,}530;\ 0{,}848)$ → $x_2 = (0{,}471;\ 0{,}882)$ → $x_3 = (0{,}454;\ 0{,}891)$ → … → (0,447; 0,894); $\lambda_1 \approx 7$.</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ</span>
+<p>$M = \begin{bmatrix}3&2\\2&6\end{bmatrix}$, $x_0 = (1,1)$, lặp $x_{k+1} = Mx_k/\|Mx_k\|$:</p>
+<ol class="steps">
+<li>$Mx_0 = (3\cdot1 + 2\cdot1,\ 2\cdot1 + 6\cdot1) = (5, 8)$; $\|(5,8)\| = \sqrt{25+64} = \sqrt{89} \approx 9{,}43$ ⇒ $x_1 = (5/9{,}43;\ 8/9{,}43) = (0{,}530;\ 0{,}848)$.</li>
+<li>$Mx_1 = (3\cdot0{,}530 + 2\cdot0{,}848;\ 2\cdot0{,}530 + 6\cdot0{,}848) = (3{,}286;\ 6{,}148)$; chuẩn ≈ 6,971 ⇒ $x_2 = (0{,}471;\ 0{,}882)$.</li>
+<li>$Mx_2 = (3{,}177;\ 6{,}234)$; chuẩn ≈ 6,997 ⇒ $x_3 = (0{,}454;\ 0{,}891)$.</li>
+<li>Tiếp tục → $(0{,}447;\ 0{,}894) = e_1$. Trị riêng: $\lambda_1 = x^TMx \approx 7$ (hoặc tỉ số chuẩn $\|Mx\|$ khi x đã hội tụ ≈ 7).</li>
+</ol>
+</div>
 </section>
 
 <section class="card">
@@ -140,10 +160,16 @@
     $$B = \arg\min_{rank(B) = k}\|A - B\|_F,\qquad \|A - B\|_F = \sqrt{\textstyle\sum_{ij}(A_{ij} - B_{ij})^2} = \sqrt{\textstyle\sum_{i&gt;k}\sigma_i^2}$$
     Vì sao bỏ σ nhỏ? $\|A-B\|_F^2 = \sum_i(\sigma_i - s_i)^2$ ⇒ muốn tối thiểu thì giữ nguyên các σ lớn, chỉ đặt 0 cho σ nhỏ. Nếu các σ bị bỏ đều bằng 0 ⇒ tái tạo <strong>chính xác</strong>.
   </div>
-  <div class="callout ex"><span class="ct">📘 Giữ bao nhiêu σ? – quy tắc 80–90% năng lượng</span>
-    Năng lượng = $\sum_i \sigma_i^2$. Giữ k nhỏ nhất sao cho $\frac{\sum_{i\le k}\sigma_i^2}{\sum_i\sigma_i^2} \ge 80\text{–}90\%$.
-    <br>σ = [10, 6, 3, 1]: bình phương 100, 36, 9, 1 (tổng 146). k = 1: 68,5%; <strong>k = 2: 93,2%</strong> ⇒ chọn k = 2.
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 Giữ bao nhiêu σ? – quy tắc 80–90% năng lượng</span>
+Năng lượng = $\sum_i \sigma_i^2$. Giữ k nhỏ nhất sao cho $\frac{\sum_{i\le k}\sigma_i^2}{\sum_i\sigma_i^2} \ge 80\text{–}90\%$.
+<ol class="steps">
+<li>σ = [10, 6, 3, 1] ⇒ bình phương: 100, 36, 9, 1 ⇒ tổng 146.</li>
+<li>k = 1: 100/146 = 68,5% – chưa đủ.</li>
+<li>k = 2: (100 + 36)/146 = 136/146 = <strong>93,2%</strong> ≥ 90% ⇒ chọn <strong>k = 2</strong>.</li>
+<li>Lỗi tái tạo: $\|A - B\|_F = \sqrt{3^2 + 1^2} = \sqrt{10} \approx 3{,}16$.</li>
+</ol>
+</div>
   <div class="callout warn"><span class="ct">⚠️ Chọn k để dự đoán</span>Training error luôn giảm khi k tăng. Nếu mục tiêu là dự đoán, chọn k theo <strong>validation error</strong> nhỏ nhất – k quá lớn sẽ overfitting (Quiz: chọn rank 40 với validation 0,23, không chọn 80).</div>
   <h3>4.3. Liên hệ với trị riêng</h3>
   $$A^TA = V\Sigma U^T U\Sigma V^T = V\Sigma^2V^T,\qquad AA^T = U\Sigma^2U^T$$
@@ -154,9 +180,15 @@
     <li>So sánh với user khác bằng cosine trong không gian concept.</li>
     <li>Muốn dự đoán rating: <strong>chiếu ngược</strong> $q' = qVV^T$.</li>
   </ol>
-  <div class="callout ex"><span class="ct">📘 Ví dụ</span>
-    $q = (5, 0, 0, 0, 0)$ (chỉ xem Matrix) ⇒ $qV \approx (2{,}8;\ 0{,}6)$. User d xem Alien, Serenity $d = (0, 4, 5, 0, 0)$ ⇒ $dV \approx (5{,}2;\ 0{,}4)$. q và d <em>không có phim chung</em> nhưng trong không gian concept đều nghiêng mạnh về Sci-fi ⇒ tương tự nhau. Đây là sức mạnh của SVD cho gợi ý (Chương 7).
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ</span>
+<ol class="steps">
+<li><strong>Cách tính:</strong> toạ độ concept k của user = tích vô hướng vector rating với cột k của V (= hàng k của $V^T$). Concept 1 (Sci-fi) có trọng số phim ≈ (0,56; 0,59; 0,56; 0,09; 0,09).</li>
+<li><strong>q = (5, 0, 0, 0, 0)</strong> (chỉ xem Matrix): concept Sci-fi $= 5\cdot0{,}56 = 2{,}8$ ⇒ $qV \approx (2{,}8;\ 0{,}6)$ (toạ độ concept 2 = 0,6 theo slide).</li>
+<li><strong>d = (0, 4, 5, 0, 0)</strong> (xem Alien, Serenity): concept Sci-fi $= 4\cdot0{,}59 + 5\cdot0{,}56 = 2{,}36 + 2{,}80 = 5{,}16 \approx 5{,}2$ ⇒ $dV \approx (5{,}2;\ 0{,}4)$ (theo slide).</li>
+<li><strong>So sánh:</strong> trong không gian phim, $q\cdot d = 5\cdot0 + 0\cdot4 + 0\cdot5 = 0$ ⇒ cosine = 0 (không có phim chung). Trong không gian concept, cả hai đều có toạ độ Sci-fi lớn, Romance nhỏ ⇒ cosine gần 1 ⇒ tương tự nhau. Đây là sức mạnh của SVD cho gợi ý (Chương 7).</li>
+</ol>
+</div>
   <div class="callout warn"><span class="ct">Nhược điểm SVD</span>Khó diễn giải (vector kỳ dị là tổ hợp của <em>mọi</em> cột); vector kỳ dị <strong>dày đặc</strong> dù A thưa ⇒ tốn bộ nhớ.</div>
 </section>
 
@@ -169,7 +201,16 @@
     <li><strong>Chọn hàng:</strong> tương tự với xác suất theo bình phương chuẩn hàng ⇒ R.</li>
     <li><strong>Tính U:</strong> W = giao của các cột và hàng đã chọn. SVD của $W = XZY^T$ ⇒ $U = W^+ = YZ^+X^T$ (giả nghịch đảo: $Z^+_{ii} = 1/Z_{ii}$ nếu $Z_{ii} \ne 0$, ngược lại 0). Nếu W khả nghịch thì $W^+ = W^{-1}$.</li>
   </ol>
-  <div class="callout ex"><span class="ct">📘 Ví dụ xác suất chọn cột</span>Ma trận users–movies (bản rank 2): $\|A\|_F^2 = 243$. Mỗi cột sci-fi có tổng bình phương 1+9+16+25 = 51 ⇒ P = 51/243 = 0,21; mỗi cột romance 16+25+4 = 45 ⇒ P = 0,185.</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ xác suất chọn cột</span>
+<p>Ma trận users–movies (bản rank 2): 4 hàng sci-fi [1,1,1,0,0], [3,3,3,0,0], [4,4,4,0,0], [5,5,5,0,0] và 3 hàng romance [0,0,0,4,4], [0,0,0,5,5], [0,0,0,2,2].</p>
+<ol class="steps">
+<li>$\|A\|_F^2$ = tổng bình phương mọi phần tử: sci-fi $3\cdot(1+9+16+25) = 3\cdot51 = 153$; romance $2\cdot(16+25+4) = 2\cdot45 = 90$ ⇒ tổng <strong>243</strong>.</li>
+<li>Mỗi cột sci-fi: $1+9+16+25 = 51$ ⇒ $P = 51/243 = 0{,}21$.</li>
+<li>Mỗi cột romance: $16+25+4 = 45$ ⇒ $P = 45/243 = 0{,}185$.</li>
+<li>Kiểm tra: $3\cdot0{,}21 + 2\cdot0{,}185 = 1$ ✔. Cột chọn được sẽ chia cho $\sqrt{c\cdot P}$ (ví dụ c = 2, cột sci-fi: $\sqrt{0{,}42} \approx 0{,}648$).</li>
+</ol>
+</div>
   <div class="grid2">
     <div class="callout sum"><span class="ct">Ưu</span>Dễ diễn giải (cơ sở là cột/hàng thật); <strong>thưa</strong> nếu A thưa. Lý thuyết: chọn $O(k\log k/\varepsilon^2)$ cột/hàng thì với xác suất 98% lỗi CUR ≤ (2+ε)·lỗi SVD. Thực tế: chọn ~4k cột/hàng cho xấp xỉ hạng k.</div>
     <div class="callout warn"><span class="ct">Nhược</span>Có thể chọn <strong>trùng</strong> cột/hàng (cột chuẩn lớn bị chọn nhiều lần) ⇒ bỏ bản trùng và nhân cột còn lại với căn số lần trùng. Lỗi lớn hơn SVD một chút.</div>
@@ -222,10 +263,10 @@
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
     PCA = vector riêng của $M^TM$/hiệp phương sai, PC1 có phương sai lớn nhất, chiếu $ME_k$. Power iteration: $x \leftarrow Mx/\|Mx\|$. SVD: $A = U\Sigma V^T$; U user-concept, V item-concept, Σ sức mạnh; bỏ σ nhỏ cho xấp xỉ hạng k tốt nhất (Frobenius); giữ 80–90% năng lượng $\sum\sigma^2$; truy vấn $qV$. CUR: cột/hàng thật, xác suất ∝ bình phương chuẩn, $U = W^+$. Autoencoder: phi tuyến, LSTM/GRU cho chuỗi.
   </div>
-  <details class="qa"><summary>σ = [9, 0, 0]. Xấp xỉ hạng 1 có lỗi bao nhiêu?</summary>0 – vì rank(A) = 1, các σ bị bỏ đều bằng 0.</details>
-  <details class="qa"><summary>Trị riêng của $A^TA$ là 25 và 4. Các giá trị kỳ dị của A?</summary>σ = √25 = 5 và √4 = 2.</details>
-  <details class="qa"><summary>Vì sao CUR “thưa” còn SVD thì không?</summary>C và R là cột/hàng thật của A nên giữ nguyên các số 0; vector kỳ dị là tổ hợp tuyến tính của mọi cột nên thường khác 0 ở mọi vị trí.</details>
-  <details class="qa"><summary>Ma trận 2 cột có cột 2 = 3 × cột 1. Trị riêng nhỏ của $M^TM$ bằng bao nhiêu?</summary>0 (rank 1).</details>
+  <details class="qa"><summary>σ = [9, 0, 0]. Xấp xỉ hạng 1 có lỗi bao nhiêu?</summary>Lỗi Frobenius của xấp xỉ hạng k: $\|A - B\|_F = \sqrt{\sum_{i>k}\sigma_i^2}$. Với k = 1: $\sqrt{0^2 + 0^2} =$ <strong>0</strong>. Nghĩa là A có rank 1 (chỉ một σ khác 0) nên xấp xỉ hạng 1 tái tạo chính xác A.</details>
+  <details class="qa"><summary>Trị riêng của $A^TA$ là 25 và 4. Các giá trị kỳ dị của A?</summary>Từ $A^TA = V\Sigma^2V^T$: trị riêng của $A^TA$ chính là $\sigma_i^2$ ⇒ $\sigma_i = \sqrt{\lambda_i}$: $\sigma_1 = \sqrt{25} =$ <strong>5</strong>, $\sigma_2 = \sqrt4 =$ <strong>2</strong>.</details>
+  <details class="qa"><summary>Vì sao CUR “thưa” còn SVD thì không?</summary>Trong CUR, C là các <em>cột thật</em> và R là các <em>hàng thật</em> lấy từ A ⇒ ô nào của A bằng 0 thì vẫn bằng 0 trong C, R ⇒ giữ nguyên độ thưa. Trong SVD, mỗi vector kỳ dị là tổ hợp tuyến tính của <em>mọi</em> cột/hàng của A ⇒ gần như mọi phần tử đều khác 0 ⇒ U, V đặc, tốn bộ nhớ dù A rất thưa.</details>
+  <details class="qa"><summary>Ma trận 2 cột có cột 2 = 3 × cột 1. Trị riêng nhỏ của $M^TM$ bằng bao nhiêu?</summary><strong>0.</strong> Cột 2 phụ thuộc tuyến tính vào cột 1 ⇒ rank M = 1 ⇒ $M^TM$ (2×2) cũng rank 1 ⇒ định thức = 0 ⇒ một trị riêng bằng 0. Cụ thể nếu cột 1 là c thì $M^TM = \|c\|^2\begin{bmatrix}1&3\\3&9\end{bmatrix}$, có trị riêng $10\|c\|^2$ và 0.</details>
   <div class="btn-row"><a class="btn" href="ch3.html">← Lý thuyết Chương 3</a><a class="btn primary" href="../chuong/ch4.html">📝 Làm bài tập Chương 4</a><a class="btn" href="ch5.html">Lý thuyết Chương 5 →</a></div>
 </section>
 </main>

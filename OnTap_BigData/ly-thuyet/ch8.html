@@ -58,7 +58,14 @@
     <dt>Đối xứng</dt><dd>(0 và 1 quan trọng như nhau, ví dụ giới tính): <strong>simple matching</strong> $d = \dfrac{b + c}{a + b + c + d}$.</dd>
     <dt>Bất đối xứng</dt><dd>(chỉ giá trị 1 có ý nghĩa, ví dụ “dương tính”; hai người cùng âm tính không có nghĩa là giống nhau): <strong>Jaccard</strong> $d = \dfrac{b + c}{a + b + c}$ – bỏ d.</dd>
   </dl>
-  <div class="callout ex"><span class="ct">📘 Jack và Mary</span>Fever, Cough, Test1–4 (Y/P = 1, N = 0): Jack = [1,0,1,0,0,0], Mary = [1,0,1,0,1,0]. a = 2 (Fever, Test1), b = 0, c = 1 (Test3) ⇒ d = 1/3 = 0,33.</div>
+  <div class="callout ex">
+<span class="ct">📘 Jack và Mary</span>
+<ol class="steps">
+<li><strong>Mã hoá</strong> 6 thuộc tính bất đối xứng Fever, Cough, Test1–4 (Y/P = 1, N = 0): Jack = [1,0,1,0,0,0], Mary = [1,0,1,0,1,0].</li>
+<li><strong>Đếm theo vị trí:</strong> a (cả hai = 1) = Fever, Test1 ⇒ 2; b (Jack 1, Mary 0) = 0; c (Jack 0, Mary 1) = Test3 ⇒ 1; d (cả hai = 0) = 3 – <em>bỏ qua</em> vì cùng âm tính không nói lên giống nhau.</li>
+<li>$d = \dfrac{b + c}{a + b + c} = \dfrac{0 + 1}{2 + 0 + 1} = 1/3 \approx$ <strong>0,33</strong>.</li>
+</ol>
+</div>
   <h3>2.4. Biến danh nghĩa, thứ tự, hỗn hợp</h3>
   <dl class="kv">
     <dt>Nominal</dt><dd>(màu: đỏ, vàng, xanh…) $d = \dfrac{p - m}{p}$, m = số thuộc tính trùng, p = tổng số thuộc tính. Hoặc mã hoá one-hot thành nhiều biến nhị phân.</dd>
@@ -105,9 +112,15 @@
     <li><strong>Cập nhật:</strong> centroid mới = trung bình các điểm trong cụm.</li>
     <li>Lặp bước 2–3 đến khi <strong>hội tụ</strong>: không điểm nào đổi cụm, centroid ổn định.</li>
   </ol>
-  <div class="callout ex"><span class="ct">📘 Ví dụ (Quiz)</span>A(1,1), B(2,1), C(4,3), D(5,4); C1 = (1,1), C2 = (5,4).
-    <br>Gán: B: d(B,C1) = 1 &lt; d(B,C2) = $\sqrt{18}$ = 4,24 ⇒ cụm 1; C: d(C,C1) = $\sqrt{13}$ = 3,61 &gt; d(C,C2) = $\sqrt2$ = 1,41 ⇒ cụm 2. ⇒ {A,B}, {C,D}.
-    <br>Cập nhật: C1 = (1,5; 1), C2 = (4,5; 3,5). Gán lại: không đổi ⇒ hội tụ.</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ (Quiz)</span>
+<p>A(1,1), B(2,1), C(4,3), D(5,4); k = 2, tâm ban đầu C1 = A = (1,1), C2 = D = (5,4). Khoảng cách Euclid.</p>
+<ol class="steps">
+<li><strong>Gán lần 1:</strong> A, D là tâm nên thuộc cụm của chính nó. B: $d(B,C1) = \sqrt{(2-1)^2 + 0^2} = 1$; $d(B,C2) = \sqrt{3^2 + 3^2} = \sqrt{18} \approx 4{,}24$ ⇒ cụm 1. C: $d(C,C1) = \sqrt{3^2 + 2^2} = \sqrt{13} \approx 3{,}61$; $d(C,C2) = \sqrt{1^2 + 1^2} = \sqrt2 \approx 1{,}41$ ⇒ cụm 2. ⇒ {A,B}, {C,D}.</li>
+<li><strong>Cập nhật tâm:</strong> C1 = ((1+2)/2; (1+1)/2) = (1,5; 1); C2 = ((4+5)/2; (3+4)/2) = (4,5; 3,5).</li>
+<li><strong>Gán lại:</strong> A: 0,5 vs 4,30 ⇒ 1; B: 0,5 vs 3,54 ⇒ 1; C: 3,20 vs 0,71 ⇒ 2; D: 4,61 vs 0,71 ⇒ 2 ⇒ không điểm nào đổi cụm ⇒ <strong>hội tụ</strong>.</li>
+</ol>
+</div>
   <dl class="kv">
     <dt>Hàm mục tiêu</dt><dd>SSE = $\sum_{\text{cụm}}\sum_{x\in\text{cụm}}\|x - c\|^2$. Bước gán và bước cập nhật đều <em>không làm tăng</em> SSE; số cách phân hoạch hữu hạn ⇒ <strong>K-means luôn hội tụ</strong>, nhưng thường chỉ tới <strong>tối ưu cục bộ</strong> (phụ thuộc khởi tạo).</dd>
     <dt>Độ phức tạp</dt><dd>$O(tkn)$: t vòng lặp, k cụm, n điểm; thường t, k ≪ n ⇒ khá hiệu quả.</dd>
@@ -120,7 +133,15 @@
       $$a(i) = \frac{1}{|C_i| - 1}\sum_{j\in C_i, j\ne i} d(i,j),\quad b(i) = \min_{C_j \ne C_i}\frac{1}{|C_j|}\sum_{j\in C_j} d(i,j),\quad s(i) = \frac{b(i) - a(i)}{\max\{a(i), b(i)\}}$$
       a = độ xa trung bình tới cụm mình; b = độ xa trung bình tới cụm <em>gần nhất</em> khác. $s \in [-1, 1]$: gần 1 ⇒ đúng cụm; ≈ 0 ⇒ nằm biên; &lt; 0 ⇒ có lẽ sai cụm. Cụm một điểm: s = 0 (slide ghi “$s(i)=0$ if $|C_i| = 0$” – nhiều khả năng là lỗi đánh máy của $|C_i| = 1$, vì công thức chính chỉ dùng khi $|C_i| &gt; 1$). Điểm tổng = trung bình s(i); chọn k có điểm cao nhất.</li>
   </ul>
-  <div class="callout ex"><span class="ct">📘 Silhouette 1 chiều</span>Cụm 1 = {1, 2, 3}, cụm 2 = {8, 9}. Điểm 1: a = (1 + 2)/2 = 1,5; b = (7 + 8)/2 = 7,5 ⇒ s = 6/7,5 = 0,8. Tương tự các điểm khác ⇒ trung bình ≈ 0,81 (rất tốt).</div>
+  <div class="callout ex">
+<span class="ct">📘 Silhouette 1 chiều</span>
+<p>Cụm 1 = {1, 2, 3}, cụm 2 = {8, 9}. $s = (b - a)/\max(a, b)$, a = khoảng cách TB trong cụm, b = khoảng cách TB tới cụm gần nhất khác.</p>
+<ol class="steps">
+<li>Điểm 1: a = (|1−2| + |1−3|)/2 = 1,5; b = (|1−8| + |1−9|)/2 = 7,5 ⇒ s = (7,5 − 1,5)/7,5 = 0,8.</li>
+<li>Điểm 2: a = 1, b = 6,5 ⇒ 0,846. Điểm 3: a = 1,5, b = 5,5 ⇒ 0,727. Điểm 8: a = 1, b = 6 ⇒ 0,833. Điểm 9: a = 1, b = 7 ⇒ 0,857.</li>
+<li>Trung bình = (0,8 + 0,846 + 0,727 + 0,833 + 0,857)/5 ≈ <strong>0,81</strong> – gần 1 ⇒ phân cụm rất tốt.</li>
+</ol>
+</div>
   <h3>Bisecting K-means</h3>
   <p>Lai giữa divisive và K-means: bắt đầu với một cụm chứa tất cả; chọn cụm lớn nhất / SSE lớn nhất; tách đôi bằng K-means với k = 2; lặp đến khi đủ k cụm lá.</p>
 </section>
@@ -142,7 +163,16 @@
     $$\text{centroid}_i = \frac{SUM_i}{N},\qquad \text{var}_i = \frac{SUMSQ_i}{N} - \left(\frac{SUM_i}{N}\right)^2,\qquad \sigma_i = \sqrt{\text{var}_i}$$
     Thêm điểm/gộp cụm chỉ cần <em>cộng</em> N, SUM, SUMSQ. (Nếu bỏ giả định “song song trục” thì phải lưu cả ma trận hiệp phương sai d × d – quá lớn.)
   </div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ</span>Điểm (4,10), (6,12), (5,8): N = 3; SUM = (15, 30); SUMSQ = (77, 308). Centroid = (5, 10); var = (77/3 − 25; 308/3 − 100) = (0,667; 2,667).</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ</span>
+<p>Cụm gồm (4,10), (6,12), (5,8).</p>
+<ol class="steps">
+<li>N = 3; SUM = (4+6+5; 10+12+8) = (15; 30); SUMSQ = (16+36+25; 100+144+64) = (77; 308).</li>
+<li>Centroid = SUM/N = (15/3; 30/3) = (5; 10).</li>
+<li>Phương sai = SUMSQ/N − (SUM/N)² = (77/3 − 25; 308/3 − 100) = (25,667 − 25; 102,667 − 100) = (0,667; 2,667) ⇒ σ = (0,816; 1,633).</li>
+<li>Chỉ cần 2d + 1 = 5 số để mô tả cụm, dù cụm có hàng triệu điểm.</li>
+</ol>
+</div>
   <h3>Xử lý mỗi mẻ dữ liệu</h3>
   <ol class="steps">
     <li>Điểm đủ gần centroid của một cụm ⇒ thêm vào DS của cụm đó.</li>
@@ -154,7 +184,14 @@
   <h3>“Đủ gần” là bao nhiêu? – Khoảng cách Mahalanobis</h3>
   $$d(x, c) = \sqrt{\sum_{i=1}^d\left(\frac{x_i - c_i}{\sigma_i}\right)^2}$$
   <p>Chuẩn hoá chênh lệch mỗi chiều bằng độ lệch chuẩn của cụm theo chiều đó ⇒ xử lý được cụm trải rộng khác nhau theo từng chiều (Euclid không làm được). Nếu x cách centroid đúng 1σ ở mọi chiều thì $d = \sqrt d$. Với phân phối chuẩn: ~68% điểm có MD ≤ $\sqrt d$, ~95% ≤ $2\sqrt d$. <strong>Quy tắc:</strong> nhận x vào cụm nếu MD &lt; ngưỡng (ví dụ $3\sqrt d$).</p>
-  <div class="callout ex"><span class="ct">📘 Tiếp ví dụ</span>x = (7, 10): $y = ((7-5)/0{,}816;\ 0) = (2{,}449;\ 0)$ ⇒ MD = 2,449 &lt; $3\sqrt2$ = 4,24 ⇒ nhận vào cụm.</div>
+  <div class="callout ex">
+<span class="ct">📘 Tiếp ví dụ</span>
+<ol class="steps">
+<li>Chuẩn hoá theo σ từng chiều: $y = \left(\frac{7-5}{0{,}816};\ \frac{10-10}{1{,}633}\right) = (2{,}449;\ 0)$.</li>
+<li>Mahalanobis: $MD = \sqrt{2{,}449^2 + 0^2} = \sqrt6 \approx 2{,}449$.</li>
+<li>Ngưỡng $3\sqrt d$ với d = 2: $3\sqrt2 \approx 4{,}24$. Vì 2,449 &lt; 4,24 ⇒ nhận x vào cụm; cập nhật N = 4, SUM = (22; 40), SUMSQ = (126; 408).</li>
+</ol>
+</div>
   <p><strong>Gộp hai CS?</strong> Tính phương sai của cụm gộp (cộng N, SUM, SUMSQ rồi áp công thức) – gộp nếu dưới ngưỡng.</p>
 </section>
 
@@ -170,7 +207,11 @@
   </ol>
   <h3>Lượt 2 (toàn bộ dữ liệu)</h3>
   <p>Quét lại toàn bộ; mỗi điểm p được gán vào cụm có <strong>điểm đại diện gần p nhất</strong>.</p>
-  <div class="callout ex"><span class="ct">📘 Dịch 20%</span>Điểm biên (0, 0), centroid (5, 5): đại diện = (0,0) + 0,2·((5,5) − (0,0)) = (1, 1).</div>
+  <div class="callout ex">
+<span class="ct">📘 Dịch 20%</span>
+<p>Điểm biên p = (0, 0), centroid c = (5, 5). Đại diện mới = p + 0,2·(c − p):</p>
+<ol class="steps"><li>c − p = (5 − 0; 5 − 0) = (5; 5).</li><li>0,2·(5; 5) = (1; 1).</li><li>(0; 0) + (1; 1) = <strong>(1; 1)</strong> – điểm dịch 20% quãng đường về tâm.</li></ol>
+</div>
   <div class="callout idea"><span class="ct">💡 Ghi nhớ</span>Nhiều đại diện ⇒ mô tả được <strong>hình học</strong> của cụm. Nếu chỉ dùng 1 đại diện ⇒ CURE gần giống K-means.</div>
 </section>
 
@@ -202,10 +243,10 @@
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
     Chuẩn hoá (min-max, z-score). Nhị phân đối xứng $(b+c)/(a+b+c+d)$, bất đối xứng $(b+c)/(a+b+c)$; nominal $(p-m)/p$; ordinal $(r-1)/(M-1)$; hỗn hợp = trung bình có trọng số. Hierarchical: single link (chaining), $O(N^2\log N)$. K-means: luôn hội tụ, tối ưu cục bộ, $O(tkn)$, cụm lồi; elbow, silhouette. BFR: cụm chuẩn trục cố định, DS/CS/RS, N–SUM–SUMSQ, Mahalanobis &lt; $3\sqrt d$. CURE: nhiều đại diện dịch 20% về tâm, cụm bất kỳ, 2 lượt.
   </div>
-  <details class="qa"><summary>Vì sao K-means không dùng trực tiếp cho dữ liệu toàn chuỗi ký tự?</summary>Không định nghĩa được “trung bình” của các chuỗi ⇒ dùng clustroid/medoid (K-medoids) hoặc hierarchical.</details>
-  <details class="qa"><summary>Cụm BFR có N = 4, SUM = (8), SUMSQ = (20). Phương sai?</summary>20/4 − (8/4)² = 5 − 4 = 1.</details>
-  <details class="qa"><summary>s(i) = −0,4 nói lên điều gì?</summary>a(i) &gt; b(i): điểm gần cụm khác hơn cụm của nó ⇒ có lẽ bị gán sai.</details>
-  <details class="qa"><summary>Thuật toán nào cho cụm cong trên dữ liệu lớn: BFR hay CURE?</summary>CURE.</details>
+  <details class="qa"><summary>Vì sao K-means không dùng trực tiếp cho dữ liệu toàn chuỗi ký tự?</summary>Bước cập nhật tâm của K-means lấy <em>trung bình</em> các điểm – chỉ có nghĩa trong không gian Euclid. Với chuỗi ký tự (khoảng cách edit), “trung bình” của “abc” và “abd” không xác định ⇒ dùng <strong>clustroid/medoid</strong> (điểm có thật trong cụm có tổng khoảng cách tới các điểm khác nhỏ nhất – K-medoids) hoặc hierarchical clustering chỉ cần khoảng cách.</details>
+  <details class="qa"><summary>Cụm BFR có N = 4, SUM = (8), SUMSQ = (20). Phương sai?</summary>Phương sai = SUMSQ/N − (SUM/N)². Bước 1: SUMSQ/N = 20/4 = 5. Bước 2: SUM/N = 8/4 = 2 (centroid) ⇒ bình phương = 4. Bước 3: phương sai = 5 − 4 = <strong>1</strong> ⇒ σ = 1.</details>
+  <details class="qa"><summary>s(i) = −0,4 nói lên điều gì?</summary>$s = (b - a)/\max(a, b) < 0$ ⇔ a(i) &gt; b(i): khoảng cách trung bình tới các điểm cùng cụm <em>lớn hơn</em> khoảng cách trung bình tới cụm gần nhất khác ⇒ điểm gần cụm khác hơn cụm của nó ⇒ có lẽ bị gán sai (s gần 1 = tốt, gần 0 = nằm ở biên).</details>
+  <details class="qa"><summary>Thuật toán nào cho cụm cong trên dữ liệu lớn: BFR hay CURE?</summary><strong>CURE.</strong> BFR giả định mỗi cụm phân bố chuẩn quanh tâm, trục song song với các trục toạ độ (chỉ lưu N, SUM, SUMSQ) ⇒ chỉ mô tả được cụm dạng elip thẳng trục. CURE biểu diễn cụm bằng nhiều điểm đại diện phân tán (dịch 20% về tâm) ⇒ mô tả được hình dạng bất kỳ, kể cả cong.</details>
   <div class="btn-row"><a class="btn" href="ch7.html">← Lý thuyết Chương 7</a><a class="btn primary" href="../chuong/ch8.html">📝 Làm bài tập Chương 8</a><a class="btn" href="ch9.html">Lý thuyết Chương 9 →</a></div>
 </section>
 </main>

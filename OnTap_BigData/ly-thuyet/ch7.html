@@ -61,15 +61,47 @@
   <p>Mỗi item = một vector đặc trưng (phim: diễn viên, đạo diễn, thể loại…; văn bản: các từ quan trọng). Chọn từ quan trọng bằng <strong>TF-IDF</strong> (term ≈ đặc trưng, document ≈ item):</p>
   $$TF_{ij} = \frac{f_{ij}}{\max_k f_{kj}}\qquad IDF_i = \log\frac{N}{n_i}\qquad w_{ij} = TF_{ij}\times IDF_i$$
   <p>$f_{ij}$: số lần term i xuất hiện trong tài liệu j; $n_i$: số tài liệu chứa term i; N: tổng số tài liệu. Term xuất hiện nhiều trong tài liệu này (TF cao) nhưng hiếm ở tài liệu khác (IDF cao) ⇒ đặc trưng tốt. Profile tài liệu = các từ có TF-IDF cao nhất.</p>
-  <div class="callout ex"><span class="ct">📘 Ví dụ</span>N = 1000, term có trong 10 tài liệu; trong tài liệu j term xuất hiện 5 lần, term nhiều nhất của j xuất hiện 10 lần ⇒ TF = 0,5; IDF = $\log_2 100 = 6{,}64$ ⇒ w = 3,32.</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ</span>
+<p>N = 1000 tài liệu, term i có trong $n_i = 10$ tài liệu; trong tài liệu j term xuất hiện $f_{ij} = 5$ lần, term nhiều nhất của j xuất hiện 10 lần.</p>
+<ol class="steps">
+<li>$TF_{ij} = f_{ij}/\max_k f_{kj} = 5/10 = 0{,}5$.</li>
+<li>$IDF_i = \log_2(N/n_i) = \log_2(1000/10) = \log_2 100 = \ln 100/\ln 2 = 4{,}605/0{,}693 \approx 6{,}64$.</li>
+<li>$w_{ij} = TF \times IDF = 0{,}5\times6{,}64 \approx$ <strong>3,32</strong>. Term hiếm (n nhỏ) có IDF lớn ⇒ trọng số cao.</li>
+</ol>
+</div>
   <h3>2.2. User profile</h3>
   <ul>
     <li><strong>Trung bình (có trọng số)</strong> các item profile mà user đã đánh giá.</li>
     <li><strong>Chuẩn hoá trọng số</strong>: trừ rating trung bình của user ⇒ item đánh giá dưới trung bình góp phần <em>âm</em>.</li>
   </ul>
-  <div class="callout ex"><span class="ct">📘 Ví dụ 1 (boolean)</span>User thích 5 phim: 3 phim có diễn viên A, 2 phim có diễn viên B ⇒ profile: A = 3/5 = 0,6; B = 2/5 = 0,4.</div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ 2 (chuẩn hoá theo rating)</span>User chấm các phim có actor A: 3 và 5; các phim có actor B: 1, 2, 4. Trung bình mọi rating của user = 3. Trừ trung bình: A → 0, 2; B → −2, −1, 1. Profile: A = (0 + 2)/2 = <strong>1</strong>; B = (−2 − 1 + 1)/3 = <strong>−2/3</strong> ⇒ thích A, hơi không thích B.</div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ 3 (đặc trưng số)</span>Item 1 (2, 10) rating 3; item 2 (3, 12) rating 4; item 3 (4, 20) rating 1. Lấy trung bình có trọng số rating của item user thích (1 và 2): F1 = (3·2 + 4·3)/7 = 2,57; F2 = (3·10 + 4·12)/7 = 11,14.</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ 1 (boolean)</span>
+<p>User thích 5 phim: 3 phim có diễn viên A, 2 phim có diễn viên B. Đặc trưng boolean: phim có diễn viên = 1, không có = 0.</p>
+<ol class="steps"><li>Profile = trung bình các vector item user thích, theo từng đặc trưng.</li>
+<li>Thành phần A = (số phim có A)/(số phim) = 3/5 = <strong>0,6</strong>; thành phần B = 2/5 = <strong>0,4</strong>.</li>
+<li>Ý nghĩa: 60% phim user thích có A ⇒ phim mới có A sẽ có cosine cao hơn với profile.</li></ol>
+</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ 2 (chuẩn hoá theo rating)</span>
+<p>User chấm các phim có actor A: 3 và 5; các phim có actor B: 1, 2, 4.</p>
+<ol class="steps">
+<li><strong>Trung bình mọi rating của user:</strong> (3 + 5 + 1 + 2 + 4)/5 = 15/5 = 3.</li>
+<li><strong>Trừ trung bình:</strong> phim A: 3 − 3 = 0; 5 − 3 = 2. Phim B: 1 − 3 = −2; 2 − 3 = −1; 4 − 3 = 1.</li>
+<li><strong>Profile = trung bình theo đặc trưng:</strong> A = (0 + 2)/2 = <strong>1</strong>; B = (−2 − 1 + 1)/3 = <strong>−2/3</strong>.</li>
+<li><strong>Ý nghĩa:</strong> dương = thích hơn mức trung bình, âm = kém hơn ⇒ user thích A, hơi không thích B (điều boolean không thấy được).</li>
+</ol>
+</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ 3 (đặc trưng số)</span>
+<p>Item 1 (2, 10) rating 3; item 2 (3, 12) rating 4; item 3 (4, 20) rating 1.</p>
+<ol class="steps">
+<li>Chọn item user thích (rating ≥ 3): item 1 và 2; tổng trọng số 3 + 4 = 7.</li>
+<li>F1 = (3·2 + 4·3)/7 = (6 + 12)/7 = 18/7 ≈ <strong>2,57</strong>.</li>
+<li>F2 = (3·10 + 4·12)/7 = (30 + 48)/7 = 78/7 ≈ <strong>11,14</strong>.</li>
+<li>Profile (2,57; 11,14) nằm giữa hai item thích, lệch về item 2 (rating cao hơn).</li>
+</ol>
+</div>
   <h3>2.3. Dự đoán</h3>
   $$u(x, i) = \cos(x, i) = \frac{x\cdot i}{\|x\|\,\|i\|}$$
   <div class="callout warn"><span class="ct">⚠️ Phải chuẩn hoá đặc trưng khi thang đo khác nhau</span>
@@ -133,7 +165,15 @@
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <p>Che bớt một phần rating đã biết làm <em>tập test</em>, dự đoán rồi so với giá trị thật.</p>
   $$RMSE = \sqrt{\frac{1}{|R|}\sum_{(x,i)\in R}(\hat r_{xi} - r_{xi})^2}$$
-  <div class="callout ex"><span class="ct">📘 Ví dụ</span>Dự đoán (4; 3,5; 2; 5; 1), thật (5; 3; 2; 4; 2) ⇒ sai số bình phương 1; 0,25; 0; 1; 1 ⇒ RMSE = $\sqrt{3{,}25/5} = 0{,}806$.</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ</span>
+<p>Dự đoán (4; 3,5; 2; 5; 1), thật (5; 3; 2; 4; 2).</p>
+<ol class="steps">
+<li>Sai số từng cặp: −1; 0,5; 0; 1; −1.</li>
+<li>Bình phương: 1; 0,25; 0; 1; 1 ⇒ tổng 3,25.</li>
+<li>Trung bình: 3,25/5 = 0,65 ⇒ RMSE = $\sqrt{0{,}65} \approx$ <strong>0,806</strong>.</li>
+</ol>
+</div>
   <ul>
     <li><strong>Precision at top 10:</strong> % item trong top 10 gợi ý mà user thật sự thích.</li>
     <li><strong>Rank correlation (Spearman):</strong> $\rho = 1 - \frac{6\sum d_i^2}{n(n^2-1)}$ giữa xếp hạng của hệ thống và của user ($d_i$: chênh lệch hạng).</li>
@@ -149,10 +189,14 @@
     $$b_{xi} = \mu + b_x + b_i$$
     μ = rating trung bình toàn hệ; $b_x$ = (trung bình của user x) − μ (user khó tính hay dễ tính); $b_i$ = (trung bình của item i) − μ (phim hay hay dở).
   </div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ Joe và The Sixth Sense</span>
-    <strong>Toàn cục:</strong> μ = 3,7; Sixth Sense cao hơn trung bình 0,5; Joe chấm thấp hơn trung bình 0,2 ⇒ baseline = 3,7 + 0,5 − 0,2 = <strong>4</strong>.
-    <br><strong>Cục bộ (CF):</strong> Joe không thích phim liên quan “Signs” (thấp hơn kỳ vọng 1 sao) ⇒ dự đoán cuối = 4 − 1 = <strong>3</strong>.
-  </div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ Joe và The Sixth Sense</span>
+<ol class="steps">
+<li><strong>Toàn cục (baseline):</strong> trung bình mọi rating μ = 3,7; Sixth Sense cao hơn trung bình 0,5 ($b_i = +0{,}5$); Joe chấm thấp hơn trung bình 0,2 ($b_x = -0{,}2$) ⇒ baseline = 3,7 + 0,5 − 0,2 = <strong>4</strong>.</li>
+<li><strong>Cục bộ (CF):</strong> Joe chấm “Signs” – phim tương tự nhất – thấp hơn baseline của nó 1 sao ⇒ điều chỉnh −1.</li>
+<li><strong>Dự đoán cuối</strong> = 4 − 1 = <strong>3</strong>.</li>
+</ol>
+</div>
   <h3>CF kết hợp baseline</h3>
   $$\hat r_{xi} = b_{xi} + \frac{\sum_{j\in N(i;x)} s_{ij}(r_{xj} - b_{xj})}{\sum_{j\in N(i;x)} s_{ij}}$$
   <p>Vấn đề: độ đo tương tự $s_{ij}$ “tuỳ tiện”; xét từng cặp bỏ qua tương tác giữa nhiều item; trung bình có trọng số là ràng buộc cứng.</p>
@@ -182,7 +226,14 @@
   <p>“Sai số” + λ·“độ dài”. Ý nghĩa: user/item có nhiều dữ liệu thì được phép có vector “giàu”; ít dữ liệu thì bị co về gần 0 (dự đoán gần trung bình). Ta không quan tâm giá trị hàm mục tiêu mà quan tâm P, Q đạt cực tiểu.</p>
   <h3>Thêm bias – mô hình đầy đủ</h3>
   $$\hat r_{xi} = \underbrace{\mu}_{\text{trung bình}} + \underbrace{b_x}_{\text{bias user}} + \underbrace{b_i}_{\text{bias phim}} + \underbrace{q_i\cdot p_x}_{\text{tương tác}}$$
-  <div class="callout ex"><span class="ct">📘 Ví dụ</span>μ = 3,7; bạn khó tính $b_x = -1$; Star Wars $b_i = +0{,}5$ ⇒ phần baseline 3,2. Nếu $q_i = (1{,}2;\ -0{,}5)$, $p_x = (0{,}8;\ 0{,}4)$ thì tương tác = 0,96 − 0,2 = 0,76 ⇒ dự đoán 3,96.</div>
+  <div class="callout ex">
+<span class="ct">📘 Ví dụ</span>
+<ol class="steps">
+<li><strong>Baseline:</strong> μ + $b_x$ + $b_i$ = 3,7 + (−1) + 0,5 = 3,2 (bạn khó tính −1, Star Wars hay hơn TB +0,5).</li>
+<li><strong>Tương tác:</strong> $q_i\cdot p_x = 1{,}2\cdot0{,}8 + (-0{,}5)\cdot0{,}4 = 0{,}96 - 0{,}20 = 0{,}76$.</li>
+<li><strong>Dự đoán:</strong> 3,2 + 0,76 = <strong>3,96</strong>.</li>
+</ol>
+</div>
   <p>Mọi tham số ($b_x, b_i, q_i, p_x$) học bằng <strong>stochastic gradient descent</strong> với regularization.</p>
   <div class="table-wrap"><table>
     <tr><th class="l">Phương pháp</th><th>RMSE Netflix</th></tr>
@@ -215,10 +266,10 @@
   <div class="callout sum"><span class="ct">📌 Tóm tắt</span>
     Utility matrix thưa, cold start. Content-based: TF-IDF → item profile, user profile = trung bình (chuẩn hoá) item đã chấm, dự đoán bằng cosine; chuẩn hoá đặc trưng khác thang đo. CF: Jaccard ✘, cosine (trống = 0), Pearson/centered ✔; user-user, item-item $\sum s r/\sum s$. RMSE. Baseline $\mu + b_x + b_i$; interpolation weights học bằng GD. Latent factor $q_i\cdot p_x$ chỉ trên rating đã biết + regularization λ; đầy đủ $\mu + b_x + b_i + q_i\cdot p_x$ học bằng SGD.
   </div>
-  <details class="qa"><summary>Một cửa hàng mới mở, chưa có rating – nên dùng phương pháp nào?</summary>Content-based (hoặc hybrid với dữ liệu nhân khẩu học) vì CF và latent factor cần nhiều rating.</details>
-  <details class="qa"><summary>Centered cosine = 0 nghĩa là gì?</summary>Không có thông tin cho thấy giống hay khác (ví dụ không có item chung có độ lệch khác 0).</details>
-  <details class="qa"><summary>Tăng λ thì mô hình thay đổi thế nào?</summary>Vector bị co mạnh hơn ⇒ mô hình đơn giản hơn, giảm overfitting; λ quá lớn ⇒ underfitting (dự đoán gần baseline).</details>
-  <details class="qa"><summary>Overspecialization là nhược điểm của phương pháp nào?</summary>Content-based – chỉ gợi ý item giống những gì user đã thích.</details>
+  <details class="qa"><summary>Một cửa hàng mới mở, chưa có rating – nên dùng phương pháp nào?</summary><strong>Content-based</strong> (hoặc hybrid với dữ liệu nhân khẩu học). Collaborative filtering và latent factor đều học từ ma trận rating – chưa có rating thì không tìm được user/item tương tự (cold start). Content-based chỉ cần đặc trưng sản phẩm (danh mục, mô tả, giá) và vài tương tác ban đầu của từng khách để dựng profile.</details>
+  <details class="qa"><summary>Centered cosine = 0 nghĩa là gì?</summary>Sau khi trừ trung bình, 0 = “trung tính”. Centered cosine = 0 nghĩa là tích vô hướng bằng 0: hoặc hai user không có item chung, hoặc trên các item chung độ lệch so với trung bình triệt tiêu nhau ⇒ không có bằng chứng giống hay khác nhau (khác với giá trị âm = sở thích ngược nhau).</details>
+  <details class="qa"><summary>Tăng λ thì mô hình thay đổi thế nào?</summary>Hàm mục tiêu $\sum(r_{xi} - q_i\cdot p_x)^2 + \lambda(\sum\|p_x\|^2 + \sum\|q_i\|^2)$. λ lớn phạt vector P, Q lớn ⇒ vector bị co về 0 ⇒ mô hình đơn giản hơn, giảm overfitting (đặc biệt với user/item ít rating). λ quá lớn ⇒ $q_i\cdot p_x \approx 0$ ⇒ dự đoán gần baseline ⇒ underfitting.</details>
+  <details class="qa"><summary>Overspecialization là nhược điểm của phương pháp nào?</summary><strong>Content-based.</strong> Profile được dựng từ đặc trưng các item user đã thích ⇒ chỉ gợi ý item có đặc trưng giống vậy (thích phim hành động thì mãi gợi ý hành động), không gợi ý được item ngoài vùng quen thuộc và không khai thác được đánh giá của người khác. CF khắc phục được nhờ học từ user tương tự.</details>
   <div class="btn-row"><a class="btn" href="ch6.html">← Lý thuyết Chương 6</a><a class="btn primary" href="../chuong/ch7.html">📝 Làm bài tập Chương 7</a><a class="btn" href="ch8.html">Lý thuyết Chương 8 →</a></div>
 </section>
 </main>
