@@ -471,3 +471,13 @@
     else window.addEventListener('load', () => renderMath(document.body));
   });
 })();
+
+// Khi in: mở mọi khối <details> để thấy đủ nội dung, in xong trả lại như cũ
+(function () {
+  let opened = [];
+  window.addEventListener('beforeprint', () => {
+    opened = [...document.querySelectorAll('details:not([open])')];
+    opened.forEach(d => d.open = true);
+  });
+  window.addEventListener('afterprint', () => { opened.forEach(d => d.open = false); opened = []; });
+})();

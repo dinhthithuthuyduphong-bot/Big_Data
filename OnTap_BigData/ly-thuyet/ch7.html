@@ -268,7 +268,7 @@
 <p class="q"><strong>Đề:</strong> Áp dụng hệ gợi ý cho một bài toán thực tế.</p>
 <ol class="steps">
 <li><strong>Mô hình hoá.</strong> User = sinh viên; item = bài học/bài tập; rating = điểm (explicit) hoặc mức hoàn thành, thời gian làm (implicit). Utility matrix sinh viên × bài rất thưa (mỗi SV làm một phần nhỏ).</li>
-<li><strong>Collaborative filtering.</strong> Tìm SV có kết quả tương tự (centered cosine/Pearson trên điểm) hoặc bài tương tự (item-item); dự đoán điểm bài chưa làm bằng trung bình có trọng số độ tương tự; gợi ý bài “vừa sức” (dự đoán ở mức khá) thuộc chủ đề còn yếu. Ví dụ: hai bài tương tự có sim 0,41 và 0,59, SV đạt 2 và 3 ⇒ dự đoán (0,41·2 + 0,59·3)/1 ≈ 2,6.</li>
+<li><strong>Collaborative filtering.</strong> Tìm SV có kết quả tương tự (centered cosine/Pearson trên điểm) hoặc bài tương tự (item-item); dự đoán điểm bài chưa làm bằng trung bình có trọng số độ tương tự; gợi ý bài “vừa sức” (dự đoán ở mức khá) thuộc chủ đề còn yếu. Ví dụ (mượn số của ví dụ item-item trong slide, xem mục 📘 ở trên): hai bài tương tự có sim 0,41 và 0,59, SV đạt 2 và 3 ⇒ dự đoán (0,41·2 + 0,59·3)/(0,41 + 0,59) = 2,59/1 ≈ 2,6.</li>
 <li><strong>Content-based.</strong> Đặc trưng bài: chủ đề, độ khó, kỹ năng; profile SV = trung bình có trọng số đặc trưng các bài làm tốt (trừ trung bình để thấy chủ đề yếu/mạnh) ⇒ gợi ý được bài mới và <em>giải thích được</em>.</li>
 <li><strong>Cold start & Big Data.</strong> SV mới: bài kiểm tra đầu vào, thông tin ngành (hybrid). Bài mới: content-based. Hàng triệu SV: tìm láng giềng nhanh bằng LSH/clustering, tính trên Spark.</li>
 <li><strong>Đánh giá.</strong> RMSE trên điểm dự đoán; precision@k (bài gợi ý có được làm và đạt không).</li>
@@ -276,7 +276,7 @@
 <p class="tip">🎯 <strong>Ý ăn điểm:</strong> user/item/rating + ma trận thưa · CF và content-based, mỗi cách 1 ưu/nhược · cold start và cách xử lý.</p>
 </div>
 
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Gợi ý sản phẩm thương mại điện tử <em>(slide: Amazon, Netflix)</em></span>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Gợi ý sản phẩm thương mại điện tử <em>(slide Ch7 tr.2–3 Amazon, tr.33 item-item vs user-user, tr.39 Netflix Prize, tr.71 baseline $b_x, b_i$; số liệu quy mô là ví dụ của người soạn)</em></span>
 <ol class="steps">
 <li><strong>Mô hình hoá.</strong> User = khách; item = sản phẩm; rating = số sao (explicit) hoặc mua/xem/thêm giỏ (implicit). Hàng chục triệu khách × triệu sản phẩm.</li>
 <li><strong>Chọn item-item CF.</strong> Tính độ tương tự giữa sản phẩm (“khách mua A cũng mua B”); dự đoán theo k sản phẩm giống nhất mà khách đã đánh giá. Item-item thường tốt hơn user-user vì “items are simpler, users have multiple tastes”; độ tương tự giữa sản phẩm ổn định nên tính trước offline được.</li>
@@ -287,7 +287,7 @@
 <p class="tip">🎯 <strong>Ý ăn điểm:</strong> giải thích vì sao chọn item-item · nêu công thức dự đoán · nêu nhược điểm.</p>
 </div>
 
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Gợi ý tin tức <em>(slide bài giảng)</em></span>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Gợi ý tin tức <em>(slide Ch7 tr.13 nêu “websites, blogs, news” cho content-based; TF-IDF tr.15; overspecialization tr.22; first rater tr.34; cách lập luận là của người soạn)</em></span>
 <ol class="steps">
 <li><strong>Đặc điểm.</strong> Bài báo mới xuất hiện liên tục và “hết hạn” sau vài ngày ⇒ hầu hết item chưa có ai đọc ⇒ CF bị cold start (first rater).</li>
 <li><strong>Chọn content-based.</strong> Mỗi bài → vector TF-IDF của từ khoá (từ hiếm như tên riêng có IDF cao ⇒ trọng số lớn); profile người đọc = trung bình vector các bài đã đọc; gợi ý bài mới có cosine cao với profile.</li>

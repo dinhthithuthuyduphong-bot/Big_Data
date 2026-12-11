@@ -157,7 +157,7 @@
    </table></div></div>
   <ul>
    <li>Dashboard thành phố thông minh (bản đồ nhiệt mật độ giao thông theo LOD) <em>(gợi ý của người soạn)</em>.</li>
-   <li>Đồ thị đường bay / mạng xã hội với edge bundling <em>(slide bài giảng tr.70)</em>.</li>
+   <li>Đồ thị nhiều cạnh (vd. đường bay, mạng xã hội) với edge bundling <em>(slide tr.69–70; ví dụ đường bay/mạng xã hội là của người soạn)</em>.</li>
    <li>Bản đồ hiển thị trên điện thoại bằng distortion có trọng số <em>(slide bài giảng tr.67)</em>.</li>
    <li>Công cụ: Power BI, Tableau, Qlik Sense… <em>(slide bài giảng tr.76)</em>.</li>
   </ul>
@@ -168,16 +168,16 @@
 <div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Dashboard giao thông thành phố <em>(câu chắc chắn có [B7 02:50]; ví dụ của người soạn)</em></span>
 <p class="q"><strong>Đề:</strong> Trực quan hoá dữ liệu lớn khác dữ liệu nhỏ thế nào? Cho ví dụ.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> 2 tỷ bản ghi GPS/ngày; người quản lý cần xem tình hình giao thông trên màn hình ~2 triệu pixel.</li>
+<li><strong>Bài toán.</strong> Giả sử (số liệu của người soạn) có 2 tỷ bản ghi GPS/ngày; người quản lý cần xem tình hình giao thông trên màn hình ~2 triệu pixel (1600 × 1200, slide Ch10 tr.59).</li>
 <li><strong>Vì sao không vẽ thô.</strong> Số bản ghi gấp ~1000 lần số pixel ⇒ chồng lấn, rối, render chậm ⇒ phải vẽ dữ liệu <strong>đã xử lý/tổng hợp</strong> và cho người dùng <strong>tương tác/query</strong> (khác hẳn dữ liệu nhỏ có thể vẽ trực tiếp).</li>
 <li><strong>Các kỹ thuật dùng.</strong> <em>Aggregation &amp; LOD</em>: tính trước tốc độ trung bình theo ô lưới × giờ bằng Spark, thu nhỏ thì xem quận, phóng to mới tải phường/tuyến đường. <em>Pixel-oriented</em>: bản đồ nhiệt, mỗi ô một màu. <em>Query-based</em>: chọn khung giờ, khu vực thì truy vấn xuống query engine. <em>Clutter reduction</em>: chỉ tô ô có tốc độ thấp. <em>GPU</em>: render mượt khi kéo thả.</li>
-<li><strong>Nguyên tắc Tufte.</strong> Một câu chuyện rõ (“điểm nóng giờ cao điểm”), không 3D, thang màu trung thực (Lie Factor ≈ 1), bỏ trang trí (data-ink cao).</li>
+<li><strong>Nguyên tắc Tufte (slide tr.29–41).</strong> Một câu chuyện rõ (“điểm nóng giờ cao điểm”), không 3D, thang màu trung thực (Lie Factor ≈ 1), bỏ trang trí (data-ink cao).</li>
 <li><strong>Hạn chế.</strong> Tổng hợp làm mất chi tiết từng xe; cần tính trước nhiều mức LOD tốn lưu trữ.</li>
 </ol>
 <p class="tip">🎯 <strong>Ý ăn điểm:</strong> không vẽ dữ liệu thô · tương tác & query · giới hạn pixel/hiệu năng · kể ≥ 4 kỹ thuật [PDF tr.99].</p>
 </div>
 
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Mạng đường bay với edge bundling <em>(slide bài giảng tr.70)</em></span>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Mạng đường bay với edge bundling <em>(slide Ch10 tr.69 có hình “Edge Bundling”, tr.70 là đồ thị trên bản đồ Mỹ trước/sau khi gom cạnh, trích Holten &amp; van Wijk, “Force-Directed Edge Bundling for Graph Visualization”; gọi là “mạng đường bay” là diễn giải của người soạn)</em></span>
 <ol class="steps">
 <li><strong>Bài toán.</strong> Vẽ hàng chục nghìn tuyến bay giữa các sân bay – vẽ thẳng từng cạnh thành “mớ bòng bong”.</li>
 <li><strong>Kỹ thuật.</strong> <em>Edge bundling</em> (thuộc clutter reduction): gom các cạnh đi cùng hướng thành bó như bó dây điện ⇒ thấy được luồng chính giữa các vùng.</li>
@@ -187,10 +187,10 @@
 <p class="tip">🎯 <strong>Ý ăn điểm:</strong> gọi đúng tên kỹ thuật và vấn đề nó giải quyết (clutter).</p>
 </div>
 
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Bản đồ trên điện thoại bằng distortion <em>(slide bài giảng tr.67)</em></span>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Bản đồ trên điện thoại bằng distortion <em>(slide Ch10 tr.67: bản đồ co về màn hình điện thoại bằng uniform scaling, significance-aware grid và adaptive grid; tr.66 là bản đồ metro bị méo)</em></span>
 <ol class="steps">
 <li><strong>Bài toán.</strong> Màn hình điện thoại nhỏ nhưng người dùng cần xem chi tiết khu trung tâm mà vẫn biết vị trí so với cả thành phố.</li>
-<li><strong>Kỹ thuật.</strong> <em>Distortion</em>: co bản đồ theo lưới có trọng số – phóng to vùng quan tâm, co các vùng xung quanh nhưng không bỏ đi.</li>
+<li><strong>Kỹ thuật.</strong> <em>Distortion</em>: thay vì thu nhỏ đều (uniform scaling, mọi chi tiết đều bé lại), co bản đồ theo lưới có trọng số (significance-aware / adaptive grid) – phóng to vùng quan tâm, co các vùng xung quanh nhưng không bỏ đi.</li>
 <li><strong>Hiệu quả.</strong> Vừa chi tiết vừa giữ ngữ cảnh, không phải phóng to/thu nhỏ liên tục.</li>
 <li><strong>Hạn chế.</strong> Khoảng cách trên hình bị méo, không đo trực tiếp được.</li>
 </ol>

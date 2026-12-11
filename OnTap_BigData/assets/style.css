@@ -271,3 +271,16 @@ label.rub input { margin-top: 5px; accent-color: var(--ok); }
 .callout.app { border-left: 5px solid var(--primary); background: var(--surface); }
 .callout.app .q { margin: 4px 0 8px; }
 .callout.app .tip { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--ok-soft); font-size: .95em; }
+
+/* ----- In ấn ----- */
+@media print {
+  .topbar, .exam-bar { position: static !important; }
+  .topbar .btn, .lightbox { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .sidebar { position: static !important; max-height: none !important; overflow: visible !important; margin-bottom: 12px; }
+  .sidebar nav, .sidebar nav[data-auto-toc] { display: flex !important; flex-wrap: wrap !important; overflow: visible !important; gap: 4px; padding: 0; }
+  .sidebar nav a, .sidebar nav[data-auto-toc] a { display: inline-block; white-space: normal !important; flex: 0 1 auto !important; border: 1px solid #999; background: none !important; color: #000 !important; font-size: .8rem; padding: 3px 8px; }
+  .lt .card, .card, .solution, .katex-display { overflow: visible !important; }
+  .callout, details.qa, ol.steps li, table, figure, img { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
