@@ -221,14 +221,14 @@
     Mỗi ô ≥ tần suất thật (va chạm chỉ <em>cộng thêm</em>) ⇒ <strong>không bao giờ đếm thiếu, có thể đếm dư</strong>; lấy min để giảm phần dư. Ví dụ thực nghiệm: bảng 8 × 128 cho sai số tương đối ~1,5% với xác suất 99,6%.
   </div>
   <div class="callout ex">
-<span class="ct">📘 Ví dụ</span>
+<span class="ct">📘 Ví dụ</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Count-Min sketch đếm tần suất bằng bảng nhỏ cố định thay vì một bộ đếm cho mỗi phần tử. Cách làm: cập nhật bảng khi phần tử đến → khi hỏi thì lấy min.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Cập nhật: ở mỗi hàng i tăng ô $h_i(x)$ thêm 1. Ước lượng $\hat f(x) = \min_i \text{count}[i, h_i(x)] \ge f(x)$ – chỉ có thể dư, không bao giờ thiếu.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Người soạn chọn hàm băm cố ý để có va chạm (a với c ở hàng 1, a với b ở hàng 2), nhằm thấy vì sao phải lấy min.</p></div><!--/g-->
 <p>2 hàng × 3 cột; $h_1$: a→0, b→1, c→0; $h_2$: a→2, b→2, c→1. Luồng a, b, a, c, a, b (thật: a = 3, b = 2, c = 1).</p>
 <ol class="steps">
 <li><strong>Cập nhật:</strong> mỗi phần tử đến, tăng 1 ô ở mỗi hàng. Hàng 1: ô 0 nhận a (3 lần) + c (1 lần) = 4; ô 1 nhận b (2 lần) = 2; ô 2 = 0 ⇒ [4, 2, 0]. Hàng 2: ô 1 nhận c = 1; ô 2 nhận a (3) + b (2) = 5 ⇒ [0, 1, 5].</li>
 <li><strong>Truy vấn = min các ô của phần tử:</strong> a: hàng 1 ô 0 = 4, hàng 2 ô 2 = 5 ⇒ min(4, 5) = 4 (dư 1 do đụng c ở hàng 1, đụng b ở hàng 2). b: min(2, 5) = 2 ✔. c: min(4, 1) = 1 ✔.</li>
 <li><strong>Nhận xét:</strong> mỗi ô chỉ có thể bị cộng thêm bởi phần tử khác ⇒ Count-Min chỉ đếm dư, không bao giờ thiếu; lấy min để chọn ô bị đụng ít nhất.</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Lấy min giữa các hàng giảm sai số (a: 4 thay vì 5). Càng nhiều hàng/cột thì càng ít bị đếm dư.</p><!--/m--></div>
   <p>Loại truy vấn: <em>point query</em> (tần suất một phần tử), <em>range query</em> (tổng tần suất trong khoảng), <em>inner product query</em> (kích thước phép join giữa hai sketch – ví dụ “sản phẩm nào được xem sau khi quảng cáo hiển thị?”).</p>
 
   <h3>5.4. Counting distinct – Flajolet–Martin</h3>
@@ -244,7 +244,7 @@
     Với m phần tử phân biệt, P(không phần tử nào có tail ≥ r) $= (1 - 2^{-r})^m \approx e^{-m2^{-r}}$: nếu $m \gg 2^r$ thì xác suất này ≈ 0 (chắc chắn thấy), nếu $m \ll 2^r$ thì ≈ 1 (khó thấy) ⇒ $2^R$ thường cùng cỡ với m.
   </div>
   <div class="callout ex">
-<span class="ct">📘 Ví dụ</span>
+<span class="ct">📘 Ví dụ</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Flajolet–Martin đếm số phần tử <em>phân biệt</em> trong luồng chỉ với vài bit bộ nhớ: băm mỗi phần tử rồi theo dõi số 0 dài nhất ở cuối.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> tail(a) = số bit 0 liên tiếp ở cuối h(a). Xác suất tail ≥ r là $2^{-r}$ ⇒ thấy tail lớn nhất R thì ước lượng $\approx 2^R$. Phần tử lặp lại cho cùng giá trị băm nên không ảnh hưởng.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Luồng và hàm băm trong slide; 5 bit vì mod 32 = $2^5$.</p></div><!--/g-->
 <p>Luồng 3, 1, 4, 1, 5, 9, 2, 6, 5; $h(x) = (3x+7) \bmod 32$ (5 bit).</p>
 <ol class="steps">
 <li><strong>Băm:</strong> 3 → 16; 1 → 10; 4 → 19; 1 → 10; 5 → 22; 9 → 34 mod 32 = 2; 2 → 13; 6 → 25; 5 → 22.</li>
@@ -253,7 +253,7 @@
 <li><strong>So sánh:</strong> thật là 7 ({3,1,4,5,9,2,6}). Một hàm băm dao động rất lớn (chỉ ra được lũy thừa của 2; một phần tử “may mắn” đẩy ước lượng lên cao).</li>
 </ol>
 <p>Thực tế dùng nhiều hàm, gom nhóm, lấy trung vị của trung bình; các thuật toán hiện đại: LogLog, <strong>HyperLogLog</strong>, HyperLogLog++ (dựa trên bit-pattern), MinCount, Bar-Yossef (dựa trên thống kê thứ tự – giá trị nhỏ nhất).</p>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ước lượng 16 so với thật 7 – một hàm băm dao động rất mạnh. Thực tế dùng nhiều hàm băm rồi lấy trung vị của các trung bình nhóm.</p><!--/m--></div>
 </section>
 
 <section class="card">

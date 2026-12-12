@@ -140,7 +140,7 @@
       <li data-ans="7" data-tol="0.001">Trị riêng lớn $\lambda_1$</li>
       <li data-ans="2" data-tol="0.001">Trị riêng nhỏ $\lambda_2$</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Hai phần: tìm chính xác (giải phương trình đặc trưng) và tìm xấp xỉ (power iteration) – để thấy hai cách cho cùng một kết quả.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $\det(M-\lambda I) = 0$ → λ; $(M-\lambda I)x = 0$ → x; chuẩn hoá. Power iteration: $x_{k+1} = Mx_k/\|Mx_k\|$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ma trận slide 18 (đối xứng, λ nguyên) để kiểm tra tay dễ dàng.</p></div><!--/g-->
       <p><strong>Bước 1 – Phương trình đặc trưng.</strong> Trị riêng là nghiệm của $\det(M-\lambda I) = 0$:
 $$\begin{aligned}\det\begin{bmatrix}3-\lambda & 2\\ 2 & 6-\lambda\end{bmatrix} &= (3-\lambda)(6-\lambda) - 2\cdot2\\ &= 18 - 9\lambda + \lambda^2 - 4\\ &= \lambda^2 - 9\lambda + 14.\end{aligned}$$
 Giải $\lambda^2 - 9\lambda + 14 = 0$: $\Delta = 81 - 56 = 25$ ⇒ $\lambda = (9\pm5)/2$ ⇒ <strong>$\lambda_1 = 7$, $\lambda_2 = 2$</strong>. Kiểm tra: tổng = 9 = vết (3+6), tích = 14 = định thức (18−4) ✔.</p>
@@ -151,7 +151,7 @@ Giải $\lambda^2 - 9\lambda + 14 = 0$: $\Delta = 81 - 56 = 25$ ⇒ $\lambda = (
 <li>Lần 2: $Mx_1 = [3\cdot0{,}530 + 2\cdot0{,}848;\ 2\cdot0{,}530 + 6\cdot0{,}848] = [3{,}286;\ 6{,}148]$; chuẩn $\sqrt{3{,}286^2 + 6{,}148^2} \approx 6{,}971$ ⇒ $x_2 \approx [0{,}471;\ 0{,}882]$.</li></ul>
 <p><strong>Bước 5 – Ước lượng trị riêng.</strong> $\lambda \approx x_2^TMx_2 \approx 6{,}996 \to 7$. Dãy $x_k$ tiến dần về $e_1 = [0{,}447;\ 0{,}894]$ (sai số giảm theo tỉ lệ $\lambda_2/\lambda_1 = 2/7$ mỗi bước).</p>
 <p><strong>Bước 6 – Trị riêng thứ hai bằng power iteration:</strong> “xoá” thành phần đã tìm: $M^* = M - \lambda_1 x x^T$, rồi lặp lại trên $M^*$ ⇒ thu được $\lambda_2 = 2$ và $e_2$.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Sau 2 vòng, x đã gần $e_1 = (0{,}447;\ 0{,}894)$ ⇒ power iteration hội tụ nhanh, đó là lý do dùng nó cho ma trận khổng lồ.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Bài tập slide 22 – giảm M về 1 chiều">
@@ -161,7 +161,7 @@ Giải $\lambda^2 - 9\lambda + 14 = 0$: $\Delta = 81 - 56 = 25$ ⇒ $\lambda = (
       <li data-ans="15.056" data-tol="0.005">$\lambda_2$</li>
       <li data-ans="5.827" data-tol="0.005">Toạ độ mới của hàng 2 [3, 5]</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Thực hiện PCA đầy đủ: tính $M^TM$ → trị riêng/vector riêng → chọn vector của λ lớn nhất → chiếu từng hàng của M lên đó để được toạ độ 1 chiều.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $(M^TM)_{ij}$ = cột i · cột j. Toạ độ mới của hàng $m$ là $m\cdot e_1$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Bài tập ở slide 22 (5 điểm 2D).</p></div><!--/g-->
       <p><strong>Bước 1 – Tính $M^TM$</strong> (2×2, phần tử $(i,j)$ = tích vô hướng cột i và cột j của M). Cột 1 = [1,3,5,0,1], cột 2 = [3,5,3,4,5]:</p>
 <ul><li>$(1,1) = 1+9+25+0+1 = 36$</li>
 <li>$(1,2) = (2,1) = 1\cdot3 + 3\cdot5 + 5\cdot3 + 0\cdot4 + 1\cdot5 = 3+15+15+0+5 = 38$</li>
@@ -179,7 +179,7 @@ $\lambda = 60 \pm \sqrt{3600 - 1580} = 60 \pm \sqrt{2020} = 60 \pm 44{,}944$ ⇒
 <li>[1,5] → 0,4827 + 4,3790 = <strong>4,862</strong></li>
 </ul>
 <p><strong>Bước 5 – Đánh giá.</strong> Tổng trị riêng = 120 = tổng bình phương mọi phần tử của M. Trục mới giữ $104{,}944/120 \approx 87{,}5\%$ “năng lượng” ⇒ mất ~12,5% thông tin khi bỏ chiều thứ hai. Ma trận 5×2 được thay bằng vector 5×1 ở trên.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Mỗi điểm 2D thành một số; thông tin giữ lại bằng tỉ lệ $\lambda_1/(\lambda_1+\lambda_2) \approx 104{,}9/120 \approx 87{,}5\%$.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="SVD: truy vấn trong concept space (file BT.xlsx)">
@@ -191,7 +191,7 @@ $\lambda = 60 \pm \sqrt{3600 - 1580} = 60 \pm \sqrt{2020} = 60 \pm 44{,}944$ ⇒
       <li data-ans="3.0276" data-tol="0.002">(b) Rating dự đoán cho Matrix</li>
       <li data-ans="1.0082" data-tol="0.002">(b) Rating dự đoán cho Titanic</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Dùng V của SVD để (a) chiếu user mới vào concept space ($qV$) và (b) đưa ngược về không gian phim ($q'V^T$) để dự đoán rating những phim chưa xem.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $q' = qV$ (mỗi toạ độ = tích vô hướng q với một cột của V); $q'' = q'V^T$ (mỗi phim nhận toạ độ concept × trọng số của phim đó).</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> V lấy từ file BT.xlsx của thầy: trọng số 0,58 ≈ $1/\sqrt3$ (3 phim Sci-fi) và 0,71 ≈ $1/\sqrt2$ (2 phim Romance) vì mỗi cột của V có độ dài 1.</p></div><!--/g-->
       <p><strong>Ý nghĩa.</strong> Cột của V là “concept”: cột 1 có trọng số 0,58 ở 3 phim khoa học viễn tưởng (Sci-fi), cột 2 có 0,71 ở 2 phim tình cảm (Romance). Nhân $qV$ = chiếu user vào concept space; nhân tiếp $V^T$ = đưa ngược về không gian phim để dự đoán.</p>
 <p><strong>(a) Bước 1 – Tính $q' = qV$.</strong> Mỗi toạ độ là tích vô hướng q với một cột V:</p>
 <ul><li>Sci-fi: $4\cdot0{,}58 + 5\cdot0{,}58 + 0\cdot0{,}58 + 0\cdot0 + 2\cdot0 = 2{,}32 + 2{,}90 = 5{,}22$.</li>
@@ -202,13 +202,13 @@ $\lambda = 60 \pm \sqrt{3600 - 1580} = 60 \pm \sqrt{2020} = 60 \pm 44{,}944$ ⇒
 <li>Casablanca, Titanic: $5{,}22\cdot0 + 1{,}42\cdot0{,}71 = $ <strong>1,0082</strong>.</li></ul>
 <p>⇒ $q'' = [3{,}0276;\ 3{,}0276;\ 3{,}0276;\ 1{,}0082;\ 1{,}0082]$. Diễn giải: user chưa xem Star Wars nhưng được dự đoán ≈ 3,03 vì cùng concept Sci-fi với Matrix, Alien ⇒ nên gợi ý Star Wars; Casablanca chỉ ≈ 1,01.</p>
 <p><strong>(c) $q = [0,3,0,0,4]$.</strong> Sci-fi: $3\cdot0{,}58 = 1{,}74$; Romance: $4\cdot0{,}71 = 2{,}84$ ⇒ $q' = [1{,}74;\ 2{,}84]$. Ngược lại: 3 phim Sci-fi: $1{,}74\cdot0{,}58 = 1{,}0092$; 2 phim Romance: $2{,}84\cdot0{,}71 = 2{,}0164$ ⇒ $q'' = [1{,}0092;\ 1{,}0092;\ 1{,}0092;\ 2{,}0164;\ 2{,}0164]$ – user này thiên Romance, nên gợi ý Casablanca.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> $q''$ cho điểm cả những phim user chưa xem ⇒ đây chính là cách SVD gợi ý: thích Alien thì Matrix, Star Wars cũng được điểm cao.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Bài tập Leslie (slide 62)">
     <div class="stem">Leslie chấm Alien = 5, Titanic = 2 ⇒ $q = [0, 5, 0, 0, 2]$ trong “movie space”. Dùng V như bài trên, tìm biểu diễn của Leslie trong concept space và dự đoán Leslie thích các phim khác thế nào.</div>
     <ul class="checks"><li data-ans="2.9,1.42">Biểu diễn concept (2 số)</li></ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Áp dụng truy vấn concept space cho một user cụ thể: chiếu vào concept → đọc sở thích → chiếu ngược để dự đoán.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $qV$ = [Sci-fi, Romance]; dự đoán phim j = $\sum_k (qV)_k V_{jk}$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ví dụ slide 62: Leslie chấm một phim Sci-fi và một phim Romance để thấy user có cả hai sở thích.</p></div><!--/g-->
       <p><strong>Bước 1 – Vector truy vấn.</strong> Thứ tự phim (Matrix, Alien, Star Wars, Casablanca, Titanic) ⇒ Leslie $q = [0, 5, 0, 0, 2]$.</p>
 <p><strong>Bước 2 – Chiếu vào concept space $qV$:</strong></p>
 <ul><li>Sci-fi: $0\cdot0{,}58 + 5\cdot0{,}58 + 0\cdot0{,}58 = 2{,}9$.</li>
@@ -219,7 +219,7 @@ $\lambda = 60 \pm \sqrt{3600 - 1580} = 60 \pm \sqrt{2020} = 60 \pm 44{,}944$ ⇒
 <li>Casablanca, Titanic: $1{,}42\cdot0{,}71 = 1{,}008$.</li></ul>
 <p>⇒ $[1{,}682;\ 1{,}682;\ 1{,}682;\ 1{,}008;\ 1{,}008]$.</p>
 <p><strong>Bước 4 – Kết luận.</strong> Trong các phim Leslie chưa xem, Matrix và Star Wars (≈ 1,68) được dự đoán thích hơn Casablanca (≈ 1,01) ⇒ gợi ý Matrix/Star Wars. Ý nghĩa của bài: trong movie space Leslie và một user chỉ xem Matrix có tích vô hướng = 0 (không chung phim), nhưng trong concept space cả hai đều có toạ độ Sci-fi dương ⇒ so sánh được.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Leslie = [2,9; 1,42]: thiên về Sci-fi nhưng cũng thích Romance ⇒ dự đoán Matrix, Star Wars ≈ 1,68; Casablanca ≈ 1,01.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Năng lượng SVD & lỗi tái tạo">
@@ -229,7 +229,7 @@ $\lambda = 60 \pm \sqrt{3600 - 1580} = 60 \pm \sqrt{2020} = 60 \pm 44{,}944$ ⇒
       <li data-ans="0.9930" data-tol="0.002" data-show="99,3%">(a) Năng lượng k = 2 (tỉ lệ)</li>
       <li data-ans="1.3" data-tol="0.01">(c) $\|A-B\|_F$</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Áp quy tắc 80–90% năng lượng để chọn k, rồi tính lỗi của phần bị bỏ.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Tỉ lệ $= \sum_{i\le k}\sigma_i^2 / \sum\sigma_i^2$; $\|A-B\|_F = \sqrt{\sum_{i&gt;k}\sigma_i^2}$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> σ = [12,4; 9,5; 1,3] lấy từ ví dụ users–movies trong slide.</p></div><!--/g-->
       <p><strong>Định nghĩa.</strong> “Năng lượng” của SVD = tổng bình phương các giá trị kỳ dị $\sum\sigma_i^2$ (= $\|A\|_F^2$). Giữ k thành phần đầu thì giữ được tỉ lệ $\sum_{i\le k}\sigma_i^2 / \sum_i\sigma_i^2$.</p>
 <p><strong>Bước 1 – Bình phương:</strong> $12{,}4^2 = 153{,}76$; $9{,}5^2 = 90{,}25$; $1{,}3^2 = 1{,}69$. Tổng $= 245{,}70$.</p>
 <p><strong>Bước 2 – (a) Tỉ lệ năng lượng.</strong></p>
@@ -237,7 +237,7 @@ $\lambda = 60 \pm \sqrt{3600 - 1580} = 60 \pm \sqrt{2020} = 60 \pm 44{,}944$ ⇒
 <li>k = 2: $(153{,}76 + 90{,}25)/245{,}70 = 244{,}01/245{,}70 = 0{,}993$ ⇒ <strong>99,3%</strong>.</li></ul>
 <p><strong>Bước 3 – (b) Chọn k.</strong> Quy tắc: giữ số thành phần nhỏ nhất sao cho năng lượng đạt 80–90%. k = 1 mới 62,6% (chưa đạt) ⇒ chọn <strong>k = 2</strong> (99,3%), tương ứng hai concept Sci-fi và Romance; bỏ $\sigma_3 = 1{,}3$ (chủ yếu là nhiễu).</p>
 <p><strong>Bước 4 – (c) Lỗi tái tạo.</strong> Định lý: với B là xấp xỉ hạng k tốt nhất (cắt SVD), $\|A-B\|_F = \sqrt{\sum_{i>k}\sigma_i^2}$. Với k = 2: $\|A-B\|_F = \sqrt{\sigma_3^2} = \sqrt{1{,}69} = $ <strong>1,3</strong>.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> k = 2 giữ ≈ 99,3% năng lượng; σ₃ = 1,3 gần như là nhiễu ⇒ bỏ đi chỉ gây lỗi 1,3.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="CUR – xác suất chọn cột/hàng">
@@ -248,7 +248,7 @@ $\lambda = 60 \pm \sqrt{3600 - 1580} = 60 \pm \sqrt{2020} = 60 \pm 44{,}944$ ⇒
       <li data-ans="0.185" data-tol="0.02">(b) P(cột Titanic)</li>
       <li data-ans="0.3086" data-tol="0.01">(c) P(hàng [5,5,5,0,0])</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Tính các xác suất lấy mẫu của CUR và hệ số chia, theo đúng thứ tự: tổng năng lượng → năng lượng từng cột/hàng → chia.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $P_j = \sum_i a_{ij}^2 / \|A\|_F^2$ (tương tự cho hàng). Cột được chọn chia cho $\sqrt{cP_j}$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ma trận users–movies của slide (rank 2, có khối Sci-fi và khối Romance).</p></div><!--/g-->
       <p><strong>Nguyên tắc CUR.</strong> Lấy mẫu cột/hàng với xác suất tỉ lệ với “năng lượng” của nó: $P(\text{cột } j) = \sum_i a_{ij}^2 / \|A\|_F^2$, tương tự cho hàng.</p>
 <p><strong>Bước 1 – (a) $\|A\|_F^2$</strong> = tổng bình phương mọi phần tử. Bốn hàng đầu (3 số khác 0 mỗi hàng): $3\cdot1 + 3\cdot9 + 3\cdot16 + 3\cdot25 = 3 + 27 + 48 + 75 = 153$. Ba hàng sau (2 số mỗi hàng): $2\cdot16 + 2\cdot25 + 2\cdot4 = 32 + 50 + 8 = 90$. Tổng = <strong>243</strong>.</p>
 <p><strong>Bước 2 – (b) Xác suất cột.</strong></p>
@@ -258,10 +258,10 @@ $\lambda = 60 \pm \sqrt{3600 - 1580} = 60 \pm \sqrt{2020} = 60 \pm 44{,}944$ ⇒
 <p><strong>Bước 3 – (c) Hàng [5,5,5,0,0].</strong> Năng lượng $= 25\cdot3 = 75$ ⇒ $P = 75/243 \approx$ <strong>0,309</strong> – lớn nhất trong 7 hàng nên dễ bị chọn trùng nhiều lần.</p>
 <p><strong>Bước 4 – (d) Chuẩn hoá cột được chọn.</strong> Để kỳ vọng đúng, cột chọn được chia cho $\sqrt{c\cdot P(j)}$: $\sqrt{2\cdot0{,}210} = \sqrt{0{,}420} \approx$ <strong>0,648</strong>, tức nhân cột với $1/0{,}648 \approx 1{,}54$. Ví dụ cột Matrix [1,3,4,5,0,0,0] → [1,54; 4,63; 6,17; 7,72; 0; 0; 0].</p>
 <p><strong>Bước 5 – Phần còn lại của CUR.</strong> Làm tương tự cho r hàng (chia $\sqrt{r\cdot P(i)}$) được R. W = giao các hàng/cột đã chọn (r × c); tính SVD $W = XZY^T$ rồi $U = W^+ = YZ^+X^T$ (giả nghịch đảo: $Z^+_{ii} = 1/Z_{ii}$ nếu $Z_{ii}\ne0$, ngược lại 0; slide bài giảng ghi $U = W^+$, PDF ôn tập tr.25 ghi $U = Y(Z^+)^2X^T$). Kết quả $A \approx C\,U\,R$.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Cột/hàng nhiều năng lượng dễ được chọn hơn; việc chia $\sqrt{cP_j}$ giúp kết quả không bị lệch về những cột đó.</p><!--/m--></div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Chọn kỹ thuật giảm chiều cho ứng dụng" data-tag="Ứng dụng"><div class="stem">Một hệ thống có ma trận user × sản phẩm 10 triệu × 1 triệu, rất thưa. (a) Nên dùng SVD hay CUR để giảm chiều? Giải thích. (b) Nêu một ứng dụng khác của giảm chiều.</div><div class="sol">
+  <!--app-ex--><div class="ex" data-title="Chọn kỹ thuật giảm chiều cho ứng dụng" data-tag="Ứng dụng"><div class="stem">Một hệ thống có ma trận user × sản phẩm 10 triệu × 1 triệu, rất thưa. (a) Nên dùng SVD hay CUR để giảm chiều? Giải thích. (b) Nêu một ứng dụng khác của giảm chiều.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> So sánh SVD với CUR theo đặc điểm dữ liệu cụ thể (rất lớn, rất thưa), rồi kết luận có lý do.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> SVD: lỗi nhỏ nhất nhưng U, V <em>dày đặc</em> (mất tính thưa), tốn bộ nhớ; concept khó diễn giải. CUR: C, R là cột/hàng thật nên vẫn thưa, dễ diễn giải; lỗi lớn hơn một chút [PDF tr.27–28].</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> 10 triệu × 1 triệu là cỡ ma trận thương mại điện tử thật ($10^{13}$ ô).</p></div><!--/g-->
       <p><strong>(a) Bước 1 – Đặc điểm dữ liệu.</strong> Ma trận $10^7 \times 10^6 = 10^{13}$ ô nhưng mỗi user chỉ tương tác vài trăm sản phẩm ⇒ rất thưa (phần lớn = 0). Lưu dạng thưa chỉ tốn bộ nhớ cho các số khác 0.</p>
 <p><strong>Bước 2 – So sánh hai phương pháp:</strong></p>
 <ul><li><strong>SVD</strong> $A \approx U\Sigma V^T$: xấp xỉ hạng k <em>tối ưu</em> (lỗi nhỏ nhất). Nhưng U ($10^7\times k$), V ($10^6\times k$) là ma trận <strong>đặc</strong> (hầu như không có số 0) dù A thưa ⇒ tốn bộ nhớ, chi phí tính lớn; các concept là tổ hợp tuyến tính khó diễn giải.</li>
@@ -272,7 +272,7 @@ $\lambda = 60 \pm \sqrt{3600 - 1580} = 60 \pm \sqrt{2020} = 60 \pm 44{,}944$ ⇒
 <li>Trực quan hoá dữ liệu nhiều chiều xuống 2D/3D để quan sát cụm.</li>
 <li>Phát hiện bất thường: dữ liệu bất thường có lỗi tái tạo cao khi chiếu xuống không gian chiều thấp.</li>
 <li>Tìm concept ẩn trong văn bản (LSI = SVD trên ma trận từ × tài liệu).</li></ul>
-    </div></div><!--/app-ex-->
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Dữ liệu càng thưa và càng lớn thì CUR càng có lợi hơn SVD.</p><!--/m--></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

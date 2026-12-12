@@ -136,7 +136,7 @@
       <li data-ans="0.1175" data-tol="0.01">(a) FP với k = 1</li>
       <li data-ans="0.0489" data-tol="0.02">(b) FP với k = 2</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Tính tỉ lệ false positive theo công thức “ném phi tiêu”, cho k = 1, 2 và k tối ưu, để thấy thêm hàm băm lúc đầu giúp giảm FP.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $P(\text{bit}=1) \approx 1 - e^{-km/n}$; FP $\approx (1-e^{-km/n})^k$. k tối ưu ≈ $\frac nm \ln 2$ (bổ sung ngoài slide).</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> m = 1 tỷ email, n = 8 tỷ bit (1 byte/email) là số của slide 47.</p></div><!--/g-->
       <p><strong>Bước 1 – Ký hiệu (theo slide).</strong> $m$ = số phần tử của S = $10^9$ email; $n$ = số bit của mảng = $8\cdot10^9$; $k$ = số hàm băm. Một email lạ (không thuộc S) bị nhận nhầm (false positive) khi <em>cả k</em> bit mà nó băm tới đều đang là 1.</p>
 <p><strong>Bước 2 – Mô hình “ném phi tiêu”.</strong> Ném $y$ phi tiêu ngẫu nhiên vào $x$ mục tiêu: một mục tiêu không bị trúng phi tiêu nào với xác suất $(1-1/x)^y = \big((1-1/x)^x\big)^{y/x} \approx e^{-y/x}$ (vì $(1-1/x)^x \to 1/e$). Ở đây mục tiêu = bit, phi tiêu = (số phần tử) × (số hàm băm) = $km$.</p>
 <p><strong>Bước 3 – (a) k = 1.</strong> $y = 10^9$, $x = 8\cdot10^9$ ⇒ $y/x = 1/8$.
@@ -144,7 +144,7 @@ P(bit = 0) $= e^{-1/8} \approx 0{,}8825$ ⇒ P(bit = 1) $= 1 - 0{,}8825 =$ <stro
 <p><strong>Bước 4 – (b) k = 2.</strong> Số phi tiêu $2\cdot10^9$ ⇒ $y/x = 2/8 = 1/4$. P(bit = 0) $= e^{-1/4} \approx 0{,}7788$ ⇒ tỉ lệ bit 1 $= 0{,}2212$. Email lạ phải trúng 2 bit đều là 1: FP $= 0{,}2212^2 \approx$ <strong>0,0489</strong> – giảm hơn một nửa so với k = 1.</p>
 <p><strong>Bước 5 – (c) k tối ưu.</strong> Công thức tổng quát FP $= (1-e^{-km/n})^k$, cực tiểu tại $k^* = \frac{n}{m}\ln2 = 8\cdot0{,}693 \approx 5{,}5$ ⇒ chọn k = 5 hoặc 6 (nguyên). Tính: k = 5: $(1-e^{-5/8})^5 \approx 0{,}0217$; k = 6: $(1-e^{-6/8})^6 \approx 0{,}0216$ ⇒ FP ≈ <strong>2,2%</strong>.</p>
 <p><strong>Nhận xét.</strong> Tăng k ban đầu giảm FP (phải khớp nhiều bit hơn), nhưng k quá lớn làm mảng đầy bit 1 nên FP tăng trở lại. Bloom filter không bao giờ có false negative: email hợp lệ đã bật đủ k bit của nó.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> k = 1: 11,75%; k = 2: ≈ 4,9%; k tối ưu ≈ 5,5 thì FP ≈ 2%. Mỗi email chỉ tốn 8 bit thay vì lưu cả địa chỉ.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Flajolet–Martin">
@@ -154,7 +154,7 @@ P(bit = 0) $= e^{-1/8} \approx 0{,}8825$ ⇒ P(bit = 1) $= 1 - 0{,}8825 =$ <stro
       <li data-ans="16" data-tol="0">(b) Ước lượng $2^R$</li>
       <li data-ans="7" data-tol="0">(c) Số phân biệt thật</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Chạy tay FM: băm → đổi nhị phân 5 bit → đếm số 0 ở cuối → lấy max R → ước lượng $2^R$, rồi so với giá trị thật.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> tail = số 0 liên tiếp ở cuối; ước lượng $= 2^R$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Luồng trong slide; có phần tử lặp (1 và 5) để thấy chúng không làm thay đổi kết quả.</p></div><!--/g-->
       <p><strong>Ý tưởng FM.</strong> Băm mỗi phần tử ra chuỗi bit; “tail length” r(a) = số bit 0 liên tiếp ở cuối (bên phải). Có xác suất $2^{-r}$ để một giá trị băm có tail ≥ r, nên nếu thấy tail lớn nhất R thì số phần tử phân biệt khoảng $2^R$. Phần tử lặp lại cho cùng giá trị băm nên không làm sai ước lượng.</p>
 <p><strong>Bước 1 – Tính h(x) = (3x+7) mod 32:</strong> 3 → 16; 1 → 10; 4 → 19; 5 → 22; 9 → 34 mod 32 = 2; 2 → 13; 6 → 25 (phần tử 1 và 5 lặp lại cho cùng kết quả).</p>
 <p><strong>Bước 2 – Đổi 5 bit và đếm số 0 cuối:</strong></p>
@@ -168,7 +168,7 @@ P(bit = 0) $= e^{-1/8} \approx 0{,}8825$ ⇒ P(bit = 1) $= 1 - 0{,}8825 =$ <stro
 <p><strong>Bước 3 – (b) Ước lượng.</strong> R = max tail = <strong>4</strong> (từ phần tử 3) ⇒ $\hat m = 2^R = 2^4 =$ <strong>16</strong>. (Phiên bản có hệ số hiệu chỉnh $\varphi \approx 0{,}77351$: $16/0{,}77351 \approx 20{,}7$.)</p>
 <p><strong>Bước 4 – (c) So sánh.</strong> Giá trị phân biệt thật: {3, 1, 4, 5, 9, 2, 6} = <strong>7</strong>. Ước lượng 16 lệch hơn gấp đôi vì chỉ dùng <em>một</em> hàm băm: $2^R$ chỉ nhận các giá trị 1, 2, 4, 8, 16… và một phần tử “may mắn” có tail dài đẩy ước lượng lên rất cao.</p>
 <p><strong>Cách khắc phục:</strong> dùng nhiều hàm băm, chia thành nhóm; lấy <em>trung bình</em> trong mỗi nhóm rồi lấy <em>trung vị</em> các nhóm (median of means) – trung bình làm mượt, trung vị chống giá trị ngoại lai; hoặc dùng HyperLogLog.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> 16 so với 7 ⇒ một hàm băm không tin cậy; cần nhiều hàm băm và gộp bằng trung vị/trung bình.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Count-Min sketch">
@@ -178,7 +178,7 @@ P(bit = 0) $= e^{-1/8} \approx 0{,}8825$ ⇒ P(bit = 1) $= 1 - 0{,}8825 =$ <stro
       <li data-ans="2" data-tol="0">(b) Ước lượng b</li>
       <li data-ans="1" data-tol="0">(b) Ước lượng c</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Mô phỏng bảng đếm, rồi ước lượng và tìm phần tử bị đếm dư (so với tần suất thật).</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Cập nhật ô $h_i(x)$ ở mọi hàng; ước lượng = min các ô; dư = ước lượng − thật.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Bảng 2×3 nhỏ có va chạm cố ý.</p></div><!--/g-->
       <p><strong>Nguyên tắc Count-Min.</strong> Có d hàng, mỗi hàng một hàm băm và w bộ đếm. Khi phần tử x đến: ở mỗi hàng i, tăng ô $h_i(x)$ thêm 1. Truy vấn tần suất x = <em>min</em> các ô $h_i(x)$ trên các hàng (vì ô có thể bị phần tử khác cộng dồn vào nên chỉ có thể dư, lấy min là ít dư nhất).</p>
 <p><strong>Bước 1 – Tần suất thật:</strong> luồng a, b, a, c, a, b ⇒ a = 3, b = 2, c = 1.</p>
 <p><strong>Bước 2 – Cập nhật từng phần tử</strong> (bảng bắt đầu toàn 0): mỗi lần a đến cộng ô [1][0] và [2][2]; b cộng [1][1] và [2][2]; c cộng [1][0] và [2][1].</p>
@@ -193,7 +193,7 @@ P(bit = 0) $= e^{-1/8} \approx 0{,}8825$ ⇒ P(bit = 1) $= 1 - 0{,}8825 =$ <stro
 <li>c: hàng 1 cột 0 = 4, hàng 2 cột 1 = 1 ⇒ min(4, 1) = <strong>1</strong>.</li></ul>
 <p><strong>Bước 4 – (c) Đếm dư.</strong> a ước lượng 4 &gt; thật 3: ở hàng 1, a đụng c (cùng cột 0); ở hàng 2, a đụng b (cùng cột 2) ⇒ hàng nào cũng bị cộng dư, min vẫn dư 1. b và c chính xác vì có ít nhất một hàng không bị đụng.</p>
 <p><strong>Kết luận.</strong> Count-Min chỉ đếm <em>dư</em>, không bao giờ thiếu; tăng số cột w giảm va chạm, tăng số hàng d tăng khả năng có một hàng “sạch”.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ước lượng luôn ≥ giá trị thật; phần tử bị đụng ô ở mọi hàng thì bị đếm dư.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Reservoir sampling, time skew & cửa sổ">
@@ -203,7 +203,7 @@ P(bit = 0) $= e^{-1/8} \approx 0{,}8825$ ⇒ P(bit = 1) $= 1 - 0{,}8825 =$ <stro
       <li data-ans="3.5" data-tol="0.001">(b) Time skew (giây)</li>
       <li data-ans="5" data-tol="0">(c) Số cửa sổ trượt chứa một sự kiện</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Ba câu nhỏ về luồng dữ liệu: xác suất của reservoir, độ trễ thời gian, số cửa sổ chứa một sự kiện.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Reservoir: phần tử thứ n được giữ với xác suất $s/n$; sau n phần tử, mọi phần tử đều có xác suất $s/n$. Time skew = thời điểm xử lý − thời điểm sự kiện. Sliding window: số cửa sổ = độ dài / bước trượt; tumbling = 1.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Số do người soạn đặt cho dễ tính (10/50, 10 phút/2 phút).</p></div><!--/g-->
       <p><strong>(a) Reservoir sampling.</strong> Thuật toán: giữ s phần tử đầu; với phần tử thứ n (n &gt; s), giữ nó với xác suất $s/n$, nếu giữ thì thay ngẫu nhiên một phần tử trong reservoir.</p>
 <ul><li>Phần tử thứ 50: xác suất được giữ $= s/n = 10/50 =$ <strong>0,2</strong>.</li>
 <li>Phần tử thứ 7: tính chất của thuật toán (chứng minh quy nạp) là sau khi thấy n phần tử, <em>mọi</em> phần tử đã thấy nằm trong mẫu với cùng xác suất $s/n$. Kiểm tra quy nạp: giả sử sau n−1 phần tử, xác suất là $s/(n-1)$. Ở bước n, phần tử cũ bị đẩy ra khi phần tử mới được giữ ($s/n$) và chọn đúng nó để thay ($1/s$) ⇒ xác suất bị đẩy $= 1/n$ ⇒ còn lại: $\frac{s}{n-1}\cdot\frac{n-1}{n} = \frac{s}{n}$. Vậy phần tử thứ 7 cũng có xác suất $10/50 =$ <strong>0,2</strong>.</li></ul>
@@ -211,12 +211,12 @@ P(bit = 0) $= e^{-1/8} \approx 0{,}8825$ ⇒ P(bit = 1) $= 1 - 0{,}8825 =$ <stro
 <p><strong>(c) Cửa sổ.</strong></p>
 <ul><li>Sliding window dài 10 phút, mỗi 2 phút mở một cửa sổ mới ⇒ ở mọi thời điểm có $10/2 =$ <strong>5</strong> cửa sổ đang “mở” chồng lấn nhau, nên mỗi sự kiện thuộc 5 cửa sổ. Ví dụ sự kiện lúc 10:09 thuộc các cửa sổ bắt đầu 10:00, 10:02, 10:04, 10:06, 10:08.</li>
 <li>Tumbling window 10 phút: các cửa sổ nối tiếp không chồng lấn [10:00–10:10), [10:10–10:20)… ⇒ mỗi sự kiện thuộc đúng <strong>1</strong> cửa sổ.</li></ul>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Phần tử thứ 50 và thứ 7 đều có xác suất 0,2 ⇒ mẫu ngẫu nhiên đều. Skew 3,5 s; mỗi sự kiện nằm trong 5 cửa sổ trượt nhưng chỉ 1 cửa sổ tumbling.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Thiết kế hệ thống tưới tiêu thông minh">
     <div class="stem">Thiết kế kiến trúc streaming cho hệ thống tưới thông minh: cảm biến độ ẩm đất, nhiệt độ; bơm nước; phân tích tức thời và phân tích theo lô. Chỉ rõ các tầng (collection, message queuing, analysis, lưu trữ, data access), vai trò edge/fog/cloud và chọn delivery semantics cho lệnh bật bơm.</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu thiết kế: đi theo dòng dữ liệu qua từng tầng của kiến trúc streaming; mỗi tầng nói làm gì, công nghệ gì, vì sao.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Các tầng: collection → message queuing → analysis (stream + batch) → storage → data access. Edge xử lý khẩn cấp tại chỗ, fog gom vùng, cloud phân tích dài hạn. Lệnh điều khiển bơm cần exactly-once (hoặc at-least-once với lệnh idempotent).</p></div><!--/g-->
       <p><strong>Cách làm:</strong> đi theo dòng dữ liệu từ cảm biến đến người dùng, mỗi tầng nói rõ <em>làm gì – công nghệ – vì sao</em>.</p>
 <ol>
 <li><strong>Data source + Edge.</strong> Cảm biến độ ẩm/nhiệt gửi số liệu theo kiểu one-way (MQTT, gói nhỏ, tiết kiệm pin) tới gateway ngoài ruộng. Gateway là <em>edge node</em>: lọc nhiễu, và nếu độ ẩm dưới ngưỡng khẩn cấp thì bật bơm <em>ngay tại chỗ</em> – độ trễ thấp nhất, vẫn chạy khi mất Internet.</li>
@@ -230,10 +230,10 @@ P(bit = 0) $= e^{-1/8} \approx 0{,}8825$ ⇒ P(bit = 1) $= 1 - 0{,}8825 =$ <stro
 </ol>
 <p><strong>Edge / fog / cloud:</strong> edge – phản ứng tức thời, dữ liệu thô; fog (máy chủ cấp trang trại) – tổng hợp nhiều gateway, cửa sổ ngắn; cloud – lưu trữ dài hạn, học máy.</p>
 <p><strong>Delivery semantics cho lệnh bật bơm.</strong> At-most-once có thể mất lệnh (cây thiếu nước) ⇒ không chọn. Chọn <em>at-least-once</em> + thao tác <em>idempotent</em>: lệnh dạng “đặt bơm khu A = ON đến 10:30” – nhận 2 lần vẫn cho cùng kết quả (khác với “bật thêm 5 phút” – nhận trùng sẽ tưới gấp đôi). Hoặc exactly-once nếu hệ thống hỗ trợ (Kafka Streams/Flink checkpoint).</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ý ăn điểm: đủ tầng, phân vai edge/fog/cloud, và chọn delivery semantics có lý do (bật bơm hai lần hay không bật đều gây hại).</p><!--/m--></div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Ứng dụng Bloom filter (không dùng ví dụ spam)" data-tag="Ứng dụng"><div class="stem">Thầy sẽ hỏi ứng dụng Bloom filter và đánh giá hiệu quả; dùng lại ví dụ spam mail sẽ <strong>không có điểm</strong> [B5 13:30]. Hãy cho một ứng dụng, mô tả cách làm, ưu điểm và hạn chế.</div><div class="sol">
+  <!--app-ex--><div class="ex" data-title="Ứng dụng Bloom filter (không dùng ví dụ spam)" data-tag="Ứng dụng"><div class="stem">Thầy sẽ hỏi ứng dụng Bloom filter và đánh giá hiệu quả; dùng lại ví dụ spam mail sẽ <strong>không có điểm</strong> [B5 13:30]. Hãy cho một ứng dụng, mô tả cách làm, ưu điểm và hạn chế.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu ứng dụng: thầy không chấm ví dụ spam [B5 13:30]. Trình bày bài toán membership → cách làm Bloom → hiệu quả (có số) → hạn chế.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Bộ nhớ n bit cho m phần tử; FP $\approx (1-e^{-km/n})^k$; không có false negative; kiểm tra O(k), không phụ thuộc m.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ví dụ danh sách đen ngân hàng của thầy [B5 14:40].</p></div><!--/g-->
       <p><strong>Lưu ý đề:</strong> ví dụ spam mail <strong>không được điểm</strong> [B5 13:30] – phải chọn ứng dụng khác và nói được hiệu quả.</p>
 <p><strong>Bước 1 – Chọn ứng dụng (ví dụ của thầy): blacklist nợ xấu chia sẻ giữa các ngân hàng</strong> theo số CCCD [B5 14:40]. Mỗi ngân hàng muốn biết khách có nợ xấu ở ngân hàng khác không, nhưng không được gửi danh sách khách hàng cho nhau.</p>
 <p><strong>Bước 2 – Cách làm.</strong></p>
@@ -247,7 +247,7 @@ P(bit = 0) $= e^{-1/8} \approx 0{,}8825$ ⇒ P(bit = 1) $= 1 - 0{,}8825 =$ <stro
 <li>Kiểm tra O(k) – hằng số, không phụ thuộc kích thước danh sách.</li></ul>
 <p><strong>Bước 4 – Ưu / nhược.</strong> Ưu: nhanh, nhỏ, <em>không có false negative</em> (người nợ xấu không lọt), chia sẻ không lộ dữ liệu gốc. Nhược: có false positive (khách tốt bị nghi – xử lý bằng kiểm tra lại); không xoá được phần tử (khi khách trả hết nợ) trừ khi dùng counting Bloom filter tốn bộ nhớ hơn [B5 16:12]; giảm FP bằng tăng n, chọn k phù hợp.</p>
 <p class="muted">Ứng dụng khác (gợi ý của người soạn): crawler kiểm tra URL đã thăm; kiểm tra username đã tồn tại; trình duyệt chặn URL độc hại; whitelist thành viên đã đóng phí.</p>
-    </div></div><!--/app-ex-->
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Chia sẻ được danh sách mà không lộ CCCD, tra cứu tức thì; FP được xử lý bằng bước kiểm tra lại.</p><!--/m--></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

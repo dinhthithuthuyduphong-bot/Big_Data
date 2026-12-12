@@ -61,13 +61,13 @@
     </svg>
     <figcaption>y → y, a; a → y, m; m → a</figcaption>
   </figure>
-  <div class="callout ex"><span class="ct">📘 Ví dụ y, a, m</span>
+  <div class="callout ex"><span class="ct">📘 Ví dụ y, a, m</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Viết PageRank thành hệ phương trình “flow”: mỗi trang chia đều điểm của nó cho các trang nó trỏ tới.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $r_j = \sum_{i\to j} \dfrac{r_i}{d_i}$ ($d_i$ = số out-link của i), cộng ràng buộc $\sum r = 1$ để có nghiệm duy nhất.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Đồ thị 3 trang y, a, m của slide – đủ nhỏ để giải tay.</p></div><!--/g-->
     y có 2 out-link (y, a); a có 2 (y, m); m có 1 (a).
     $$r_y = \frac{r_y}{2} + \frac{r_a}{2},\qquad r_a = \frac{r_y}{2} + r_m,\qquad r_m = \frac{r_a}{2}$$
     3 phương trình nhưng không có hằng số ⇒ vô số nghiệm tỉ lệ nhau. Thêm ràng buộc $r_y + r_a + r_m = 1$:
     <ol class="steps"><li>Phương trình 1 ⇒ $r_y/2 = r_a/2$ ⇒ $r_y = r_a$.</li><li>Phương trình 3 ⇒ $r_m = r_a/2$.</li><li>$r_a + r_a + r_a/2 = 1$ ⇒ $r_a = 2/5$ ⇒ $r_y = 2/5$, $r_m = 1/5$.</li></ol>
     Khử Gauss ổn với ví dụ nhỏ, nhưng không dùng được với hàng tỷ trang ⇒ cần cách khác.
-  </div>
+  <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> a nhận điểm từ cả y và toàn bộ m nên cao nhất cùng y (2/5); m chỉ nhận nửa điểm của a nên thấp nhất (1/5). Đồ thị lớn không giải tay được ⇒ cần power iteration.</p><!--/m--></div>
 </section>
 
 <section class="card">
@@ -77,10 +77,10 @@
     Nếu $i \to j$ thì $M_{ji} = 1/d_i$, ngược lại 0. <em>Cột i</em> = cách trang i chia phiếu ⇒ mỗi cột tổng bằng 1. Vector hạng r có $\sum_i r_i = 1$. Phương trình flow trở thành:
     $$r = M\cdot r$$
   </div>
-  <div class="callout ex"><span class="ct">📘 M cho ví dụ y, a, m</span>
+  <div class="callout ex"><span class="ct">📘 M cho ví dụ y, a, m</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Chuyển đồ thị thành ma trận M để tính bằng phép nhân ma trận.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $M_{ij} = 1/d_j$ nếu j → i, ngược lại 0. Cột = trang nguồn; mỗi cột cộng bằng 1 (column stochastic).</p></div><!--/g-->
     $$M = \begin{array}{c|ccc} &amp; y &amp; a &amp; m\\\hline y &amp; 1/2 &amp; 1/2 &amp; 0\\ a &amp; 1/2 &amp; 0 &amp; 1\\ m &amp; 0 &amp; 1/2 &amp; 0\end{array}$$
     Đọc theo cột: y chia ½ cho y, ½ cho a; a chia ½ cho y, ½ cho m; m cho hết cho a.
-  </div>
+  <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Phương trình flow trở thành $r = Mr$: r là vector riêng của M ứng với λ = 1.</p><!--/m--></div>
   <p><strong>Ý nghĩa đại số:</strong> $r = Mr$ nghĩa là r là <strong>vector riêng</strong> của M ứng với trị riêng 1. Vì M stochastic theo cột, không âm, trị riêng lớn nhất của M là 1 ⇒ r là <em>vector riêng chính</em>.</p>
   <h3>Power iteration</h3>
   <ol class="steps">
@@ -89,7 +89,7 @@
     <li>Dừng khi $\|r^{(t+1)} - r^{(t)}\|_1 = \sum_i |r^{(t+1)}_i - r^{(t)}_i| &lt; \varepsilon$. Khoảng 50 vòng là đủ.</li>
   </ol>
   <div class="callout ex">
-<span class="ct">📘 Chạy tay</span>
+<span class="ct">📘 Chạy tay</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Power iteration cho PageRank: nhân M với r nhiều lần cho tới khi r không đổi.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $r^{(t+1)} = Mr^{(t)}$, bắt đầu $r^{(0)} = (1/N, \dots, 1/N)$; dừng khi $\|r^{(t+1)}-r^{(t)}\|_1 &lt; \varepsilon$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Dùng lại đồ thị y, a, m để so với nghiệm (2/5, 2/5, 1/5) đã giải bằng hệ phương trình.</p></div><!--/g-->
 <p>$r^{(t+1)} = Mr^{(t)}$, mỗi trang nhận phần chia từ các trang trỏ vào nó; bắt đầu $r^{(0)} = (1/3, 1/3, 1/3)$.</p>
 <ol class="steps">
 <li>$r^{(1)}$: $r_y = \frac12\cdot\frac13 + \frac12\cdot\frac13 = \frac13$ (nửa của y + nửa của a); $r_a = \frac12\cdot\frac13 + 1\cdot\frac13 = \frac12$ (nửa của y + toàn bộ m); $r_m = \frac12\cdot\frac13 = \frac16$ (nửa của a) ⇒ (1/3, 1/2, 1/6). Tổng = 1 ✔.</li>
@@ -97,7 +97,7 @@
 <li>$r^{(3)}$: $r_y = \frac12(\frac5{12} + \frac13) = \frac38$; $r_a = \frac12\cdot\frac5{12} + \frac14 = \frac{11}{24}$; $r_m = \frac12\cdot\frac13 = \frac16$ ⇒ (3/8, 11/24, 1/6).</li>
 <li>Tiếp tục dao động nhỏ dần → <strong>(2/5, 2/5, 1/5)</strong> – trùng nghiệm khử Gauss.</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> r tiến dần về (0,4; 0,4; 0,2), tổng luôn bằng 1. Cách này dùng được cho hàng tỷ trang.</p><!--/m--></div>
   <h3>Trực giác random surfer</h3>
   <p>Một người lướt web bắt đầu ở trang ngẫu nhiên, mỗi bước bấm ngẫu nhiên một out-link. $r^{(t)}$ = phân phối xác suất người đó đang ở mỗi trang sau t bước; $r^{(t+1)} = Mr^{(t)}$. PageRank = <strong>phân phối dừng (stationary distribution)</strong> – xác suất về lâu dài đang ở mỗi trang. Lý thuyết chuỗi Markov: nếu đồ thị thoả một số điều kiện thì phân phối dừng là <em>duy nhất</em> và luôn đạt được bất kể khởi tạo.</p>
 </section>
@@ -115,14 +115,14 @@
     <dt>Spider trap</dt><dd>Nhóm trang mà <strong>mọi out-link đều nằm trong nhóm</strong> (ví dụ m → m). Người lướt bị kẹt; trap dần <strong>hút hết</strong> độ quan trọng. Về toán không sai (M vẫn stochastic) nhưng kết quả không như mong muốn.</dd>
   </dl>
   <div class="callout ex">
-<span class="ct">📘 Spider trap: m → m</span>
+<span class="ct">📘 Spider trap: m → m</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Cho thấy vấn đề spider trap: một nhóm trang chỉ trỏ vào nhau (ở đây m tự trỏ vào mình) sẽ hút hết điểm.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Vẫn dùng $r = Mr$; quan sát r qua các vòng lặp.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Sửa đồ thị y, a, m: đổi m → a thành m → m.</p></div><!--/g-->
 <p>y → y, a; a → y, m; m → m. Phương trình: $r_y = r_y/2 + r_a/2$; $r_a = r_y/2$; $r_m = r_a/2 + r_m$.</p>
 <ol class="steps">
 <li>Từ (1/3, 1/3, 1/3): $r_y = \frac16+\frac16 = \frac26$; $r_a = \frac16$; $r_m = \frac16 + \frac13 = \frac36$ ⇒ (2/6, 1/6, 3/6).</li>
 <li>Tiếp: $r_y = \frac{2}{12} + \frac1{12} = \frac3{12}$; $r_a = \frac2{12}$; $r_m = \frac1{12} + \frac6{12} = \frac7{12}$ ⇒ (3/12, 2/12, 7/12).</li>
 <li>Mỗi vòng m nhận thêm nhưng không cho ai ⇒ … → (0, 0, 1): m chiếm hết importance.</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> r → (0, 0, 1): m chiếm toàn bộ điểm ⇒ kết quả vô nghĩa ⇒ cần teleport.</p><!--/m--></div>
 </section>
 
 <section class="card">
@@ -143,11 +143,11 @@
     $$A = \beta M + (1-\beta)\left[\frac1N\right]_{N\times N},\qquad r = A\cdot r$$
     (giả sử M đã xử lý dead end). Power iteration vẫn dùng được.
   </div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ β = 0,8 với spider trap m → m</span>
+  <div class="callout ex"><span class="ct">📘 Ví dụ β = 0,8 với spider trap m → m</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Sửa spider trap bằng teleport: với xác suất β đi theo link, với xác suất 1−β nhảy ngẫu nhiên tới một trang bất kỳ.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Google matrix $A = \beta M + (1-\beta)\frac1N \mathbf{1}\mathbf{1}^T$; lặp $r = Ar$. Mỗi ô phần teleport $= (1-\beta)/N = 0{,}2/3 = 1/15$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> β = 0,8 theo slide (thực tế 0,8–0,9) để phân số đẹp (/15).</p></div><!--/g-->
     $$A = 0{,}8\begin{bmatrix}1/2&amp;1/2&amp;0\\1/2&amp;0&amp;0\\0&amp;1/2&amp;1\end{bmatrix} + 0{,}2\begin{bmatrix}1/3&amp;1/3&amp;1/3\\1/3&amp;1/3&amp;1/3\\1/3&amp;1/3&amp;1/3\end{bmatrix} = \begin{bmatrix}7/15&amp;7/15&amp;1/15\\7/15&amp;1/15&amp;1/15\\1/15&amp;7/15&amp;13/15\end{bmatrix}$$
     Cách tính một ô: $A_{yy} = 0{,}8\cdot\frac12 + 0{,}2\cdot\frac13 = 0{,}4 + 0{,}0667 = \frac{7}{15}$; $A_{ay}$ tương tự; $A_{my} = 0 + \frac{1}{15}$.
     <br>Lặp từ (1/3,1/3,1/3): (0,33; 0,20; 0,46) → (0,28; 0,20; 0,52) → (0,26; 0,18; 0,56) → … → <strong>(7/33, 5/33, 21/33)</strong>. m vẫn cao nhất nhưng không còn chiếm 100%.
-  </div>
+  <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> m vẫn cao nhất (≈ 7/11) nhưng y, a không về 0 nữa ⇒ teleport giúp thoát spider trap.</p><!--/m--></div>
 </section>
 
 <section class="card">
@@ -170,14 +170,14 @@
     <dt>Block-stripe</dt><dd>Chia M thành k <strong>stripe</strong>: stripe thứ t chỉ chứa các cạnh có đích thuộc khối t của $r^{new}$. Mỗi khối chỉ đọc stripe của nó. <strong>Chi phí: $|M|(1+\varepsilon) + (k+1)|r|$</strong> (ε: overhead lặp lại source/degree ở nhiều stripe).</dd>
   </dl>
   <div class="callout ex">
-<span class="ct">📘 So sánh</span>
+<span class="ct">📘 So sánh</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> So sánh lượng I/O mỗi vòng của 3 cách cập nhật khi M và r không vừa RAM.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Basic: $|M| + 2|r|$. Block-based: $k|M| + (k+1)|r|$. Block-stripe: $|M|(1+\varepsilon) + (k+1)|r|$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> 1 tỷ trang × 4 byte = 4 GB, mỗi trang ~10 link ⇒ M ≈ 40 GB: số trong slide.</p></div><!--/g-->
 <p>|r| = 4 GB, |M| = 40 GB, RAM chứa 1 GB của $r^{new}$ ⇒ k = 4 khối, ε = 0,1. I/O mỗi vòng:</p>
 <ol class="steps">
 <li><strong>Basic</strong> (giả sử đủ RAM): đọc $r^{old}$ + đọc M + ghi $r^{new}$ = $2|r| + |M| = 8 + 40 =$ <strong>48 GB</strong>.</li>
 <li><strong>Block-based:</strong> mỗi khối phải đọc lại toàn bộ M và $r^{old}$ ⇒ $k|M| + (k+1)|r| = 4\cdot40 + 5\cdot4 = 160 + 20 =$ <strong>180 GB</strong>.</li>
 <li><strong>Block-stripe:</strong> M chia sẵn theo khối đích, mỗi stripe chỉ đọc một lần, tốn thêm ε cho bậc lặp lại ⇒ $|M|(1+\varepsilon) + (k+1)|r| = 44 + 20 =$ <strong>64 GB</strong>.</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Block-stripe (64 GB) gần với basic (48 GB) và hơn hẳn block-based (180 GB) vì M chỉ phải đọc một lần.</p><!--/m--></div>
 </section>
 
 <section class="card">
