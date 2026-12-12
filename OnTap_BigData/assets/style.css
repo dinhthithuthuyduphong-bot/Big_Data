@@ -270,7 +270,7 @@ label.rub input { margin-top: 5px; accent-color: var(--ok); }
 .md td, .md th { text-align: left; vertical-align: top; }
 .callout.app { border-left: 5px solid var(--primary); background: var(--surface); }
 .callout.app .q { margin: 4px 0 8px; }
-.callout.app .tip { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--ok-soft); font-size: .95em; }
+.callout .tip { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--ok-soft); font-size: .95em; }
 
 /* ----- In ấn ----- */
 @media print {

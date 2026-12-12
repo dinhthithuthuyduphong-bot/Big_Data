@@ -174,14 +174,34 @@
     ⇒ <strong>Không có false negative</strong> (đã thêm thì luôn “có”), <strong>có thể có false positive</strong> (các bit tình cờ được phần tử khác bật).
   </div>
   <div class="callout ex">
-<span class="ct">📘 Ví dụ nhỏ</span>
-<p>Mảng 10 bit (vị trí 0–9) ban đầu toàn 0; k = 2 hàm: $h_1(x) = x \bmod 10$, $h_2(x) = 3x \bmod 10$.</p>
+<span class="ct">📘 Ví dụ nhỏ – Bloom filter từng bước (và vì sao làm như vậy)</span>
+<p><strong>Đặt bối cảnh.</strong> Bloom filter luôn có <strong>2 giai đoạn</strong>: (A) <em>nạp</em> tập S đã biết vào mảng bit, (B) <em>hỏi</em> một phần tử z bất kỳ trong luồng “z có thuộc S không?”. Giả sử danh sách đen chỉ có 2 số: <strong>S = {7, 12}</strong> (m = 2). Các số 7, 12, 22, 5 do người soạn chọn để minh hoạ đủ <strong>3 tình huống</strong> có thể xảy ra khi hỏi:</p>
+<ul>
+<li>hỏi phần tử <em>có</em> trong S ⇒ luôn trả lời “có” (không có false negative) → hỏi 7;</li>
+<li>hỏi phần tử <em>không</em> có trong S nhưng trùng bit ⇒ “có” sai (false positive) → hỏi 22;</li>
+<li>hỏi phần tử không có trong S và gặp bit 0 ⇒ “chắc chắn không” → hỏi 5.</li>
+</ul>
+<p><strong>Thông số:</strong> mảng n = 10 bit (vị trí 0–9), ban đầu toàn 0; k = 2 hàm băm $h_1(x) = x \bmod 10$, $h_2(x) = 3x \bmod 10$. “mod 10” = lấy <em>số dư</em> khi chia cho 10 – luôn ra 0…9, đúng bằng số ô của mảng, nên kết quả băm chính là <em>vị trí bit</em>.</p>
+<p><strong>Quy tắc dùng</strong> (mục 5.2 ở trên): <em>Thêm x</em> ⇒ bật bit $h_1(x), h_2(x)$ thành 1. <em>Hỏi z</em> ⇒ “có thể có” nếu <strong>tất cả</strong> bit $h_i(z)$ = 1; chỉ cần <strong>một</strong> bit = 0 ⇒ “chắc chắn không”.</p>
+<p><strong>(A) Giai đoạn nạp S</strong></p>
 <ol class="steps">
-<li><strong>Thêm 7:</strong> $h_1 = 7$, $h_2 = 21 \bmod 10 = 1$ ⇒ bật bit 7 và 1. Mảng: bit {1, 7} = 1.</li>
-<li><strong>Thêm 12:</strong> $h_1 = 2$, $h_2 = 36 \bmod 10 = 6$ ⇒ bật bit 2 và 6. Mảng: bit {1, 2, 6, 7} = 1.</li>
-<li><strong>Kiểm tra 22:</strong> $h_1 = 2$ (đang = 1), $h_2 = 66 \bmod 10 = 6$ (đang = 1) ⇒ cả 2 bit đều 1 ⇒ trả lời “có thể có” – nhưng 22 chưa từng được thêm ⇒ <strong>false positive</strong> (hai bit này do 12 bật).</li>
-<li><strong>Kiểm tra 5:</strong> $h_1 = 5$ ⇒ bit 5 = 0 ⇒ “chắc chắn không” (luôn đúng: nếu 5 đã được thêm thì bit 5 phải là 1).</li>
+<li><strong>Thêm 7.</strong> $h_1(7) = 7 \bmod 10 = 7$; $h_2(7) = 21 \bmod 10 = 1$ (21 = 2·10 + <strong>1</strong>). Bật bit 7 và bit 1.<br>Mảng (vị trí 0→9): <code>0 1 0 0 0 0 0 1 0 0</code> – bit {1, 7} = 1.</li>
+<li><strong>Thêm 12.</strong> $h_1(12) = 12 \bmod 10 = 2$; $h_2(12) = 36 \bmod 10 = 6$. Bật bit 2 và 6.<br>Mảng: <code>0 1 1 0 0 0 1 1 0 0</code> – bit {1, 2, 6, 7} = 1. Nạp xong; từ đây <strong>chỉ giữ mảng 10 bit</strong>, không cần lưu lại 7 và 12.</li>
 </ol>
+<p><strong>(B) Giai đoạn hỏi</strong></p>
+<ol class="steps">
+<li><strong>Hỏi 7</strong> (có trong S). Bit 7 = 1, bit 1 = 1 ⇒ “có” – <strong>đúng</strong>. Bao giờ cũng đúng, vì lúc thêm 7 ta đã bật đúng hai bit này và bit chỉ bật lên chứ không bao giờ tắt ⇒ <strong>không có false negative</strong>.</li>
+<li><strong>Hỏi 22</strong> (không có trong S). $h_1(22) = 2$ → bit 2 = 1; $h_2(22) = 66 \bmod 10 = 6$ → bit 6 = 1. Cả hai bit đều 1 ⇒ trả lời “có thể có” nhưng 22 <strong>không</strong> nằm trong S ⇒ <strong>false positive</strong>. Nguyên nhân: bit 2 và 6 là do <em>12</em> bật, không phải 22. Bloom filter chỉ nhìn bit, không biết ai đã bật bit ⇒ không phân biệt được 12 và 22. (Người soạn chọn 22 vì 22 và 12 có cùng số dư khi chia 10 nên chắc chắn trùng cả hai bit.)</li>
+<li><strong>Hỏi 5</strong> (không có trong S). $h_1(5) = 5$ → bit 5 = 0 ⇒ dừng luôn, “<strong>chắc chắn không</strong>” (không cần tính $h_2$). Lý luận: nếu 5 từng được thêm thì bit 5 đã phải là 1; bit 5 đang là 0 ⇒ 5 chưa từng được thêm.</li>
+</ol>
+<p><strong>Áp công thức để ước lượng tỉ lệ false positive.</strong> Với m = 2, n = 10, k = 2 (thoả $k \le n/m = 5$):</p>
+<ul>
+<li>Số “phi tiêu” ném vào mảng: km = 2·2 = 4. Tỉ lệ một bit vẫn là 0: $e^{-km/n} = e^{-0{,}4} \approx 0{,}670$.</li>
+<li>Tỉ lệ một bit là 1: $1 - 0{,}670 = 0{,}330$.</li>
+<li>False positive cần <em>cả k = 2</em> bit đều 1: $\left(1 - e^{-0{,}4}\right)^2 \approx 0{,}330^2 \approx 0{,}109$ ⇒ khoảng <strong>11%</strong> số phần tử ngoài S bị báo nhầm.</li>
+<li>Đối chiếu thực tế: mảng có 4/10 bit = 1 (công thức dự đoán ≈ 3,3 vì không biết trước hai phần tử có trùng bit hay không). Một z ngẫu nhiên trúng cả hai bit 1 có xác suất khoảng $(4/10)^2 = 0{,}16$ – cùng cỡ với ước lượng.</li>
+</ul>
+<p class="tip">⚠️ <em>Lưu ý của người soạn:</em> hai hàm ở đây đều chỉ phụ thuộc vào x mod 10, nên số nào có cùng số dư với 12 (2, 22, 32…) đều chắc chắn bị báo nhầm. Bloom filter thật dùng các hàm băm <strong>độc lập</strong> và mảng rất lớn (ví dụ 8 tỷ bit cho 1 tỷ email ở công thức bên dưới) để tỉ lệ này nhỏ.</p>
 </div>
   <div class="callout def"><span class="ct">Công thức xác suất (mô hình “ném phi tiêu”)</span>
     Ném y phi tiêu ngẫu nhiên vào x mục tiêu ⇒ P(một mục tiêu không bị trúng) $= (1-\frac1x)^y \approx e^{-y/x}$.
