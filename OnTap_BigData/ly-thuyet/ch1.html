@@ -58,7 +58,7 @@
     <tr><td><strong>Veracity</strong><br>Độ tin cậy</td><td class="l">Dữ liệu có đúng không?</td><td class="l">Chất lượng dữ liệu: nhiễu, thiếu, trùng lặp, mâu thuẫn, tin giả.</td><td class="l">Cảm biến hỏng gửi giá trị vô lý; đánh giá sản phẩm giả.</td></tr>
     <tr><td><strong>Value</strong><br>Giá trị</td><td class="l">Dùng nó để làm gì?</td><td class="l">Biến dữ liệu thành lợi thế kinh doanh – mục tiêu cuối cùng.</td><td class="l">Ví dụ kẹo mút bên dưới.</td></tr>
   </table></div>
-  <div class="callout ex"><span class="ct">📘 Ví dụ kẹo mút: từ dữ liệu đến giá trị</span>
+  <div class="callout ex"><span class="ct">📘 Ví dụ kẹo mút: từ dữ liệu đến giá trị</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Ví dụ minh hoạ chuỗi <em>Data → Information → Knowledge → Value</em>: dữ liệu thô chưa tạo ra giá trị, phải qua phân tích (tổng hợp → hiểu nguyên nhân → hành động) mới có lợi ích. Đọc theo thứ tự từng tầng, mỗi tầng trả lời một câu hỏi khác nhau.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Data = sự kiện thô (ai mua, ở đâu, khi nào) · Information = dữ liệu đã tổng hợp, trả lời “chuyện gì đang xảy ra?” · Knowledge = hiểu “vì sao?” · Value = hành động mang lại lợi ích. Đây chính là ý “data alone is silent” (dữ liệu tự nó im lặng).</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ví dụ kinh điển trong slide Ch1; chọn vì nghịch lý “người mua ≠ người dùng” chỉ lộ ra khi phân tích dữ liệu.</p></div><!--/g-->
     <ol class="steps">
       <li><strong>Problem:</strong> doanh số kẹo mút đang giảm.</li>
       <li><strong>Data:</strong> toàn bộ dữ liệu bán hàng theo khách, vùng, thời gian…</li>
@@ -66,7 +66,7 @@
       <li><strong>Knowledge</strong> (hiểu được nguyên nhân): các bà mẹ tin rằng “kẹo mút = sâu răng”.</li>
       <li><strong>Value</strong> (hành động tạo lợi ích): nhờ nha sĩ quảng cáo kẹo mút ⇒ mẹ yên tâm mua.</li>
     </ol>
-  </div>
+  <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Giá trị không nằm ở lượng dữ liệu mà ở câu hỏi đúng và hành động đúng. Khi thi, mô tả bài toán ứng dụng nên đi đủ 4 tầng này.</p><!--/m--></div>
   <div class="callout warn"><span class="ct">⚠️ Dễ nhầm</span>
     <ul>
       <li>“Nhiều định dạng” là <strong>Variety</strong>, không phải Volume.</li>
@@ -163,14 +163,14 @@
   <h3>Nút thắt cổ chai (bottleneck)</h3>
   <p>CPU xử lý dữ liệu, ổ đĩa lưu dữ liệu ⇒ phải <em>chuyển dữ liệu từ đĩa đến CPU</em>, và bước này chậm nhất.</p>
   <div class="callout ex">
-<span class="ct">📘 Tính thử – từng bước</span>
+<span class="ct">📘 Tính thử – từng bước</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Chứng minh bằng con số rằng <em>một máy không đủ</em> để xử lý dữ liệu web ⇒ phải phân tán. Cách làm: tính dung lượng → chia cho tốc độ đọc để ra thời gian → so với khi chia cho nhiều máy.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Dung lượng $D = N \times s$ (số trang × kích thước một trang). Thời gian đọc $T = D / v$ (v = tốc độ đọc, byte/giây). Đọc song song p máy, mỗi máy đọc phần của mình: $T_p = T / p$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> 10 tỷ trang × 20 KB và HDD 150 MB/s là số của slide Ch1 – cỡ thật của web và ổ cứng phổ thông. 1000 máy là cỡ một cluster Hadoop thường gặp.</p></div><!--/g-->
 <ol class="steps">
 <li><strong>Dung lượng:</strong> $10^{10}$ trang × $20\cdot10^3$ B $= 2\cdot10^{14}$ B $=$ <strong>200 TB</strong> (1 TB = $10^{12}$ B).</li>
 <li><strong>Thời gian đọc bằng 1 ổ HDD 150 MB/s:</strong> thời gian = dung lượng / tốc độ $= \dfrac{2\cdot10^{14}}{150\cdot10^6} \approx 1{,}33\cdot10^6$ giây. Một ngày có $24\cdot3600 = 86\,400$ s ⇒ $1{,}33\cdot10^6/86\,400 \approx$ <strong>15,4 ngày</strong> – chỉ để <em>đọc</em>, chưa xử lý gì.</li>
 <li><strong>Chia cho 1000 máy:</strong> mỗi máy đọc 1/1000 dữ liệu (200 GB) trên đĩa của chính nó, song song ⇒ $1{,}33\cdot10^6/1000 = 1333$ s ≈ <strong>22 phút</strong>.</li>
 <li><strong>Kết luận:</strong> nút thắt là tốc độ đọc đĩa của một máy ⇒ phải lưu trữ phân tán và đưa tính toán đến nơi có dữ liệu (ý tưởng của Hadoop).</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Nút thắt là tốc độ đọc đĩa (I/O), không phải CPU. Từ đó ra hai nguyên lý của Hadoop: lưu phân tán và “đưa tính toán đến nơi có dữ liệu”.</p><!--/m--></div>
   <div class="callout sum"><span class="ct">✅ Giải pháp</span>
     <strong>Chuyển năng lực xử lý đến chỗ dữ liệu</strong> (thay vì chuyển dữ liệu đến chỗ xử lý): chia dữ liệu ra nhiều đĩa phân tán, mỗi đĩa giữ một phần, các máy xử lý <em>song song</em> phần dữ liệu nằm trên đĩa của mình. Đây chính là ý tưởng của Hadoop/HDFS/MapReduce ở Chương 2.
   </div>

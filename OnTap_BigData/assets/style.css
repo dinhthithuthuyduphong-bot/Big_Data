@@ -284,3 +284,5 @@ label.rub input { margin-top: 5px; accent-color: var(--ok); }
   .callout, details.qa, ol.steps li, table, figure, img { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 }
+.guide { background: var(--surface-2); border: 1px dashed var(--border); border-radius: 10px; padding: 8px 12px; margin: 6px 0 12px; }
+.guide p { margin: 4px 0; }

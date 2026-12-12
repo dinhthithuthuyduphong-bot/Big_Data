@@ -143,7 +143,7 @@
       <li data-ans="4.2" data-tol="0.03">(c) Thời gian SSD (ngày)</li>
       <li data-ans="22.2" data-tol="0.02">(d) 1000 máy HDD (phút)</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Bốn câu nối tiếp nhau: (a) tính tổng dung lượng; (b), (c) chia dung lượng cho tốc độ đọc của từng loại ổ; (d) chia tiếp cho số máy. Mục đích là cho thấy đổi HDD sang SSD chỉ nhanh hơn vài lần, còn phân tán nhanh hơn hàng nghìn lần.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $D = N\cdot s$; $T = D/v$; $T_{1000} = T/1000$. Đổi đơn vị trước khi chia: 1 KB = $10^3$ B, 1 MB = $10^6$ B, 1 ngày = 86 400 s.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Lấy từ slide Ch1. SSD 550 MB/s là tốc độ SSD SATA phổ biến, dùng để so sánh với HDD.</p></div><!--/g-->
       <p><strong>Bước 1 – Tóm tắt đề.</strong> Số trang $N = 10^{10}$; kích thước mỗi trang $s = 20\text{ KB} = 20\cdot10^3$ B. Tốc độ đọc HDD $v_H = 150\text{ MB/s} = 150\cdot10^6$ B/s, SSD $v_S = 550\cdot10^6$ B/s. Đổi: 1 ngày $= 24\cdot3600 = 86\,400$ s; 1 TB $= 10^{12}$ B.</p>
 <p><strong>Bước 2 – (a) Tổng dung lượng.</strong> $D = N\cdot s = 10^{10}\times 2\cdot10^{4} = 2\cdot10^{14}$ B. Chia cho $10^{12}$: $D = $ <strong>200 TB</strong>.</p>
 <p><strong>Bước 3 – (b) Thời gian đọc bằng 1 ổ HDD.</strong> Thời gian = dung lượng / tốc độ:
@@ -152,13 +152,13 @@ $$t_H = \frac{2\cdot10^{14}}{150\cdot10^{6}} = \frac{2}{1{,}5}\cdot10^{6} \appro
 <p><strong>Bước 4 – (c) SSD.</strong> $t_S = \dfrac{2\cdot10^{14}}{550\cdot10^{6}} \approx 3{,}636\cdot10^{5}$ s; $3{,}636\cdot10^5/86\,400 \approx$ <strong>4,2 ngày</strong>. SSD nhanh hơn ~3,7 lần nhưng vẫn mất hơn 4 ngày chỉ để <em>đọc</em>, chưa xử lý gì.</p>
 <p><strong>Bước 5 – (d) 1000 máy song song.</strong> Mỗi máy chỉ đọc $1/1000$ dữ liệu (200 GB) nên thời gian chia 1000: $t = 1{,}333\cdot10^{6}/1000 = 1333$ s; $1333/60 \approx$ <strong>22,2 phút</strong>.</p>
 <p><strong>Kết luận.</strong> Một máy (dù dùng SSD) không đáp ứng được; nút thắt là tốc độ I/O. Giải pháp là chia dữ liệu ra nhiều máy (lưu trữ phân tán – HDFS) và <em>đưa tính toán đến nơi có dữ liệu</em> (MapReduce/Spark), khi đó thời gian giảm gần tuyến tính theo số máy.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Đổi phần cứng nhanh hơn (SSD) chỉ giảm khoảng 3,7 lần (550/150), vẫn mất hàng ngày. Chia 1000 máy giảm 1000 lần ⇒ Big Data phải mở rộng theo chiều ngang (scale-out).</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Phân tích các chữ V">
     <div class="stem">Một thành phố thông minh lắp 1 triệu cảm biến giao thông, mỗi cảm biến gửi 1 bản ghi 200 byte mỗi giây; kèm camera, bài đăng mạng xã hội về tình hình giao thông. Hãy phân tích bài toán theo 5V và ước tính lượng dữ liệu cảm biến mỗi ngày (GB).</div>
     <ul class="checks"><li data-ans="17280" data-tol="0.01">Dữ liệu cảm biến / ngày (GB)</li></ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Đề có hai phần: <em>tính</em> Volume (lưu lượng × thời gian) và <em>phân tích</em> các V còn lại. Với mỗi V phải chỉ ra chi tiết <em>cụ thể trong đề</em> thể hiện V đó, không chỉ chép định nghĩa.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Lượng dữ liệu/ngày = số nguồn × kích thước bản ghi × số bản ghi/giây × 86 400. 5V: Volume (khối lượng), Velocity (tốc độ sinh/xử lý), Variety (đa dạng loại dữ liệu), Veracity (độ tin cậy), Value (giá trị).</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> 1 triệu cảm biến × 200 B/giây là số do đề tự đặt (cỡ một thành phố lớn) để phép nhân ra số tròn, dễ tính tay.</p></div><!--/g-->
       <p><strong>Bước 1 – Ước tính Volume (phần tính toán).</strong> Mỗi giây toàn hệ thống sinh: $10^6$ cảm biến $\times 200$ B $= 2\cdot10^{8}$ B/s (= 200 MB/s). Một ngày có $86\,400$ s nên:
 $$10^6\times200\times86\,400 = 1{,}728\cdot10^{13}\text{ B}.$$
 Đổi sang GB ($1\text{ GB}=10^9$ B): $1{,}728\cdot10^{13}/10^{9} =$ <strong>17.280 GB/ngày ≈ 17,3 TB/ngày</strong> – mới chỉ là số liệu cảm biến, chưa tính video camera (thường lớn hơn nhiều bậc). Một năm ≈ $17{,}3\times365 \approx 6{,}3$ PB.</p>
@@ -171,12 +171,12 @@ $$10^6\times200\times86\,400 = 1{,}728\cdot10^{13}\text{ B}.$$
 <li><strong>Value (giá trị):</strong> dữ liệu chỉ có ích khi biến thành hành động: điều khiển đèn tín hiệu thích ứng, gợi ý tuyến đường tránh kẹt, quy hoạch hạ tầng dài hạn.</li>
 </ul>
 <p><strong>Kết luận.</strong> Đáp số kiểm tra: <strong>17.280 GB</strong>. Bài toán có đủ 5V nên là bài toán Big Data điển hình, cần kiến trúc lưu trữ phân tán + xử lý luồng.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Khoảng 17 TB/ngày chỉ riêng cảm biến, cộng thêm video và mạng xã hội ⇒ đủ cả Volume, Velocity (mỗi giây) và Variety (số, ảnh, văn bản) ⇒ là bài toán Big Data thật.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Chuỗi giá trị Big Data">
     <div class="stem">Mô tả 4 giai đoạn của chuỗi giá trị Big Data (Generation, Acquisition, Storage, Analysis) cho một hệ thống thương mại điện tử. Ở mỗi giai đoạn, nêu ít nhất một ví dụ/công nghệ cụ thể.</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu lý thuyết có cấu trúc: đi lần lượt 4 giai đoạn, mỗi giai đoạn gồm <em>làm gì</em> + <em>ví dụ/công nghệ</em> trong bối cảnh thương mại điện tử. Giám khảo chấm theo đủ 4 giai đoạn và có ví dụ cụ thể.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Generation (sinh dữ liệu) → Acquisition (thu thập, truyền, tiền xử lý) → Storage (lưu trữ phân tán) → Analysis (phân tích ra tri thức). Đây là khung “Big Data value chain” trong slide Ch1.</p></div><!--/g-->
       <p><strong>Ý tưởng.</strong> Chuỗi giá trị Big Data đi theo dòng chảy của dữ liệu: <em>sinh ra → thu thập → lưu trữ → phân tích</em>. Với mỗi giai đoạn ta nêu (1) nó làm gì, (2) trong thương mại điện tử cụ thể là gì, (3) công nghệ.</p>
 <ol>
 <li><strong>Generation (sinh dữ liệu)</strong> – dữ liệu xuất hiện từ ba nguồn:
@@ -200,12 +200,12 @@ $$10^6\times200\times86\,400 = 1{,}728\cdot10^{13}\text{ B}.$$
 <li>Phân cụm khách hàng để marketing (Chương 8).</li></ul></li>
 </ol>
 <p><strong>Kết luận.</strong> Mỗi giai đoạn phải có ít nhất một ví dụ + một công nghệ; trả lời đủ 4 giai đoạn với ví dụ cụ thể như trên là đạt.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Mỗi giai đoạn có công nghệ riêng (ví dụ HDFS cho lưu trữ, Spark cho phân tích). Chỉ thiếu một khâu là dữ liệu không thành giá trị được.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Ba góc nhìn về Big Data">
     <div class="stem">Trình bày ba góc nhìn (triết học, kinh doanh, kỹ thuật) về Big Data. Vì sao nói “dữ liệu tự nó im lặng” (data alone is silent)?</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Trình bày ba góc nhìn, mỗi góc một ý chính và một ví dụ, sau đó giải thích câu “data alone is silent”.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Triết học: dữ liệu là cách nhìn thế giới. Kinh doanh: dữ liệu là tài sản, tạo lợi thế. Kỹ thuật: dữ liệu vượt khả năng công cụ truyền thống. “Data alone is silent”: phải có câu hỏi và phân tích thì dữ liệu mới “nói” (chuỗi Data → Information → Knowledge → Value).</p></div><!--/g-->
       <p><strong>Bước 1 – Góc nhìn triết học (cách ta “biết”).</strong> Trước đây tri thức đến từ “trí tuệ”: dùng logic xây mô hình rồi trả lời câu hỏi từ mô hình. Big Data chuyển sang “kinh nghiệm”: trả lời bằng thống kê trên dữ liệu thật – “những người khác đã làm gì trong tình huống này”. Đây là <em>mô hình khoa học thứ 4</em> (data-intensive): thu thập dữ liệu → sinh giả thuyết từ dữ liệu → kiểm định → lặp lại.</p>
 <p><strong>Bước 2 – Góc nhìn kinh doanh (dữ liệu tạo ra tiền thế nào).</strong> Xuất hiện mô hình kinh doanh mới:
 <ul><li>Người dùng “trả bằng dữ liệu”: dịch vụ miễn phí, công ty khai thác dữ liệu để bán quảng cáo (Facebook, Google).</li>
@@ -217,10 +217,10 @@ $$10^6\times200\times86\,400 = 1{,}728\cdot10^{13}\text{ B}.$$
 <li>Vì vậy cần công nghệ + tổ chức giúp con người tập trung vào việc đặt câu hỏi (thay vì loay hoay hạ tầng).</li>
 <li>Ngoài ra để trả lời câu hỏi tốt thường cần <em>nhiều dữ liệu hơn</em> những gì kho hiện có: log, Twitter, blog, khảo sát… được kết hợp thêm.</li></ul>
 <p><strong>Kết luận.</strong> Ba góc nhìn = “biết bằng dữ liệu” (triết học) + “kiếm tiền từ dữ liệu” (kinh doanh) + “thu hết, hỏi sau” (kỹ thuật); câu nói “data alone is silent” nhấn mạnh vai trò của câu hỏi và con người.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Big Data không chỉ là “nhiều dữ liệu”: cần cả kỹ thuật xử lý lẫn câu hỏi kinh doanh thì mới tạo ra giá trị.</p><!--/m--></div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Ứng dụng Big Data trong một lĩnh vực" data-tag="Ứng dụng"><div class="stem">Theo thầy, đề <strong>chắc chắn</strong> có câu ứng dụng [B1 10:50]. Chọn một lĩnh vực trong PDF ôn tập tr.8 (ví dụ giao thông Smart City hoặc nông nghiệp 4.0). (a) Mô tả bài toán dữ liệu lớn trong lĩnh vực đó và các V nổi bật. (b) Đề xuất kỹ thuật đã học để giải.</div><div class="sol">
+  <!--app-ex--><div class="ex" data-title="Ứng dụng Big Data trong một lĩnh vực" data-tag="Ứng dụng"><div class="stem">Theo thầy, đề <strong>chắc chắn</strong> có câu ứng dụng [B1 10:50]. Chọn một lĩnh vực trong PDF ôn tập tr.8 (ví dụ giao thông Smart City hoặc nông nghiệp 4.0). (a) Mô tả bài toán dữ liệu lớn trong lĩnh vực đó và các V nổi bật. (b) Đề xuất kỹ thuật đã học để giải.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu ứng dụng chắc chắn có [B1 10:50]. Trình bày theo mẫu 5 ý: bài toán → dữ liệu và các V nổi bật (có con số) → kỹ thuật đã học (gọi đúng tên chương) → vì sao hiệu quả → hạn chế.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Ánh xạ bài toán vào kỹ thuật đã học: tìm tương tự → MinHash/LSH (Ch3); giảm chiều → SVD/CUR (Ch4); luồng dữ liệu → Bloom/sampling (Ch5); xếp hạng → PageRank (Ch6); gợi ý → CF (Ch7); phân nhóm → K-means (Ch8); cụm trên đồ thị → PPR (Ch9); hiển thị → visualization (Ch10).</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Lĩnh vực lấy từ PDF ôn tập tr.8.</p></div><!--/g-->
       <p><strong>Cách làm bài ứng dụng (khung 3 bước):</strong> (1) mô tả bối cảnh & dữ liệu, (2) chỉ ra các V để chứng minh đây là bài toán dữ liệu lớn, (3) ghép từng nhu cầu với một kỹ thuật cụ thể đã học và giải thích vì sao.</p>
 <p><strong>Bước 1 – Bối cảnh (ví dụ giao thông Smart City).</strong> Thành phố có hàng triệu cảm biến vòng từ, camera tại nút giao, GPS từ xe buýt/taxi, và bài đăng mạng xã hội về kẹt xe. Mục tiêu: phát hiện ùn tắc sớm, điều khiển đèn, gợi ý tuyến đường.</p>
 <p><strong>Bước 2 – Các V nổi bật.</strong></p>
@@ -236,7 +236,7 @@ $$10^6\times200\times86\,400 = 1{,}728\cdot10^{13}\text{ B}.$$
 <li><em>Trình bày</em>: dashboard tổng hợp (aggregation, level-of-detail) có tương tác/query (Ch.10).</li></ul>
 <p><strong>Kết luận.</strong> Câu trả lời đạt khi nêu đúng bài toán + các V (0,5đ) và giải pháp gắn kỹ thuật cụ thể, có giải thích vì sao phù hợp (0,5đ).</p>
 <p class='muted'>Đây là gợi ý của người soạn; lĩnh vực khác (y tế ICU, nông nghiệp 4.0, giáo dục cá nhân hoá) đều được nếu làm đủ 3 bước.</p>
-    </div></div><!--/app-ex-->
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Bài đạt điểm cao khi nêu được <em>vì sao kỹ thuật đó hợp</em> với đặc điểm dữ liệu (lớn, nhanh, đa dạng), không chỉ kể tên kỹ thuật.</p><!--/m--></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

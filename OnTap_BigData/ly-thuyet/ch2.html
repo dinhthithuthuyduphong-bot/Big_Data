@@ -150,7 +150,7 @@ reduce(key = từ w, values = [1, 1, ...]):
     <div class="callout warn"><span class="ct">Không distributive ✘</span>Mean (trung bình), Median, Rank.</div>
   </div>
   <div class="callout ex">
-<span class="ct">📘 Ví dụ: vì sao trung bình sai khi dùng combiner?</span>
+<span class="ct">📘 Ví dụ: vì sao trung bình sai khi dùng combiner?</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Chỉ ra bằng phản ví dụ rằng không phải reducer nào cũng dùng được làm combiner. Cách làm: tính đáp số đúng trước, sau đó tính lại khi có combiner, rồi so sánh hai kết quả.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Combiner chỉ an toàn khi hàm reduce có tính <em>giao hoán và kết hợp</em> (sum, max, min, count): $f(f(a,b),c) = f(a,b,c)$. Trung bình không thoả: $\text{avg}(\text{avg}(100,90), 80) \ne \text{avg}(100,90,80)$. Cách sửa là mang theo cặp $\langle \text{tổng}, \text{đếm}\rangle$, vì cả tổng và đếm đều cộng dồn được.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Dữ liệu nhiệt độ năm 2007 trong slide Ch2. Hai mapper có <em>số phần tử khác nhau</em> (2 và 1) là cố ý: nếu hai bên cùng số phần tử thì trung bình của trung bình tình cờ vẫn đúng, không lộ ra lỗi.</p></div><!--/g-->
 Nhiệt độ năm 2007 nằm ở hai mapper: mapper 1 có 100, 90; mapper 2 có 80.
 <ol class="steps">
 <li><strong>Đáp số đúng:</strong> trung bình của cả 3 giá trị $= (100+90+80)/3 = 270/3 =$ <strong>90</strong>.</li>
@@ -158,7 +158,7 @@ Nhiệt độ năm 2007 nằm ở hai mapper: mapper 1 có 100, 90; mapper 2 có
 <li><strong>Vì sao sai:</strong> 95 là trung bình của <em>2</em> số, 80 là trung bình của <em>1</em> số, nhưng reducer coi chúng nặng như nhau ⇒ mất thông tin “số lượng”. Trung bình không phải hàm distributive.</li>
 <li><strong>Sửa:</strong> mang theo cặp &lt;tổng, số lượng&gt;: mapper 1 → &lt;100+90, 2&gt; = &lt;190, 2&gt;; mapper 2 → &lt;80, 1&gt;. Reducer cộng từng thành phần: tổng 190+80 = 270, số lượng 2+1 = 3 ⇒ 270/3 = <strong>90</strong> ✔. Cộng tổng và cộng đếm đều là phép distributive nên combiner chạy bao nhiêu lần cũng đúng.</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> 87,5 ≠ 90 ⇒ dùng sai combiner làm sai kết quả. Cặp ⟨tổng, đếm⟩ vừa cho kết quả đúng vừa giữ được lợi ích giảm dữ liệu truyền qua mạng.</p><!--/m--></div>
   <h3>In-mapper combining</h3>
   <p>Thay vì dùng combiner riêng, mapper tự giữ một bảng băm (từ → số đếm) <em>qua nhiều lần gọi map</em> và chỉ phát ra kết quả ở cuối. <strong>Ưu:</strong> nhanh hơn (không tạo/ghi rồi đọc lại các cặp trung gian). <strong>Nhược:</strong> phải tự quản lý bộ nhớ (bảng băm có thể quá lớn), dễ có lỗi phụ thuộc thứ tự.</p>
   <div class="callout warn"><span class="ct">⚠️ Lưu ý cài đặt</span>Đừng tạo object không cần thiết (tạo object và thu gom rác đều tốn); đừng buffer quá nhiều object (heap giới hạn trên máy thường – chạy được với dữ liệu nhỏ nhưng không scale).</div>
@@ -236,7 +236,7 @@ reduce(w, pages):           emit(w, sort(pages, by rank, giảm dần))</code></
     <tr><td>Ví dụ</td><td class="l">map, filter, flatMap, groupByKey, reduceByKey, sortByKey, join, cogroup, union, cartesian</td><td class="l">count, collect, reduce, first, take(n), takeSample, saveAsTextFile</td></tr>
   </table></div>
   <div class="callout ex">
-<span class="ct">📘 Đi từng bước ví dụ Log mining</span>
+<span class="ct">📘 Đi từng bước ví dụ Log mining</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Theo dõi từng dòng code xem Spark <em>thực sự làm gì</em>, nhằm hiểu lazy evaluation, cache và lineage.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Transformation (filter, map…) chỉ ghi lại “công thức”, không chạy. Action (count, collect…) mới kích hoạt tính toán. <code>cache()</code> giữ RDD trong RAM sau lần tính đầu tiên. Lineage là chuỗi transformation, dùng để tính lại phần dữ liệu bị mất khi một máy hỏng.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Đoạn code “log mining” trong slide Spark: hai câu truy vấn (mysql, php) trên cùng tập dữ liệu là cố ý, để thấy lợi ích của cache.</p></div><!--/g-->
 <pre><code>lines    = spark.textFile("hdfs://...")                 # transformation (chưa đọc gì)
 errors   = lines.filter(lambda s: s.startswith("ERROR"))  # transformation
 messages = errors.map(lambda s: s.split("\t")[2])       # transformation
@@ -250,7 +250,7 @@ messages.filter(lambda s: "php" in s).count()            # ACTION 2</code></pre>
 <li><strong>Action 2:</strong> messages đã nằm trong RAM nên worker bỏ qua đọc HDFS, filter, map; chỉ lọc “php” và đếm ⇒ rất nhanh (ví dụ bài giảng: Wikipedia 60 GB truy vấn 0,5 s từ RAM so với 20 s từ đĩa).</li>
 <li><strong>Nếu một worker chết:</strong> nhờ lineage, Spark tính lại đúng các partition bị mất từ block HDFS tương ứng, không cần bản sao dữ liệu trung gian.</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Lần action đầu đọc HDFS và lưu vào RAM; lần thứ hai đọc từ RAM nên nhanh hơn nhiều. Đây là lý do Spark nhanh hơn MapReduce với bài toán lặp/tương tác.</p><!--/m--></div>
   <h3>Chịu lỗi bằng lineage</h3>
   <p>Driver nhớ mỗi RDD được tạo ra từ chuỗi transformation nào (ví dụ: HDFS file → filter → map). Nếu một partition bị mất (máy chết), Spark <strong>tính lại đúng partition đó</strong> từ dữ liệu gốc theo công thức – không cần lưu nhiều bản sao dữ liệu trung gian như MapReduce.</p>
 <pre><code># WordCount bằng PySpark
@@ -263,11 +263,11 @@ counts.saveAsTextFile("hdfs://.../out")   # action</code></pre>
 
 
 <!--apps--><section class="card apps"><h2>8. Ứng dụng thực tế</h2>
-  <div class="callout ex"><span class="ct">📝 Quy trình giải bài MapReduce (theo cách thầy dạy [B4])</span>
+  <div class="callout ex"><span class="ct">📝 Quy trình giải bài MapReduce (theo cách thầy dạy [B4])</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Đây là phương pháp chung cho mọi bài “viết Map/Reduce”: suy ngược từ kết quả cần có.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Kết quả f → Reduce cần (key, [values]) nào → Map phải phát cùng key cho mọi dữ liệu thuộc cùng một kết quả → chạy thử trên ví dụ nhỏ. Thầy dặn “nghĩ Reduce trước” [B4 01:00].</p></div><!--/g-->
    <ol class="steps"><li>Xác định <strong>kết quả cần</strong> và hàm f tính nó (ví dụ: bạn chung = giao hai danh sách).</li>
    <li><strong>Reduce</strong> cần nhận <code>(key, [các value])</code> nào để tính f? (ví dụ key = cặp AB, values = [bạn của A, bạn của B]).</li>
    <li>Thiết kế <strong>Map</strong> sao cho mọi dữ liệu cần cho cùng một kết quả được phát ra với <strong>cùng key</strong> (sắp thứ tự AB = BA).</li>
-   <li>Chạy thử trên ví dụ nhỏ: viết output Map → nhóm theo key → output Reduce.</li></ol></div>
+   <li>Chạy thử trên ví dụ nhỏ: viết output Map → nhóm theo key → output Reduce.</li></ol><!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Chọn key đúng là quyết định quan trọng nhất: key quyết định dữ liệu nào gặp nhau ở cùng một reducer.</p><!--/m--></div>
   <div class="table-wrap"><table>
    <tr><th class="l">Ứng dụng</th><th class="l">Map phát ra</th><th class="l">Reduce làm</th></tr>
    <tr><td class="l">Gợi ý bạn bè / bạn chung <em>(PDF tr.35–37)</em></td><td class="l">((A,B) sắp thứ tự, danh sách bạn của người phát)</td><td class="l">Giao hai danh sách</td></tr>
