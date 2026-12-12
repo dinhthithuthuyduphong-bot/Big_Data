@@ -62,28 +62,28 @@
   $$TF_{ij} = \frac{f_{ij}}{\max_k f_{kj}}\qquad IDF_i = \log\frac{N}{n_i}\qquad w_{ij} = TF_{ij}\times IDF_i$$
   <p>$f_{ij}$: số lần term i xuất hiện trong tài liệu j; $n_i$: số tài liệu chứa term i; N: tổng số tài liệu. Term xuất hiện nhiều trong tài liệu này (TF cao) nhưng hiếm ở tài liệu khác (IDF cao) ⇒ đặc trưng tốt. Profile tài liệu = các từ có TF-IDF cao nhất.</p>
   <div class="callout ex">
-<span class="ct">📘 Ví dụ</span>
+<span class="ct">📘 Ví dụ</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Tính trọng số TF-IDF của một từ – cách chọn đặc trưng “quan trọng” cho item profile trong content-based. Tính TF, IDF riêng rồi nhân lại.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $TF_{ij} = f_{ij}/\max_k f_{kj}$ (tần suất trong tài liệu, chuẩn hoá theo từ phổ biến nhất); $IDF_i = \log_2(N/n_i)$ (từ càng hiếm thì càng lớn); $w_{ij} = TF_{ij}\times IDF_{ij}$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Người soạn chọn N/n = 100 để log ra số đẹp; từ xuất hiện 5/10 lần ⇒ TF = 0,5.</p></div><!--/g-->
 <p>N = 1000 tài liệu, term i có trong $n_i = 10$ tài liệu; trong tài liệu j term xuất hiện $f_{ij} = 5$ lần, term nhiều nhất của j xuất hiện 10 lần.</p>
 <ol class="steps">
 <li>$TF_{ij} = f_{ij}/\max_k f_{kj} = 5/10 = 0{,}5$.</li>
 <li>$IDF_i = \log_2(N/n_i) = \log_2(1000/10) = \log_2 100 = \ln 100/\ln 2 = 4{,}605/0{,}693 \approx 6{,}64$.</li>
 <li>$w_{ij} = TF \times IDF = 0{,}5\times6{,}64 \approx$ <strong>3,32</strong>. Term hiếm (n nhỏ) có IDF lớn ⇒ trọng số cao.</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> w ≈ 3,32: từ vừa xuất hiện nhiều trong tài liệu này vừa hiếm trong kho ⇒ đặc trưng tốt cho tài liệu. Từ phổ biến như “the” có IDF ≈ 0.</p><!--/m--></div>
   <h3>2.2. User profile</h3>
   <ul>
     <li><strong>Trung bình (có trọng số)</strong> các item profile mà user đã đánh giá.</li>
     <li><strong>Chuẩn hoá trọng số</strong>: trừ rating trung bình của user ⇒ item đánh giá dưới trung bình góp phần <em>âm</em>.</li>
   </ul>
   <div class="callout ex">
-<span class="ct">📘 Ví dụ 1 (boolean)</span>
+<span class="ct">📘 Ví dụ 1 (boolean)</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Xây user profile từ đặc trưng boolean: profile = trung bình các vector item user thích.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Thành phần đặc trưng f của profile = (số item thích có f) / (số item thích).</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ví dụ trong slide (3 phim có A, 2 phim có B).</p></div><!--/g-->
 <p>User thích 5 phim: 3 phim có diễn viên A, 2 phim có diễn viên B. Đặc trưng boolean: phim có diễn viên = 1, không có = 0.</p>
 <ol class="steps"><li>Profile = trung bình các vector item user thích, theo từng đặc trưng.</li>
 <li>Thành phần A = (số phim có A)/(số phim) = 3/5 = <strong>0,6</strong>; thành phần B = 2/5 = <strong>0,4</strong>.</li>
 <li>Ý nghĩa: 60% phim user thích có A ⇒ phim mới có A sẽ có cosine cao hơn với profile.</li></ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Profile (0,6; 0,4) ⇒ phim mới có diễn viên A khớp profile hơn (cosine cao hơn).</p><!--/m--></div>
   <div class="callout ex">
-<span class="ct">📘 Ví dụ 2 (chuẩn hoá theo rating)</span>
+<span class="ct">📘 Ví dụ 2 (chuẩn hoá theo rating)</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Cải tiến ví dụ 1: dùng cả rating và trừ trung bình của user, để phân biệt “thích” với “không thích”.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Bước 1: $\bar r_x$ = trung bình mọi rating của user. Bước 2: mỗi rating trừ $\bar r_x$. Bước 3: thành phần đặc trưng = trung bình các giá trị đã trừ của item có đặc trưng đó.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Số trong slide; trung bình bằng 3 cho phép trừ dễ.</p></div><!--/g-->
 <p>User chấm các phim có actor A: 3 và 5; các phim có actor B: 1, 2, 4.</p>
 <ol class="steps">
 <li><strong>Trung bình mọi rating của user:</strong> (3 + 5 + 1 + 2 + 4)/5 = 15/5 = 3.</li>
@@ -91,9 +91,9 @@
 <li><strong>Profile = trung bình theo đặc trưng:</strong> A = (0 + 2)/2 = <strong>1</strong>; B = (−2 − 1 + 1)/3 = <strong>−2/3</strong>.</li>
 <li><strong>Ý nghĩa:</strong> dương = thích hơn mức trung bình, âm = kém hơn ⇒ user thích A, hơi không thích B (điều boolean không thấy được).</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> A = +1 (thích hơn mức thường), B = −2/3 (kém hơn) ⇒ profile thể hiện cả “ghét”, chứ không chỉ “có xem”.</p><!--/m--></div>
   <div class="callout ex">
-<span class="ct">📘 Ví dụ 3 (đặc trưng số)</span>
+<span class="ct">📘 Ví dụ 3 (đặc trưng số)</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Đặc trưng là số thực ⇒ profile = trung bình có trọng số (trọng số = rating) của các item user thích.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $\text{profile}_f = \dfrac{\sum_{i \in \text{thích}} r_i\, x_{i,f}}{\sum_{i \in \text{thích}} r_i}$; “thích” = rating ≥ ngưỡng (ở đây 3).</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Slide 20; item 3 rating 1 bị loại vì user không thích.</p></div><!--/g-->
 <p>Item 1 (2, 10) rating 3; item 2 (3, 12) rating 4; item 3 (4, 20) rating 1.</p>
 <ol class="steps">
 <li>Chọn item user thích (rating ≥ 3): item 1 và 2; tổng trọng số 3 + 4 = 7.</li>
@@ -101,7 +101,7 @@
 <li>F2 = (3·10 + 4·12)/7 = (30 + 48)/7 = 78/7 ≈ <strong>11,14</strong>.</li>
 <li>Profile (2,57; 11,14) nằm giữa hai item thích, lệch về item 2 (rating cao hơn).</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Profile (2,57; 11,14) nằm giữa hai item user thích, lệch về item có rating cao hơn.</p><!--/m--></div>
   <h3>2.3. Dự đoán</h3>
   $$u(x, i) = \cos(x, i) = \frac{x\cdot i}{\|x\|\,\|i\|}$$
   <div class="callout warn"><span class="ct">⚠️ Phải chuẩn hoá đặc trưng khi thang đo khác nhau</span>
@@ -129,7 +129,7 @@
     $$sim(x, y) = \frac{\sum_{s\in S_{xy}}(r_{xs} - \bar r_x)(r_{ys} - \bar r_y)}{\sqrt{\sum_{s\in S_{xy}}(r_{xs}-\bar r_x)^2}\ \sqrt{\sum_{s\in S_{xy}}(r_{ys}-\bar r_y)^2}}$$
     $S_{xy}$ = các item cả x và y đều đã chấm; $\bar r_x$ = rating trung bình của x.
   </div>
-  <div class="callout ex"><span class="ct">📘 Tính centered cosine A–B từng bước</span>
+  <div class="callout ex"><span class="ct">📘 Tính centered cosine A–B từng bước</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Đo độ giống giữa hai user cho user-user CF. Trừ trung bình trước để khử thói quen chấm cao hay chấm thấp.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $sim(x,y) = \dfrac{\sum_i (r_{xi}-\bar r_x)(r_{yi}-\bar r_y)}{\sqrt{\sum_i (r_{xi}-\bar r_x)^2}\sqrt{\sum_i (r_{yi}-\bar r_y)^2}}$; ô trống = 0 sau khi trừ (trung tính).</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ma trận HP/TW/SW của slide: A và B chỉ chung đúng một phim (HP1).</p></div><!--/g-->
     <ol class="steps">
       <li>Trung bình: A = (4+5+1)/3 = 10/3; B = (5+5+4)/3 = 14/3.</li>
       <li>Trừ trung bình: A: HP1 = 2/3, TW = 5/3, SW1 = −7/3. B: HP1 = 1/3, HP2 = 1/3, HP3 = −2/3.</li>
@@ -137,20 +137,20 @@
       <li>$\|A\| = \sqrt{4/9 + 25/9 + 49/9} = \sqrt{78}/3 \approx 2{,}944$; $\|B\| = \sqrt{6}/3 \approx 0{,}816$.</li>
       <li>sim = 0,222/(2,944 · 0,816) ≈ <strong>0,092</strong>.</li>
     </ol>
-  </div>
+  <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> sim ≈ 0,09 > 0: A hơi giống B (cả hai đều thích HP1 hơn mức trung bình của mình).</p><!--/m--></div>
   <h3>3.2. Dự đoán rating</h3>
   <p>N = k user giống x nhất <em>đã chấm item i</em>:</p>
   $$\text{Trung bình: } r_{xi} = \frac1k\sum_{y\in N} r_{yi}\qquad\text{Trung bình có trọng số: } r_{xi} = \frac{\sum_{y\in N} s_{xy}\, r_{yi}}{\sum_{y\in N} s_{xy}}$$
   <h3>3.3. Item-item CF</h3>
   <p>Đảo vai: với item i, tìm các item tương tự <em>mà user x đã chấm</em>, rồi dự đoán từ rating của x trên các item đó:</p>
   $$r_{xi} = \frac{\sum_{j\in N(i;x)} s_{ij}\, r_{xj}}{\sum_{j\in N(i;x)} s_{ij}}$$
-  <div class="callout ex"><span class="ct">📘 Ví dụ slide: dự đoán rating của user 5 cho phim 1 (k = 2)</span>
+  <div class="callout ex"><span class="ct">📘 Ví dụ slide: dự đoán rating của user 5 cho phim 1 (k = 2)</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Item-item CF: dự đoán rating của user cho một phim bằng rating của chính user đó ở các phim <em>giống phim cần dự đoán nhất</em>.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Bước 1: $s_{ij}$ = Pearson giữa phim i và mọi phim j. Bước 2: chọn k phim giống nhất mà user đã chấm. Bước 3: $\hat r_{xi} = \dfrac{\sum_{j\in N} s_{ij} r_{xj}}{\sum_{j\in N} s_{ij}}$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ma trận 6 phim × 12 user của slide; k = 2.</p></div><!--/g-->
     <ol class="steps">
       <li>Tính Pearson giữa phim 1 và các phim khác (mỗi phim là một hàng, trừ trung bình hàng): sim(1,2) = −0,18; sim(1,3) = <strong>0,41</strong>; sim(1,4) = −0,10; sim(1,5) = −0,31; sim(1,6) = <strong>0,59</strong>.</li>
       <li>User 5 đã chấm phim 3 (2 điểm), 4, 5, 6 (3 điểm). Chọn 2 láng giềng giống nhất: phim 6 và phim 3.</li>
       <li>$r_{1,5} = \dfrac{0{,}41\cdot2 + 0{,}59\cdot3}{0{,}41 + 0{,}59} = \dfrac{0{,}82 + 1{,}77}{1} = 2{,}6$.</li>
     </ol>
-  </div>
+  <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> ≈ 2,6: user 5 chấm thấp hai phim giống phim 1 nhất ⇒ dự đoán cũng thấp.</p><!--/m--></div>
   <p><strong>Vì sao item-item thường tốt hơn user-user?</strong> Item “đơn giản” (một bộ phim thuộc một thể loại rõ ràng), còn user có nhiều sở thích khác nhau ⇒ độ tương tự giữa item ổn định hơn.</p>
   <div class="grid2">
     <div class="callout sum"><span class="ct">Ưu điểm CF</span>Dùng được cho <strong>mọi loại item</strong>; <strong>không cần chọn đặc trưng</strong>.</div>
@@ -166,14 +166,14 @@
   <p>Che bớt một phần rating đã biết làm <em>tập test</em>, dự đoán rồi so với giá trị thật.</p>
   $$RMSE = \sqrt{\frac{1}{|R|}\sum_{(x,i)\in R}(\hat r_{xi} - r_{xi})^2}$$
   <div class="callout ex">
-<span class="ct">📘 Ví dụ</span>
+<span class="ct">📘 Ví dụ</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Đo sai số dự đoán của hệ gợi ý bằng RMSE.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $RMSE = \sqrt{\frac1n\sum (\hat r - r)^2}$: lấy sai số → bình phương → trung bình → căn.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Năm cặp số do người soạn đặt.</p></div><!--/g-->
 <p>Dự đoán (4; 3,5; 2; 5; 1), thật (5; 3; 2; 4; 2).</p>
 <ol class="steps">
 <li>Sai số từng cặp: −1; 0,5; 0; 1; −1.</li>
 <li>Bình phương: 1; 0,25; 0; 1; 1 ⇒ tổng 3,25.</li>
 <li>Trung bình: 3,25/5 = 0,65 ⇒ RMSE = $\sqrt{0{,}65} \approx$ <strong>0,806</strong>.</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> RMSE ≈ 0,81 sao; bình phương làm sai số lớn (±1) bị phạt nặng hơn sai số nhỏ (0,5).</p><!--/m--></div>
   <ul>
     <li><strong>Precision at top 10:</strong> % item trong top 10 gợi ý mà user thật sự thích.</li>
     <li><strong>Rank correlation (Spearman):</strong> $\rho = 1 - \frac{6\sum d_i^2}{n(n^2-1)}$ giữa xếp hạng của hệ thống và của user ($d_i$: chênh lệch hạng).</li>
@@ -190,13 +190,13 @@
     μ = rating trung bình toàn hệ; $b_x$ = (trung bình của user x) − μ (user khó tính hay dễ tính); $b_i$ = (trung bình của item i) − μ (phim hay hay dở).
   </div>
   <div class="callout ex">
-<span class="ct">📘 Ví dụ Joe và The Sixth Sense</span>
+<span class="ct">📘 Ví dụ Joe và The Sixth Sense</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Kết hợp hai cấp: baseline toàn cục (độ khó tính của user, độ “hay” của phim) cộng điều chỉnh cục bộ từ phim tương tự.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Baseline $b_{xi} = \mu + b_x + b_i$; dự đoán = baseline + điều chỉnh từ CF.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ví dụ trong slide.</p></div><!--/g-->
 <ol class="steps">
 <li><strong>Toàn cục (baseline):</strong> trung bình mọi rating μ = 3,7; Sixth Sense cao hơn trung bình 0,5 ($b_i = +0{,}5$); Joe chấm thấp hơn trung bình 0,2 ($b_x = -0{,}2$) ⇒ baseline = 3,7 + 0,5 − 0,2 = <strong>4</strong>.</li>
 <li><strong>Cục bộ (CF):</strong> Joe chấm “Signs” – phim tương tự nhất – thấp hơn baseline của nó 1 sao ⇒ điều chỉnh −1.</li>
 <li><strong>Dự đoán cuối</strong> = 4 − 1 = <strong>3</strong>.</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> 3 sao thay vì 4: baseline cho điểm chung, CF sửa theo gu riêng của Joe.</p><!--/m--></div>
   <h3>CF kết hợp baseline</h3>
   $$\hat r_{xi} = b_{xi} + \frac{\sum_{j\in N(i;x)} s_{ij}(r_{xj} - b_{xj})}{\sum_{j\in N(i;x)} s_{ij}}$$
   <p>Vấn đề: độ đo tương tự $s_{ij}$ “tuỳ tiện”; xét từng cặp bỏ qua tương tác giữa nhiều item; trung bình có trọng số là ràng buộc cứng.</p>
@@ -227,13 +227,13 @@
   <h3>Thêm bias – mô hình đầy đủ</h3>
   $$\hat r_{xi} = \underbrace{\mu}_{\text{trung bình}} + \underbrace{b_x}_{\text{bias user}} + \underbrace{b_i}_{\text{bias phim}} + \underbrace{q_i\cdot p_x}_{\text{tương tác}}$$
   <div class="callout ex">
-<span class="ct">📘 Ví dụ</span>
+<span class="ct">📘 Ví dụ</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Dự đoán bằng mô hình latent factor có bias: baseline + tương tác giữa vector phim và vector user.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $\hat r_{xi} = \mu + b_x + b_i + q_i\cdot p_x$ ($q_i$, $p_x$ = vector đặc trưng ẩn học bằng SGD).</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Số do người soạn đặt theo công thức slide tr.71.</p></div><!--/g-->
 <ol class="steps">
 <li><strong>Baseline:</strong> μ + $b_x$ + $b_i$ = 3,7 + (−1) + 0,5 = 3,2 (bạn khó tính −1, Star Wars hay hơn TB +0,5).</li>
 <li><strong>Tương tác:</strong> $q_i\cdot p_x = 1{,}2\cdot0{,}8 + (-0{,}5)\cdot0{,}4 = 0{,}96 - 0{,}20 = 0{,}76$.</li>
 <li><strong>Dự đoán:</strong> 3,2 + 0,76 = <strong>3,96</strong>.</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> 3,96 = 3,2 (baseline) + 0,76 (phần hợp gu) ⇒ user khó tính nhưng phim hợp gu nên vẫn gần 4 sao.</p><!--/m--></div>
   <p>Mọi tham số ($b_x, b_i, q_i, p_x$) học bằng <strong>stochastic gradient descent</strong> với regularization.</p>
   <div class="table-wrap"><table>
     <tr><th class="l">Phương pháp</th><th>RMSE Netflix</th></tr>

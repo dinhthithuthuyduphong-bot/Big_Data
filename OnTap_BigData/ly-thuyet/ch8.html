@@ -59,13 +59,13 @@
     <dt>Bất đối xứng</dt><dd>(chỉ giá trị 1 có ý nghĩa, ví dụ “dương tính”; hai người cùng âm tính không có nghĩa là giống nhau): <strong>Jaccard</strong> $d = \dfrac{b + c}{a + b + c}$ – bỏ d.</dd>
   </dl>
   <div class="callout ex">
-<span class="ct">📘 Jack và Mary</span>
+<span class="ct">📘 Jack và Mary</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Đo độ khác giữa hai bệnh nhân với thuộc tính nhị phân <em>bất đối xứng</em> (giá trị 1 quan trọng hơn 0).</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Đếm a (cùng 1), b, c (lệch nhau), d (cùng 0). Bất đối xứng ⇒ bỏ d: $d(i,j) = \dfrac{b+c}{a+b+c}$ (Jaccard).</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Bảng bệnh nhân slide 69.</p></div><!--/g-->
 <ol class="steps">
 <li><strong>Mã hoá</strong> 6 thuộc tính bất đối xứng Fever, Cough, Test1–4 (Y/P = 1, N = 0): Jack = [1,0,1,0,0,0], Mary = [1,0,1,0,1,0].</li>
 <li><strong>Đếm theo vị trí:</strong> a (cả hai = 1) = Fever, Test1 ⇒ 2; b (Jack 1, Mary 0) = 0; c (Jack 0, Mary 1) = Test3 ⇒ 1; d (cả hai = 0) = 3 – <em>bỏ qua</em> vì cùng âm tính không nói lên giống nhau.</li>
 <li>$d = \dfrac{b + c}{a + b + c} = \dfrac{0 + 1}{2 + 0 + 1} = 1/3 \approx$ <strong>0,33</strong>.</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> d = 1/3: hai người có triệu chứng khá giống nhau. Nếu tính cả d (cùng âm tính) thì hai người sẽ “giống” một cách sai lệch.</p><!--/m--></div>
   <h3>2.4. Biến danh nghĩa, thứ tự, hỗn hợp</h3>
   <dl class="kv">
     <dt>Nominal</dt><dd>(màu: đỏ, vàng, xanh…) $d = \dfrac{p - m}{p}$, m = số thuộc tính trùng, p = tổng số thuộc tính. Hoặc mã hoá one-hot thành nhiều biến nhị phân.</dd>
@@ -88,7 +88,7 @@
     <li><strong>Đo độ gần giữa hai cụm?</strong> Khoảng cách giữa centroid/clustroid; <strong>single link</strong> = khoảng cách <em>nhỏ nhất</em> giữa hai điểm thuộc hai cụm; complete link = lớn nhất; hoặc gộp cặp có cụm hợp “gắn kết” nhất (đường kính nhỏ, khoảng cách trung bình nhỏ, mật độ cao).</li>
     <li><strong>Khi nào dừng?</strong> Đủ số cụm, hoặc lần gộp tiếp theo tạo cụm kém gắn kết.</li>
   </ol>
-  <div class="callout ex"><span class="ct">📘 Single link từng bước (slide 76)</span>
+  <div class="callout ex"><span class="ct">📘 Single link từng bước (slide 76)</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Phân cụm phân cấp gộp dần: mỗi bước gộp hai cụm gần nhất, ghi lại độ cao gộp để vẽ dendrogram.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Single link: $d(C_1, C_2) = \min_{p\in C_1, q\in C_2} d(p,q)$; sau mỗi lần gộp cập nhật khoảng cách bằng min.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ma trận khoảng cách 4 điểm ở slide 76.</p></div><!--/g-->
     d(A,B) = 1, d(A,C) = 4, d(A,D) = 5, d(B,C) = 2, d(B,D) = 6, d(C,D) = 3.
     <ol class="steps">
       <li>Nhỏ nhất: d(A,B) = 1 ⇒ gộp {A,B} ở độ cao 1. Cập nhật: d({A,B},C) = min(4, 2) = 2; d({A,B},D) = min(5, 6) = 5.</li>
@@ -99,7 +99,7 @@
   2 ┤     ┌─────┴─┐     │
   1 ┤   ┌─┴─┐     │     │
     └───A───B─────C─────D</code></pre>
-  </div>
+  <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Cắt dendrogram ở độ cao nào thì được số cụm tương ứng (ví dụ cắt ở 2,5 ⇒ {A,B,C}, {D}).</p><!--/m--></div>
   <div class="callout warn"><span class="ct">⚠️ Nhược điểm</span><strong>Single link</strong> dễ bị <strong>chaining effect</strong>: một chuỗi điểm mỏng nối hai cụm khác nhau thành một. Độ phức tạp: ngây thơ $O(N^3)$; dùng hàng đợi ưu tiên còn $O(N^2\log N)$ – vẫn quá đắt cho dữ liệu không vừa bộ nhớ.</div>
 </section>
 
@@ -113,14 +113,14 @@
     <li>Lặp bước 2–3 đến khi <strong>hội tụ</strong>: không điểm nào đổi cụm, centroid ổn định.</li>
   </ol>
   <div class="callout ex">
-<span class="ct">📘 Ví dụ (Quiz)</span>
+<span class="ct">📘 Ví dụ (Quiz)</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Chạy tay K-means: gán điểm vào tâm gần nhất → tính lại tâm → lặp đến khi không còn điểm nào đổi cụm.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $d = \sqrt{(x_1-x_2)^2 + (y_1-y_2)^2}$; tâm mới = trung bình toạ độ các điểm trong cụm.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Bài quiz Ch8; tâm ban đầu là hai điểm xa nhau nhất (A và D).</p></div><!--/g-->
 <p>A(1,1), B(2,1), C(4,3), D(5,4); k = 2, tâm ban đầu C1 = A = (1,1), C2 = D = (5,4). Khoảng cách Euclid.</p>
 <ol class="steps">
 <li><strong>Gán lần 1:</strong> A, D là tâm nên thuộc cụm của chính nó. B: $d(B,C1) = \sqrt{(2-1)^2 + 0^2} = 1$; $d(B,C2) = \sqrt{3^2 + 3^2} = \sqrt{18} \approx 4{,}24$ ⇒ cụm 1. C: $d(C,C1) = \sqrt{3^2 + 2^2} = \sqrt{13} \approx 3{,}61$; $d(C,C2) = \sqrt{1^2 + 1^2} = \sqrt2 \approx 1{,}41$ ⇒ cụm 2. ⇒ {A,B}, {C,D}.</li>
 <li><strong>Cập nhật tâm:</strong> C1 = ((1+2)/2; (1+1)/2) = (1,5; 1); C2 = ((4+5)/2; (3+4)/2) = (4,5; 3,5).</li>
 <li><strong>Gán lại:</strong> A: 0,5 vs 4,30 ⇒ 1; B: 0,5 vs 3,54 ⇒ 1; C: 3,20 vs 0,71 ⇒ 2; D: 4,61 vs 0,71 ⇒ 2 ⇒ không điểm nào đổi cụm ⇒ <strong>hội tụ</strong>.</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Hội tụ thành {A, B} và {C, D}, tâm (1,5; 1) và (4,5; 3,5).</p><!--/m--></div>
   <dl class="kv">
     <dt>Hàm mục tiêu</dt><dd>SSE = $\sum_{\text{cụm}}\sum_{x\in\text{cụm}}\|x - c\|^2$. Bước gán và bước cập nhật đều <em>không làm tăng</em> SSE; số cách phân hoạch hữu hạn ⇒ <strong>K-means luôn hội tụ</strong>, nhưng thường chỉ tới <strong>tối ưu cục bộ</strong> (phụ thuộc khởi tạo).</dd>
     <dt>Độ phức tạp</dt><dd>$O(tkn)$: t vòng lặp, k cụm, n điểm; thường t, k ≪ n ⇒ khá hiệu quả.</dd>
@@ -134,14 +134,14 @@
       a = độ xa trung bình tới cụm mình; b = độ xa trung bình tới cụm <em>gần nhất</em> khác. $s \in [-1, 1]$: gần 1 ⇒ đúng cụm; ≈ 0 ⇒ nằm biên; &lt; 0 ⇒ có lẽ sai cụm. Cụm một điểm: s = 0 (slide ghi “$s(i)=0$ if $|C_i| = 0$” – nhiều khả năng là lỗi đánh máy của $|C_i| = 1$, vì công thức chính chỉ dùng khi $|C_i| &gt; 1$). Điểm tổng = trung bình s(i); chọn k có điểm cao nhất.</li>
   </ul>
   <div class="callout ex">
-<span class="ct">📘 Silhouette 1 chiều</span>
+<span class="ct">📘 Silhouette 1 chiều</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Đánh giá chất lượng phân cụm: mỗi điểm có gần cụm của mình hơn cụm khác không.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $s = (b-a)/\max(a,b)$; a = khoảng cách trung bình tới các điểm cùng cụm, b = khoảng cách trung bình tới cụm gần nhất khác. s ∈ [−1, 1].</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Dữ liệu 1 chiều do người soạn đặt để tính nhẩm.</p></div><!--/g-->
 <p>Cụm 1 = {1, 2, 3}, cụm 2 = {8, 9}. $s = (b - a)/\max(a, b)$, a = khoảng cách TB trong cụm, b = khoảng cách TB tới cụm gần nhất khác.</p>
 <ol class="steps">
 <li>Điểm 1: a = (|1−2| + |1−3|)/2 = 1,5; b = (|1−8| + |1−9|)/2 = 7,5 ⇒ s = (7,5 − 1,5)/7,5 = 0,8.</li>
 <li>Điểm 2: a = 1, b = 6,5 ⇒ 0,846. Điểm 3: a = 1,5, b = 5,5 ⇒ 0,727. Điểm 8: a = 1, b = 6 ⇒ 0,833. Điểm 9: a = 1, b = 7 ⇒ 0,857.</li>
 <li>Trung bình = (0,8 + 0,846 + 0,727 + 0,833 + 0,857)/5 ≈ <strong>0,81</strong> – gần 1 ⇒ phân cụm rất tốt.</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Mọi s đều > 0,7 ⇒ hai cụm tách bạch rõ; s gần 0 = nằm ở ranh giới, s âm = có thể bị gán nhầm.</p><!--/m--></div>
   <h3>Bisecting K-means</h3>
   <p>Lai giữa divisive và K-means: bắt đầu với một cụm chứa tất cả; chọn cụm lớn nhất / SSE lớn nhất; tách đôi bằng K-means với k = 2; lặp đến khi đủ k cụm lá.</p>
 </section>
@@ -164,7 +164,7 @@
     Thêm điểm/gộp cụm chỉ cần <em>cộng</em> N, SUM, SUMSQ. (Nếu bỏ giả định “song song trục” thì phải lưu cả ma trận hiệp phương sai d × d – quá lớn.)
   </div>
   <div class="callout ex">
-<span class="ct">📘 Ví dụ</span>
+<span class="ct">📘 Ví dụ</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> BFR tóm tắt cụm bằng ba thống kê thay vì lưu mọi điểm.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> N, SUM (tổng từng chiều), SUMSQ (tổng bình phương từng chiều). Tâm = SUM/N; phương sai = SUMSQ/N − (SUM/N)².</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> 3 điểm 2D do người soạn đặt để tính tay.</p></div><!--/g-->
 <p>Cụm gồm (4,10), (6,12), (5,8).</p>
 <ol class="steps">
 <li>N = 3; SUM = (4+6+5; 10+12+8) = (15; 30); SUMSQ = (16+36+25; 100+144+64) = (77; 308).</li>
@@ -172,7 +172,7 @@
 <li>Phương sai = SUMSQ/N − (SUM/N)² = (77/3 − 25; 308/3 − 100) = (25,667 − 25; 102,667 − 100) = (0,667; 2,667) ⇒ σ = (0,816; 1,633).</li>
 <li>Chỉ cần 2d + 1 = 5 số để mô tả cụm, dù cụm có hàng triệu điểm.</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Chỉ 2d + 1 = 5 số mô tả được cụm dù cụm có hàng triệu điểm.</p><!--/m--></div>
   <h3>Xử lý mỗi mẻ dữ liệu</h3>
   <ol class="steps">
     <li>Điểm đủ gần centroid của một cụm ⇒ thêm vào DS của cụm đó.</li>
@@ -185,13 +185,13 @@
   $$d(x, c) = \sqrt{\sum_{i=1}^d\left(\frac{x_i - c_i}{\sigma_i}\right)^2}$$
   <p>Chuẩn hoá chênh lệch mỗi chiều bằng độ lệch chuẩn của cụm theo chiều đó ⇒ xử lý được cụm trải rộng khác nhau theo từng chiều (Euclid không làm được). Nếu x cách centroid đúng 1σ ở mọi chiều thì $d = \sqrt d$. Với phân phối chuẩn: ~68% điểm có MD ≤ $\sqrt d$, ~95% ≤ $2\sqrt d$. <strong>Quy tắc:</strong> nhận x vào cụm nếu MD &lt; ngưỡng (ví dụ $3\sqrt d$).</p>
   <div class="callout ex">
-<span class="ct">📘 Tiếp ví dụ</span>
+<span class="ct">📘 Tiếp ví dụ</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Quyết định có nhận điểm mới vào cụm không: đo khoảng cách có tính đến độ trải của cụm.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Mahalanobis $MD = \sqrt{\sum_i \left(\frac{x_i - c_i}{\sigma_i}\right)^2}$; nhận nếu $MD &lt; 3\sqrt d$. Cập nhật N, SUM, SUMSQ chỉ bằng phép cộng.</p></div><!--/g-->
 <ol class="steps">
 <li>Chuẩn hoá theo σ từng chiều: $y = \left(\frac{7-5}{0{,}816};\ \frac{10-10}{1{,}633}\right) = (2{,}449;\ 0)$.</li>
 <li>Mahalanobis: $MD = \sqrt{2{,}449^2 + 0^2} = \sqrt6 \approx 2{,}449$.</li>
 <li>Ngưỡng $3\sqrt d$ với d = 2: $3\sqrt2 \approx 4{,}24$. Vì 2,449 &lt; 4,24 ⇒ nhận x vào cụm; cập nhật N = 4, SUM = (22; 40), SUMSQ = (126; 408).</li>
 </ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> MD ≈ 2,45 &lt; 4,24 ⇒ nhận x vào cụm. Cập nhật cụm mà không cần lưu lại các điểm cũ.</p><!--/m--></div>
   <p><strong>Gộp hai CS?</strong> Tính phương sai của cụm gộp (cộng N, SUM, SUMSQ rồi áp công thức) – gộp nếu dưới ngưỡng.</p>
 </section>
 
@@ -208,10 +208,10 @@
   <h3>Lượt 2 (toàn bộ dữ liệu)</h3>
   <p>Quét lại toàn bộ; mỗi điểm p được gán vào cụm có <strong>điểm đại diện gần p nhất</strong>.</p>
   <div class="callout ex">
-<span class="ct">📘 Dịch 20%</span>
+<span class="ct">📘 Dịch 20%</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> CURE: các điểm đại diện ở biên được dịch về phía tâm một phần để giảm ảnh hưởng của ngoại lai.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Đại diện mới = p + α(c − p), với α = 0,2.</p></div><!--/g-->
 <p>Điểm biên p = (0, 0), centroid c = (5, 5). Đại diện mới = p + 0,2·(c − p):</p>
 <ol class="steps"><li>c − p = (5 − 0; 5 − 0) = (5; 5).</li><li>0,2·(5; 5) = (1; 1).</li><li>(0; 0) + (1; 1) = <strong>(1; 1)</strong> – điểm dịch 20% quãng đường về tâm.</li></ol>
-</div>
+<!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> (0,0) → (1,1): điểm biên “co” vào trong 20%.</p><!--/m--></div>
   <div class="callout idea"><span class="ct">💡 Ghi nhớ</span>Nhiều đại diện ⇒ mô tả được <strong>hình học</strong> của cụm. Nếu chỉ dùng 1 đại diện ⇒ CURE gần giống K-means.</div>
 </section>
 

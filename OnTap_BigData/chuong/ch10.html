@@ -135,20 +135,20 @@
       <li data-ans="7.83" data-tol="0.01" data-show="783%">Hiệu ứng đồ hoạ</li>
       <li data-ans="14.8" data-tol="0.01">Lie Factor</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Tính hai hiệu ứng rồi chia.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Hiệu ứng = (mới − cũ)/cũ; Lie Factor = đồ hoạ/dữ liệu.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ví dụ trong sách Tufte.</p></div><!--/g-->
       <p><strong>Định nghĩa (Tufte).</strong> $\text{Lie Factor} = \dfrac{\text{độ lớn hiệu ứng thể hiện trong đồ hoạ}}{\text{độ lớn hiệu ứng trong dữ liệu}}$, với “hiệu ứng” = mức thay đổi tương đối $\dfrac{\text{mới} - \text{cũ}}{\text{cũ}}$. Đồ thị trung thực có Lie Factor ≈ 1 (chấp nhận khoảng 0,95–1,05).</p>
 <p><strong>Bước 1 – Hiệu ứng trong dữ liệu:</strong> $\dfrac{27{,}5 - 18}{18} = \dfrac{9{,}5}{18} \approx 0{,}528$ ⇒ dữ liệu tăng <strong>52,8%</strong>.</p>
 <p><strong>Bước 2 – Hiệu ứng trong đồ hoạ:</strong> $\dfrac{5{,}3 - 0{,}6}{0{,}6} = \dfrac{4{,}7}{0{,}6} \approx 7{,}83$ ⇒ đường kẻ dài thêm <strong>783%</strong>.</p>
 <p><strong>Bước 3 – Lie Factor:</strong> $\dfrac{7{,}83}{0{,}528} \approx$ <strong>14,8</strong>.</p>
 <p><strong>Nhận xét.</strong> 14,8 ≫ 1 ⇒ đồ thị phóng đại mức tăng gần 15 lần, người xem tưởng tiêu chuẩn tăng gấp ~9 lần trong khi thực tế chỉ tăng ~1,5 lần ⇒ vi phạm nghiêm trọng nguyên tắc <em>graphical integrity</em>: kích thước biểu diễn phải tỉ lệ trực tiếp với số liệu. Sửa: vẽ chiều dài tỉ lệ với giá trị (18 → 27,5 tức dài thêm 52,8%), trục bắt đầu từ 0.</p>
 <p class="muted">Ví dụ kinh điển trong sách của Tufte – không có trong slide.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> ≈ 14,8 ⇒ vi phạm graphical integrity.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Data-ink ratio & chartjunk">
     <div class="stem">Một biểu đồ cột 3D có: 30 đơn vị mực cho các cột dữ liệu, 25 cho tường/sàn 3D, 20 cho lưới đậm, 15 cho hình nền trang trí, 10 cho nhãn trục và tiêu đề. (a) Tính data-ink ratio (coi nhãn/tiêu đề không phải data-ink). (b) Đề xuất cách thiết kế lại theo Tufte.</div>
     <ul class="checks"><li data-ans="0.3" data-tol="0.01">(a) Data-ink ratio</li></ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Phân loại từng phần mực là data-ink hay không, tính tỉ lệ, rồi đề xuất bỏ phần thừa.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Data-ink ratio = data-ink / tổng mực.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Số do người soạn đặt (tổng 100 để tính nhẩm).</p></div><!--/g-->
       <p><strong>Định nghĩa.</strong> Data-ink = phần mực thể hiện <em>trực tiếp</em> dữ liệu (xoá đi thì mất thông tin). $\text{Data-ink ratio} = \dfrac{\text{data-ink}}{\text{tổng mực dùng để in đồ thị}}$. Nguyên tắc Tufte: tối đa hoá tỉ lệ này, xoá mực không phải dữ liệu và mực dữ liệu thừa.</p>
 <p><strong>(a) Bước 1 – Phân loại mực.</strong> Data-ink: các cột dữ liệu = 30. Non-data-ink: tường/sàn 3D 25 + lưới đậm 20 + hình nền 15 + nhãn/tiêu đề 10 = 70 (theo giả thiết đề coi nhãn không phải data-ink).</p>
 <p><strong>Bước 2 – Tính:</strong> tổng mực = 30 + 70 = 100 ⇒ tỉ lệ = 30/100 = <strong>0,3</strong>. Chỉ 30% mực mang thông tin, 70% là “chartjunk” hoặc phụ trợ.</p>
@@ -159,12 +159,12 @@
 <li>Nhãn trục, tiêu đề (10): giữ ở mức cần thiết; tiêu đề nên nói lên thông điệp (“Doanh số quý 4 tăng gấp đôi”).</li>
 <li>Thêm: sắp xếp cột theo giá trị, một màu nhấn cho cột cần chú ý, các cột còn lại màu xám.</li></ul>
 <p>Sau khi sửa: mực còn ≈ 30 (cột) + ~5 (lưới mảnh/nhãn) ⇒ tỉ lệ ≈ 30/35 ≈ 0,86, tiến về 1; đồ thị kể <em>một</em> câu chuyện rõ ràng. Nếu chỉ có vài giá trị, cân nhắc dùng bảng.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> 0,3 → sau khi sửa ≈ 0,86.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Thiết kế trực quan cho dữ liệu lớn">
     <div class="stem">Bạn có 2 tỷ bản ghi GPS taxi (vĩ độ, kinh độ, thời gian, tốc độ). Đề xuất cách trực quan hoá trên màn hình 1600 × 1200 để phát hiện điểm nóng ùn tắc theo giờ, nêu rõ kỹ thuật big-data visualization dùng ở mỗi bước.</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Bài thiết kế: đi từ dữ liệu thô đến màn hình, mỗi bước gọi tên một kỹ thuật big-data visualization.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> 6 kỹ thuật [PDF tr.99]: pixel-oriented, aggregation &amp; LOD, distortion, clutter reduction, query-based, GPU.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> 2 tỷ bản ghi so với 1600 × 1200 ≈ 2 triệu pixel (slide tr.59) ⇒ khoảng 1000 bản ghi cho mỗi pixel.</p></div><!--/g-->
       <p><strong>Vấn đề.</strong> 2 tỷ điểm nhưng màn hình chỉ có 1600 × 1200 ≈ 1,9 triệu pixel ⇒ mỗi pixel “gánh” ~1000 điểm: vẽ thô sẽ chồng chéo (overplotting), chậm và không đọc được. Phải xử lý trước rồi mới vẽ.</p>
 <p><strong>Bước 1 – Aggregation (tổng hợp).</strong> Chia bản đồ thành lưới ô (ví dụ ô 100 m, hexbin hoặc geohash) × khung giờ (24 giờ). Dùng Spark (Ch.2) theo kiểu MapReduce: Map phát (ô, giờ) → (tốc độ, 1); Reduce tính tốc độ trung bình và số chuyến. Từ 2 tỷ điểm còn vài trăm nghìn ô×giờ – nhỏ hơn số pixel.</p>
 <p><strong>Bước 2 – Pixel-oriented / heatmap.</strong> Mỗi ô ánh xạ thành một pixel/ô màu; thang màu tuần tự (đỏ = tốc độ thấp = ùn tắc, xanh = thông thoáng), có chú giải thang màu.</p>
@@ -172,7 +172,7 @@
 <p><strong>Bước 4 – Giảm rối (clutter reduction) & distortion.</strong> Lọc theo ngưỡng (chỉ tô các ô tốc độ &lt; 15 km/h), lấy mẫu khi cần hiển thị điểm thô; dùng distortion (phóng to vùng trung tâm, co vùng ngoại ô) để xem chi tiết mà vẫn giữ ngữ cảnh.</p>
 <p><strong>Bước 5 – Tương tác & truy vấn.</strong> Thanh trượt thời gian để xem điểm nóng thay đổi theo giờ (spatio-temporal), chọn khu vực để truy vấn số liệu chi tiết (query-based); công cụ: Tableau/Power BI hoặc bản đồ web, render bằng GPU.</p>
 <p><strong>Bước 6 – Nguyên tắc Tufte.</strong> Kể một câu chuyện (“điểm nóng giờ cao điểm 7–9h”), không dùng 3D, thang màu trung thực (Lie Factor ≈ 1), bỏ trang trí thừa.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Không thể vẽ thô; phải tổng hợp, cho tương tác/truy vấn và render bằng GPU.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Ôn tập: bài tính toán tổng hợp" data-tag="Ôn tập">
@@ -184,7 +184,7 @@
       <li data-ans="0.5" data-tol="0.001">(d) $r_a$</li>
       <li data-ans="0.5" data-tol="0.001">(e) cosine</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Mỗi câu nhỏ ứng với một công thức chủ lực của một chương – dùng để ôn nhanh.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> (a) $1-(1-s^r)^b$. (b) $\sum_{i\le k}\sigma_i^2/\sum\sigma_i^2 \ge 90\%$. (c) $(1-e^{-km/n})^k$. (d) $r = \beta Mr + (1-\beta)/N$. (e) $\cos = u\cdot v/(\|u\|\|v\|)$.</p></div><!--/g-->
       <p><strong>(a) Ch3 – LSH.</strong> Công thức $P = 1-(1-s^r)^b$. Với s = 0,7, r = 5, b = 10:
 $0{,}7^5 = 0{,}16807$ (xác suất một băng trùng hoàn toàn); $1 - 0{,}16807 = 0{,}83193$; $0{,}83193^{10} \approx 0{,}1588$ (xác suất cả 10 băng đều không trùng) ⇒ $P = 1 - 0{,}1588 \approx$ <strong>0,841</strong>.</p>
 <p><strong>(b) Ch4 – năng lượng SVD.</strong> Bình phương: 64, 16, 4, 1 ⇒ tổng 85.
@@ -193,12 +193,12 @@ k = 1: 64/85 = 75,3% (&lt; 90%); k = 2: (64+16)/85 = 80/85 = 94,1% (≥ 90%) ⇒
 P(một bit vẫn = 0) = $e^{-0{,}2} = 0{,}8187$ ⇒ P(bit = 1) = 0,1813. False positive cần cả 2 bit = 1: $0{,}1813^2 \approx$ <strong>0,0329</strong> (≈ 3,3%).</p>
 <p><strong>(d) Ch6 – PageRank.</strong> M = [[0,1],[1,0]] (a → b, b → a). Phương trình: $r_a = 0{,}8\,r_b + 0{,}2/2$, $r_b = 0{,}8\,r_a + 0{,}1$. Trừ hai phương trình: $r_a - r_b = -0{,}8(r_a - r_b) \Rightarrow r_a = r_b$; với $r_a + r_b = 1$ ⇒ $r_a = r_b =$ <strong>0,5</strong>. Teleport không đổi kết quả nhưng phá tính tuần hoàn (không teleport, từ (1, 0) power iteration dao động (1,0) ↔ (0,1) mãi).</p>
 <p><strong>(e) Ch8 – cosine.</strong> Tích vô hướng: 1·0 + 0·1 + 1·1 = 1; độ dài: $\sqrt{1+0+1} = \sqrt2$ mỗi vector ⇒ $\cos = 1/(\sqrt2\cdot\sqrt2) = 1/2 =$ <strong>0,5</strong> (góc 60°).</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Nhớ được 5 công thức này là đủ cho hầu hết câu tính toán.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Ôn tập: thiết kế hệ thống end-to-end" data-tag="Ôn tập">
     <div class="stem">Thiết kế hệ thống Big Data cho một nền tảng nghe nhạc trực tuyến (50 triệu người dùng): thu thập sự kiện nghe nhạc theo thời gian thực, gợi ý bài hát, phát hiện nhóm người dùng có gu giống nhau, phát hiện bài hát gần trùng lặp, và dashboard cho quản lý. Chỉ rõ công nghệ/thuật toán từ các chương đã học.</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Ghép các chương thành một hệ thống: mỗi yêu cầu của đề ↔ một kỹ thuật, kèm lý do.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Thu thập: Kafka + Spark Streaming (Ch2, Ch5). Gợi ý: CF/latent factor (Ch7). Nhóm gu: K-means (Ch8) hoặc PPR (Ch9). Gần trùng lặp: MinHash + LSH (Ch3). Giảm chiều: SVD/CUR (Ch4). Dashboard: Ch10.</p></div><!--/g-->
       <p><strong>Cách làm bài thiết kế end-to-end:</strong> đi theo dòng dữ liệu (thu thập → xử lý luồng → lưu trữ/batch → các bài toán phân tích → trình bày), mỗi khối ghi rõ <em>nhiệm vụ – kỹ thuật – chương</em>.</p>
 <p><strong>Bước 1 – Đặc điểm (Ch1).</strong> 50 triệu user × hàng chục lượt nghe/ngày ⇒ hàng tỷ sự kiện/ngày (Volume); sự kiện đến liên tục (Velocity); dữ liệu sự kiện, metadata bài hát, audio (Variety).</p>
 <p><strong>Bước 2 – Thu thập (Ch5).</strong> App gửi sự kiện “play” (user, song, time, duration) theo mô hình publish–subscribe vào Kafka (topic “plays”, partition theo user). Delivery semantics: at-least-once + xử lý idempotent (mỗi sự kiện có id, khử trùng khi ghi).</p>
@@ -212,10 +212,10 @@ P(một bit vẫn = 0) = $e^{-0{,}2} = 0{,}8187$ ⇒ P(bit = 1) = 0,1813. False 
 <p><strong>Bước 7 – Nhóm người dùng cùng gu (Ch8, Ch9).</strong> K-means (hoặc BFR khi không vừa RAM) trên vector latent $p_x$; hoặc xây đồ thị k-NN giữa user bằng NN-Descent rồi tìm cộng đồng (modularity), hoặc PPR + sweep quanh một user để tìm nhóm của riêng họ.</p>
 <p><strong>Bước 8 – Xếp hạng nghệ sĩ (Ch6).</strong> Đồ thị “nghe xong nghệ sĩ A thì nghe tiếp B”; PageRank có teleport ⇒ nghệ sĩ có ảnh hưởng.</p>
 <p><strong>Bước 9 – Dashboard (Ch10).</strong> Dữ liệu đã tổng hợp + level of detail, tương tác/query theo thời gian, vùng; biểu đồ đơn giản, không 3D, Lie Factor ≈ 1; Power BI/Tableau.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ý ăn điểm là mỗi lựa chọn đều có lý do gắn với quy mô 50 triệu người dùng.</p><!--/m--></div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Trực quan hoá dữ liệu lớn" data-tag="Ứng dụng"><div class="stem">Câu chắc chắn có [B7 02:50]: trực quan hoá dữ liệu nhỏ và dữ liệu lớn khác nhau chỗ nào? Cho ví dụ một dashboard dữ liệu lớn và các kỹ thuật dùng trong đó.</div><div class="sol">
+  <!--app-ex--><div class="ex" data-title="Trực quan hoá dữ liệu lớn" data-tag="Ứng dụng"><div class="stem">Câu chắc chắn có [B7 02:50]: trực quan hoá dữ liệu nhỏ và dữ liệu lớn khác nhau chỗ nào? Cho ví dụ một dashboard dữ liệu lớn và các kỹ thuật dùng trong đó.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu chắc chắn có [B7 02:50]: nêu khác biệt (dữ liệu thô vs đã xử lý, tĩnh vs tương tác, giới hạn pixel), rồi cho một dashboard ví dụ có gọi tên kỹ thuật.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> 6 kỹ thuật [PDF tr.99].</p></div><!--/g-->
       <p><strong>Bước 1 – So sánh dữ liệu nhỏ và dữ liệu lớn [B7 02:50].</strong></p>
 <div class="table-wrap"><table>
 <tr><th>Khía cạnh</th><th>Dữ liệu nhỏ</th><th>Dữ liệu lớn</th></tr>
@@ -231,7 +231,7 @@ P(một bit vẫn = 0) = $e^{-0{,}2} = 0{,}8187$ ⇒ P(bit = 1) = 0,1813. False 
 <li>Luồng di chuyển giữa các khu gom thành bó ⇒ <em>edge bundling</em> (clutter reduction).</li>
 <li>Render hàng triệu điểm mượt ⇒ <em>GPU</em> [PDF tr.99].</li></ul>
 <p><strong>Kết luận.</strong> Ý chính cần nêu được: dữ liệu lớn không vẽ thô mà vẽ dữ liệu đã xử lý, và phải có tương tác/truy vấn.</p>
-    </div></div><!--/app-ex-->
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Hai ý bắt buộc: không vẽ dữ liệu thô; phải có tương tác/query.</p><!--/m--></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

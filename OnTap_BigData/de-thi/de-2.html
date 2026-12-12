@@ -132,7 +132,7 @@
   <!-- ======== TỰ LUẬN ======== -->
   <div class="essay" data-src="[B1 10:50] – câu ứng dụng: cho vấn đề, đề xuất lời giải">
     <div class="stem"><strong>(Ứng dụng – đề xuất giải pháp)</strong> Một sàn thương mại điện tử có 50 triệu khách, 5 triệu sản phẩm. Họ muốn: (1) gợi ý sản phẩm cho từng khách, (2) phát hiện các tin đăng sản phẩm gần như trùng nhau, (3) chia khách thành các nhóm để làm khuyến mãi. Với mỗi yêu cầu, đề xuất kỹ thuật đã học và giải thích ngắn gọn vì sao phù hợp với dữ liệu lớn.</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Ba yêu cầu ↔ ba kỹ thuật; mỗi kỹ thuật cần một câu “vì sao hợp với dữ liệu này”.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Gợi ý → CF/latent factor; gần trùng → MinHash + LSH (tránh so $N^2/2$ cặp); nhóm khách → K-means (BFR nếu không vừa RAM).</p></div><!--/g-->
       <p><strong>Hướng làm:</strong> mỗi yêu cầu trả lời 3 ý – <em>kỹ thuật</em>, <em>cách làm</em>, <em>vì sao hợp với dữ liệu lớn</em>.</p>
 <p><strong>(1) Gợi ý sản phẩm → Recommendation System.</strong></p>
 <ul><li>Utility matrix 50 triệu khách × 5 triệu sản phẩm, rất thưa (mỗi khách mua/xem vài trăm sản phẩm).</li>
@@ -158,7 +158,7 @@
 
   <div class="essay" data-src="[B4 05:20–12:40] (bài tương tự bạn chung, “có thể khó hơn chút xíu”)">
     <div class="stem"><strong>(MapReduce)</strong> Trên mạng xã hội, mỗi dòng là một người và danh sách bạn: <code>A → B, C</code> · <code>B → A, C, D</code> · <code>C → A, B, D</code> · <code>D → B, C</code>. Với mỗi cặp <strong>chưa là bạn</strong>, ta muốn đếm số bạn chung để gợi ý kết bạn (“người bạn có thể biết”). Viết Map và Reduce, và cho kết quả.</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Biến thể của “bạn chung”: đếm bạn chung cho cặp <em>chưa</em> là bạn. Mỗi người Z có bạn X, Y thì Z là bạn chung của (X, Y).</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Map(Z, L): phát $((X,Y), Z)$ cho mọi cặp X &lt; Y trong L, và đánh dấu các cặp (Z, f) là đã là bạn; Reduce: bỏ cặp đã là bạn, đếm số Z.</p></div><!--/g-->
       <p><strong>Bước 1 – Nghĩ Reduce trước.</strong> Kết quả cần: với cặp (X,Y) chưa là bạn → số bạn chung. Vậy reducer phải nhận key = <strong>cặp (X,Y) đã sắp thứ tự</strong>, values = (i) mỗi người trung gian Z là bạn của cả X và Y, (ii) dấu hiệu X–Y đã là bạn hay chưa.</p>
 <p><strong>Bước 2 – Map.</strong> Quan sát: nếu Z có X và Y trong danh sách bạn thì Z là bạn chung của X và Y.</p>
 <pre><code>Map(Z, friends):
@@ -190,7 +190,7 @@ Reduce((X, Y), values):
 
   <div class="essay" data-src="[B5 02:23–07:03]; PDF tr.63–64, 66–71">
     <div class="stem"><strong>(Data streaming)</strong> (a) Trong kiến trúc xử lý luồng, vì sao không truyền dữ liệu trực tiếp từ nguồn đến ứng dụng? Nêu vai trò của Kafka và Spark. (b) Giải thích ý tưởng “cấu trúc dữ liệu xác suất” và cho ví dụ Reservoir sampling.</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> (a) Vì sao cần message broker (N nguồn × N đích); (b) ý tưởng cấu trúc dữ liệu xác suất (đổi độ chính xác lấy bộ nhớ) + reservoir.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Reservoir: giữ phần tử thứ n với xác suất $s/n$.</p></div><!--/g-->
       <p><strong>(a) Bước 1 – Vì sao không truyền thẳng nguồn → ứng dụng.</strong></p>
 <ul><li>Truyền thẳng là point-to-point (1-1). Thực tế một nguồn có nhiều bên dùng, một bên dùng nhận từ nhiều nguồn (<strong>N-to-N</strong>) ⇒ số kết nối bùng nổ, nguồn phải biết mọi bên nhận ⇒ cần <strong>broker / message queue</strong> ở giữa.</li>
 <li>Thêm tầng thu thập: để từng sensor tự truyền cho từng bên thì tốn kém (năng lượng, băng thông) ⇒ gom lại một chỗ; và chỉ chia sẻ dữ liệu đã tiền xử lý.</li>
@@ -213,7 +213,7 @@ Reduce((X, Y), values):
 
   <div class="essay" data-src="[B6 00:46–07:03]; PDF tr.81–87">
     <div class="stem"><strong>(PageRank)</strong> Đồ thị 3 trang: y → y, y → a; a → y, a → m; m → m. (a) Chạy 2 bước power iteration (không teleport) từ (1/3, 1/3, 1/3) và nhận xét. (b) Hiện tượng này tên gì, khắc phục ra sao? (c) Nêu 2 ứng dụng của PageRank ngoài máy tìm kiếm.</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Chạy 2 vòng $r = Mr$, nhận ra spider trap (m hút điểm), sửa bằng teleport, rồi nêu ứng dụng.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $r = \beta Mr + (1-\beta)/N$.</p></div><!--/g-->
       <p><strong>(a) Bước 1 – Ma trận M</strong> (cột y, a, m): y → y, a ⇒ (1/2, 1/2, 0); a → y, m ⇒ (1/2, 0, 1/2); m → m ⇒ (0, 0, 1). Phương trình: $r_y = r_y/2 + r_a/2$, $r_a = r_y/2$, $r_m = r_a/2 + r_m$.</p>
 <p><strong>Bước 2 – Lặp từ (1/3, 1/3, 1/3).</strong></p>
 <ul><li>Bước 1: $r_y = \frac16 + \frac16 = \frac13$; $r_a = \frac16$; $r_m = \frac16 + \frac13 = \frac12$ ⇒ <strong>(1/3, 1/6, 1/2)</strong>.</li>
@@ -236,7 +236,7 @@ Surfer sẽ thoát khỏi bẫy sau vài bước. (Với β = 0,8 nghiệm là (
 
   <div class="essay" data-src="[B7 00:00–01:25]; [B3 05:25–08:13]">
     <div class="stem"><strong>(Ý tưởng giải bài toán dữ liệu lớn)</strong> (a) Personalized PageRank khác PageRank ở ý tưởng nào, vì sao nhanh hơn? (b) SVD và CUR khác nhau thế nào, vì sao “thực chiến” CUR thường tốt hơn với dữ liệu lớn?</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Hai câu so sánh ý tưởng: mỗi câu nêu khác biệt cốt lõi và vì sao nhanh/tiết kiệm hơn.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> PPR: chỉ tính đỉnh có năng lượng, thời gian không phụ thuộc kích thước đồ thị. CUR: C, R là cột/hàng thật nên giữ tính thưa; SVD có U, V dày đặc.</p></div><!--/g-->
       <p><strong>(a) Bước 1 – PageRank.</strong> Mỗi vòng power iteration tính $r \leftarrow \beta Mr + (1-\beta)/N$: nhân với toàn bộ ma trận M ⇒ dùng <strong>tất cả</strong> nút và cạnh. Với đồ thị hàng tỷ cạnh, mỗi bước rất nặng, và cần hàng chục bước.</p>
 <p><strong>Bước 2 – Personalized PageRank.</strong> Teleport luôn quay về seed s (thay vì trang ngẫu nhiên) ⇒ điểm đo mức liên quan tới s. Bản xấp xỉ dùng thao tác <em>push</em>: chỉ những nút <strong>đang có năng lượng</strong> (residual $q_u/d_u \ge \varepsilon$) mới được xử lý cùng hàng xóm của chúng. Năng lượng giảm dần khi lan xa s ⇒ chỉ chạm vùng nhỏ quanh seed, không đụng toàn bộ đồ thị ⇒ thời gian phụ thuộc kích thước cụm cần tìm chứ không phụ thuộc kích thước đồ thị. Ứng dụng: tìm cộng đồng/vòng bạn bè quanh một người dùng (sweep theo PPR, chọn conductance nhỏ nhất).</p>
 <p><strong>(b) Bước 3 – SVD.</strong> $A = U\Sigma V^T$: U, V trực giao, Σ đường chéo chứa giá trị kỳ dị. Ưu: cắt k thành phần cho xấp xỉ hạng k <strong>tốt nhất</strong> (lỗi Frobenius nhỏ nhất). Nhược: U, V là ma trận <strong>đặc</strong> dù A thưa ⇒ tốn bộ nhớ và tính toán; concept là tổ hợp tuyến tính, khó diễn giải.</p>

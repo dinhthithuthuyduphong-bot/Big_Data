@@ -133,7 +133,7 @@
   <!-- ======== TỰ LUẬN ======== -->
   <div class="essay" data-src="[B1 10:50] (chắc chắn có câu ứng dụng); [B1 01:32]; PDF tr.8">
     <div class="stem"><strong>(Ứng dụng Big Data)</strong> Một bệnh viện muốn theo dõi bệnh nhân trong phòng ICU: mỗi giường có nhiều thiết bị gửi chỉ số sinh tồn liên tục; bất thường phải báo bác sĩ ngay. Hãy (a) phân tích bài toán theo các chiều V của Big Data, (b) đề xuất kiến trúc và kỹ thuật đã học để giải quyết.</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Đề có hai ý: (a) phân tích V – mỗi V phải gắn với chi tiết của ICU; (b) kiến trúc – đi theo dòng dữ liệu: thiết bị → queue → stream processing → cảnh báo/lưu trữ.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Velocity là V chính (cần cảnh báo tức thì); kiến trúc streaming: Kafka (message queue) + Spark Streaming; edge xử lý khẩn cấp sát giường bệnh.</p></div><!--/g-->
       <p><strong>Hướng làm:</strong> (a) với mỗi V, nêu <em>đặc điểm cụ thể của ICU</em> → <em>vì sao khó</em>; (b) đi theo dòng dữ liệu từ thiết bị tới bác sĩ, mỗi tầng một kỹ thuật.</p>
 <p><strong>(a) Phân tích theo các V.</strong></p>
 <ul>
@@ -161,7 +161,7 @@
 
   <div class="essay" data-src="[B4 05:20–12:40] (chắc chắn có bài MapReduce kiểu bạn chung); PDF tr.35–37">
     <div class="stem"><strong>(MapReduce)</strong> Cho danh sách bạn bè (quan hệ hai chiều):<br><code>A → B, C, D</code> · <code>B → A, C, E</code> · <code>C → A, B, D, E</code> · <code>D → A, C</code> · <code>E → B, C</code><br>Viết hàm Map và Reduce để tìm <strong>bạn chung</strong> của mọi cặp đang là bạn. Ghi rõ output của Map cho dòng của A, và kết quả Reduce cho các cặp (A,C), (B,C), (C,E).</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Dạng “bạn chung” [B4 05:20]: key = cặp đã sắp thứ tự, value = danh sách bạn, Reduce lấy giao.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Map(P, L): với f ∈ L phát $(\text{sort}(P,f), L)$; Reduce = $L_1\cap L_2$.</p></div><!--/g-->
       <p><strong>Bước 1 – Nghĩ Reduce trước.</strong> Để tính bạn chung của X và Y cần cả danh sách bạn của X lẫn của Y tại cùng một reducer ⇒ <strong>key = cặp (X,Y) đã sắp thứ tự</strong>, value = danh sách bạn; Reduce trả về giao hai danh sách.</p>
 <p><strong>Bước 2 – Viết hàm.</strong></p>
 <pre><code>Map(person, friends):
@@ -190,7 +190,7 @@ Reduce(pair, [L1, L2]):
 
   <div class="essay" data-src="[B5 08:40–17:20], [B8 00:00]; PDF tr.72–78">
     <div class="stem"><strong>(Bloom filter)</strong> Cho một ứng dụng thực tế của Bloom filter (<em>không dùng ví dụ lọc thư rác</em>). Mô tả cách áp dụng, đánh giá hiệu quả (vì sao tốt hơn cách thông thường) và nêu hạn chế.</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Không dùng ví dụ spam [B5 13:30]. Trình bày: bài toán membership → thêm/kiểm tra → hiệu quả (bộ nhớ, O(k), không lộ dữ liệu) → hạn chế (FP, không xoá được).</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> FP $\approx (1-e^{-km/n})^k$; không có false negative.</p></div><!--/g-->
       <p><strong>Bước 1 – Chọn ứng dụng (khác spam): chia sẻ blacklist nợ xấu giữa ngân hàng</strong> (thầy nêu trên lớp). Tập S = số CCCD của các khách nợ xấu ở ngân hàng A (m người). Ngân hàng B cần kiểm tra khách đến vay có thuộc S không, nhưng A không được gửi danh tính khách.</p>
 <p><strong>Bước 2 – Cách áp dụng.</strong></p>
 <ul><li>A tạo mảng n bit = 0 và chọn k hàm hash.</li>
@@ -217,7 +217,7 @@ Reduce(pair, [L1, L2]):
 
   <div class="essay" data-src="[B5 00:00], [B1 12:43], [B8 00:00]; PDF tr.38–51">
     <div class="stem"><strong>(Recommendation System)</strong> Một trường đại học muốn xây dựng hệ thống <em>cá nhân hoá học tập</em>: gợi ý cho mỗi sinh viên bài học/bài tập nên làm tiếp. (a) Mô hình hoá bài toán (user, item, utility matrix). (b) So sánh content-based và collaborative filtering cho bài toán này. (c) Xử lý cold start thế nào?</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Ba ý theo đề: mô hình hoá (user, item, rating, ma trận thưa) → so sánh content-based và CF (mỗi cách một ưu, một nhược) → cold start.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Content-based dựa đặc trưng item; CF dựa user/item tương tự; hybrid để xử lý cold start.</p></div><!--/g-->
       <p><strong>(a) Mô hình hoá.</strong></p>
 <ul><li>User = sinh viên; item = bài học/bài tập.</li>
 <li>Rating: điểm bài tập (explicit) hoặc mức hoàn thành, thời gian làm, số lần làm lại (implicit).</li>
@@ -244,7 +244,7 @@ Reduce(pair, [L1, L2]):
 
   <div class="essay" data-src="[B7 02:50]; PDF tr.99">
     <div class="stem"><strong>(Visualization)</strong> Trực quan hoá dữ liệu nhỏ và trực quan hoá dữ liệu lớn khác nhau ở những điểm nào? Kể tên các kỹ thuật trực quan hoá dữ liệu lớn.</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu [B7 02:50]: nêu khác biệt rồi kể ít nhất 4 kỹ thuật.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> 6 kỹ thuật [PDF tr.99]: pixel-oriented, aggregation &amp; LOD, distortion, clutter reduction, query-based, GPU.</p></div><!--/g-->
       <p><strong>Bước 1 – Khác biệt giữa dữ liệu nhỏ và lớn.</strong></p>
 <ul>
 <li><strong>Dữ liệu được vẽ:</strong> dữ liệu nhỏ vẽ trực tiếp toàn bộ dữ liệu thô; dữ liệu lớn <strong>không trực quan dữ liệu thô</strong> mà trực quan dữ liệu đã xử lý/tổng hợp (aggregation, level of detail).</li>

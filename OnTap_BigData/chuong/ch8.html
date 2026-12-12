@@ -142,7 +142,7 @@
       <li data-ans="2.6,9.4">Centroid cụm 1 sau epoch 2</li>
       <li data-ans="9,8.67">Centroid cụm 2 sau epoch 2 (làm tròn 2 chữ số)</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Chạy K-means 2 epoch với khoảng cách Manhattan thay vì Euclid.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $d = |x_1-x_2| + |y_1-y_2|$; gán vào tâm gần nhất, bằng nhau thì vào cụm 1; tâm mới = trung bình toạ độ.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Bài slide 75; hạt giống P5, P7 không nằm ở hai nhóm tách bạch nên cần vài epoch.</p></div><!--/g-->
       <p><strong>Nhắc lại.</strong> Khoảng cách Manhattan $d(P, c) = |x_P - x_c| + |y_P - y_c|$. Mỗi epoch gồm 2 bước: (1) gán mỗi điểm vào tâm gần nhất; (2) tính lại tâm = trung bình toạ độ các điểm trong cụm.</p>
 <p><strong>Epoch 1 – Bước gán</strong> với c1 = P5(7,10), c2 = P7(8,7). Ví dụ P1(1,10): d(P1,c1) = |1−7| + |10−10| = 6; d(P1,c2) = |1−8| + |10−7| = 7 + 3 = 10 ⇒ cụm 1. P3(2,8): d(c1) = 5 + 2 = 7; d(c2) = 6 + 1 = 7 ⇒ bằng nhau ⇒ cụm 1 theo quy ước. P8(9,9): d(c1) = 2 + 1 = 3; d(c2) = 1 + 2 = 3 ⇒ cụm 1.</p>
 <div class="table-wrap"><table>
@@ -161,7 +161,7 @@
 </table></div>
 <p><strong>Epoch 2 – Cập nhật tâm.</strong> Cụm 1 = {P1,P2,P3,P4,P5}: x = (1+2+2+1+7)/5 = 13/5; y = (10+10+8+9+10)/5 = 47/5 ⇒ c1 = <strong>(2,6; 9,4)</strong>. Cụm 2 = {P6,P7,P8}: x = (10+8+9)/3 = 9; y = (10+7+9)/3 = 26/3 ⇒ c2 = <strong>(9; 8,67)</strong>.</p>
 <p class="muted">Nếu chạy tiếp epoch 3: P5 có d(c1) = 4,4 + 0,6 = 5,0 &gt; d(c2) = 2 + 1,33 = 3,33 ⇒ chuyển sang cụm 2 ⇒ {P1..P4}, {P5..P8}, tâm (1,5; 9,25), (8,5; 9); epoch sau không đổi ⇒ hội tụ.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Sau epoch 2 chưa hội tụ (P5 còn đổi cụm); đến epoch 3 mới ổn định ⇒ K-means phụ thuộc tâm khởi tạo.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Single-link agglomerative (slide 76)">
@@ -171,7 +171,7 @@
       <li data-ans="2" data-tol="0">Chiều cao lần gộp 2</li>
       <li data-ans="3" data-tol="0">Chiều cao lần gộp 3</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Lặp: tìm cặp cụm gần nhất → gộp → cập nhật khoảng cách bằng min.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $d(C_1,C_2) = \min d(p,q)$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Slide 76.</p></div><!--/g-->
       <p><strong>Nhắc lại single link:</strong> khoảng cách giữa hai cụm = khoảng cách <em>nhỏ nhất</em> giữa hai điểm thuộc hai cụm. Mỗi bước gộp cặp cụm gần nhất, chiều cao gộp = khoảng cách đó.</p>
 <p><strong>Bước 1.</strong> Bảng ban đầu: AB 1, AC 4, AD 5, BC 2, BD 6, CD 3. Nhỏ nhất d(A,B) = 1 ⇒ gộp <strong>{A,B} ở độ cao 1</strong>. Cập nhật:
 d({A,B}, C) = min(d(A,C), d(B,C)) = min(4, 2) = 2; d({A,B}, D) = min(5, 6) = 5; d(C, D) = 3 giữ nguyên.</p>
@@ -183,7 +183,7 @@ d({A,B}, C) = min(d(A,C), d(B,C)) = min(4, 2) = 2; d({A,B}, D) = min(5, 6) = 5; 
   1 ┤   ┌─┴─┐     │     │
   0 ┤   A   B     C     D</code></pre>
 <p>Cắt dendrogram ở độ cao 2,5 ⇒ 2 cụm {A,B,C} và {D}. (Với complete link, kết quả sẽ khác vì dùng khoảng cách lớn nhất.)</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Độ cao gộp 1, 2, 3.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Dissimilarity biến nhị phân bất đối xứng (slide 69)">
@@ -200,7 +200,7 @@ d({A,B}, C) = min(d(A,C), d(B,C)) = min(4, 2) = 2; d({A,B}, D) = min(5, 6) = 5; 
       <li data-ans="0.67" data-tol="0.01">d(Jack, Jim)</li>
       <li data-ans="0.75" data-tol="0.01">d(Jim, Mary)</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Tính d cho từng cặp bệnh nhân, bỏ qua Gender (đối xứng) và bỏ các vị trí cùng là 0.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $d = (b+c)/(a+b+c)$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Bảng slide 69.</p></div><!--/g-->
       <p><strong>Bước 1 – Mã hoá.</strong> Bỏ Gender (đối xứng, đề yêu cầu bỏ qua). 6 thuộc tính còn lại theo thứ tự Fever, Cough, Test-1, Test-2, Test-3, Test-4; Y/P = 1, N = 0:
 Jack = [1,0,1,0,0,0]; Mary = [1,0,1,0,1,0]; Jim = [1,1,0,0,0,0].</p>
 <p><strong>Bước 2 – Công thức.</strong> Với hai đối tượng i, j: a = số thuộc tính cả hai = 1; b = i = 1, j = 0; c = i = 0, j = 1; d = cả hai = 0. Vì bất đối xứng (hai người cùng “âm tính” không nói lên họ giống nhau) nên <em>bỏ d</em>:
@@ -212,7 +212,7 @@ $$d(i,j) = \frac{b + c}{a + b + c}.$$</p>
 <li>Jim–Mary (i = Jim, j = Mary): Fever 1-1 (a), Cough 1-0 (b), Test-1 0-1 (c), Test-3 0-1 (c) ⇒ a = 1, b = 1, c = 2 ⇒ $d = 3/4 =$ <strong>0,75</strong>.</li>
 </ul>
 <p><strong>Kết luận.</strong> d(Jack, Mary) nhỏ nhất ⇒ Jack và Mary có triệu chứng giống nhau nhất (có thể mắc cùng bệnh); Jim và Mary khác nhau nhất.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Jack–Mary nhỏ nhất (0,33): có thể mắc cùng bệnh.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Biến hỗn hợp – 4 gia đình (slide 74)">
@@ -230,7 +230,7 @@ $$d(i,j) = \frac{b + c}{a + b + c}.$$</p>
       <li data-ans="0.473" data-tol="0.01">d(B, C)</li>
       <li data-ans="0.78" data-tol="0.01">d(A, C)</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Mỗi loại thuộc tính có cách tính khác biệt riêng, sau đó lấy trung bình các khác biệt.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Khoảng: |x − y| / range. Nominal: 0 nếu giống, 1 nếu khác. Tập hợp: 1 − Jaccard. Nhị phân: 0/1. Tổng hợp $d = \frac1p\sum_f d^{(f)}$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Slide 74; đề ghi rõ giả định cho từng cột.</p></div><!--/g-->
       <p><strong>Bước 1 – Công thức tổng.</strong> Với biến hỗn hợp, $d(i,j) = \dfrac{\sum_f w_f\, d_{ij}^{(f)}}{\sum_f w_f}$; trọng số bằng nhau ⇒ $d$ = trung bình cộng 5 thành phần, mỗi thành phần đã chuẩn hoá về [0, 1].</p>
 <p><strong>Bước 2 – Cách tính từng loại biến.</strong></p>
 <ul>
@@ -252,7 +252,7 @@ $$d(i,j) = \frac{b + c}{a + b + c}.$$</p>
 </table></div>
 <p><strong>Kết luận.</strong> B và C giống nhau nhất (0,473); A và C khác nhau nhất (0,78).</p>
 <p class="muted">Nếu coi Satisfaction là biến khoảng chuẩn hoá theo range 2 − (−2) = 4 thì cột Satisf. thay đổi và kết quả lệch nhẹ – khi làm bài phải ghi rõ giả định.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> B–C giống nhất, A–C khác nhất. Khi làm bài phải ghi giả định, vì đổi cách coi một cột sẽ đổi kết quả.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="BFR: tóm tắt cụm & Mahalanobis">
@@ -260,7 +260,7 @@ $$d(i,j) = \frac{b + c}{a + b + c}.$$</p>
     <ul class="checks">
       <li data-ans="2.449" data-tol="0.005">(c) Mahalanobis d(x, c)</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Đủ các thao tác của BFR: tóm tắt cụm → tâm và phương sai → Mahalanobis → quyết định → cập nhật.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Tâm = SUM/N; $\sigma^2$ = SUMSQ/N − (SUM/N)²; $MD = \sqrt{\sum((x_i-c_i)/\sigma_i)^2}$; ngưỡng $3\sqrt d$.</p></div><!--/g-->
       <p><strong>Nhắc lại BFR.</strong> Mỗi cụm trong Discard Set không lưu điểm mà chỉ lưu 2d + 1 số: N (số điểm), SUM (tổng từng chiều), SUMSQ (tổng bình phương từng chiều). Từ đó tính được tâm và phương sai.</p>
 <p><strong>Bước 1 – (a) Thống kê.</strong> N = 3. SUM = (4+6+5; 10+12+8) = (15; 30). SUMSQ = (4²+6²+5²; 10²+12²+8²) = (16+36+25; 100+144+64) = (77; 308).</p>
 <p><strong>Bước 2 – (b) Tâm và phương sai.</strong> Centroid = SUM/N = (15/3; 30/3) = (5; 10). Phương sai từng chiều $\sigma^2 = \text{SUMSQ}/N - (\text{SUM}/N)^2$:</p>
@@ -271,7 +271,7 @@ $$d(i,j) = \frac{b + c}{a + b + c}.$$</p>
 <li>$d = \sqrt{2{,}449^2 + 0^2} = \sqrt{6} \approx$ <strong>2,449</strong>.</li>
 <li>Ngưỡng với d = 2 chiều: $3\sqrt{d} = 3\sqrt2 \approx 4{,}243$. Vì 2,449 &lt; 4,243 ⇒ <strong>nhận</strong> x vào cụm (đưa vào DS).</li></ul>
 <p><strong>Bước 4 – (d) Cập nhật</strong> (chỉ cộng thêm, không cần lưu điểm): N = 3 + 1 = 4; SUM = (15+7; 30+10) = (22; 40); SUMSQ = (77+49; 308+100) = (126; 408). Tâm mới = (5,5; 10).</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Nhận x vào cụm; tâm mới (5,5; 10).</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Silhouette & chuẩn hoá">
@@ -282,7 +282,7 @@ $$d(i,j) = \frac{b + c}{a + b + c}.$$</p>
       <li data-ans="0.709" data-tol="0.003">(b) Min-max</li>
       <li data-ans="1.1875" data-tol="0.002">(b) Z-score</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> (a) Silhouette; (b) hai cách chuẩn hoá trước khi phân cụm.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $s = (b-a)/\max(a,b)$; min-max $x^{\prime} = (x-\min)/(\max-\min)$; z-score $z = (x-\mu)/\sigma$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Số thu nhập do người soạn đặt.</p></div><!--/g-->
       <p><strong>(a) Công thức Silhouette</strong> cho điểm i: a(i) = khoảng cách trung bình tới các điểm <em>cùng cụm</em>; b(i) = khoảng cách trung bình tới các điểm của cụm gần nhất <em>khác</em>; $s(i) = \dfrac{b(i) - a(i)}{\max(a(i), b(i))}$ ∈ [−1, 1], càng gần 1 càng tốt.</p>
 <ul>
 <li>Điểm 1: a = (|1−2| + |1−3|)/2 = (1+2)/2 = 1,5; b = (|1−8| + |1−9|)/2 = (7+8)/2 = 7,5 ⇒ s = (7,5 − 1,5)/7,5 = <strong>0,8</strong>.</li>
@@ -296,10 +296,10 @@ $$d(i,j) = \frac{b + c}{a + b + c}.$$</p>
 <ul><li>Min-max: $v' = \dfrac{v - \min}{\max - \min} = \dfrac{73\,000 - 12\,000}{98\,000 - 12\,000} = \dfrac{61\,000}{86\,000} \approx$ <strong>0,709</strong>.</li>
 <li>Z-score: $z = \dfrac{v - \mu}{\sigma} = \dfrac{73\,000 - 54\,000}{16\,000} = \dfrac{19\,000}{16\,000} =$ <strong>1,1875</strong> (cao hơn trung bình ~1,19 độ lệch chuẩn).</li></ul>
 <p>Lý do cần chuẩn hoá trước khi phân cụm: để thuộc tính có thang lớn (thu nhập) không lấn át thuộc tính thang nhỏ (tuổi) khi tính khoảng cách.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Chuẩn hoá giúp thuộc tính thang lớn (thu nhập) không lấn át thuộc tính thang nhỏ khi tính khoảng cách.</p><!--/m--></div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Ứng dụng phân cụm K-means" data-tag="Ứng dụng"><div class="stem">Thầy dặn “đặt nặng vào K-means” [B5 01:12]. Nêu một ứng dụng của K-means, mô tả dữ liệu đầu vào, các bước thuật toán, cách chọn k và hạn chế.</div><div class="sol">
+  <!--app-ex--><div class="ex" data-title="Ứng dụng phân cụm K-means" data-tag="Ứng dụng"><div class="stem">Thầy dặn “đặt nặng vào K-means” [B5 01:12]. Nêu một ứng dụng của K-means, mô tả dữ liệu đầu vào, các bước thuật toán, cách chọn k và hạn chế.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu trọng tâm [B5 01:12]: dữ liệu và chuẩn hoá → 4 bước thuật toán → chọn k (elbow) → ưu/hạn chế.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Độ phức tạp $O(tkn)$; elbow: vẽ khoảng cách trung bình tới tâm theo k, chọn k tại “khuỷu tay” [PDF tr.61].</p></div><!--/g-->
       <p><strong>Bước 1 – Ứng dụng & dữ liệu.</strong> Phân khúc khách hàng viễn thông (ví dụ trong slide): mỗi khách là một vector số (phút gọi/tháng, GB data, chi tiêu, số SMS…). Trước khi chạy phải <em>chuẩn hoá</em> (min-max hoặc z-score) vì các đặc trưng khác thang đo.</p>
 <p><strong>Bước 2 – Các bước thuật toán.</strong></p>
 <ol><li>Chọn k và k tâm ban đầu (ngẫu nhiên, hoặc chọn các điểm xa nhau / K-means++).</li>
@@ -309,7 +309,7 @@ $$d(i,j) = \frac{b + c}{a + b + c}.$$</p>
 <p><strong>Bước 3 – Chọn k.</strong> Chạy với k = 1, 2, 4, 8…; vẽ khoảng cách trung bình tới tâm theo k: giảm nhanh khi k còn nhỏ hơn số cụm thật, sau đó gần như không giảm ⇒ chọn k tại “khuỷu tay” (elbow) [PDF tr.61]. Có thể kiểm tra thêm bằng silhouette.</p>
 <p><strong>Bước 4 – Dùng kết quả.</strong> Mỗi cụm là một phân khúc (ví dụ “gọi nhiều – ít data”, “data nhiều – trẻ”) ⇒ thiết kế gói cước, khuyến mãi riêng.</p>
 <p><strong>Bước 5 – Ưu / hạn chế.</strong> Ưu: đơn giản, độ phức tạp $O(tkn)$, song song hoá được (MapReduce). Hạn chế: phải chọn k trước; nhạy với ngoại lai và tâm khởi tạo (tối ưu cục bộ); chỉ tìm cụm lồi, kích thước tương đương; chỉ dùng cho dữ liệu số (có trung bình).</p>
-    </div></div><!--/app-ex-->
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ý ăn điểm: đủ các bước, có elbow, nêu ít nhất 2 hạn chế.</p><!--/m--></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

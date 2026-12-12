@@ -121,7 +121,7 @@
       <li data-ans="0.357" data-tol="0.01">(b) Q</li>
       <li data-ans="0" data-tol="0">(c) Q một nhóm</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Hai độ đo chất lượng cụm trên cùng đồ thị: φ đánh giá một tập, Q đánh giá cả phân hoạch.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $\phi = cut/\min(vol, 2m-vol)$; $Q = \sum_s[e_s/m - (vol(s)/2m)^2]$.</p></div><!--/g-->
       <p><strong>Bước 1 – Bậc các đỉnh và số cạnh.</strong> Đếm số cạnh chạm mỗi đỉnh: d1 = 2 (1–2, 1–3); d2 = 2 (1–2, 2–3); d3 = 3 (1–3, 2–3, 3–4); d4 = 3 (3–4, 4–5, 4–6); d5 = 2; d6 = 2. Tổng bậc = 14 = 2m ⇒ m = 7 ✔.</p>
 <p><strong>Bước 2 – (a) Conductance.</strong></p>
 <ul><li>cut(A) = số cạnh có một đầu trong A, một đầu ngoài A = chỉ cạnh 3–4 ⇒ <strong>1</strong>.</li>
@@ -132,13 +132,13 @@
 <li>Nhóm B: cạnh 4–5, 4–6, 5–6 ⇒ $e_B = 3$; vol(B) = 3 + 2 + 2 = 7 ⇒ cũng 0,1786.</li>
 <li>$Q = 0{,}1786 + 0{,}1786 \approx$ <strong>0,357</strong> &gt; 0,3 ⇒ cấu trúc cộng đồng rõ.</li></ul>
 <p><strong>Bước 4 – (c) Một nhóm duy nhất.</strong> $e = m = 7$, vol = 2m ⇒ $Q = 7/7 - (14/14)^2 = 1 - 1 =$ <strong>0</strong>. Ý nghĩa: không phân nhóm thì không “tốt hơn ngẫu nhiên” chút nào.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> φ = 1/7, Q = 0,357; gộp một nhóm thì Q = 0.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Sweep trên đồ thị hai tam giác">
     <div class="stem">Cùng đồ thị trên. Giả sử chạy PPR từ seed 1 và thứ tự node theo PPR giảm dần là 1, 2, 3, 4, 5, 6. Tính φ(A_i) cho i = 1…5 bằng công thức cập nhật tuyến tính và chỉ ra cụm tốt nhất.</div>
     <ul class="checks"><li data-ans="3" data-tol="0">i có φ nhỏ nhất</li></ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Tính φ cho từng tập tiền tố theo thứ tự PPR bằng công thức cập nhật, rồi chọn φ nhỏ nhất.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> vol += $d_u$; cut += $d_u$ − 2·(cạnh tới tập cũ).</p></div><!--/g-->
       <p><strong>Ý tưởng sweep.</strong> Sắp node theo PPR giảm dần, xét lần lượt các tập tiền tố $A_i$ = {i node đầu}, tính conductance $\phi(A_i)$ và chọn i có φ nhỏ nhất. Để nhanh, cập nhật tuyến tính khi thêm node $u_i$:</p>
 <ul><li>$vol(A_i) = vol(A_{i-1}) + d_{u_i}$.</li>
 <li>$cut(A_i) = cut(A_{i-1}) + d_{u_i} - 2\cdot\#\{\text{cạnh từ } u_i \text{ tới } A_{i-1}\}$ – vì các cạnh từ $u_i$ vào $A_{i-1}$ trước là cạnh cắt (bị trừ đi), nay thành cạnh trong; các cạnh còn lại của $u_i$ thành cạnh cắt mới.</li></ul>
@@ -153,7 +153,7 @@
 </table></div>
 <p>Kiểm tra dòng 3 bằng cách đếm trực tiếp: A₃ = {1,2,3} chỉ có cạnh 3–4 đi ra ⇒ cut = 1 ✔.</p>
 <p><strong>Kết luận.</strong> φ nhỏ nhất tại <strong>i = 3</strong> ⇒ cụm tốt nhất quanh seed 1 là <strong>{1, 2, 3}</strong> (đúng tam giác chứa seed). Đường φ theo i có dạng “chữ V” với đáy tại ranh giới cộng đồng.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> i = 3; đường φ hình chữ V, đáy tại ranh giới cộng đồng.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="Approximate PPR – thao tác push">
@@ -163,7 +163,7 @@
       <li data-ans="0.125" data-tol="0.001">(b) $r_b$ sau push(b)</li>
       <li data-ans="0.28125" data-tol="0.001">(b) $q_a$ sau push(b)</li>
     </ul>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Thực hiện push hai lần, theo dõi r và q; kiểm tra tổng r + q = 1.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> push(u) như trên; dừng khi mọi đỉnh có $q_u/d_u &lt; \varepsilon$.</p></div><!--/g-->
       <p><strong>Quy tắc push(u)</strong> (lazy random walk, β là xác suất <em>không</em> teleport):</p>
 <ul><li>$r_u \leftarrow r_u + (1-\beta)\,q_u$ – phần năng lượng “dừng lại” ở u.</li>
 <li>$q_u \leftarrow \tfrac12\beta\,q_u$ – nửa phần đi tiếp ở lại u (lazy).</li>
@@ -180,12 +180,12 @@
 <li>Mỗi hàng xóm (a và c) nhận $\tfrac12\cdot0{,}5\cdot0{,}25/2 = 0{,}03125$: $q_a = 0{,}25 + 0{,}03125 = $ <strong>0,28125</strong>; $q_c = 0 + 0{,}03125 = 0{,}03125$.</li></ul>
 <p>⇒ r = (0,5; 0,125; 0), q = (0,28125; 0,0625; 0,03125). Kiểm tra tổng: 0,625 + 0,375 = 1 ✔.</p>
 <p><strong>Bước tiếp theo:</strong> a có $q_a/d_a = 0{,}28 \ge 0{,}1$ ⇒ push(a) tiếp; b: 0,0625/2 = 0,031 &lt; 0,1; c: 0,031 &lt; 0,1. Dừng khi mọi node có $q_u/d_u &lt; \varepsilon$; r khi đó là PPR xấp xỉ, dùng để sweep.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> r dồn chủ yếu ở a (seed) rồi giảm dần ra xa ⇒ PPR đo “độ gần” tới seed.</p><!--/m--></div>
   </div>
 
   <div class="ex" data-title="NN-Descent: tìm ứng viên mới">
     <div class="stem">K = 2. Danh sách hiện tại: B[a] = {b, c}, B[b] = {a, d}, B[c] = {d, e}, B[d] = {c, e}, B[e] = {c, d}. (a) Tính R[v] cho mọi v. (b) Tính B*[a], B*[b], B*[c]. (c) Những node nào là ứng viên mới để so sánh với a?</div>
-    <div class="sol">
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Tính reverse neighbors, ghép thành B*, rồi lấy láng giềng của láng giềng làm ứng viên.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> R[v] = {u : v ∈ B[u]}; B* = B ∪ R.</p></div><!--/g-->
       <p><strong>Ý tưởng NN-Descent:</strong> “láng giềng của láng giềng thường cũng là láng giềng”. B[v] = K láng giềng hiện tại của v; R[v] = các node coi v là láng giềng (reverse); B*[v] = B[v] ∪ R[v] (láng giềng hai chiều). Ứng viên mới của v = láng giềng của các node trong B*[v].</p>
 <p><strong>(a) Tính R[v]</strong> – duyệt từng danh sách B[u], với mỗi v ∈ B[u] thêm u vào R[v]:</p>
 <ul><li>a xuất hiện trong B[b] ⇒ R[a] = {b}.</li>
@@ -196,17 +196,17 @@
 <p><strong>(b) B* = B ∪ R:</strong> B*[a] = {b, c} ∪ {b} = <strong>{b, c}</strong>; B*[b] = {a, d} ∪ {a} = <strong>{a, d}</strong>; B*[c] = {d, e} ∪ {a, d, e} = <strong>{a, d, e}</strong>.</p>
 <p><strong>(c) Ứng viên mới cho a.</strong> Với mỗi u ∈ B*[a] = {b, c}, lấy B*[u]: B*[b] ∪ B*[c] = {a, d} ∪ {a, d, e} = {a, d, e}. Loại chính a và các láng giềng hiện tại {b, c} ⇒ ứng viên mới <strong>{d, e}</strong>.</p>
 <p><strong>Bước cập nhật.</strong> Tính độ tương tự σ(a, d), σ(a, e). Nếu ứng viên tốt hơn láng giềng kém nhất trong B[a] thì thay vào (B[a] lưu dạng heap kích thước K, cập nhật $O(\log K)$) và tăng bộ đếm cập nhật c. Hết một vòng, nếu c = 0 (hoặc c &lt; δ·N·K) thì dừng – đồ thị K-NN đã hội tụ.</p>
-    </div>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ứng viên mới cho a là d, e – các điểm không có trong B[a] nhưng cách a hai bước.</p><!--/m--></div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Ứng dụng Personalized PageRank" data-tag="Ứng dụng"><div class="stem">Nêu ý tưởng PPR khác PageRank ở chỗ nào [B7 00:00] và cho một ứng dụng của việc tìm cụm quanh một đỉnh seed.</div><div class="sol">
+  <!--app-ex--><div class="ex" data-title="Ứng dụng Personalized PageRank" data-tag="Ứng dụng"><div class="stem">Nêu ý tưởng PPR khác PageRank ở chỗ nào [B7 00:00] và cho một ứng dụng của việc tìm cụm quanh một đỉnh seed.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Hai ý: (1) PPR khác PageRank ở teleport về seed và chỉ tính quanh seed [B7 00:00]; (2) một ứng dụng tìm cụm quanh seed.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Thời gian PPR xấp xỉ ~ $1/(\varepsilon(1-\beta))$, không phụ thuộc kích thước đồ thị [PDF tr.93].</p></div><!--/g-->
       <p><strong>Bước 1 – PageRank vs PPR [B7 00:00].</strong></p>
 <ul><li><em>PageRank</em>: teleport tới <strong>mọi</strong> node với xác suất đều; mỗi vòng power iteration xử lý mọi node, mọi cạnh ⇒ đo độ quan trọng <em>toàn cục</em>.</li>
 <li><em>Personalized PageRank</em>: teleport luôn quay về <strong>seed s</strong> ⇒ điểm đo mức “gần/liên quan” tới s. Bản xấp xỉ (push) chỉ đẩy năng lượng từ các node có $q_u/d_u \ge \varepsilon$ nên chỉ chạm vùng nhỏ quanh s ⇒ thời gian không phụ thuộc kích thước đồ thị.</li>
 <li>Từ vector PPR: sắp node giảm dần theo $r_u/d_u$, sweep tìm tiền tố có conductance nhỏ nhất ⇒ cụm cục bộ quanh s.</li></ul>
 <p><strong>Bước 2 – Ứng dụng: tìm vòng bạn bè (circles) của một người</strong> trên Facebook/Twitter (ví dụ trong slide): đỉnh = người dùng, cạnh = quan hệ bạn bè; seed = người cần tìm; cụm conductance thấp quanh seed = nhóm bạn gắn kết (cùng lớp, cùng công ty). Không cần phân cụm cả mạng tỷ người.</p>
 <p><strong>Ứng dụng khác (gợi ý):</strong> phát hiện nhóm tài khoản gian lận quanh một tài khoản đã biết là gian lận (seed); truy vết nhóm tiếp xúc gần quanh một ca bệnh; gợi ý kết bạn (node có PPR cao nhưng chưa là bạn).</p>
-    </div></div><!--/app-ex-->
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ý ăn điểm: “PageRank dùng toàn đồ thị, PPR chỉ tính các đỉnh có năng lượng”, kèm một ứng dụng cụ thể.</p><!--/m--></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

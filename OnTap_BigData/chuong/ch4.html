@@ -194,7 +194,7 @@ $\lambda = 60 \pm \sqrt{3600 - 1580} = 60 \pm \sqrt{2020} = 60 \pm 44{,}944$ ⇒
     <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Dùng V của SVD để (a) chiếu user mới vào concept space ($qV$) và (b) đưa ngược về không gian phim ($q'V^T$) để dự đoán rating những phim chưa xem.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $q' = qV$ (mỗi toạ độ = tích vô hướng q với một cột của V); $q'' = q'V^T$ (mỗi phim nhận toạ độ concept × trọng số của phim đó).</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> V lấy từ file BT.xlsx của thầy: trọng số 0,58 ≈ $1/\sqrt3$ (3 phim Sci-fi) và 0,71 ≈ $1/\sqrt2$ (2 phim Romance) vì mỗi cột của V có độ dài 1.</p></div><!--/g-->
       <p><strong>Ý nghĩa.</strong> Cột của V là “concept”: cột 1 có trọng số 0,58 ở 3 phim khoa học viễn tưởng (Sci-fi), cột 2 có 0,71 ở 2 phim tình cảm (Romance). Nhân $qV$ = chiếu user vào concept space; nhân tiếp $V^T$ = đưa ngược về không gian phim để dự đoán.</p>
 <p><strong>(a) Bước 1 – Tính $q' = qV$.</strong> Mỗi toạ độ là tích vô hướng q với một cột V:</p>
-<ul><li>Sci-fi: $4\cdot0{,}58 + 5\cdot0{,}58 + 0\cdot0{,}58 + 0\cdot0 + 2\cdot0 = 2{,}32 + 2{,}90 = 5{,}22$.</li>
+<ul><li>Sci-fi: $4\cdot0{,}58 + 5\cdot0{,}58 + 0\cdot0{,}58 + 0\cdot0 + 2\cdot0$ $= 2{,}32 + 2{,}90 = 5{,}22$.</li>
 <li>Romance: $4\cdot0 + 5\cdot0 + 0\cdot0 + 0\cdot0{,}71 + 2\cdot0{,}71 = 1{,}42$.</li></ul>
 <p>⇒ <strong>$q' = [5{,}22;\ 1{,}42]$</strong>: user thiên mạnh về Sci-fi.</p>
 <p><strong>(b) Bước 2 – Tính $q'' = q'V^T$.</strong> Phim j nhận $5{,}22\cdot V_{j1} + 1{,}42\cdot V_{j2}$:</p>
