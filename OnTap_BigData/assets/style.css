@@ -286,3 +286,4 @@ label.rub input { margin-top: 5px; accent-color: var(--ok); }
 }
 .guide { background: var(--surface-2); border: 1px dashed var(--border); border-radius: 10px; padding: 8px 12px; margin: 6px 0 12px; }
 .guide p { margin: 4px 0; }
+.katex { position: relative; }
