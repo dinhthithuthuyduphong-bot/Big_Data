@@ -10,14 +10,14 @@
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #e8e8e8; --muted: #aaa; --line: #444; --hi: #5a4a00; --ch: #8fb0ff; --bg: #15171c; --star: #ff7b6b; } }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
-  body { font: 7.5pt/1.27 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  body { font: 7.6pt/1.27 Arial, "Liberation Sans", "DejaVu Sans", sans-serif; }
   .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 13px; }
   .bar a, .bar button { font: inherit; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); text-decoration: none; cursor: pointer; }
   .bar .sp { flex: 1; }
   .sheet { width: 297mm; max-width: 100%; margin: 0 auto; padding: 5mm; }
   .page { columns: 4; column-gap: 4mm; column-rule: 0.6px solid var(--line); }
   .page + .page { break-before: page; margin-top: 6mm; }
-  .p2 { font-size: 7.2pt; }
+  .p2 { font-size: 7.3pt; }
   h1 { column-span: all; font-size: 11pt; margin: 0 0 1.5mm; display: flex; justify-content: space-between; gap: 6px; border-bottom: 1.2px solid var(--ink); padding-bottom: .8mm; }
   h1 small { font-weight: 400; font-size: 7pt; color: var(--muted); align-self: flex-end; }
   h2 { font-size: 1.12em; margin: 1.6mm 0 .6mm; padding: .4mm 1.2mm; background: var(--ch); color: #fff; border-radius: 1mm; break-after: avoid; }
@@ -31,7 +31,7 @@
   dd { margin: 0 0 0 1.6mm; }
   .s { color: var(--star); font-weight: 700; }
   mark { background: var(--hi); color: inherit; padding: 0 .3mm; }
-  code, .f { font-family: "Cambria Math", "Times New Roman", serif; font-size: 1.05em; white-space: nowrap; }
+  code, .f { font-family: "Cambria Math", "Times New Roman", "Liberation Serif", "DejaVu Serif", serif; font-size: 1.05em; white-space: nowrap; }
   .box { border: 0.8px solid var(--ink); border-radius: 1mm; padding: .8mm 1.2mm; margin: 1mm 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   .box li { break-inside: avoid; }
   .box b.t { display: block; }
@@ -124,7 +124,7 @@
 <dt>LSH – banding <span class="r">[C3 §5]</span></dt><dd>Chữ ký = b băng × r hàng; băm từng băng; trùng bucket ở ≥1 băng ⇒ ứng viên. <mark><code>P = 1 − (1 − sʳ)ᵇ</code></mark>; ngưỡng <code>s ≈ (1/b)^(1/r)</code>. b=20, r=5: s=0,8 ⇒ 99,965%; s=0,3 ⇒ 4,7% (false positive).</dd>
 <dt>Đường cong S, false negative / false positive <span class="r">[C3 §5.2]</span></dt><dd>Trong băng = AND (r↑ ⇒ ít false positive), giữa băng = OR (b↑ ⇒ ít false negative). AND r: pʳ, OR b: 1−(1−p)ᵇ. Thầy hỏi ý nghĩa r, b, không hỏi chứng minh.</dd>
 <dt>Cosine / Euclid <span class="r">[C3 §7]</span></dt><dd>Random hyperplane: h = [r·v ≥ 0], P(trùng) = 1 − θ/180°. Euclid: <code>h = ⌊(a·v + b)/w⌋</code>.</dd>
-<dt class="rx">▶ Pipeline tìm cặp gần trùng (N lớn)</dt><dd class="rx">⓪ Lý do: so cặp ≈ N²/2 (N=10⁸ ⇒ 5·10¹⁵ cặp) ✘ ① <b>Shingling</b>: k = 5 (tài liệu ngắn) / 10 (dài); băm shingle → số 4 byte ② <b>MinHash</b>: ~100 hàm ⇒ chữ ký ~100 số/tài liệu, vừa RAM, giữ Jaccard ③ <b>LSH</b>: chọn b·r = độ dài chữ ký, ngưỡng (1/b)<sup>1/r</sup> đặt <i>hơi thấp hơn</i> s cần tìm (ít bỏ sót); băm từng băng → bucket → cặp ứng viên ④ <b>Kiểm tra lại</b> ứng viên bằng chữ ký/Jaccard thật ⇒ loại false positive ⑤ Chạy song song MapReduce/Spark. Vector số: cosine → hyperplane, Euclid → chiếu.</dd>
+<dt class="rx">▶ Pipeline tìm cặp gần trùng (N lớn)</dt><dd class="rx">Lý do: so cặp ≈ N²/2 (N=10⁸ ⇒ 5·10¹⁵ cặp) ✘ ① <b>Shingling</b>: k = 5 (tài liệu ngắn) / 10 (dài); băm shingle → số 4 byte ② <b>MinHash</b>: ~100 hàm ⇒ chữ ký ~100 số/tài liệu, vừa RAM, giữ Jaccard ③ <b>LSH</b>: chọn b·r = độ dài chữ ký, ngưỡng (1/b)<sup>1/r</sup> đặt <i>hơi thấp hơn</i> s cần tìm (ít bỏ sót); băm từng băng → bucket → cặp ứng viên ④ <b>Kiểm tra lại</b> ứng viên bằng chữ ký/Jaccard thật ⇒ loại false positive ⑤ Chạy song song MapReduce/Spark. Vector số: cosine → hyperplane, Euclid → chiếu.</dd>
 </dl>
 
 </div>
