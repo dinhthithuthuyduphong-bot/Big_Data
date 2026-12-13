@@ -132,22 +132,22 @@
   <!-- ======== TỰ LUẬN ======== -->
   <div class="essay" data-src="[B1 10:50] – câu ứng dụng: cho vấn đề, đề xuất lời giải">
     <div class="stem"><strong>(Ứng dụng – đề xuất giải pháp)</strong> Một sàn thương mại điện tử có 50 triệu khách, 5 triệu sản phẩm. Họ muốn: (1) gợi ý sản phẩm cho từng khách, (2) phát hiện các tin đăng sản phẩm gần như trùng nhau, (3) chia khách thành các nhóm để làm khuyến mãi. Với mỗi yêu cầu, đề xuất kỹ thuật đã học và giải thích ngắn gọn vì sao phù hợp với dữ liệu lớn.</div>
-    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Ba yêu cầu ↔ ba kỹ thuật; mỗi kỹ thuật cần một câu “vì sao hợp với dữ liệu này”.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Gợi ý → CF/latent factor; gần trùng → MinHash + LSH (tránh so $N^2/2$ cặp); nhóm khách → K-means (BFR nếu không vừa RAM).</p></div><!--/g-->
-      <p><strong>Hướng làm:</strong> mỗi yêu cầu trả lời 3 ý – <em>kỹ thuật</em>, <em>cách làm</em>, <em>vì sao hợp với dữ liệu lớn</em>.</p>
-<p><strong>(1) Gợi ý sản phẩm → Recommendation System.</strong></p>
-<ul><li>Utility matrix 50 triệu khách × 5 triệu sản phẩm, rất thưa (mỗi khách mua/xem vài trăm sản phẩm).</li>
-<li>Collaborative filtering item-item: tính độ tương tự giữa sản phẩm (centered cosine) rồi dự đoán bằng trung bình có trọng số của k sản phẩm tương tự mà khách đã đánh giá. Item-item ổn định hơn user-user vì sản phẩm “đơn giản” hơn người, và số sản phẩm ít hơn số khách.</li>
-<li>Sản phẩm mới (cold start) ⇒ content-based theo mô tả, danh mục, giá ⇒ hybrid.</li>
-<li>Có thể giảm chiều ma trận để tìm “concept” ẩn: SVD chính xác nhưng U, V đặc; CUR giữ tính thưa nên hợp ma trận cực lớn.</li></ul>
-<p><strong>(2) Tin đăng gần trùng → MinHash + LSH.</strong></p>
-<ul><li>Biến mỗi tin (tiêu đề + mô tả) thành tập shingle; độ giống = Jaccard.</li>
-<li>MinHash nén mỗi tập thành chữ ký ~100 số, $P[h(A) = h(B)] = J(A,B)$.</li>
-<li>LSH chia chữ ký b băng × r hàng, chỉ so kỹ các cặp trùng ≥ 1 băng. Lý do: 5 triệu tin ⇒ $\binom{5\cdot10^6}{2} \approx 1{,}25\cdot10^{13}$ cặp – so hết ($N^2$) là bất khả thi.</li>
-<li>Chọn r, b theo ngưỡng mong muốn $s \approx (1/b)^{1/r}$.</li></ul>
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Ba yêu cầu ↔ ba kỹ thuật; mỗi kỹ thuật trả lời: làm thế nào + vì sao hợp với quy mô 50 triệu × 5 triệu.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Gợi ý → latent factor / CF; gần trùng → MinHash + LSH, ngưỡng $s \approx (1/b)^{1/r}$; nhóm khách → K-means (BFR nếu không vừa bộ nhớ).</p></div><!--/g-->
+<p><strong>Hướng làm:</strong> mỗi yêu cầu nêu 3 ý – <em>dùng kỹ thuật gì</em>, <em>làm cụ thể thế nào</em>, <em>vì sao chịu được dữ liệu lớn</em>.</p>
+<p><strong>(1) Gợi ý sản phẩm → Recommendation System (mô hình nhân tố ẩn).</strong></p>
+<ul><li>Utility matrix 50 triệu khách × 5 triệu sản phẩm = 2,5·10¹⁴ ô, nhưng mỗi khách chỉ tương tác vài trăm sản phẩm ⇒ gần như toàn ô trống. Rating lấy từ số sao hoặc hành vi (xem, thêm giỏ, mua).</li>
+<li>Dùng mô hình nhân tố ẩn: dự đoán $\hat r_{xi} = \mu + b_x + b_i + q_i\cdot p_x$, trong đó μ là điểm trung bình toàn sàn, $b_x$ độ lệch của khách (khó tính hay dễ tính), $b_i$ độ lệch của sản phẩm (được ưa chuộng hay không), $q_i, p_x$ là vector k chiều (ví dụ k = 100) mô tả “gu” ẩn. Học bằng SGD trên các ô đã biết, có regularization để tránh overfit.</li>
+<li>Vì sao hợp dữ liệu lớn: chỉ lưu (50 triệu + 5 triệu) × 100 số thay vì cả ma trận; mỗi bước SGD chỉ duyệt các ô đã biết ⇒ tuyến tính theo số rating, chạy phân tán trên Spark.</li>
+<li>Sản phẩm mới chưa có rating (cold start) ⇒ bổ sung content-based theo danh mục, mô tả, giá (hybrid).</li></ul>
+<p><strong>(2) Tin đăng gần trùng → Shingling + MinHash + LSH.</strong></p>
+<ul><li>Mỗi tin (tiêu đề + mô tả) → tập shingle 3 từ liên tiếp; độ giống = Jaccard.</li>
+<li>MinHash nén mỗi tập thành chữ ký 100 số, vì $P[h(A) = h(B)] = J(A,B)$.</li>
+<li>Muốn bắt tin <em>gần như trùng</em> nên đặt ngưỡng cao: chia chữ ký thành b = 10 băng × r = 10 hàng ⇒ ngưỡng ≈ $(1/10)^{1/10} \approx 0{,}79$. Cặp giống 90% thành ứng viên với xác suất $1-(1-0{,}9^{10})^{10} \approx 98{,}6\%$; cặp chỉ giống 50% gần như không bị lấy nhầm ($\approx 1\%$).</li>
+<li>Vì sao cần: 5 triệu tin ⇒ $\binom{5\cdot10^6}{2} \approx 1{,}25\cdot10^{13}$ cặp, so hết là bất khả thi; LSH chỉ so kỹ các cặp rơi chung bucket.</li></ul>
 <p><strong>(3) Nhóm khách → K-means.</strong></p>
-<ul><li>Mỗi khách là vector đặc trưng mua sắm (tần suất, giá trị đơn, danh mục ưa thích), <em>chuẩn hoá</em> trước.</li>
-<li>Gán điểm vào tâm gần nhất, cập nhật tâm, lặp đến hội tụ; chọn k bằng đường khoảng cách trung bình tới tâm (elbow).</li>
-<li>Hợp dữ liệu lớn: độ phức tạp tuyến tính theo số điểm $O(tkn)$, bước gán chạy song song bằng MapReduce/Spark; nếu không vừa RAM dùng BFR.</li></ul>
+<ul><li>Mỗi khách là vector 3 đặc trưng mua sắm: số ngày từ lần mua gần nhất, số đơn trong 12 tháng, tổng tiền đã chi; <em>chuẩn hoá</em> trước để tổng tiền không lấn át các đặc trưng khác.</li>
+<li>Chọn k tâm ban đầu xa nhau → gán mỗi khách vào tâm gần nhất → tính lại tâm bằng trung bình → lặp đến khi không đổi. Chọn k bằng đường khoảng cách trung bình tới tâm (điểm khuỷu tay – elbow). Ví dụ kết quả: nhóm “mua thường xuyên, chi nhiều”, nhóm “lâu không quay lại” ⇒ mỗi nhóm một chương trình khuyến mãi.</li>
+<li>Vì sao hợp dữ liệu lớn: $O(tkn)$ tuyến tính theo số khách; bước gán chạy song song (MapReduce/Spark); 50 triệu vector không vừa bộ nhớ một máy thì dùng BFR (chỉ giữ N, SUM, SUMSQ của mỗi cụm).</li></ul>
     </div>
     <ul class="rubric">
       <li data-pt="0.3">Gợi ý: Recommender (CF/content-based) có lý do</li>
@@ -190,18 +190,18 @@ Reduce((X, Y), values):
 
   <div class="essay" data-src="[B5 02:23–07:03]; PDF tr.63–64, 66–71">
     <div class="stem"><strong>(Data streaming)</strong> (a) Trong kiến trúc xử lý luồng, vì sao không truyền dữ liệu trực tiếp từ nguồn đến ứng dụng? Nêu vai trò của Kafka và Spark. (b) Giải thích ý tưởng “cấu trúc dữ liệu xác suất” và cho ví dụ Reservoir sampling.</div>
-    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> (a) Vì sao cần message broker (N nguồn × N đích); (b) ý tưởng cấu trúc dữ liệu xác suất (đổi độ chính xác lấy bộ nhớ) + reservoir.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Reservoir: giữ phần tử thứ n với xác suất $s/n$.</p></div><!--/g-->
-      <p><strong>(a) Bước 1 – Vì sao không truyền thẳng nguồn → ứng dụng.</strong></p>
-<ul><li>Truyền thẳng là point-to-point (1-1). Thực tế một nguồn có nhiều bên dùng, một bên dùng nhận từ nhiều nguồn (<strong>N-to-N</strong>) ⇒ số kết nối bùng nổ, nguồn phải biết mọi bên nhận ⇒ cần <strong>broker / message queue</strong> ở giữa.</li>
-<li>Thêm tầng thu thập: để từng sensor tự truyền cho từng bên thì tốn kém (năng lượng, băng thông) ⇒ gom lại một chỗ; và chỉ chia sẻ dữ liệu đã tiền xử lý.</li>
-<li>Bên dùng chậm hoặc tạm dừng không được làm nghẽn nguồn (backpressure) ⇒ hàng đợi đệm ở giữa.</li></ul>
-<p><strong>Bước 2 – Vai trò:</strong> <strong>Kafka</strong> = tầng message queuing: publish/subscribe theo topic, lưu đệm, tách nơi sinh dữ liệu khỏi nơi dùng. <strong>Spark</strong> (Streaming) = tầng phân tích: xử lý luồng/batch song song trong bộ nhớ, tính theo cửa sổ thời gian.</p>
-<p><strong>(b) Bước 3 – Cấu trúc dữ liệu xác suất.</strong> Từ tập D rất lớn, tạo tập/biểu diễn d nhỏ (thường bằng hashing hoặc lấy mẫu) và áp hàm f′ trên d sao cho kết quả gần đúng f(D) ⇒ đổi một chút độ chính xác lấy rất nhiều bộ nhớ và thời gian. Ví dụ: Bloom filter (thành viên), Count-Min (tần suất), Flajolet–Martin (đếm phân biệt), reservoir sampling (lấy mẫu).</p>
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> (a) Vì sao cần message broker (N nguồn × N đích), vai trò Kafka/Spark – nên có một ví dụ cụ thể; (b) ý tưởng cấu trúc dữ liệu xác suất (đổi độ chính xác lấy bộ nhớ) + reservoir.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Reservoir: giữ phần tử thứ n với xác suất $s/n$.</p></div><!--/g-->
+<p><strong>(a) Bước 1 – Vì sao không truyền thẳng nguồn → ứng dụng.</strong> Lấy ví dụ ứng dụng gọi xe công nghệ: vị trí GPS của hàng chục nghìn tài xế được gửi vài giây một lần, và cùng lúc phải phục vụ bộ ghép chuyến, bộ tính giá theo cao điểm, bản đồ hiển thị cho khách và kho lưu lịch sử.</p>
+<ul><li>Truyền thẳng là point-to-point (1-1). Ở đây mỗi nguồn có nhiều bên dùng và mỗi bên dùng nhận từ rất nhiều nguồn (<strong>N-to-N</strong>) ⇒ số kết nối bùng nổ, thêm một bên dùng mới lại phải sửa mọi nguồn ⇒ cần <strong>broker / message queue</strong> ở giữa.</li>
+<li>Gom về một tầng thu thập: mỗi điện thoại tài xế chỉ gửi một lần thay vì gửi cho từng hệ thống ⇒ đỡ tốn pin, băng thông; có thể làm sạch, tiền xử lý trước khi chia sẻ.</li>
+<li>Bên dùng chậm hoặc đang bảo trì không được làm nghẽn nguồn ⇒ hàng đợi giữ đệm dữ liệu.</li></ul>
+<p><strong>Bước 2 – Vai trò:</strong> <strong>Kafka</strong> = tầng message queuing: nguồn publish vào topic (ví dụ “vi-tri-tai-xe”), mỗi bên dùng subscribe topic mình cần; Kafka lưu đệm và tách nơi sinh khỏi nơi dùng dữ liệu. <strong>Spark</strong> (Streaming) = tầng phân tích: xử lý song song trong bộ nhớ theo cửa sổ thời gian, ví dụ đếm số tài xế rảnh trong từng ô bản đồ mỗi 30 giây để tính giá.</p>
+<p><strong>(b) Bước 3 – Cấu trúc dữ liệu xác suất.</strong> Thay vì tính f trên tập D rất lớn, ta tạo một biểu diễn d nhỏ hơn nhiều (bằng hashing hoặc lấy mẫu) rồi tính f′ trên d sao cho kết quả xấp xỉ f(D) ⇒ chấp nhận sai số nhỏ để đổi lấy rất nhiều bộ nhớ và thời gian. Ví dụ: Bloom filter (kiểm tra thành viên), Count-Min (đếm tần suất), Flajolet–Martin (đếm số phần tử phân biệt), reservoir sampling (lấy mẫu).</p>
 <p><strong>Bước 4 – Reservoir sampling.</strong></p>
-<ul><li>Mục tiêu: giữ mẫu kích thước cố định s (ví dụ vừa 2 GB RAM) dù luồng tăng tới hàng TB và không biết trước độ dài.</li>
-<li>Thuật toán: giữ s phần tử đầu; phần tử thứ n (n &gt; s) được giữ với xác suất s/n, nếu giữ thì thay một phần tử ngẫu nhiên trong mẫu.</li>
-<li>Tính chất: sau n phần tử, <em>mỗi</em> phần tử nằm trong mẫu với xác suất s/n (chứng minh quy nạp: phần tử cũ bị thay ở bước n với xác suất $\frac sn\cdot\frac1s = \frac1n$, nên còn lại $\frac{s}{n-1}\cdot\frac{n-1}{n} = \frac sn$) ⇒ mẫu có phân bố giống tập lớn.</li>
-<li>Ví dụ: s = 10, đã thấy 50 phần tử ⇒ mỗi phần tử có xác suất 10/50 = 0,2 nằm trong mẫu.</li></ul>
+<ul><li>Mục tiêu: giữ một mẫu kích thước cố định s trong bộ nhớ, dù luồng dài vô hạn và không biết trước độ dài.</li>
+<li>Thuật toán: giữ s phần tử đầu tiên; khi phần tử thứ n đến (n &gt; s), giữ nó với xác suất s/n; nếu giữ thì thay ngẫu nhiên một phần tử đang có trong mẫu.</li>
+<li>Tính chất: sau n phần tử, <em>mỗi</em> phần tử đã đi qua nằm trong mẫu với cùng xác suất s/n (quy nạp: phần tử cũ bị đẩy ra ở bước n với xác suất $\frac sn\cdot\frac1s = \frac1n$, nên còn lại với xác suất $\frac{s}{n-1}\cdot\frac{n-1}{n} = \frac sn$) ⇒ mẫu có phân bố giống toàn bộ luồng.</li>
+<li>Ví dụ: s = 100 chuyến đi, đã có 2 000 chuyến đi qua ⇒ mỗi chuyến nằm trong mẫu với xác suất 100/2 000 = 0,05.</li></ul>
     </div>
     <ul class="rubric">
       <li data-pt="0.25">Giải thích N-to-N / cần broker (message queue)</li>
@@ -223,9 +223,9 @@ Reduce((X, Y), values):
 $$A = \beta M + (1-\beta)\left[\tfrac1N\right]_{N\times N},\qquad r = Ar.$$
 Surfer sẽ thoát khỏi bẫy sau vài bước. (Với β = 0,8 nghiệm là (7/33, 5/33, 21/33).) Phân biệt <em>dead end</em>: trang không có out-link làm importance rò rỉ (tổng → 0) – xử lý bằng luôn teleport từ dead end.</p>
 <p><strong>(c) Bước 4 – Hai ứng dụng ngoài máy tìm kiếm.</strong></p>
-<ul><li>Mạng trích dẫn: đỉnh = bài báo, cạnh = trích dẫn ⇒ xếp hạng bài có ảnh hưởng.</li>
-<li>Mạng xã hội: đỉnh = người dùng, cạnh = follow ⇒ tìm người có ảnh hưởng (KOL).</li>
-<li>(Khác: nút quan trọng trong mạng truyền thông; PPR để gợi ý/tìm cụm quanh một người dùng.)</li></ul>
+<ul><li><strong>Xếp hạng đội thể thao:</strong> đỉnh = đội; mỗi trận đội A thua đội B thì vẽ cạnh A → B (A “bỏ phiếu” cho B). Thắng một đội mạnh được nhiều điểm hơn thắng một đội yếu, nên PageRank xếp hạng công bằng hơn chỉ đếm số trận thắng.</li>
+<li><strong>Tìm sân bay trung chuyển quan trọng:</strong> đỉnh = sân bay; cạnh = tuyến bay theo chiều bay. Sân bay có PageRank cao là nơi nhiều luồng khách từ các sân bay lớn đổ về ⇒ ưu tiên tăng năng lực, lên phương án dự phòng khi thời tiết xấu.</li>
+<li>(Khác: xếp hạng bài báo trong mạng trích dẫn; Personalized PageRank để gợi ý “người bạn có thể biết”.)</li></ul>
     </div>
     <ul class="rubric">
       <li data-pt="0.3">Tính đúng 2 bước và nhận xét năng lượng dồn về m</li>
@@ -238,9 +238,9 @@ Surfer sẽ thoát khỏi bẫy sau vài bước. (Với β = 0,8 nghiệm là (
     <div class="stem"><strong>(Ý tưởng giải bài toán dữ liệu lớn)</strong> (a) Personalized PageRank khác PageRank ở ý tưởng nào, vì sao nhanh hơn? (b) SVD và CUR khác nhau thế nào, vì sao “thực chiến” CUR thường tốt hơn với dữ liệu lớn?</div>
     <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Hai câu so sánh ý tưởng: mỗi câu nêu khác biệt cốt lõi và vì sao nhanh/tiết kiệm hơn.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> PPR: chỉ tính đỉnh có năng lượng, thời gian không phụ thuộc kích thước đồ thị. CUR: C, R là cột/hàng thật nên giữ tính thưa; SVD có U, V dày đặc.</p></div><!--/g-->
       <p><strong>(a) Bước 1 – PageRank.</strong> Mỗi vòng power iteration tính $r \leftarrow \beta Mr + (1-\beta)/N$: nhân với toàn bộ ma trận M ⇒ dùng <strong>tất cả</strong> nút và cạnh. Với đồ thị hàng tỷ cạnh, mỗi bước rất nặng, và cần hàng chục bước.</p>
-<p><strong>Bước 2 – Personalized PageRank.</strong> Teleport luôn quay về seed s (thay vì trang ngẫu nhiên) ⇒ điểm đo mức liên quan tới s. Bản xấp xỉ dùng thao tác <em>push</em>: chỉ những nút <strong>đang có năng lượng</strong> (residual $q_u/d_u \ge \varepsilon$) mới được xử lý cùng hàng xóm của chúng. Năng lượng giảm dần khi lan xa s ⇒ chỉ chạm vùng nhỏ quanh seed, không đụng toàn bộ đồ thị ⇒ thời gian phụ thuộc kích thước cụm cần tìm chứ không phụ thuộc kích thước đồ thị. Ứng dụng: tìm cộng đồng/vòng bạn bè quanh một người dùng (sweep theo PPR, chọn conductance nhỏ nhất).</p>
+<p><strong>Bước 2 – Personalized PageRank.</strong> Teleport luôn quay về seed s (thay vì trang ngẫu nhiên) ⇒ điểm đo mức liên quan tới s. Bản xấp xỉ dùng thao tác <em>push</em>: chỉ những nút <strong>đang có năng lượng</strong> (residual $q_u/d_u \ge \varepsilon$) mới được xử lý cùng hàng xóm của chúng. Năng lượng giảm dần khi lan xa s ⇒ chỉ chạm vùng nhỏ quanh seed, không đụng toàn bộ đồ thị ⇒ thời gian phụ thuộc kích thước cụm cần tìm chứ không phụ thuộc kích thước đồ thị. Ứng dụng: trên đồ thị khách hàng – sản phẩm, lấy một sản phẩm làm seed rồi chạy PPR để tìm các sản phẩm “gần” nó nhất ⇒ mục “sản phẩm liên quan”; hoặc sweep theo PPR, chọn tập có conductance nhỏ nhất để tìm cộng đồng quanh seed.</p>
 <p><strong>(b) Bước 3 – SVD.</strong> $A = U\Sigma V^T$: U, V trực giao, Σ đường chéo chứa giá trị kỳ dị. Ưu: cắt k thành phần cho xấp xỉ hạng k <strong>tốt nhất</strong> (lỗi Frobenius nhỏ nhất). Nhược: U, V là ma trận <strong>đặc</strong> dù A thưa ⇒ tốn bộ nhớ và tính toán; concept là tổ hợp tuyến tính, khó diễn giải.</p>
-<p><strong>Bước 4 – CUR.</strong> $A \approx CUR$: C là c cột <em>thật</em>, R là r hàng <em>thật</em> của A, lấy mẫu ngẫu nhiên với xác suất tỉ lệ bình phương chuẩn; U = giả nghịch đảo của giao W. Nếu A thưa (user × sản phẩm) thì C, R cũng <strong>thưa</strong>, U nhỏ ⇒ ít bộ nhớ, ít tính toán; cột/hàng thật nên dễ diễn giải. Nhược: lỗi lớn hơn SVD một chút, độ chính xác tăng chậm hơn khi tăng số cột/hàng.</p>
+<p><strong>Bước 4 – CUR.</strong> $A \approx CUR$: C là c cột <em>thật</em>, R là r hàng <em>thật</em> của A, lấy mẫu ngẫu nhiên với xác suất tỉ lệ bình phương chuẩn; U = giả nghịch đảo của giao W. Ví dụ ma trận 1 triệu văn bản × 100 nghìn từ, mỗi văn bản chỉ chứa vài trăm từ: SVD hạng 100 cho U cỡ 10⁶ × 100 = 10⁸ số khác 0, còn CUR lấy vài nghìn cột/hàng thật nên vẫn giữ được tính thưa. Tổng quát: nếu A thưa thì C, R cũng <strong>thưa</strong>, U nhỏ ⇒ ít bộ nhớ, ít tính toán; cột/hàng thật nên dễ diễn giải. Nhược: lỗi lớn hơn SVD một chút, độ chính xác tăng chậm hơn khi tăng số cột/hàng.</p>
 <p><strong>Bước 5 – Kết luận.</strong> Với dữ liệu lớn, bộ nhớ và thời gian là ràng buộc chính, còn sai số nhỏ chấp nhận được ⇒ CUR thường thực tế hơn; SVD dùng khi ma trận vừa phải và cần chính xác tối đa.</p>
     </div>
     <ul class="rubric">

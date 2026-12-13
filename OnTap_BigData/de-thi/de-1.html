@@ -131,31 +131,32 @@
   </div>
 
   <!-- ======== TỰ LUẬN ======== -->
-  <div class="essay" data-src="[B1 10:50] (chắc chắn có câu ứng dụng); [B1 01:32]; PDF tr.8">
-    <div class="stem"><strong>(Ứng dụng Big Data)</strong> Một bệnh viện muốn theo dõi bệnh nhân trong phòng ICU: mỗi giường có nhiều thiết bị gửi chỉ số sinh tồn liên tục; bất thường phải báo bác sĩ ngay. Hãy (a) phân tích bài toán theo các chiều V của Big Data, (b) đề xuất kiến trúc và kỹ thuật đã học để giải quyết.</div>
-    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Đề có hai ý: (a) phân tích V – mỗi V phải gắn với chi tiết của ICU; (b) kiến trúc – đi theo dòng dữ liệu: thiết bị → queue → stream processing → cảnh báo/lưu trữ.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Velocity là V chính (cần cảnh báo tức thì); kiến trúc streaming: Kafka (message queue) + Spark Streaming; edge xử lý khẩn cấp sát giường bệnh.</p></div><!--/g-->
-      <p><strong>Hướng làm:</strong> (a) với mỗi V, nêu <em>đặc điểm cụ thể của ICU</em> → <em>vì sao khó</em>; (b) đi theo dòng dữ liệu từ thiết bị tới bác sĩ, mỗi tầng một kỹ thuật.</p>
+  <div class="essay" data-src="[B1 10:50] (chắc chắn có câu ứng dụng); PDF tr.8">
+    <div class="stem"><strong>(Ứng dụng Big Data)</strong> Một ngân hàng muốn phát hiện giao dịch thẻ bị gian lận <em>ngay khi</em> giao dịch đang diễn ra: mỗi lần quẹt thẻ hoặc thanh toán online phải được chấp nhận hay chặn trong tích tắc. Hãy (a) phân tích bài toán theo các chiều V của Big Data, (b) đề xuất kiến trúc và kỹ thuật đã học để giải quyết.</div>
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Đề có hai ý: (a) phân tích V – mỗi V gắn với chi tiết của giao dịch thẻ; (b) kiến trúc – đi theo dòng dữ liệu: máy POS/ứng dụng → hàng đợi → xử lý luồng → quyết định chặn/cho qua → lưu trữ, phân tích tiếp.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Velocity là V chính (phải quyết định trước khi giao dịch hoàn tất); kiến trúc streaming: Kafka (message queue) + Spark Streaming; Bloom filter cho danh sách thẻ/thiết bị bị đánh cắp.</p></div><!--/g-->
+<p><strong>Hướng làm:</strong> (a) mỗi V: <em>đặc điểm cụ thể của giao dịch thẻ</em> → <em>vì sao khó</em>; (b) đi theo đường đi của một giao dịch, mỗi tầng một kỹ thuật.</p>
 <p><strong>(a) Phân tích theo các V.</strong></p>
 <ul>
-<li><strong>Velocity – thách thức chính:</strong> thiết bị gửi chỉ số (nhịp tim, SpO₂, huyết áp…) liên tục từng giây hoặc nhanh hơn; cảnh báo phải trong mili-giây đến giây – chậm là nguy hiểm tính mạng ⇒ không thể “lưu rồi chạy batch”, phải xử lý luồng.</li>
-<li><strong>Volume:</strong> ví dụ 50 giường × 10 chỉ số × 1 mẫu/giây × 86 400 s ≈ 43 triệu mẫu/ngày, chưa kể tín hiệu sóng (ECG hàng trăm mẫu/giây) ⇒ lưu trữ lâu dài rất lớn.</li>
-<li><strong>Variety:</strong> số đo dạng chuỗi thời gian, tín hiệu sóng, ảnh chụp, ghi chú văn bản của bác sĩ ⇒ nhiều định dạng phải tích hợp.</li>
-<li><strong>Veracity:</strong> cảm biến lỏng, mất tín hiệu, giá trị sai (outlier) ⇒ nếu không lọc sẽ báo động giả làm bác sĩ “nhờn” cảnh báo.</li>
+<li><strong>Velocity – thách thức chính:</strong> giao dịch đến liên tục cả ngày lẫn đêm, và quyết định chặn hay cho qua phải có trong khoảng vài trăm mili-giây, trước khi máy POS trả kết quả cho khách. Quyết định chậm thì tiền đã bị rút ⇒ không thể “lưu lại rồi cuối ngày chạy batch”, bắt buộc xử lý luồng.</li>
+<li><strong>Volume:</strong> ví dụ trung bình 2 000 giao dịch mỗi giây ⇒ 2 000 × 86 400 ≈ 173 triệu giao dịch mỗi ngày; lưu lịch sử nhiều năm để học thói quen của từng chủ thẻ ⇒ dữ liệu rất lớn.</li>
+<li><strong>Variety:</strong> bản ghi giao dịch (số tiền, cửa hàng, thời điểm), vị trí và địa chỉ IP, thông tin thiết bị, lịch sử khiếu nại dạng văn bản ⇒ nhiều định dạng phải ghép lại.</li>
+<li><strong>Veracity:</strong> thiếu vị trí, sai múi giờ, giao dịch trùng do mạng gửi lại; khách đi du lịch nước ngoài trông giống bất thường nhưng là hợp lệ ⇒ dễ chặn nhầm, làm phiền khách.</li>
 </ul>
 <p><strong>(b) Kiến trúc đề xuất</strong> (theo các tầng của kiến trúc streaming):</p>
 <ol>
-<li><strong>Nguồn + tầng thu thập:</strong> thiết bị đầu giường → gateway của khoa gom dữ liệu (một điểm thu thập thay vì mỗi thiết bị tự kết nối tới từng hệ thống).</li>
-<li><strong>Message queue (Kafka):</strong> mỗi loại chỉ số một topic; nhiều bên dùng cùng lúc (màn hình trực, hệ cảnh báo, hồ sơ bệnh án) – mô hình N-to-N, tách nơi sinh và nơi dùng dữ liệu.</li>
-<li><strong>Phân tích luồng (Spark Streaming):</strong> cửa sổ trượt (ví dụ 30 giây) tính trung bình, xu hướng; so ngưỡng ⇒ cảnh báo bác sĩ; loại outlier (giá trị phi sinh lý, đột biến 1 mẫu) để xử lý Veracity.</li>
-<li><strong>Lưu trữ:</strong> in-memory store cho trạng thái hiện tại (xem nhanh trên màn hình trực); long-term store (HDFS) cho lịch sử; nếu cần giới hạn dung lượng thì giữ mẫu đại diện bằng reservoir sampling.</li>
-<li><strong>Phân tích tiếp (batch):</strong> phân cụm hồ sơ bệnh nhân (K-means), dự báo diễn biến xấu; dashboard cho bác sĩ.</li>
+<li><strong>Nguồn + tầng thu thập:</strong> máy POS, cổng thanh toán online, ứng dụng ngân hàng gửi giao dịch về cổng tiếp nhận chung của ngân hàng.</li>
+<li><strong>Message queue (Kafka):</strong> topic “giao-dich”; nhiều bên cùng đọc: bộ chấm rủi ro, hệ thống ghi sổ, bộ phận chăm sóc khách hàng – mô hình N-to-N, nguồn không cần biết ai dùng dữ liệu.</li>
+<li><strong>Kiểm tra nhanh bằng Bloom filter:</strong> giữ trong bộ nhớ mảng bit của danh sách thẻ/thiết bị đã bị báo mất cắp; kiểm tra O(1), nếu “chắc chắn không có” thì đi tiếp ngay.</li>
+<li><strong>Phân tích luồng (Spark Streaming):</strong> với mỗi thẻ, tính trên cửa sổ trượt 10 phút: số giao dịch, tổng tiền, khoảng cách địa lý giữa hai giao dịch liên tiếp; so với hồ sơ thói quen của chủ thẻ ⇒ điểm rủi ro; vượt ngưỡng thì chặn hoặc yêu cầu xác thực OTP. Loại bản ghi trùng (cùng mã giao dịch) để xử lý Veracity.</li>
+<li><strong>Lưu trữ:</strong> in-memory store giữ trạng thái gần nhất của từng thẻ để tra cứu tức thì; long-term store (HDFS) giữ toàn bộ lịch sử.</li>
+<li><strong>Phân tích tiếp (batch):</strong> phân cụm hành vi chi tiêu (K-means) để cập nhật hồ sơ thói quen; từ một tài khoản gian lận đã biết, dùng Personalized PageRank trên đồ thị giao dịch để tìm nhóm tài khoản liên quan.</li>
 </ol>
     </div>
     <ul class="rubric">
-      <li data-pt="0.25">Nêu được Velocity là thách thức chính (thời gian xử lý)</li>
+      <li data-pt="0.25">Nêu được Velocity là thách thức chính (phải quyết định trong tích tắc)</li>
       <li data-pt="0.25">Nêu ít nhất 2 V khác có giải thích gắn với bài toán</li>
       <li data-pt="0.25">Đề xuất kiến trúc streaming có message queue/Kafka và Spark</li>
-      <li data-pt="0.25">Nêu cách xử lý dữ liệu sai/thiếu hoặc lưu trữ/phân tích tiếp</li>
+      <li data-pt="0.25">Nêu cách xử lý dữ liệu sai/trùng hoặc lưu trữ/phân tích tiếp</li>
     </ul>
   </div>
 
@@ -190,22 +191,24 @@ Reduce(pair, [L1, L2]):
 
   <div class="essay" data-src="[B5 08:40–17:20], [B8 00:00]; PDF tr.72–78">
     <div class="stem"><strong>(Bloom filter)</strong> Cho một ứng dụng thực tế của Bloom filter (<em>không dùng ví dụ lọc thư rác</em>). Mô tả cách áp dụng, đánh giá hiệu quả (vì sao tốt hơn cách thông thường) và nêu hạn chế.</div>
-    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Không dùng ví dụ spam [B5 13:30]. Trình bày: bài toán membership → thêm/kiểm tra → hiệu quả (bộ nhớ, O(k), không lộ dữ liệu) → hạn chế (FP, không xoá được).</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> FP $\approx (1-e^{-km/n})^k$; không có false negative.</p></div><!--/g-->
-      <p><strong>Bước 1 – Chọn ứng dụng (khác spam): chia sẻ blacklist nợ xấu giữa ngân hàng</strong> (thầy nêu trên lớp). Tập S = số CCCD của các khách nợ xấu ở ngân hàng A (m người). Ngân hàng B cần kiểm tra khách đến vay có thuộc S không, nhưng A không được gửi danh tính khách.</p>
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Không dùng ví dụ spam [B5 13:30]. Trình bày: bài toán membership (tập S là gì) → thêm/kiểm tra → hiệu quả có con số (bộ nhớ, O(k), riêng tư) → hạn chế (FP, không xoá được).</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> FP $\approx (1-e^{-km/n})^k$; k tốt nhất ≈ $\frac nm\ln 2$; không có false negative.</p></div><!--/g-->
+<p><strong>Bước 1 – Chọn ứng dụng (khác spam): trình duyệt chặn trang web độc hại.</strong> Tập S = danh sách URL lừa đảo, chứa mã độc do nhà cung cấp trình duyệt thu thập, khoảng m = 5 triệu URL. Mỗi lần người dùng mở một trang, trình duyệt phải biết ngay URL đó có thuộc S không. Không thể gửi mọi URL người dùng xem lên máy chủ (chậm, lộ lịch sử duyệt web), cũng không thể tải cả danh sách chuỗi URL xuống điện thoại.</p>
 <p><strong>Bước 2 – Cách áp dụng.</strong></p>
-<ul><li>A tạo mảng n bit = 0 và chọn k hàm hash.</li>
-<li><em>Thêm</em>: với mỗi CCCD trong S, tính k giá trị hash, bật k bit tương ứng lên 1.</li>
-<li>A gửi <em>mảng bit</em> cho B (không gửi CCCD).</li>
-<li><em>Kiểm tra</em> tại B: hash CCCD của người vay ra k vị trí. Nếu <strong>có bit = 0</strong> ⇒ chắc chắn không thuộc blacklist; nếu <strong>mọi bit = 1</strong> ⇒ có thể thuộc ⇒ thẩm định thêm.</li></ul>
+<ul><li>Máy chủ tạo mảng n bit, ban đầu toàn 0, chọn k hàm hash.</li>
+<li><em>Thêm</em>: với mỗi URL độc hại trong S, tính k giá trị hash, bật k bit tương ứng lên 1.</li>
+<li>Trình duyệt tải về <em>mảng bit</em> (không tải danh sách URL).</li>
+<li><em>Kiểm tra</em> khi mở trang: hash URL ra k vị trí. Nếu <strong>có ít nhất một bit = 0</strong> ⇒ chắc chắn không độc hại, mở trang ngay; nếu <strong>cả k bit = 1</strong> ⇒ có thể độc hại ⇒ lúc này mới hỏi máy chủ để xác nhận rồi hiện cảnh báo.</li></ul>
 <p><strong>Bước 3 – Đánh giá hiệu quả.</strong></p>
-<ul><li>Thời gian kiểm tra O(k) = O(1), không phụ thuộc số khách (duyệt danh sách O(n), cây tìm kiếm O(log n)).</li>
-<li>Bộ nhớ: chỉ n bit; ví dụ 10 triệu CCCD với n = 100 triệu bit ≈ 12,5 MB, nhỏ hơn nhiều so với lưu chuỗi.</li>
-<li>Không chứa dữ liệu gốc ⇒ chia sẻ được mà không lộ danh tính.</li>
-<li>Không có false negative ⇒ khách nợ xấu không lọt.</li></ul>
+<ul><li>Bộ nhớ: chọn n = 40 triệu bit = 5 MB (8 bit cho mỗi URL), nhỏ hơn nhiều so với lưu 5 triệu chuỗi URL (hàng trăm MB) ⇒ vừa với điện thoại.</li>
+<li>Chọn k ≈ 8·ln 2 ≈ 5,5 ⇒ lấy k = 6: FP ≈ $(1-e^{-6/8})^6 = (1-0{,}472)^6 \approx 0{,}022$ ⇒ chỉ khoảng 2% URL sạch phải hỏi lại máy chủ.</li>
+<li>Thời gian kiểm tra O(k) = O(1), làm ngay trên máy người dùng, không cần mạng; so với tra danh sách O(m).</li>
+<li>Riêng tư: 98% số trang người dùng mở không bao giờ bị gửi đi.</li>
+<li>Không có false negative ⇒ URL nằm trong danh sách độc hại không bao giờ lọt qua.</li></ul>
 <p><strong>Bước 4 – Hạn chế và cách giảm.</strong></p>
-<ul><li>False positive $\approx (1-e^{-km/n})^k$ (m phần tử, n bit) – khách tốt có thể bị nghi; giảm bằng tăng n, chọn k ≈ $\frac{n}{m}\ln 2$ (ví dụ n/m = 10, k = 7 ⇒ FP ≈ 0,8%).</li>
-<li><strong>Không xoá được</strong> phần tử (khách trả hết nợ): đặt bit về 0 có thể xoá luôn người khác dùng chung bit; dùng counting Bloom filter (bộ đếm thay bit) thì tốn bộ nhớ hơn nhiều.</li></ul>
-<p class="muted">Ví dụ khác cũng chấp nhận: whitelist thành viên, URL đã thăm của crawler, username đã tồn tại, URL độc hại…</p>
+<ul><li>False positive: một số trang sạch phải chờ hỏi máy chủ (chậm hơn chút) – giảm bằng cách tăng n và chọn k ≈ $\frac nm\ln2$.</li>
+<li><strong>Không xoá được</strong> URL đã được gỡ khỏi danh sách: đặt bit về 0 có thể xoá luôn URL khác dùng chung bit ⇒ định kỳ tạo lại mảng bit mới, hoặc dùng counting Bloom filter (bộ đếm thay bit, tốn bộ nhớ hơn).</li>
+<li>Danh sách thay đổi liên tục ⇒ phải cập nhật mảng bit thường xuyên.</li></ul>
+<p class="muted">Ví dụ khác cũng chấp nhận: blacklist nợ xấu giữa ngân hàng, URL đã thăm của crawler, username đã tồn tại…</p>
     </div>
     <ul class="rubric">
       <li data-pt="0.25">Ứng dụng hợp lý, khác spam mail, nêu rõ tập S là gì</li>
@@ -217,22 +220,22 @@ Reduce(pair, [L1, L2]):
 
   <div class="essay" data-src="[B5 00:00], [B1 12:43], [B8 00:00]; PDF tr.38–51">
     <div class="stem"><strong>(Recommendation System)</strong> Một trường đại học muốn xây dựng hệ thống <em>cá nhân hoá học tập</em>: gợi ý cho mỗi sinh viên bài học/bài tập nên làm tiếp. (a) Mô hình hoá bài toán (user, item, utility matrix). (b) So sánh content-based và collaborative filtering cho bài toán này. (c) Xử lý cold start thế nào?</div>
-    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Ba ý theo đề: mô hình hoá (user, item, rating, ma trận thưa) → so sánh content-based và CF (mỗi cách một ưu, một nhược) → cold start.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Content-based dựa đặc trưng item; CF dựa user/item tương tự; hybrid để xử lý cold start.</p></div><!--/g-->
-      <p><strong>(a) Mô hình hoá.</strong></p>
-<ul><li>User = sinh viên; item = bài học/bài tập.</li>
-<li>Rating: điểm bài tập (explicit) hoặc mức hoàn thành, thời gian làm, số lần làm lại (implicit).</li>
-<li>Utility matrix sinh viên × bài: mỗi sinh viên chỉ làm một phần nhỏ ⇒ <strong>rất thưa</strong>. Mục tiêu: ước lượng các ô trống và gợi ý bài có giá trị dự đoán “phù hợp” nhất (ví dụ bài vừa sức, chủ đề còn yếu).</li></ul>
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Ba ý theo đề: mô hình hoá (user, item, rating, ma trận thưa) → so sánh content-based và CF (mỗi cách một ưu, một nhược, có ví dụ) → cold start (SV mới, bài mới).</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> CF user-user: dự đoán $\hat r_{xi} = \frac{\sum_y s_{xy} r_{yi}}{\sum_y s_{xy}}$; content-based: cosine(profile, item); hybrid cho cold start.</p></div><!--/g-->
+<p><strong>(a) Mô hình hoá.</strong></p>
+<ul><li><em>User</em> là sinh viên, <em>item</em> là các học phần nhỏ: video bài giảng, bộ bài tập, bài kiểm tra ngắn.</li>
+<li><em>Rating</em>: điểm bài kiểm tra ngắn (explicit), hoặc tỉ lệ xem hết video, số lần nộp lại, thời gian làm (implicit).</li>
+<li><em>Utility matrix</em> sinh viên × học phần: một sinh viên chỉ đụng tới vài chục trong hàng nghìn học phần ⇒ hầu hết ô trống, ma trận <strong>rất thưa</strong>. Nhiệm vụ của hệ thống: ước lượng các ô trống, rồi gợi ý học phần có điểm dự đoán ở mức “vừa sức” (không quá dễ, không quá khó) thuộc chủ đề còn yếu.</li></ul>
 <p><strong>(b) So sánh hai cách tiếp cận.</strong></p>
-<div class="table-wrap"><table>
-<tr><th></th><th>Content-based</th><th>Collaborative filtering</th></tr>
-<tr><td>Ý tưởng</td><td>Mô tả bài bằng đặc trưng (chủ đề, độ khó, kỹ năng); profile SV = trung bình có trọng số đặc trưng các bài SV làm tốt; gợi ý bài có cosine cao với profile</td><td>Tìm SV có kết quả tương tự (Pearson/centered cosine) hoặc bài tương tự (item-item), dự đoán bằng trung bình có trọng số</td></tr>
-<tr><td>Ưu</td><td>Không cần dữ liệu SV khác; gợi ý được bài mới; giải thích được (“vì bạn làm tốt chủ đề X”)</td><td>Không cần đặc trưng nội dung; phát hiện được quan hệ ngầm (SV giỏi A thường cần luyện B)</td></tr>
-<tr><td>Nhược</td><td>Cần đặc trưng tốt; dễ overspecialization (chỉ gợi ý mãi một chủ đề)</td><td>Cold start, ma trận thưa, first rater (bài mới), popularity bias</td></tr>
-</table></div>
+<p><em>Content-based:</em> gắn cho mỗi học phần các đặc trưng (chủ đề, mức độ khó, kỹ năng cần có). Hồ sơ sinh viên = trung bình có trọng số đặc trưng của các học phần đã làm, trọng số là điểm trừ đi điểm trung bình của chính sinh viên đó ⇒ chủ đề làm tốt mang dấu dương, chủ đề yếu mang dấu âm. Gợi ý học phần có độ giống cosine cao với hồ sơ.<br>
+• Ưu: không cần dữ liệu của sinh viên khác; gợi ý được ngay học phần vừa đưa lên; giải thích được (“vì bạn còn yếu phần đệ quy”).<br>
+• Nhược: phải có người gắn đặc trưng cho từng học phần; dễ overspecialization – cứ gợi ý mãi một chủ đề.</p>
+<p><em>Collaborative filtering (user-user):</em> tìm các sinh viên có kết quả giống sinh viên X (centered cosine/Pearson), dự đoán điểm của X bằng trung bình có trọng số. Ví dụ: X giống Y với độ tương tự 0,8 và giống Z với 0,4; ở học phần B, Y đạt 9 và Z đạt 6 ⇒ dự đoán điểm của X là (0,8·9 + 0,4·6)/(0,8 + 0,4) = 9,6/1,2 = 8 ⇒ B hợp với X.<br>
+• Ưu: không cần mô tả nội dung; phát hiện được quan hệ ngầm (ai làm tốt phần A thường cần luyện thêm phần B).<br>
+• Nhược: ma trận thưa ⇒ khó tìm sinh viên giống; học phần mới chưa ai làm thì không gợi ý được (first rater); dễ thiên về học phần nhiều người làm.</p>
 <p><strong>(c) Cold start.</strong></p>
-<ul><li><em>Sinh viên mới</em> (chưa có hàng trong ma trận): cho làm bài kiểm tra đầu vào để có rating ban đầu; dùng thông tin ngành/khoá (hybrid/nhân khẩu học).</li>
-<li><em>Bài mới</em> (cột trống – first rater): dùng content-based theo đặc trưng bài cho đến khi đủ người làm.</li>
-<li>Kết hợp hai cách (hybrid) là giải pháp thực tế nhất.</li></ul>
+<ul><li><em>Sinh viên mới</em> (hàng trống): khi đăng ký, cho làm một bài khảo sát ngắn khoảng 10 câu trải đều các chủ đề để có vài rating đầu tiên; trước đó gợi ý các học phần nền tảng phổ biến của ngành/khoá.</li>
+<li><em>Học phần mới</em> (cột trống): giảng viên gắn đặc trưng khi đưa lên ⇒ dùng content-based cho tới khi đủ người làm.</li>
+<li>Thực tế nên kết hợp hai cách (hybrid): content-based lúc ít dữ liệu, CF khi đã đủ dữ liệu.</li></ul>
     </div>
     <ul class="rubric">
       <li data-pt="0.25">Xác định đúng user, item, rating, ma trận thưa</li>
@@ -244,21 +247,22 @@ Reduce(pair, [L1, L2]):
 
   <div class="essay" data-src="[B7 02:50]; PDF tr.99">
     <div class="stem"><strong>(Visualization)</strong> Trực quan hoá dữ liệu nhỏ và trực quan hoá dữ liệu lớn khác nhau ở những điểm nào? Kể tên các kỹ thuật trực quan hoá dữ liệu lớn.</div>
-    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu [B7 02:50]: nêu khác biệt rồi kể ít nhất 4 kỹ thuật.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> 6 kỹ thuật [PDF tr.99]: pixel-oriented, aggregation &amp; LOD, distortion, clutter reduction, query-based, GPU.</p></div><!--/g-->
-      <p><strong>Bước 1 – Khác biệt giữa dữ liệu nhỏ và lớn.</strong></p>
+    <div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu [B7 02:50]: nêu khác biệt (dữ liệu vẽ, cách dùng, giới hạn hiển thị/hiệu năng) rồi kể ít nhất 4 kỹ thuật, mỗi kỹ thuật một câu giải thích; có ví dụ thì càng tốt.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> 6 kỹ thuật [PDF tr.99]: pixel-oriented, aggregation &amp; LOD, distortion, clutter reduction, query-based, GPU.</p></div><!--/g-->
+<p><strong>Ví dụ dùng xuyên suốt:</strong> công ty điện lực có 10 triệu công tơ điện tử, mỗi công tơ gửi số đo 15 phút một lần ⇒ 10⁷ × 96 ≈ 960 triệu bản ghi mỗi ngày, trong khi màn hình phòng điều độ chỉ khoảng 2 triệu pixel (1600 × 1200).</p>
+<p><strong>Bước 1 – Khác biệt giữa trực quan dữ liệu nhỏ và lớn.</strong></p>
 <ul>
-<li><strong>Dữ liệu được vẽ:</strong> dữ liệu nhỏ vẽ trực tiếp toàn bộ dữ liệu thô; dữ liệu lớn <strong>không trực quan dữ liệu thô</strong> mà trực quan dữ liệu đã xử lý/tổng hợp (aggregation, level of detail).</li>
-<li><strong>Cách dùng:</strong> dữ liệu nhỏ một biểu đồ tĩnh thường đủ; dữ liệu lớn phải cho người dùng <strong>tương tác</strong> (phóng to, lọc) và thực hiện <strong>query</strong> để chỉ lấy phần dữ liệu cần.</li>
-<li><strong>Giới hạn hiển thị & hiệu năng:</strong> số bản ghi vượt xa số pixel màn hình (màn hình ~2 triệu pixel, dữ liệu hàng tỷ điểm) ⇒ chồng lấn, rối, cần giảm rối; cần render nhanh (tính song song trên GPU).</li>
+<li><strong>Vẽ cái gì:</strong> dữ liệu nhỏ (ví dụ điện năng 12 tháng của một hộ) vẽ thẳng toàn bộ dữ liệu thô thành một biểu đồ đường. Dữ liệu lớn thì <strong>không vẽ dữ liệu thô</strong>: 960 triệu điểm gấp gần 500 lần số pixel, vẽ ra chỉ là một mảng màu chồng lấn; phải vẽ dữ liệu đã <strong>xử lý, tổng hợp</strong> (ví dụ tổng tải theo trạm biến áp, theo giờ).</li>
+<li><strong>Cách dùng:</strong> dữ liệu nhỏ một biểu đồ tĩnh là đủ. Dữ liệu lớn phải cho người xem <strong>tương tác</strong> (phóng to, lọc theo khu vực, kéo thời gian) và mỗi thao tác là một <strong>truy vấn</strong> xuống hệ thống để lấy đúng phần dữ liệu cần.</li>
+<li><strong>Giới hạn hiển thị và hiệu năng:</strong> số bản ghi vượt xa số pixel ⇒ phải giảm rối; vẽ lại sau mỗi thao tác phải nhanh ⇒ cần tính toán và render song song (GPU).</li>
 </ul>
-<p><strong>Bước 2 – 6 kỹ thuật trực quan hoá dữ liệu lớn</strong> [PDF tr.99] (mỗi kỹ thuật một dòng giải thích):</p>
+<p><strong>Bước 2 – Các kỹ thuật trực quan hoá dữ liệu lớn</strong> [PDF tr.99], gắn với ví dụ công tơ điện:</p>
 <ol>
-<li><strong>Pixel Oriented Visualization</strong> – mỗi giá trị là một pixel màu, tận dụng tối đa số pixel.</li>
-<li><strong>Aggregation &amp; Level of Details</strong> – tổng hợp theo nhóm/ô; phóng to mới hiện chi tiết.</li>
-<li><strong>Distortion</strong> – phóng to vùng quan tâm, co vùng khác, vẫn giữ ngữ cảnh.</li>
-<li><strong>Clutter Reduction</strong> – lọc, lấy mẫu, gom cạnh (edge bundling) để bớt rối.</li>
-<li><strong>Query based Visualization</strong> – chỉ truy vấn và vẽ phần dữ liệu người dùng hỏi.</li>
-<li><strong>Parallel Computing via GPU/GPGPU</strong> – render và tính toán song song để tương tác mượt.</li>
+<li><strong>Aggregation &amp; Level of Details</strong> – tính sẵn tổng tải theo tỉnh → huyện → trạm; nhìn toàn quốc chỉ thấy tỉnh, phóng to mới tải tới trạm và từng công tơ.</li>
+<li><strong>Pixel Oriented Visualization</strong> – mỗi công tơ (hoặc mỗi ô lưới) là một pixel tô màu theo mức tải ⇒ tận dụng hết số pixel, thấy ngay vùng quá tải.</li>
+<li><strong>Query based Visualization</strong> – chọn “huyện X, 18h–21h hôm qua” thì hệ thống mới truy vấn và chỉ vẽ phần đó.</li>
+<li><strong>Clutter Reduction</strong> – lọc, lấy mẫu: chỉ tô các trạm vượt 90% công suất, ẩn phần bình thường.</li>
+<li><strong>Distortion</strong> – phóng to khu vực đang có sự cố, co các vùng xung quanh nhưng vẫn giữ để biết vị trí tương đối.</li>
+<li><strong>Parallel Computing via GPU/GPGPU</strong> – tổng hợp và render song song để kéo thả, phóng to mượt.</li>
 </ol>
     </div>
     <ul class="rubric">
