@@ -171,11 +171,11 @@
       <li><strong>Thêm x:</strong> đặt bit $h_1(x), \dots, h_k(x)$ thành 1.</li>
       <li><strong>Kiểm tra z:</strong> “có” nếu <em>tất cả</em> bit $h_i(z)$ đều là 1 (phép AND); chỉ cần 1 bit là 0 ⇒ chắc chắn “không”.</li>
     </ul>
-    ⇒ <strong>Không có false negative</strong> (đã thêm thì luôn “có”), <strong>có thể có false positive</strong> (các bit tình cờ được phần tử khác bật).
+    ⇒ <strong>Không có <mark class="kw">false negative</mark></strong> (đã thêm thì luôn “có”), <strong>có thể có <mark class="kw">false positive</mark></strong> (các bit tình cờ được phần tử khác bật).
   </div>
   <div class="callout ex">
 <span class="ct">📘 Ví dụ nhỏ – Bloom filter từng bước (và vì sao làm như vậy)</span>
-<p><strong>Đặt bối cảnh.</strong> Bloom filter luôn có <strong>2 giai đoạn</strong>: (A) <em>nạp</em> tập S đã biết vào mảng bit, (B) <em>hỏi</em> một phần tử z bất kỳ trong luồng “z có thuộc S không?”. Giả sử danh sách đen chỉ có 2 số: <strong>S = {7, 12}</strong> (m = 2). Các số 7, 12, 22, 5 do người soạn chọn để minh hoạ đủ <strong>3 tình huống</strong> có thể xảy ra khi hỏi:</p>
+<p><strong>Đặt bối cảnh.</strong> Bloom filter luôn có <strong>2 giai đoạn</strong>: (A) <em>nạp</em> tập S đã biết vào <mark class="kw">mảng bit</mark>, (B) <em>hỏi</em> một phần tử z bất kỳ trong luồng “z có thuộc S không?”. Giả sử danh sách đen chỉ có 2 số: <strong>S = {7, 12}</strong> (m = 2). Các số 7, 12, 22, 5 do người soạn chọn để minh hoạ đủ <strong>3 tình huống</strong> có thể xảy ra khi hỏi:</p>
 <ul>
 <li>hỏi phần tử <em>có</em> trong S ⇒ luôn trả lời “có” (không có false negative) → hỏi 7;</li>
 <li>hỏi phần tử <em>không</em> có trong S nhưng trùng bit ⇒ “có” sai (false positive) → hỏi 22;</li>
@@ -280,8 +280,8 @@
   <h3>Bloom filter – các ứng dụng (đừng dùng Spam Mail khi đi thi)</h3>
   <div class="table-wrap"><table>
    <tr><th class="l">Ứng dụng</th><th class="l">Tập S (đưa vào filter)</th><th class="l">Hệ quả của false positive</th></tr>
-   <tr><td class="l"><strong>Blacklist nợ xấu chia sẻ giữa ngân hàng</strong> <em>(ví dụ của thầy [B5 14:40])</em></td><td class="l">Số CCCD khách nợ xấu (ngân hàng A băm, gửi mảng bit cho ngân hàng B)</td><td class="l">Một khách tốt bị nghi ⇒ ngân hàng B kiểm tra thêm bằng kênh khác</td></tr>
-   <tr><td class="l"><strong>Whitelist thành viên</strong> đã đóng phí <em>(ví dụ của thầy [B5 14:40])</em></td><td class="l">Mã thành viên</td><td class="l">Một người không phải thành viên lọt qua (hiếm) – chấp nhận hoặc kiểm tra lại DB</td></tr>
+   <tr><td class="l"><strong><mark class="kw">Blacklist</mark> nợ xấu chia sẻ giữa ngân hàng</strong> <em>(ví dụ của thầy [B5 14:40])</em></td><td class="l">Số CCCD khách nợ xấu (ngân hàng A băm, gửi mảng bit cho ngân hàng B)</td><td class="l">Một khách tốt bị nghi ⇒ ngân hàng B kiểm tra thêm bằng kênh khác</td></tr>
+   <tr><td class="l"><strong><mark class="kw">Whitelist</mark> thành viên</strong> đã đóng phí <em>(ví dụ của thầy [B5 14:40])</em></td><td class="l">Mã thành viên</td><td class="l">Một người không phải thành viên lọt qua (hiếm) – chấp nhận hoặc kiểm tra lại DB</td></tr>
    <tr><td class="l">Web crawler: URL đã thăm chưa? <em>(gợi ý của người soạn)</em></td><td class="l">URL đã thăm</td><td class="l">Bỏ sót vài trang mới (coi như đã thăm)</td></tr>
    <tr><td class="l">Kiểm tra tên đăng nhập đã tồn tại khi đăng ký <em>(gợi ý của người soạn)</em></td><td class="l">Các username đã dùng</td><td class="l">Báo “đã có” nhầm ⇒ kiểm tra lại DB chỉ cho những trường hợp “có”</td></tr>
    <tr><td class="l">Chặn URL/website độc hại trên trình duyệt <em>(gợi ý của người soạn)</em></td><td class="l">URL độc hại</td><td class="l">URL sạch bị nghi ⇒ hỏi server để xác nhận</td></tr>
