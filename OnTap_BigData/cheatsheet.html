@@ -10,19 +10,19 @@
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #e8e8e8; --muted: #aaa; --line: #444; --hi: #5a4a00; --ch: #8fb0ff; --bg: #15171c; --star: #ff7b6b; } }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
-  body { font: 8pt/1.32 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  body { font: 7.7pt/1.28 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 13px; }
   .bar a, .bar button { font: inherit; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); text-decoration: none; cursor: pointer; }
   .bar .sp { flex: 1; }
   .sheet { width: 297mm; max-width: 100%; margin: 0 auto; padding: 5mm; }
   .page { columns: 4; column-gap: 4mm; column-rule: 0.6px solid var(--line); }
   .page + .page { break-before: page; margin-top: 6mm; }
-  .p2 { font-size: 7.7pt; }
+  .p2 { font-size: 7.3pt; }
   h1 { column-span: all; font-size: 11pt; margin: 0 0 1.5mm; display: flex; justify-content: space-between; gap: 6px; border-bottom: 1.2px solid var(--ink); padding-bottom: .8mm; }
   h1 small { font-weight: 400; font-size: 7pt; color: var(--muted); align-self: flex-end; }
   h2 { font-size: 1.12em; margin: 1.6mm 0 .6mm; padding: .4mm 1.2mm; background: var(--ch); color: #fff; border-radius: 1mm; break-after: avoid; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) h2 { color: #0d1430; } }
-  h2:first-of-type { margin-top: 0; }
+  
   dl { margin: 0; }
   dl > dt { font-weight: 700; margin-top: .9mm; padding-top: .7mm; border-top: 0.4px dotted var(--line); break-after: avoid; color: var(--ch); }
   dl > dt:first-child { border-top: 0; padding-top: 0; margin-top: .3mm; }
@@ -37,6 +37,19 @@
   ul { margin: .3mm 0 0; padding-left: 3mm; }
   li { margin: 0; }
   .leg { color: var(--muted); font-size: .9em; column-span: all; margin: 0 0 1mm; }
+
+  /* Khung màu theo chương */
+  .chap { --c: #1d3f8f; --t: #eef2fb; border: 1.1px solid var(--c); border-left-width: 3px; border-radius: 1.6mm; background: var(--t);
+          padding: 0 1.6mm 1mm; margin: 0 0 1.8mm; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .chap h2 { background: var(--c); margin: 0 -1.6mm 0.6mm; border-radius: 1mm 1mm 0 0; }
+  .chap dl > dt { color: var(--c); border-top-color: color-mix(in srgb, var(--c) 30%, transparent); }
+  .c1 { --c: #1d3f8f; --t: #eef2fb; } .c2 { --c: #0f7a5a; --t: #eaf7f1; } .c3 { --c: #8a3fb0; --t: #f5eefa; }
+  .c4 { --c: #b25a00; --t: #fdf3e7; } .c5 { --c: #0b6e8a; --t: #e8f5f9; } .c6 { --c: #b3261e; --t: #fcefee; }
+  .c7 { --c: #2e7d32; --t: #eef7ee; } .c8 { --c: #5b4bc4; --t: #f0eefb; } .c9 { --c: #9a6a00; --t: #fbf5e3; }
+  .c10 { --c: #c2185b; --t: #fcedf3; }
+  .box { background: #f6f6f6; border-color: #666; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chap { --t: color-mix(in srgb, var(--c) 14%, #15171c); } :root:not([data-theme="light"]) .box { background: #1e2027; } }
+  .chap, .box, h2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @page { size: A4 landscape; margin: 0; }
   @media print {
     .bar { display: none; }
@@ -69,6 +82,7 @@
 <section class="page">
 <h1>BIG DATA – CHEATSHEET (mặt 1: Ch1–Ch5) <small>[Cx §y] = chương x, mục y trên trang lý thuyết · <span class="s">★</span> = thầy nói chắc chắn/hay hỏi</small></h1>
 
+<div class="chap c1">
 <h2>C1 · Giới thiệu Big Data</h2>
 <dl>
 <dt>Big Data <span class="r">[C1 §1]</span></dt><dd>Dữ liệu vượt khả năng lưu/xử lý của công cụ truyền thống trong thời gian chấp nhận được. Nguồn: web, cảm biến IoT, mạng xã hội, giao dịch.</dd>
@@ -80,6 +94,8 @@
 <dt><span class="s">★</span> Câu ứng dụng <span class="r">[C1 §6]</span></dt><dd>Chắc chắn có [B1 10:50]. Mẫu 5 ý: bài toán → dữ liệu &amp; V (có số) → kỹ thuật (tên chương) → vì sao hiệu quả → hạn chế. Ví dụ: ICU, Personalized Learning, Smart City.</dd>
 </dl>
 
+</div>
+<div class="chap c2">
 <h2>C2 · MapReduce &amp; Spark</h2>
 <dl>
 <dt>Map / Reduce <span class="r">[C2 §1]</span></dt><dd>Map: (k,v) → list(k′,v′). Shuffle/Sort gom theo key. Reduce: (k′,[v′]) → kết quả. <mark>Cùng key ⇒ cùng reducer.</mark></dd>
@@ -92,6 +108,8 @@
 <dt>Spark, RDD <span class="r">[C2 §7]</span></dt><dd>Driver + executors; RDD = tập phân tán, bất biến, nằm trong RAM. <b>Transformation</b> (map, filter: lazy) vs <b>Action</b> (count, collect: chạy thật). <code>cache()</code> giữ trong RAM. <b>Lineage</b>: tính lại partition mất ⇒ chịu lỗi.</dd>
 </dl>
 
+</div>
+<div class="chap c3">
 <h2>C3 · Finding similar items</h2>
 <dl>
 <dt>Vì sao cần <span class="r">[C3 §1]</span></dt><dd>So mọi cặp: N(N−1)/2 ≈ N²/2; N = 10⁶ ⇒ 5·10¹¹ cặp ≈ 5 ngày. Mục tiêu: O(N), không N².</dd>
@@ -104,6 +122,8 @@
 <dt>Cosine / Euclid <span class="r">[C3 §7]</span></dt><dd>Random hyperplane: h = [r·v ≥ 0], P(trùng) = 1 − θ/180°. Euclid: <code>h = ⌊(a·v + b)/w⌋</code>.</dd>
 </dl>
 
+</div>
+<div class="chap c4">
 <h2>C4 · Dimensionality reduction</h2>
 <dl>
 <dt>Rank, vì sao giảm chiều <span class="r">[C4 §1]</span></dt><dd>Hàng phụ thuộc tuyến tính ⇒ lưu cơ sở + toạ độ. Giảm lưu trữ/tính toán, khử nhiễu, trực quan hoá.</dd>
@@ -115,6 +135,8 @@
 <dt>Phi tuyến <span class="r">[C4 §6]</span></dt><dd>Isomap (khoảng cách geodesic trên đồ thị láng giềng), Autoencoder (encoder → mã ngắn → decoder).</dd>
 </dl>
 
+</div>
+<div class="chap c5">
 <h2>C5 · Data streaming</h2>
 <dl>
 <dt>Luồng, hệ thời gian thực <span class="r">[C5 §1]</span></dt><dd>Vô hạn, đến liên tục, đọc một lần, bộ nhớ có hạn. Hard / soft / near real-time.</dd>
@@ -128,12 +150,14 @@
 <dt>Flajolet–Martin <span class="r">[C5 §5.4]</span></dt><dd>Đếm số phần tử phân biệt: R = số 0 cuối dài nhất của h(x) ⇒ ≈ 2ᴿ; nhiều hash, trung vị của trung bình; HyperLogLog.</dd>
 <dt>Edge / Fog / Cloud <span class="r">[C5 §6]</span></dt><dd>Edge sát thiết bị, độ trễ thấp nhất · Fog lớp giữa · Cloud mạnh nhất, độ trễ cao.</dd>
 </dl>
+</div>
 </section>
 
 <!-- ================= MẶT 2 ================= -->
 <section class="page p2">
 <h1>BIG DATA – CHEATSHEET (mặt 2: Ch6–Ch10 + đề thi) <small>Đề: 90′ · 20 câu trắc nghiệm (5đ) + 5 câu tự luận (5đ) [PDF tr.100]</small></h1>
 
+<div class="chap c6">
 <h2>C6 · PageRank</h2>
 <dl>
 <dt>Flow model <span class="r">[C6 §2]</span></dt><dd><code>r<sub>j</sub> = Σ<sub>i→j</sub> r<sub>i</sub>/d<sub>i</sub></code> (d<sub>i</sub> = out-degree), Σr = 1. Link từ trang quan trọng có giá trị hơn.</dd>
@@ -145,6 +169,8 @@
 <dt><span class="s">★</span> Ứng dụng <span class="r">[C6 §8]</span></dt><dd>Mạng trích dẫn (bài báo → bài được trích dẫn), mạng xã hội (KOL), mạng truyền thông. Nêu rõ đỉnh / cạnh / hướng / ý nghĩa điểm cao.</dd>
 </dl>
 
+</div>
+<div class="chap c7">
 <h2>C7 · Recommender systems</h2>
 <dl>
 <dt>Utility matrix <span class="r">[C7 §1]</span></dt><dd>User × item, rất <b>thưa</b>. Thu thập explicit (chấm sao) / implicit (mua, xem). Vấn đề: thu thập, ngoại suy rating chưa biết, đánh giá.</dd>
@@ -156,6 +182,8 @@
 <dt><span class="s">★</span> Câu ứng dụng <span class="r">[C7 §7]</span></dt><dd>Chắc chắn có [B5 00:00]. Personalized Learning [B1 12:43]: user = SV, item = bài, rating = điểm/hoàn thành; CF vs content-based (mỗi cách 1 ưu, 1 nhược); <b>cold start</b> ⇒ bài kiểm tra đầu vào, hybrid.</dd>
 </dl>
 
+</div>
+<div class="chap c8">
 <h2>C8 · Clustering</h2>
 <dl>
 <dt>Chuẩn hoá, khoảng cách <span class="r">[C8 §2]</span></dt><dd>Min-max <code>(x−min)/(max−min)</code>, z-score <code>(x−μ)/σ</code>. Minkowski Lp (p=1 Manhattan, p=2 Euclid). Nhị phân bất đối xứng: <code>d = (b+c)/(a+b+c)</code> (bỏ cặp cùng 0). Hỗn hợp: trung bình d từng thuộc tính.</dd>
@@ -165,6 +193,8 @@
 <dt>CURE <span class="r">[C8 §6]</span></dt><dd>Cụm hình dạng bất kỳ: lấy mẫu, chọn điểm đại diện xa nhau, dịch 20% về tâm; gộp cụm có đại diện gần.</dd>
 </dl>
 
+</div>
+<div class="chap c9">
 <h2>C9 · Graph computing</h2>
 <dl>
 <dt>Cụm tốt, conductance <span class="r">[C9 §2]</span></dt><dd>Nhiều cạnh trong, ít cạnh ra. <mark><code>φ(A) = cut(A) / min(vol(A), 2m − vol(A))</code></mark>, vol = tổng bậc; φ nhỏ = tốt.</dd>
@@ -176,6 +206,8 @@
 <dt>Ứng dụng <span class="r">[C9 §7]</span></dt><dd>Vòng bạn bè quanh 1 user, nhóm tài khoản gian lận quanh seed, gợi ý kết bạn.</dd>
 </dl>
 
+</div>
+<div class="chap c10">
 <h2>C10 · Visualization &amp; Review</h2>
 <dl>
 <dt>Tiền chú ý <span class="r">[C10 §1]</span></dt><dd>Màu, kích thước, hình dạng, hướng, vị trí được mắt xử lý ngay (thí nghiệm đếm số 3).</dd>
@@ -184,6 +216,7 @@
 <dt>6 kỹ thuật <span class="r">[C10 §3 · PDF tr.99]</span></dt><dd>Pixel-oriented · Aggregation &amp; LOD · Distortion (bản đồ trên điện thoại) · Clutter reduction (sampling, reordering, <b>edge bundling</b>) · Query-based · GPU/GPGPU. Công cụ: Power BI, Tableau, Qlik Sense…</dd>
 </dl>
 
+</div>
 <div class="box"><b class="t">🗺️ Bài toán → kỹ thuật (câu thiết kế/ứng dụng)</b>
 <ul>
 <li>Gần trùng, đạo văn, ảnh giống → <b>MinHash + LSH</b> (C3)</li>
