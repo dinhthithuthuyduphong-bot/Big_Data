@@ -75,10 +75,10 @@
 </section>
 
 <section class="card">
-  <h2>3. Hierarchical clustering</h2>
+  <h2>3. <mark class="kw">Hierarchical</mark> clustering</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-054.jpg" alt="PDF ôn tập – trang 54" loading="lazy"><figcaption>PDF ôn tập – trang 54</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-055.jpg" alt="PDF ôn tập – trang 55" loading="lazy"><figcaption>PDF ôn tập – trang 55</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-057.jpg" alt="PDF ôn tập – trang 57" loading="lazy"><figcaption>PDF ôn tập – trang 57</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-058.jpg" alt="PDF ôn tập – trang 58" loading="lazy"><figcaption>PDF ôn tập – trang 58</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-059.jpg" alt="PDF ôn tập – trang 59" loading="lazy"><figcaption>PDF ôn tập – trang 59</figcaption></figure></div><!--/slides-->
   <dl class="kv">
-    <dt>Agglomerative<br>(AGNES)</dt><dd>Từ dưới lên: mỗi điểm là một cụm; <strong>liên tục gộp hai cụm gần nhất</strong> đến khi còn một cụm.</dd>
+    <dt><mark class="kw">Agglomerative</mark><br>(AGNES)</dt><dd>Từ dưới lên: mỗi điểm là một cụm; <strong>liên tục gộp hai cụm gần nhất</strong> đến khi còn một cụm.</dd>
     <dt>Divisive<br>(DIANA)</dt><dd>Từ trên xuống: một cụm lớn, liên tục tách đến khi mỗi điểm một cụm.</dd>
   </dl>
   <p>Không cần biết trước k nhưng cần điều kiện dừng; kết quả là <strong><mark class="kw">dendrogram</mark></strong> (cây gộp) – cắt ngang ở độ cao nào thì được số cụm tương ứng.</p>
@@ -147,19 +147,19 @@
 </section>
 
 <section class="card">
-  <h2>5. BFR – K-means cho dữ liệu cực lớn trên đĩa</h2>
+  <h2>5. <mark class="kw">BFR</mark> – K-means cho dữ liệu cực lớn trên đĩa</h2>
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <div class="callout idea"><span class="ct">💡 Ý tưởng</span>Không thể giữ mọi điểm trong RAM. Đọc dữ liệu từng “mẻ” vừa bộ nhớ; điểm nào đã chắc chắn thuộc cụm nào thì <strong>chỉ lưu vài con số thống kê</strong> rồi bỏ điểm đi ⇒ bộ nhớ $O(\text{số cụm})$ thay vì $O(\text{số điểm})$.</div>
   <p><strong>Giả định:</strong> Euclid; mỗi cụm có <strong>phân phối chuẩn</strong> quanh centroid; độ lệch chuẩn mỗi chiều có thể khác nhau nhưng các trục cố định ⇒ cụm là ellipse <em>song song trục toạ độ</em> (không xoay).</p>
   <h3>Ba tập điểm</h3>
   <dl class="kv">
-    <dt>DS – Discard set</dt><dd>Điểm đủ gần một centroid ⇒ cập nhật thống kê của cụm rồi <em>bỏ</em> điểm.</dd>
-    <dt>CS – Compression set</dt><dd>Nhóm điểm gần nhau nhưng không gần centroid nào (mini-cluster) ⇒ tóm tắt bằng thống kê, <em>chưa gán</em> vào cụm.</dd>
-    <dt>RS – Retained set</dt><dd>Điểm cô lập, giữ nguyên trong RAM chờ xử lý sau.</dd>
+    <dt><mark class="kw">DS</mark> – Discard set</dt><dd>Điểm đủ gần một centroid ⇒ cập nhật thống kê của cụm rồi <em>bỏ</em> điểm.</dd>
+    <dt><mark class="kw">CS</mark> – Compression set</dt><dd>Nhóm điểm gần nhau nhưng không gần centroid nào (mini-cluster) ⇒ tóm tắt bằng thống kê, <em>chưa gán</em> vào cụm.</dd>
+    <dt><mark class="kw">RS</mark> – Retained set</dt><dd>Điểm cô lập, giữ nguyên trong RAM chờ xử lý sau.</dd>
   </dl>
   <h3>Tóm tắt một cụm bằng 2d + 1 số</h3>
   <div class="callout def">
-    <strong>N</strong> (số điểm), <strong>SUM</strong> (vector d chiều: tổng toạ độ từng chiều), <strong>SUMSQ</strong> (vector d chiều: tổng bình phương từng chiều).
+    <strong>N</strong> (số điểm), <strong><mark class="kw">SUM</mark></strong> (vector d chiều: tổng toạ độ từng chiều), <strong><mark class="kw">SUMSQ</mark></strong> (vector d chiều: tổng bình phương từng chiều).
     $$\text{centroid}_i = \frac{SUM_i}{N},\qquad \text{var}_i = \frac{SUMSQ_i}{N} - \left(\frac{SUM_i}{N}\right)^2,\qquad \sigma_i = \sqrt{\text{var}_i}$$
     Thêm điểm/gộp cụm chỉ cần <em>cộng</em> N, SUM, SUMSQ. (Nếu bỏ giả định “song song trục” thì phải lưu cả ma trận hiệp phương sai d × d – quá lớn.)
   </div>
@@ -196,7 +196,7 @@
 </section>
 
 <section class="card">
-  <h2>6. CURE – cụm hình dạng bất kỳ</h2>
+  <h2>6. <mark class="kw">CURE</mark> – cụm hình dạng bất kỳ</h2>
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <p>BFR/K-means giả định cụm chuẩn, trục cố định ⇒ ellipse nghiêng hoặc cụm cong (hình chữ S, vành khuyên) không xử lý được. <strong>CURE (Clustering Using REpresentatives)</strong>: vẫn dùng Euclid nhưng cho phép cụm <strong>mọi hình dạng</strong>, mỗi cụm được đại diện bởi <strong>nhiều điểm</strong> thay vì một centroid.</p>
   <h3>Lượt 1 (trên mẫu)</h3>

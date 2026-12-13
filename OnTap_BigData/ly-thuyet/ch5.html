@@ -70,7 +70,7 @@
     <dt>One-way</dt><dd>“Bắn rồi quên” (fire and forget): không cần phản hồi, thậm chí không biết server có nhận được không. Ví dụ cảm biến môi trường, server gửi số liệu cho hệ giám sát, thẻ RFID.</dd>
     <dt>Stream</dt><dd>Đảo vai: hệ thống thu thập <em>chủ động kết nối</em> tới nguồn; một yêu cầu ⇒ một luồng dữ liệu liên tục trả về.</dd>
   </dl>
-  <h3>2.2. Hàng đợi: Producer – Broker – Consumer</h3>
+  <h3>2.2. Hàng đợi: <mark class="kw">Producer – Broker – Consumer</mark></h3>
   <p><strong>Producer</strong> gửi thông điệp cho <strong>broker</strong>; broker đặt vào hàng đợi; <strong>consumer</strong> đọc từ broker.</p>
   <div class="callout idea"><span class="ct">💡 Vì sao cần hàng đợi ở giữa?</span>
     Nếu producer gửi nhanh hơn consumer xử lý mà nối thẳng nhau: (A) lúc đầu ổn → (B) <strong><mark class="kw">backpressure</mark></strong> (áp lực tồn đọng) tăng dần → (C) “đường ống vỡ”, dữ liệu rơi mất vĩnh viễn. Hàng đợi làm “bể chứa” cách ly hai bên.
@@ -79,13 +79,13 @@
 </section>
 
 <section class="card">
-  <h2>3. Kafka và đảm bảo giao nhận</h2>
+  <h2>3. <mark class="kw">Kafka</mark> và đảm bảo giao nhận</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/lec-ch5-12-kafka.jpg" alt="Slide bài giảng 5. Data streaming – trang 12" loading="lazy"><figcaption>Slide bài giảng 5. Data streaming – trang 12</figcaption></figure></div><!--/slides-->
   <p><strong>Kafka</strong> = “hệ thống publish-subscribe được thiết kế lại như một <em>distributed commit log</em>” – nhanh, khả mở, bền vững, phân tán.</p>
   <dl class="kv">
-    <dt>Topic</dt><dd>Kênh/chủ đề chứa thông điệp cùng loại.</dd>
-    <dt>Partition</dt><dd>Topic chia thành nhiều phần để song song hoá; mỗi partition là một log chỉ ghi thêm.</dd>
-    <dt>Offset</dt><dd>Số thứ tự của thông điệp trong partition – consumer nhớ offset để biết đã đọc tới đâu.</dd>
+    <dt><mark class="kw">Topic</mark></dt><dd>Kênh/chủ đề chứa thông điệp cùng loại.</dd>
+    <dt><mark class="kw">Partition</mark></dt><dd>Topic chia thành nhiều phần để song song hoá; mỗi partition là một log chỉ ghi thêm.</dd>
+    <dt><mark class="kw">Offset</mark></dt><dd>Số thứ tự của thông điệp trong partition – consumer nhớ offset để biết đã đọc tới đâu.</dd>
     <dt>Broker / Cluster</dt><dd>Máy chủ Kafka / tập các broker.</dd>
     <dt>Replica</dt><dd>Bản sao partition trên broker khác để chịu lỗi.</dd>
     <dt>ZooKeeper</dt><dd>Dịch vụ tập trung lưu cấu hình, trạng thái broker/topic/partition và thông báo thay đổi cho Kafka (theo slide: Kafka không chạy được nếu thiếu ZooKeeper).</dd>
@@ -118,8 +118,8 @@
     <dt>Resource constraints</dt><dd>Lúc cao điểm không xử lý kịp ⇒ phải bỏ bớt tuple (<strong><mark class="kw">load shedding</mark></strong>).</dd>
     <dt>Domain constraints</dt><dd>Dữ liệu quá lớn gây khó khăn riêng cho từng lĩnh vực.</dd>
   </dl>
-  <h3>Stream time và event time</h3>
-  <p><strong>Event time</strong> $T_{event}(e)$: lúc sự kiện thật sự xảy ra. <strong>Stream time</strong> $T_{stream}(e)$: lúc sự kiện vào hệ thống. Luôn có $T_{stream} &gt; T_{event}$ và <strong>time skew</strong> $= T_{stream}(e) - T_{event}(e)$ (ví dụ cảm biến mất mạng, gửi bù sau).</p>
+  <h3><mark class="kw">Stream time</mark> và <mark class="kw">event time</mark></h3>
+  <p><strong>Event time</strong> $T_{event}(e)$: lúc sự kiện thật sự xảy ra. <strong>Stream time</strong> $T_{stream}(e)$: lúc sự kiện vào hệ thống. Luôn có $T_{stream} &gt; T_{event}$ và <strong><mark class="kw">time skew</mark></strong> $= T_{stream}(e) - T_{event}(e)$ (ví dụ cảm biến mất mạng, gửi bù sau).</p>
   <h3>Cửa sổ (window)</h3>
   <p>Luồng vô hạn nên ta chỉ tính trên một “cửa sổ” dữ liệu. Hai chính sách: <strong><mark class="kw">trigger</mark> policy</strong> – khi nào chạy tính toán; <strong><mark class="kw">eviction policy</mark></strong> – khi nào đẩy phần tử ra khỏi cửa sổ. Cả hai dựa trên <em>thời gian</em> hoặc <em>số lượng</em>.</p>
   <figure class="fig">
@@ -137,8 +137,8 @@
     <figcaption>Sliding window chồng lấn nhau; tumbling window nối tiếp không chồng lấn</figcaption>
   </figure>
   <ul>
-    <li><strong>Sliding window:</strong> theo thời gian. <em><mark class="kw">Window length</mark></em> = eviction (giữ dữ liệu bao lâu); <em><mark class="kw">sliding interval</mark></em> = trigger (bao lâu tính một lần). Mỗi sự kiện thuộc length/interval cửa sổ.</li>
-    <li><strong>Tumbling window:</strong> eviction khi cửa sổ <em>đầy</em> (xoá sạch); trigger theo <em>số lượng</em> (count-based, ví dụ mỗi 100 phần tử) hoặc <em>thời gian</em> (temporal). Mỗi sự kiện thuộc đúng 1 cửa sổ.</li>
+    <li><strong><mark class="kw">Sliding</mark> window:</strong> theo thời gian. <em><mark class="kw">Window length</mark></em> = eviction (giữ dữ liệu bao lâu); <em><mark class="kw">sliding interval</mark></em> = trigger (bao lâu tính một lần). Mỗi sự kiện thuộc length/interval cửa sổ.</li>
+    <li><strong><mark class="kw">Tumbling window</mark>:</strong> eviction khi cửa sổ <em>đầy</em> (xoá sạch); trigger theo <em>số lượng</em> (count-based, ví dụ mỗi 100 phần tử) hoặc <em>thời gian</em> (temporal). Mỗi sự kiện thuộc đúng 1 cửa sổ.</li>
   </ul>
 </section>
 
@@ -164,7 +164,7 @@
     Giả sử sau n−1 phần tử, mỗi phần tử có xác suất $\frac{s}{n-1}$. Phần tử thứ n vào mẫu với xác suất $\frac sn$ ✔. Một phần tử cũ <em>bị đẩy ra</em> khi phần tử mới được giữ <em>và</em> chọn trúng nó: $\frac sn\cdot\frac1s = \frac1n$ ⇒ ở lại với xác suất $\frac{s}{n-1}\cdot\left(1-\frac1n\right) = \frac{s}{n-1}\cdot\frac{n-1}{n} = \frac sn$ ✔.
   </div>
 
-  <h3>5.2. Membership – Bloom filter</h3>
+  <h3>5.2. Membership – <mark class="kw">Bloom filter</mark></h3>
   <div class="callout def">
     Mảng <strong>n bit</strong> (ban đầu toàn 0) + k hàm băm độc lập; tập S có <strong>m phần tử</strong> (ký hiệu theo slide 46).
     <ul>
@@ -211,7 +211,7 @@
     Ví dụ lọc spam: 1 tỷ email hợp lệ, 8 tỷ bit. k = 1: $1 - e^{-1/8} = 0{,}1175$. k = 2: $(1 - e^{-1/4})^2 = 0{,}2212^2 \approx 0{,}0489$ ⇒ tốt hơn (slide 47 ghi 0,0493 – sai số làm tròn; tính chính xác là 0,0489). <em>Bổ sung ngoài slide:</em> k tối ưu ≈ $\frac nm\ln 2$.
   </div>
 
-  <h3>5.3. Frequency – Count-Min sketch</h3>
+  <h3>5.3. Frequency – <mark class="kw">Count-Min sketch</mark></h3>
   <div class="callout def">
     Bảng w hàng × m cột bộ đếm ($m \ll$ số phần tử khác nhau), mỗi hàng một hàm băm (độc lập từng đôi).
     <ul>
@@ -231,7 +231,7 @@
 <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Lấy min giữa các hàng giảm sai số (a: 4 thay vì 5). Càng nhiều hàng/cột thì càng ít bị đếm dư.</p><!--/m--></div>
   <p>Loại truy vấn: <em><mark class="kw">point</mark> query</em> (tần suất một phần tử), <em><mark class="kw">range</mark> query</em> (tổng tần suất trong khoảng), <em><mark class="kw">inner product query</mark></em> (kích thước phép join giữa hai sketch – ví dụ “sản phẩm nào được xem sau khi quảng cáo hiển thị?”).</p>
 
-  <h3>5.4. Counting distinct – Flajolet–Martin</h3>
+  <h3>5.4. Counting distinct – <mark class="kw">Flajolet–Martin</mark></h3>
   <div class="callout idea"><span class="ct">💡 Trực giác</span>
     Tung đồng xu: muốn thấy dãy 4 mặt sấp liên tiếp (xác suất $1/16$), bạn cần tung khoảng 16 lần. Tương tự, băm mỗi phần tử thành chuỗi bit ngẫu nhiên; xác suất giá trị băm <em>kết thúc bằng ít nhất r số 0</em> là $2^{-r}$. Nếu đã thấy một giá trị có r số 0 ở cuối ⇒ có lẽ đã có khoảng $2^r$ phần tử <strong>khác nhau</strong> (phần tử trùng cho cùng giá trị băm nên không “tăng cơ hội”).
   </div>
@@ -252,12 +252,12 @@
 <li><strong>Ước lượng:</strong> R = tail lớn nhất = 4 ⇒ số phần tử phân biệt ≈ $2^R = 2^4 = 16$.</li>
 <li><strong>So sánh:</strong> thật là 7 ({3,1,4,5,9,2,6}). Một hàm băm dao động rất lớn (chỉ ra được lũy thừa của 2; một phần tử “may mắn” đẩy ước lượng lên cao).</li>
 </ol>
-<p>Thực tế dùng nhiều hàm, gom nhóm, lấy trung vị của trung bình; các thuật toán hiện đại: LogLog, <strong>HyperLogLog</strong>, HyperLogLog++ (dựa trên bit-pattern), MinCount, Bar-Yossef (dựa trên thống kê thứ tự – giá trị nhỏ nhất).</p>
+<p>Thực tế dùng nhiều hàm, gom nhóm, lấy trung vị của trung bình; các thuật toán hiện đại: LogLog, <strong><mark class="kw">HyperLogLog</mark></strong>, HyperLogLog++ (dựa trên bit-pattern), MinCount, Bar-Yossef (dựa trên thống kê thứ tự – giá trị nhỏ nhất).</p>
 <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ước lượng 16 so với thật 7 – một hàm băm dao động rất mạnh. Thực tế dùng nhiều hàm băm rồi lấy trung vị của các trung bình nhóm.</p><!--/m--></div>
 </section>
 
 <section class="card">
-  <h2>6. Edge, Fog và Cloud computing</h2>
+  <h2>6. <mark class="kw">Edge</mark>, <mark class="kw">Fog</mark> và <mark class="kw">Cloud</mark> computing</h2>
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <div class="table-wrap"><table>
     <tr><th></th><th class="l">Edge</th><th class="l">Fog</th><th class="l">Cloud</th></tr>

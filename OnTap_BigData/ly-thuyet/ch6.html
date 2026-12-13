@@ -38,7 +38,7 @@
 </section>
 
 <section class="card">
-  <h2>2. Mô hình “dòng chảy” (flow)</h2>
+  <h2>2. Mô hình “<mark class="kw">dòng chảy</mark>” (flow)</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-081.jpg" alt="PDF ôn tập – trang 81" loading="lazy"><figcaption>PDF ôn tập – trang 81</figcaption></figure></div><!--/slides-->
   <ul>
     <li>Trang i có độ quan trọng $r_i$ và $d_i$ out-link ⇒ <strong>chia đều</strong>: mỗi link mang $r_i/d_i$ phiếu.</li>
@@ -111,8 +111,8 @@
   </div>
   <h3>Hai vấn đề thực tế</h3>
   <dl class="kv">
-    <dt>Dead end</dt><dd>Trang <strong>không có out-link</strong>. Người lướt “không có đường đi” ⇒ độ quan trọng <strong>rò rỉ</strong> ra ngoài, tổng r giảm dần về 0. Cột của dead end toàn 0 ⇒ M <em>không còn</em> stochastic theo cột ⇒ giả thiết toán học bị phá vỡ. <strong>Đây là vấn đề thật.</strong></dd>
-    <dt>Spider trap</dt><dd>Nhóm trang mà <strong>mọi out-link đều nằm trong nhóm</strong> (ví dụ m → m). Người lướt bị kẹt; trap dần <strong>hút hết</strong> độ quan trọng. Về toán không sai (M vẫn stochastic) nhưng kết quả không như mong muốn.</dd>
+    <dt><mark class="kw">Dead end</mark></dt><dd>Trang <strong>không có out-link</strong>. Người lướt “không có đường đi” ⇒ độ quan trọng <strong>rò rỉ</strong> ra ngoài, tổng r giảm dần về 0. Cột của dead end toàn 0 ⇒ M <em>không còn</em> stochastic theo cột ⇒ giả thiết toán học bị phá vỡ. <strong>Đây là vấn đề thật.</strong></dd>
+    <dt><mark class="kw">Spider trap</mark></dt><dd>Nhóm trang mà <strong>mọi out-link đều nằm trong nhóm</strong> (ví dụ m → m). Người lướt bị kẹt; trap dần <strong>hút hết</strong> độ quan trọng. Về toán không sai (M vẫn stochastic) nhưng kết quả không như mong muốn.</dd>
   </dl>
   <div class="callout ex">
 <span class="ct">📘 Spider trap: m → m</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Cho thấy vấn đề spider trap: một nhóm trang chỉ trỏ vào nhau (ở đây m tự trỏ vào mình) sẽ hút hết điểm.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Vẫn dùng $r = Mr$; quan sát r qua các vòng lặp.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Sửa đồ thị y, a, m: đổi m → a thành m → m.</p></div><!--/g-->
@@ -126,7 +126,7 @@
 </section>
 
 <section class="card">
-  <h2>5. Giải pháp của Google: Teleport</h2>
+  <h2>5. Giải pháp của Google: <mark class="kw">Teleport</mark></h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-086.jpg" alt="PDF ôn tập – trang 86" loading="lazy"><figcaption>PDF ôn tập – trang 86</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-087.jpg" alt="PDF ôn tập – trang 87" loading="lazy"><figcaption>PDF ôn tập – trang 87</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch6-42-teleport.jpg" alt="Slide bài giảng 6. PageRank – trang 42" loading="lazy"><figcaption>Slide bài giảng 6. PageRank – trang 42</figcaption></figure></div><!--/slides-->
   <div class="callout def"><span class="ct"><mark class="kw">Random surfer</mark> có teleport</span>
     Ở mỗi bước: với xác suất <strong>β</strong> bấm một link ngẫu nhiên; với xác suất <strong>1 − β</strong> nhảy (teleport) tới một trang ngẫu nhiên bất kỳ. Thường β = 0,8 – 0,9 (trung bình ~5 bước nhảy một lần).
@@ -139,7 +139,7 @@
   </ul>
   <div class="callout def"><span class="ct">⭐ Công thức PageRank (Brin – Page, 1998)</span>
     $$r_j = \sum_{i\to j}\beta\,\frac{r_i}{d_i} + (1-\beta)\frac1N$$
-    Dạng ma trận – <strong>Google matrix</strong>:
+    Dạng ma trận – <strong><mark class="kw">Google matrix</mark></strong>:
     $$A = \beta M + (1-\beta)\left[\frac1N\right]_{N\times N},\qquad r = A\cdot r$$
     (giả sử M đã xử lý dead end). Power iteration vẫn dùng được.
   </div>

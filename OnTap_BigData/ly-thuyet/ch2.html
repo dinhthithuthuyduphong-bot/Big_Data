@@ -28,7 +28,7 @@
 <!--focus--><section class="card exam-focus"><h2>🎯 Trọng tâm thi (lời thầy)</h2><ul><li><strong>Chắc chắn có 1 bài MapReduce</strong> kiểu <em>tìm bạn chung</em> – “năm nào tôi cũng cho một cái bài tương tự”, có thể khó hơn chút. [B4 05:20, 12:40]</li><li>Cách làm: <strong>nghĩ hàm Reduce trước</strong> (Reduce cần key gì, data gì) rồi mới thiết kế Map tạo ra đúng dữ liệu đó. [B4 01:00–04:45]</li><li>Lỗi hay gặp: quên rằng <strong>chỉ những cặp cùng key</strong> mới được kéo về cùng một Reduce. [B4 12:40]</li><li>PDF ôn tập không có slide Spark; nhưng thầy dặn “xem lại ý nghĩa của Kafka với Spark” khi nói về Data streaming. [B5 04:22]</li></ul><p class="muted">[B# mm:ss] = bản ghi âm số # (thứ tự 1–8) và mốc thời gian; [PDF tr.N] = PDF ôn tập. Chi tiết: <a href="../gioi-han-thi.html">Giới hạn thi</a> · <a href="../de-thi/de-1.html">Đề thi thử</a></p></section><!--/focus-->
 
 <section class="card">
-  <h2>1. Ý tưởng MapReduce</h2>
+  <h2>1. Ý tưởng <mark class="kw">MapReduce</mark></h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-031.jpg" alt="PDF ôn tập – trang 31" loading="lazy"><figcaption>PDF ôn tập – trang 31</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-032.jpg" alt="PDF ôn tập – trang 32" loading="lazy"><figcaption>PDF ôn tập – trang 32</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-033.jpg" alt="PDF ôn tập – trang 33" loading="lazy"><figcaption>PDF ôn tập – trang 33</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-034.jpg" alt="PDF ôn tập – trang 34" loading="lazy"><figcaption>PDF ôn tập – trang 34</figcaption></figure></div><!--/slides-->
   <div class="callout idea"><span class="ct">💡 Ví dụ máy đếm xu (trong slide)</span>
     Bạn có một bao xu lẫn lộn và muốn biết mỗi loại mệnh giá có bao nhiêu xu.
@@ -102,7 +102,7 @@ reduce(key = từ w, values = [1, 1, ...]):
 </section>
 
 <section class="card">
-  <h2>3. Hadoop và HDFS</h2>
+  <h2>3. Hadoop và <mark class="kw">HDFS</mark></h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-030.jpg" alt="PDF ôn tập – trang 30" loading="lazy"><figcaption>PDF ôn tập – trang 30</figcaption></figure></div><!--/slides-->
   <p><strong>Hadoop</strong> = hệ thống phân tán, khả mở, chịu lỗi cho Big Data, gồm 2 phần lõi: <strong>xử lý phân tán</strong> (MapReduce – lập trình viên không lo lập lịch, đồng bộ; lỗi node/task được xử lý tự động) và <strong>lưu trữ phân tán HDFS</strong>. Ý tưởng mượn từ Google File System và Google MapReduce.</p>
   <div class="callout ex"><span class="ct">Hadoop vs HPC</span>
@@ -127,14 +127,14 @@ reduce(key = từ w, values = [1, 1, ...]):
     <figcaption>NameNode giữ “mục lục”; DataNode giữ dữ liệu thật; mỗi block có 3 bản sao</figcaption>
   </figure>
   <dl class="kv">
-    <dt>NameNode</dt><dd>“Trái tim” của HDFS: quản lý <strong>metadata</strong> – file gồm những block nào, block nằm ở DataNode nào. Không chứa dữ liệu thật.</dd>
+    <dt><mark class="kw">NameNode</mark></dt><dd>“Trái tim” của HDFS: quản lý <strong>metadata</strong> – file gồm những block nào, block nằm ở <mark class="kw">DataNode</mark> nào. Không chứa dữ liệu thật.</dd>
     <dt>DataNode</dt><dd>Lưu dữ liệu thật; thường có rất nhiều DataNode. Client đọc/ghi <em>trực tiếp</em> với DataNode (sau khi hỏi NameNode vị trí).</dd>
   </dl>
   <p><strong>Đặc điểm:</strong> chịu lỗi (nhân bản), khả mở (đọc/ghi trực tiếp với DataNode nên băng thông tăng theo số máy), thêm dung lượng = thêm DataNode rồi cân bằng lại, là nền cho HBase, MapReduce. Thiết kế cho <strong>ghi một lần – đọc nhiều lần</strong> trên file lớn; <strong>không</strong> phù hợp truy cập độ trễ thấp.</p>
 </section>
 
 <section class="card">
-  <h2>4. Combiner – gộp cục bộ để giảm mạng</h2>
+  <h2>4. <mark class="kw">Combiner</mark> – gộp cục bộ để giảm mạng</h2>
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <p>Trong word count, một mapper đọc “Car Car Car” sẽ gửi qua mạng 3 cặp (Car,1). Nếu gộp ngay tại máy map thành (Car,3) thì chỉ gửi 1 cặp.</p>
   <div class="callout sum"><span class="ct">Lợi ích của combiner</span>Giảm bộ nhớ/đĩa cho output của map và <strong>giảm lưu lượng mạng</strong> khi shuffle.</div>
@@ -183,7 +183,7 @@ reduce: emit(length, size_of(values))</code></pre>
   <h3>5.4. <mark class="kw">Chỉ mục ngược</mark> + PageRank</h3>
 <pre><code>map(page_id, &lt;text, rank&gt;): for w in text: emit(w, &lt;page_id, rank&gt;)
 reduce(w, pages):           emit(w, sort(pages, by rank, giảm dần))</code></pre>
-  <h3>5.5. Bạn chung (common friends)</h3>
+  <h3>5.5. <mark class="kw">Bạn chung</mark> (<mark class="kw">common friends</mark>)</h3>
   <p>Input: A → B,C,D; B → A,C,D; C → A,B; D → A,B.</p>
   <ul>
     <li><strong>Map:</strong> với mỗi bạn f của người p, phát (cặp <em>đã sắp thứ tự</em> (p,f), danh sách bạn của p). Ví dụ từ A: (A,B)→{B,C,D}, (A,C)→{B,C,D}, (A,D)→{B,C,D}.</li>
@@ -205,7 +205,7 @@ reduce(w, pages):           emit(w, sort(pages, by rank, giảm dần))</code></
 </section>
 
 <section class="card">
-  <h2>7. Apache Spark</h2>
+  <h2>7. Apache <mark class="kw">Spark</mark></h2>
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <ul>
     <li>Chương trình = chuỗi <strong><mark class="kw">transformation</mark></strong> và <strong><mark class="kw">action</mark></strong> xếp thành đồ thị có hướng không chu trình (<strong><mark class="kw">DAG</mark></strong>) tuỳ ý – không bị ép vào khuôn 2 bước map/reduce.</li>
@@ -220,7 +220,7 @@ reduce(w, pages):           emit(w, sort(pages, by rank, giảm dần))</code></
     <li>Mỗi worker chạy một hay nhiều <strong><mark class="kw">executor</mark></strong> (mỗi executor là một tiến trình JVM), executor kết nối ngược về driver.</li>
     <li>Driver biến chương trình thành các <strong>task</strong> và gửi cho executor. Executor chạy task và <strong>giữ <mark class="kw">cache</mark> dữ liệu</strong> trong RAM; executor sống suốt thời gian ứng dụng ⇒ khởi động task rất nhanh (khác MapReduce mỗi task là một tiến trình mới).</li>
   </ol>
-  <h3>RDD – Resilient Distributed Dataset</h3>
+  <h3><mark class="kw">RDD</mark> – Resilient Distributed Dataset</h3>
   <p>Hãy hình dung RDD như một “bảng” khổng lồ được chia thành nhiều <em>phần (partition)</em> nằm trên nhiều máy. Tạo RDD từ: file HDFS/S3/HBase/Cassandra, nguồn streaming, song song hoá một collection, hoặc <em>kết quả của transformation khác</em>.</p>
   <dl class="kv">
     <dt>Immutable</dt><dd>Không sửa được. Muốn “sửa” thì tạo RDD mới từ RDD cũ.</dd>

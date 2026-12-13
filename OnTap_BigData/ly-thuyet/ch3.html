@@ -49,7 +49,7 @@
 <section class="card">
   <h2>2. Các độ đo khoảng cách</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-012.jpg" alt="PDF ôn tập – trang 12" loading="lazy"><figcaption>PDF ôn tập – trang 12</figcaption></figure></div><!--/slides-->
-  <h3>2.1. Jaccard – dùng cho tập hợp (quan trọng nhất chương này)</h3>
+  <h3>2.1. <mark class="kw">Jaccard</mark> – dùng cho tập hợp (quan trọng nhất chương này)</h3>
   $$sim(C_1, C_2) = \frac{|C_1 \cap C_2|}{|C_1 \cup C_2|},\qquad d(C_1, C_2) = 1 - sim(C_1, C_2)$$
   <div class="callout ex">
 <span class="ct">📘 Ví dụ</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Tính độ tương tự Jaccard của hai tập: đếm phần chung và phần hợp. Viết dạng bit vector để thấy phép giao chính là AND, phép hợp chính là OR – đây là cách ma trận đặc trưng ở các bước sau biểu diễn tập.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $sim(C_1,C_2) = \dfrac{|C_1\cap C_2|}{|C_1\cup C_2|}$; khoảng cách Jaccard $d = 1 - sim$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ví dụ trong slide Ch3, đủ nhỏ (5 phần tử) để đếm tay.</p></div><!--/g-->
@@ -67,7 +67,7 @@ $C_1 = \{a, c, d, e\}$, $C_2 = \{a, d, e\}$.
     <tr><td>Euclid</td><td>$\sqrt{\sum (p_i - q_i)^2}$</td><td class="l">Khoảng cách “thẳng”, k-NN, phân cụm ít chiều</td></tr>
     <tr><td><mark class="kw">Manhattan</mark></td><td>$\sum |p_i - q_i|$</td><td class="l">Di chuyển theo lưới, ít nhạy ngoại lai</td></tr>
     <tr><td><mark class="kw">Minkowski</mark></td><td>$(\sum |p_i - q_i|^p)^{1/p}$</td><td class="l">Tổng quát: p = 1 Manhattan, p = 2 Euclid</td></tr>
-    <tr><td>Cosine</td><td>$\cos\theta = \frac{A\cdot B}{\|A\|\|B\|}$</td><td class="l">Văn bản, dữ liệu nhiều chiều – quan tâm <em>hướng</em></td></tr>
+    <tr><td><mark class="kw">Cosine</mark></td><td>$\cos\theta = \frac{A\cdot B}{\|A\|\|B\|}$</td><td class="l">Văn bản, dữ liệu nhiều chiều – quan tâm <em>hướng</em></td></tr>
     <tr><td><mark class="kw">Hamming</mark></td><td>số vị trí khác nhau</td><td class="l">Chuỗi bit, biến phân loại, phát hiện lỗi</td></tr>
     <tr><td><mark class="kw">Chebyshev</mark></td><td>$\max_i |p_i - q_i|$</td><td class="l">Nước đi quân vua, kho bãi</td></tr>
     <tr><td><mark class="kw">Sørensen–Dice</mark></td><td>$\frac{2|A\cap B|}{|A|+|B|}$</td><td class="l">Như Jaccard nhưng coi trọng phần chung hơn; phân đoạn ảnh</td></tr>
@@ -77,7 +77,7 @@ $C_1 = \{a, c, d, e\}$, $C_2 = \{a, d, e\}$.
 
 <section class="card">
   <h2>3. Bước 1 – Shingling: biến tài liệu thành tập hợp</h2>
-  <p><strong>k-shingle (k-gram)</strong> = một chuỗi k ký tự (hoặc k từ) liên tiếp xuất hiện trong tài liệu. Tài liệu được đại diện bởi <strong>tập</strong> các k-shingle của nó.</p>
+  <p><strong><mark class="kw">k-shingle</mark> (<mark class="kw">k-gram</mark>)</strong> = một chuỗi k ký tự (hoặc k từ) liên tiếp xuất hiện trong tài liệu. Tài liệu được đại diện bởi <strong>tập</strong> các k-shingle của nó.</p>
   <div class="callout ex">
 <span class="ct">📘 Ví dụ</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Biến tài liệu (chuỗi ký tự) thành tập để dùng được Jaccard: lấy mọi chuỗi con k ký tự liên tiếp.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Số cửa sổ = độ dài − k + 1. Tập shingle bỏ phần tử trùng; bag (multiset) giữ phần tử trùng.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ví dụ trong slide; cố ý có “ab” lặp lại để thấy khác biệt giữa tập và bag.</p></div><!--/g-->
 D = “abcdabd” (7 ký tự), k = 2.
@@ -88,7 +88,7 @@ D = “abcdabd” (7 ký tự), k = 2.
 </ol>
 <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Hai tài liệu có nhiều đoạn chung sẽ có nhiều shingle chung ⇒ Jaccard cao. Cách này bắt được cả việc đổi thứ tự đoạn văn.</p><!--/m--></div>
   <ul>
-    <li><strong>Vì sao không dùng tập các từ?</strong> Vì mất thứ tự từ. Shingle giữ được một phần thứ tự ⇒ hai tài liệu có nhiều shingle chung thì văn bản giống nhau, kể cả khi các đoạn bị đảo vị trí.</li>
+    <li><strong>Vì sao không dùng tập các từ?</strong> Vì mất thứ tự từ. <mark class="kw">Shingle</mark> giữ được một phần thứ tự ⇒ hai tài liệu có nhiều shingle chung thì văn bản giống nhau, kể cả khi các đoạn bị đảo vị trí.</li>
     <li><strong>Chọn k:</strong> k quá nhỏ ⇒ shingle nào cũng xuất hiện ở hầu hết tài liệu ⇒ mọi tài liệu đều “giống nhau”. Quy tắc: <strong>k = 5</strong> cho tài liệu ngắn (email), <strong>k = 10</strong> cho tài liệu dài.</li>
     <li><strong>Khoảng trắng:</strong> có thể giữ hoặc bỏ; ví dụ bỏ khoảng trắng thì “touch down” và “touchdown” cho cùng shingle.</li>
     <li><strong>Nén shingle:</strong> băm mỗi shingle (dài k byte) thành số 4 byte. Đôi khi hai shingle khác nhau trùng mã băm (hiếm).</li>
@@ -98,9 +98,9 @@ D = “abcdabd” (7 ký tự), k = 2.
 </section>
 
 <section class="card">
-  <h2>4. Bước 2 – Min-Hashing: nén tập thành chữ ký ngắn</h2>
+  <h2>4. Bước 2 – Min-Hashing: nén tập thành <mark class="kw">chữ ký</mark> ngắn</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-014.jpg" alt="PDF ôn tập – trang 14" loading="lazy"><figcaption>PDF ôn tập – trang 14</figcaption></figure></div><!--/slides-->
-  <p>Tập shingle rất lớn. Ta muốn mỗi tài liệu chỉ còn một <strong>chữ ký (signature)</strong> khoảng 100 số, sao cho <em>so chữ ký ≈ so Jaccard</em>.</p>
+  <p>Tập shingle rất lớn. Ta muốn mỗi tài liệu chỉ còn một <strong>chữ ký (<mark class="kw">signature</mark>)</strong> khoảng 100 số, sao cho <em>so chữ ký ≈ so Jaccard</em>.</p>
   <h3>4.1. Định nghĩa min-hash</h3>
   <ol class="steps">
     <li>Hoán vị ngẫu nhiên $\pi$ thứ tự các hàng.</li>
@@ -151,13 +151,13 @@ Ma trận 5 hàng × 4 tập; $h_1(x) = (x+1) \bmod 5$, $h_2(x) = (3x+1) \bmod 5
 </section>
 
 <section class="card">
-  <h2>5. Bước 3 – Locality-Sensitive Hashing (LSH)</h2>
+  <h2>5. Bước 3 – Locality-Sensitive Hashing (<mark class="kw">LSH</mark>)</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-015.jpg" alt="PDF ôn tập – trang 15" loading="lazy"><figcaption>PDF ôn tập – trang 15</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch3-42-bands.jpg" alt="Slide bài giảng 3. Finding similar Items – trang 42" loading="lazy"><figcaption>Slide bài giảng 3. Finding similar Items – trang 42</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch3-57-scurve.jpg" alt="Slide bài giảng 3. Finding similar Items – trang 57" loading="lazy"><figcaption>Slide bài giảng 3. Finding similar Items – trang 57</figcaption></figure></div><!--/slides-->
   <p>Đã có chữ ký ngắn, nhưng so mọi cặp chữ ký vẫn là $O(N^2)$. LSH giúp <strong>chỉ sinh ra các cặp có khả năng giống</strong>.</p>
-  <h3>5.1. Kỹ thuật chia băng (banding)</h3>
+  <h3>5.1. Kỹ thuật chia <mark class="kw">băng</mark> (<mark class="kw">banding</mark>)</h3>
   <ol class="steps">
     <li>Chia ma trận chữ ký M (n hàng) thành <strong>b băng</strong>, mỗi băng <strong>r hàng</strong> ($n = b\cdot r$).</li>
-    <li>Với mỗi băng: băm đoạn r số của mỗi cột vào một bảng băm có rất nhiều bucket.</li>
+    <li>Với mỗi băng: băm đoạn r số của mỗi cột vào một bảng băm có rất nhiều <mark class="kw">bucket</mark>.</li>
     <li>Hai cột là <strong><mark class="kw">cặp ứng viên</mark></strong> nếu chúng rơi vào cùng bucket ở <strong>ít nhất một băng</strong> (giả sử đủ nhiều bucket thì “cùng bucket” ≈ “giống hệt nhau trong băng đó”).</li>
     <li>Kiểm tra lại các cặp ứng viên bằng chữ ký đầy đủ hoặc tài liệu gốc.</li>
   </ol>
@@ -187,14 +187,14 @@ Ma trận 5 hàng × 4 tập; $h_1(x) = (x+1) \bmod 5$, $h_2(x) = (3x+1) \bmod 5
       <li><em>Không băng nào</em> trùng hoàn toàn: $(1 - t^r)^b$</li>
       <li><strong>Là cặp ứng viên</strong> (ít nhất 1 băng trùng): $\boxed{1 - (1 - t^r)^b}$</li>
     </ul>
-    Ngưỡng (điểm đường cong dốc nhất): $s \approx (1/b)^{1/r}$.
+    <mark class="kw">Ngưỡng</mark> (điểm đường cong dốc nhất): $s \approx (1/b)^{1/r}$.
   </div>
   <div class="callout ex">
 <span class="ct">📘 Ví dụ slide: 100.000 tài liệu, chữ ký 100 số, b = 20, r = 5, muốn tìm cặp ≥ 80%</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Kiểm tra cách chọn b = 20, r = 5 có đạt mục tiêu “tìm cặp giống ≥ 80%” không: tính xác suất trở thành ứng viên cho một cặp giống (80%) và một cặp không giống (30%).</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $P(\text{ứng viên}) = 1-(1-s^r)^b$. Giải nghĩa: $s^r$ = một băng trùng cả r hàng; $1-s^r$ = băng đó không trùng; $(1-s^r)^b$ = không băng nào trùng; lấy phần bù ra “ít nhất một băng trùng”.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Số trong slide Ch3. s = 0,8 nằm trên ngưỡng, s = 0,3 nằm xa dưới ngưỡng – chọn để thấy hai đầu của đường cong S.</p></div><!--/g-->
 <p>Công thức: cặp có độ tương tự s trở thành ứng viên với xác suất $1-(1-s^r)^b$ (một băng trùng: $s^r$; băng không trùng: $1-s^r$; cả b băng không trùng: $(1-s^r)^b$).</p>
 <ul>
-<li><strong>Cặp giống 80% (s = 0,8):</strong> một băng trùng hết 5 hàng: $0{,}8^5 = 0{,}328$ ⇒ không trùng: $1 - 0{,}328 = 0{,}672$ ⇒ cả 20 băng không trùng: $0{,}672^{20} \approx 0{,}00035$. Vậy chỉ bỏ sót ~1/3000 cặp giống (false negative), tìm được 99,965%.</li>
-<li><strong>Cặp giống 30% (s = 0,3):</strong> $0{,}3^5 = 0{,}00243$ ⇒ $1 - 0{,}00243 = 0{,}99757$ ⇒ $0{,}99757^{20} \approx 0{,}9526$ ⇒ thành ứng viên: $1 - 0{,}9526 = 0{,}0474$. Tức ~4,74% cặp không giống bị đưa vào kiểm tra (false positive) – chỉ tốn thêm thời gian kiểm tra, không làm sai kết quả cuối.</li>
+<li><strong>Cặp giống 80% (s = 0,8):</strong> một băng trùng hết 5 hàng: $0{,}8^5 = 0{,}328$ ⇒ không trùng: $1 - 0{,}328 = 0{,}672$ ⇒ cả 20 băng không trùng: $0{,}672^{20} \approx 0{,}00035$. Vậy chỉ bỏ sót ~1/3000 cặp giống (<mark class="kw">false negative</mark>), tìm được 99,965%.</li>
+<li><strong>Cặp giống 30% (s = 0,3):</strong> $0{,}3^5 = 0{,}00243$ ⇒ $1 - 0{,}00243 = 0{,}99757$ ⇒ $0{,}99757^{20} \approx 0{,}9526$ ⇒ thành ứng viên: $1 - 0{,}9526 = 0{,}0474$. Tức ~4,74% cặp không giống bị đưa vào kiểm tra (<mark class="kw">false positive</mark>) – chỉ tốn thêm thời gian kiểm tra, không làm sai kết quả cuối.</li>
 <li><strong>Ngưỡng:</strong> $(1/b)^{1/r} = (1/20)^{1/5} \approx 0{,}55$ – đường S dốc nhất quanh đây.</li>
 </ul>
 <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Cặp 80% bị bỏ sót chỉ ~0,035% (FN rất thấp); cặp 30% vẫn lọt vào ~4,7% (FP), nhưng các cặp này bị loại ở bước kiểm tra lại bằng chữ ký/Jaccard thật.</p><!--/m--></div>
@@ -246,7 +246,7 @@ Ma trận 5 hàng × 4 tập; $h_1(x) = (x+1) \bmod 5$, $h_2(x) = (3x+1) \bmod 5
 <section class="card">
   <h2>7. LSH cho khoảng cách cosine và Euclid</h2>
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
-  <h3>7.1. Cosine – <mark class="kw">Random hyperplanes</mark></h3>
+  <h3>7.1. <mark class="kw">Cosine</mark> – <mark class="kw">Random hyperplanes</mark></h3>
   <p>Khoảng cách cosine = góc $\theta$ giữa hai vector (0 đến π, hoặc chia π để về 0..1). Chọn vector ngẫu nhiên r (pháp tuyến của một siêu phẳng qua gốc):</p>
   $$h_r(v) = \begin{cases}1 & r\cdot v \ge 0\\ 0 & r\cdot v &lt; 0\end{cases}\qquad\Pr[h_r(x) = h_r(y)] = 1 - \frac{\theta}{\pi}$$
   <div class="callout idea"><span class="ct">💡 Trực giác</span>Siêu phẳng ngẫu nhiên “cắt ngang” giữa hai vector với xác suất $\theta/\pi$ (góc càng lớn càng dễ bị cắt). Không bị cắt ⇒ hai vector cùng phía ⇒ cùng hash. Họ này là $(d_1, d_2, 1-d_1/\pi, 1-d_2/\pi)$-sensitive.</div>

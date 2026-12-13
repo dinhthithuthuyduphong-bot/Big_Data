@@ -36,7 +36,7 @@
     <br>Ví dụ: điểm 2D nằm gần một đường thẳng ⇒ thay vì 2 toạ độ (x, y), chỉ cần 1 toạ độ là vị trí trên đường thẳng; sai số nhỏ vì điểm không nằm <em>đúng</em> trên đường.
   </div>
   <p>Lợi ích: phát hiện tương quan/chủ đề ẩn (các từ hay đi cùng nhau), loại đặc trưng dư thừa và nhiễu, dễ trực quan hoá và diễn giải, lưu trữ – xử lý nhanh hơn.</p>
-  <h3>Hạng (rank) của ma trận</h3>
+  <h3><mark class="kw">Hạng</mark> (<mark class="kw">rank</mark>) của ma trận</h3>
   <p>Rank = số hàng (hay cột) <strong>độc lập tuyến tính</strong>. Ma trận hạng r có thể viết bằng r vector cơ sở ⇒ thực chất chỉ “r chiều”.</p>
   <div class="callout ex">
 <span class="ct">📘 Ví dụ</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Minh hoạ ý tưởng cốt lõi của giảm chiều: nếu một hàng là tổ hợp của các hàng khác thì chỉ cần lưu <em>cơ sở</em> và <em>toạ độ</em>. Cách làm: tìm quan hệ tuyến tính giữa các hàng → rank → chọn cơ sở → viết toạ độ.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> rank = số hàng (cột) độc lập tuyến tính. Ma trận m×n hạng r có thể viết lại bằng r vector cơ sở (r·n số) cộng toạ độ (m·r số).</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ma trận 3×3 trong slide Ch4, được chọn sao cho hàng 1 = hàng 2 + hàng 3 để thấy ngay sự phụ thuộc.</p></div><!--/g-->
@@ -60,7 +60,7 @@
     <li>Phương sai = độ “trải rộng” của dữ liệu quanh trung bình theo <em>một</em> chiều.</li>
     <li>Hiệp phương sai đo hai biến <em>cùng biến đổi</em> thế nào: &gt; 0 cùng tăng cùng giảm; &lt; 0 ngược chiều; = 0 không tương quan tuyến tính. Với d biến ta có <strong>ma trận hiệp phương sai</strong> d × d.</li>
   </ul>
-  <h3>2.2. Trị riêng và vector riêng</h3>
+  <h3>2.2. <mark class="kw">Trị riêng</mark> và <mark class="kw">vector riêng</mark></h3>
   <div class="callout def">
     Vector e ≠ 0 là <strong>vector riêng</strong> của ma trận vuông M ứng với <strong>trị riêng</strong> λ nếu $Me = \lambda e$ – tức là nhân M vào e <em>không đổi hướng</em> e, chỉ co giãn λ lần.
     <br>Cách tìm: $Me = \lambda e \iff (M - \lambda I)e = 0$ có nghiệm khác 0 $\iff \det(M - \lambda I) = 0$.
@@ -78,7 +78,7 @@
 </section>
 
 <section class="card">
-  <h2>3. PCA – Principal Component Analysis</h2>
+  <h2>3. <mark class="kw">PCA</mark> – Principal Component Analysis</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-017.jpg" alt="PDF ôn tập – trang 17" loading="lazy"><figcaption>PDF ôn tập – trang 17</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-018.jpg" alt="PDF ôn tập – trang 18" loading="lazy"><figcaption>PDF ôn tập – trang 18</figcaption></figure></div><!--/slides-->
   <div class="callout idea"><span class="ct">💡 Trực giác</span>
     Tìm hướng mà dữ liệu <strong>trải rộng nhất</strong> (phương sai lớn nhất) – gọi là <strong>PC1</strong>. Sau đó tìm hướng trải rộng nhất còn lại và <em>vuông góc</em> với PC1 – <strong>PC2</strong>; cứ thế tiếp. Thường chỉ vài PC đầu đã chứa phần lớn sự biến thiên ⇒ bỏ các PC sau.
@@ -193,7 +193,7 @@ Năng lượng = $\sum_i \sigma_i^2$. Giữ k nhỏ nhất sao cho $\frac{\sum_{
 </section>
 
 <section class="card">
-  <h2>5. CUR decomposition</h2>
+  <h2>5. <mark class="kw">CUR</mark> decomposition</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-024.jpg" alt="PDF ôn tập – trang 24" loading="lazy"><figcaption>PDF ôn tập – trang 24</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-025.jpg" alt="PDF ôn tập – trang 25" loading="lazy"><figcaption>PDF ôn tập – trang 25</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-026.jpg" alt="PDF ôn tập – trang 26" loading="lazy"><figcaption>PDF ôn tập – trang 26</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-027.jpg" alt="PDF ôn tập – trang 27" loading="lazy"><figcaption>PDF ôn tập – trang 27</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-028.jpg" alt="PDF ôn tập – trang 28" loading="lazy"><figcaption>PDF ôn tập – trang 28</figcaption></figure></div><!--/slides-->
   <p>Ý tưởng: thay vì vector kỳ dị “trừu tượng”, dùng <strong>cột thật (C)</strong> và <strong>hàng thật (R)</strong> của A: $A \approx C\cdot U\cdot R$, sao cho $\|A - CUR\|_F$ nhỏ.</p>
   <ol class="steps">

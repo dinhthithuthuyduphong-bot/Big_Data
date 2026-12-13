@@ -35,7 +35,7 @@
   <h3>Mô hình hình thức</h3>
   <ul>
     <li>X = tập khách hàng, S = tập sản phẩm, <strong>hàm tiện ích</strong> $u: X\times S \to R$, R = tập rating có thứ tự (0–5 sao, số thực [0,1]…).</li>
-    <li><strong>Utility matrix</strong>: hàng = user, cột = item, ô = rating. Hầu hết ô <strong>trống</strong> (thưa).</li>
+    <li><strong><mark class="kw">Utility matrix</mark></strong>: hàng = user, cột = item, ô = rating. Hầu hết ô <strong>trống</strong> (thưa).</li>
   </ul>
   <div class="table-wrap"><table>
     <tr><th></th><th>Avatar</th><th>LOTR</th><th>Matrix</th><th>Pirates</th></tr>
@@ -54,7 +54,7 @@
 </section>
 
 <section class="card">
-  <h2>2. Content-based – dựa trên nội dung</h2>
+  <h2>2. <mark class="kw">Content-based</mark> – dựa trên nội dung</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-041.jpg" alt="PDF ôn tập – trang 41" loading="lazy"><figcaption>PDF ôn tập – trang 41</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-042.jpg" alt="PDF ôn tập – trang 42" loading="lazy"><figcaption>PDF ôn tập – trang 42</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-043.jpg" alt="PDF ôn tập – trang 43" loading="lazy"><figcaption>PDF ôn tập – trang 43</figcaption></figure></div><!--/slides-->
   <div class="callout idea"><span class="ct">💡 Ý tưởng</span>Gợi ý cho user x những item <strong>giống</strong> các item x đã đánh giá cao. Ví dụ: phim cùng diễn viên, đạo diễn, thể loại; trang web/tin tức có nội dung tương tự.</div>
   <h3>2.1. <mark class="kw">Item profile</mark></h3>
@@ -114,7 +114,7 @@
 </section>
 
 <section class="card">
-  <h2>3. Collaborative filtering (CF) – lọc cộng tác</h2>
+  <h2>3. <mark class="kw">Collaborative filtering</mark> (CF) – lọc cộng tác</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-044.jpg" alt="PDF ôn tập – trang 44" loading="lazy"><figcaption>PDF ôn tập – trang 44</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-045.jpg" alt="PDF ôn tập – trang 45" loading="lazy"><figcaption>PDF ôn tập – trang 45</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-046.jpg" alt="PDF ôn tập – trang 46" loading="lazy"><figcaption>PDF ôn tập – trang 46</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-047.jpg" alt="PDF ôn tập – trang 47" loading="lazy"><figcaption>PDF ôn tập – trang 47</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-048.jpg" alt="PDF ôn tập – trang 48" loading="lazy"><figcaption>PDF ôn tập – trang 48</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-049.jpg" alt="PDF ôn tập – trang 49" loading="lazy"><figcaption>PDF ôn tập – trang 49</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-050.jpg" alt="PDF ôn tập – trang 50" loading="lazy"><figcaption>PDF ôn tập – trang 50</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-051.jpg" alt="PDF ôn tập – trang 51" loading="lazy"><figcaption>PDF ôn tập – trang 51</figcaption></figure></div><!--/slides-->
   <div class="callout idea"><span class="ct">💡 Ý tưởng user-user</span>Tìm tập N những user có rating <strong>giống</strong> user x; ước lượng rating của x từ rating của họ. “Người giống bạn thích món này, nên chắc bạn cũng thích.”</div>
   <h3>3.1. Đo độ giống nhau giữa hai user</h3>
@@ -185,7 +185,7 @@
 
 <section class="card">
   <h2>5. Mô hình hoá hiệu ứng toàn cục và cục bộ</h2>
-  <div class="callout def"><span class="ct">Baseline</span>
+  <div class="callout def"><span class="ct"><mark class="kw">Baseline</mark></span>
     $$b_{xi} = \mu + b_x + b_i$$
     μ = rating trung bình toàn hệ; $b_x$ = (trung bình của user x) − μ (user khó tính hay dễ tính); $b_i$ = (trung bình của item i) − μ (phim hay hay dở).
   </div>
@@ -211,7 +211,7 @@
 </section>
 
 <section class="card">
-  <h2>6. Latent factor model</h2>
+  <h2>6. <mark class="kw">Latent factor</mark> model</h2>
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <div class="callout idea"><span class="ct">💡 Trực giác</span>
     Mỗi phim và mỗi user được mô tả bằng vài “yếu tố ẩn” (ví dụ: nghiêm túc ↔ hài hước, dành cho nam ↔ nữ). Phim nằm ở một điểm trong không gian yếu tố, user cũng vậy. User thích phim “gần hướng” với mình ⇒ rating ≈ tích vô hướng.
@@ -234,7 +234,7 @@
 <li><strong>Dự đoán:</strong> 3,2 + 0,76 = <strong>3,96</strong>.</li>
 </ol>
 <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> 3,96 = 3,2 (baseline) + 0,76 (phần hợp gu) ⇒ user khó tính nhưng phim hợp gu nên vẫn gần 4 sao.</p><!--/m--></div>
-  <p>Mọi tham số ($b_x, b_i, q_i, p_x$) học bằng <strong>stochastic gradient descent</strong> với regularization.</p>
+  <p>Mọi tham số ($b_x, b_i, q_i, p_x$) học bằng <strong><mark class="kw">stochastic gradient descent</mark></strong> với regularization.</p>
   <div class="table-wrap"><table>
     <tr><th class="l">Phương pháp</th><th>RMSE Netflix</th></tr>
     <tr><td class="l">Global average</td><td>1,1296</td></tr><tr><td class="l">User average</td><td>1,0651</td></tr><tr><td class="l">Movie average</td><td>1,0533</td></tr>

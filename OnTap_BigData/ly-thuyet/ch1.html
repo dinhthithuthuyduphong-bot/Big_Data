@@ -28,7 +28,7 @@
 <!--focus--><section class="card exam-focus"><h2>🎯 Trọng tâm thi (lời thầy)</h2><ul><li>Có 1 câu tự luận <strong>chắc chắn về ứng dụng</strong> Big Data trong một lĩnh vực (Smart City, y tế…): liệt kê, nói sơ, hoặc <em>cho một vấn đề và đề xuất lời giải</em> (Bloom filter, Clustering, Recommendation System…). [B1 10:50]</li><li>Thầy giảng 4V: Volume (cả số mẫu dữ liệu), Velocity (bài toán gốc là <em>thời gian xử lý</em>), Variety, Veracity (thiếu/sai) [B1 00:00–09:20]. Ngay sau đó thầy nói “cái này biết thôi… tôi cũng không hỏi đâu”, rồi nói tiếp về “thống kê nhiều hơn logic” [B1 10:20] – không rõ “cái này” là 4V hay phần thống kê/logic, nên vẫn nên nắm 4V.</li><li>PDF ôn tập dùng <strong>4V</strong> (không có Value) [PDF tr.3].</li></ul><p class="muted">[B# mm:ss] = bản ghi âm số # (thứ tự 1–8) và mốc thời gian; [PDF tr.N] = PDF ôn tập. Chi tiết: <a href="../gioi-han-thi.html">Giới hạn thi</a> · <a href="../de-thi/de-1.html">Đề thi thử</a></p></section><!--/focus-->
 
 <section class="card">
-  <h2>1. Big Data là gì?</h2>
+  <h2>1. <mark class="kw">Big Data</mark> là gì?</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-008.jpg" alt="PDF ôn tập – trang 8" loading="lazy"><figcaption>PDF ôn tập – trang 8</figcaption></figure></div><!--/slides-->
   <p>Slide đưa ra hai định nghĩa. Đọc kỹ sẽ thấy cả hai <strong>không dùng con số cố định</strong> (không nói “trên 1 TB mới là Big Data”):</p>
   <ul>
@@ -48,7 +48,7 @@
 </section>
 
 <section class="card">
-  <h2>2. Năm chữ V của Big Data</h2>
+  <h2>2. <mark class="kw">Năm chữ V</mark> của Big Data</h2>
   <p>Đây là phần hay hỏi nhất. Mẹo: với mỗi chữ V, hãy nhớ <em>một câu hỏi</em> và <em>một ví dụ</em>.</p>
   <div class="table-wrap"><table>
     <tr><th>Chữ V</th><th class="l">Câu hỏi nó trả lời</th><th class="l">Ý nghĩa</th><th class="l">Ví dụ</th></tr>
@@ -118,7 +118,7 @@
 </section>
 
 <section class="card">
-  <h2>4. Chuỗi giá trị Big Data</h2>
+  <h2>4. <mark class="kw">Chuỗi giá trị</mark> Big Data</h2>
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <p>Dữ liệu đi qua 4 giai đoạn: <strong>Generation → Acquisition → Storage → Analysis</strong>.</p>
   <figure class="fig">
@@ -160,7 +160,7 @@
   <h2>5. Thách thức và ý tưởng “mang tính toán đến dữ liệu”</h2>
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <p>Hai nhóm thách thức: <strong>công nghệ &amp; hạ tầng</strong> (cần kiến trúc, mô hình lập trình mới) và <strong>quản lý &amp; phân tích dữ liệu</strong> (khoa học dữ liệu).</p>
-  <h3>Nút thắt cổ chai (bottleneck)</h3>
+  <h3><mark class="kw">Nút thắt cổ chai</mark> (<mark class="kw">bottleneck</mark>)</h3>
   <p>CPU xử lý dữ liệu, ổ đĩa lưu dữ liệu ⇒ phải <em>chuyển dữ liệu từ đĩa đến CPU</em>, và bước này chậm nhất.</p>
   <div class="callout ex">
 <span class="ct">📘 Tính thử – từng bước</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Chứng minh bằng con số rằng <em>một máy không đủ</em> để xử lý dữ liệu web ⇒ phải phân tán. Cách làm: tính dung lượng → chia cho tốc độ đọc để ra thời gian → so với khi chia cho nhiều máy.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Dung lượng $D = N \times s$ (số trang × kích thước một trang). Thời gian đọc $T = D / v$ (v = tốc độ đọc, byte/giây). Đọc song song p máy, mỗi máy đọc phần của mình: $T_p = T / p$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> 10 tỷ trang × 20 KB và HDD 150 MB/s là số của slide Ch1 – cỡ thật của web và ổ cứng phổ thông. 1000 máy là cỡ một cluster Hadoop thường gặp.</p></div><!--/g-->
