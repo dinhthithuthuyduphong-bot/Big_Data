@@ -71,9 +71,9 @@
 </section>
 
 <section class="card">
-  <h2>3. Dạng ma trận và power iteration</h2>
+  <h2>3. Dạng ma trận và <mark class="kw">power iteration</mark></h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-082.jpg" alt="PDF ôn tập – trang 82" loading="lazy"><figcaption>PDF ôn tập – trang 82</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-084.jpg" alt="PDF ôn tập – trang 84" loading="lazy"><figcaption>PDF ôn tập – trang 84</figcaption></figure></div><!--/slides-->
-  <div class="callout def"><span class="ct">Ma trận ngẫu nhiên theo cột (column stochastic) M</span>
+  <div class="callout def"><span class="ct">Ma trận ngẫu nhiên theo cột (<mark class="kw">column stochastic</mark>) M</span>
     Nếu $i \to j$ thì $M_{ji} = 1/d_i$, ngược lại 0. <em>Cột i</em> = cách trang i chia phiếu ⇒ mỗi cột tổng bằng 1. Vector hạng r có $\sum_i r_i = 1$. Phương trình flow trở thành:
     $$r = M\cdot r$$
   </div>
@@ -98,7 +98,7 @@
 <li>Tiếp tục dao động nhỏ dần → <strong>(2/5, 2/5, 1/5)</strong> – trùng nghiệm khử Gauss.</li>
 </ol>
 <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> r tiến dần về (0,4; 0,4; 0,2), tổng luôn bằng 1. Cách này dùng được cho hàng tỷ trang.</p><!--/m--></div>
-  <h3>Trực giác random surfer</h3>
+  <h3>Trực giác <mark class="kw">random surfer</mark></h3>
   <p>Một người lướt web bắt đầu ở trang ngẫu nhiên, mỗi bước bấm ngẫu nhiên một out-link. $r^{(t)}$ = phân phối xác suất người đó đang ở mỗi trang sau t bước; $r^{(t+1)} = Mr^{(t)}$. PageRank = <strong>phân phối dừng (stationary distribution)</strong> – xác suất về lâu dài đang ở mỗi trang. Lý thuyết chuỗi Markov: nếu đồ thị thoả một số điều kiện thì phân phối dừng là <em>duy nhất</em> và luôn đạt được bất kể khởi tạo.</p>
 </section>
 
@@ -128,7 +128,7 @@
 <section class="card">
   <h2>5. Giải pháp của Google: Teleport</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-086.jpg" alt="PDF ôn tập – trang 86" loading="lazy"><figcaption>PDF ôn tập – trang 86</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-087.jpg" alt="PDF ôn tập – trang 87" loading="lazy"><figcaption>PDF ôn tập – trang 87</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch6-42-teleport.jpg" alt="Slide bài giảng 6. PageRank – trang 42" loading="lazy"><figcaption>Slide bài giảng 6. PageRank – trang 42</figcaption></figure></div><!--/slides-->
-  <div class="callout def"><span class="ct">Random surfer có teleport</span>
+  <div class="callout def"><span class="ct"><mark class="kw">Random surfer</mark> có teleport</span>
     Ở mỗi bước: với xác suất <strong>β</strong> bấm một link ngẫu nhiên; với xác suất <strong>1 − β</strong> nhảy (teleport) tới một trang ngẫu nhiên bất kỳ. Thường β = 0,8 – 0,9 (trung bình ~5 bước nhảy một lần).
     <br>Riêng ở <strong>dead end</strong>: luôn teleport (xác suất 1) ⇒ thay cột 0 bằng cột toàn $1/N$.
   </div>
@@ -160,14 +160,14 @@
     M thưa (~10 link/trang) ⇒ chỉ lưu M thưa, rồi cộng thêm hằng số $(1-\beta)/N$ vào mọi phần tử.
     <br>Nếu M còn dead end (không sửa cột): tính $r'^{new} = \beta M r^{old}$, rồi “bù rò rỉ”: $r^{new}_j = r'^{new}_j + \frac{1-S}{N}$ với $S = \sum_j r'^{new}_j$.
   </div>
-  <h3>6.2. Mã hoá ma trận thưa</h3>
+  <h3>6.2. <mark class="kw">Mã hoá</mark> <mark class="kw">ma trận thưa</mark></h3>
   <div class="table-wrap"><table><tr><th>source</th><th>degree</th><th class="l">destinations</th></tr><tr><td>0</td><td>3</td><td class="l">1, 5, 7</td></tr><tr><td>1</td><td>5</td><td class="l">17, 64, 113, 117, 245</td></tr><tr><td>2</td><td>2</td><td class="l">13, 23</td></tr></table></div>
   <p>Dung lượng ∝ số link: 10 link/trang × 4 byte × 1 tỷ ≈ <strong>40 GB</strong> – không vừa RAM nhưng vừa đĩa.</p>
   <h3>6.3. Ba thuật toán cập nhật</h3>
   <dl class="kv">
     <dt>Basic update</dt><dd>Giả sử $r^{new}$ vừa RAM; $r^{old}$ và M trên đĩa. Khởi tạo $r^{new}_j = (1-\beta)/N$. Với mỗi trang i (đọc i, $d_i$, các đích, $r^{old}_i$): với mỗi đích j, $r^{new}_j \mathrel{+}= \beta\, r^{old}_i/d_i$. <strong>Chi phí/vòng: $2|r| + |M|$</strong> (đọc $r^{old}$, M; ghi $r^{new}$).</dd>
-    <dt>Block-based</dt><dd>$r^{new}$ không vừa RAM ⇒ chia thành k khối, mỗi khối quét lại toàn bộ M và $r^{old}$ (giống nested-loop join). <strong>Chi phí: $k(|M| + |r|) + |r| = k|M| + (k+1)|r|$</strong>. Tệ vì M lớn hơn r 10–20 lần mà phải đọc k lần.</dd>
-    <dt>Block-stripe</dt><dd>Chia M thành k <strong>stripe</strong>: stripe thứ t chỉ chứa các cạnh có đích thuộc khối t của $r^{new}$. Mỗi khối chỉ đọc stripe của nó. <strong>Chi phí: $|M|(1+\varepsilon) + (k+1)|r|$</strong> (ε: overhead lặp lại source/degree ở nhiều stripe).</dd>
+    <dt><mark class="kw">Block-based</mark></dt><dd>$r^{new}$ không vừa RAM ⇒ chia thành k khối, mỗi khối quét lại toàn bộ M và $r^{old}$ (giống nested-loop join). <strong>Chi phí: $k(|M| + |r|) + |r| = k|M| + (k+1)|r|$</strong>. Tệ vì M lớn hơn r 10–20 lần mà phải đọc k lần.</dd>
+    <dt><mark class="kw">Block-stripe</mark></dt><dd>Chia M thành k <strong>stripe</strong>: stripe thứ t chỉ chứa các cạnh có đích thuộc khối t của $r^{new}$. Mỗi khối chỉ đọc stripe của nó. <strong>Chi phí: $|M|(1+\varepsilon) + (k+1)|r|$</strong> (ε: overhead lặp lại source/degree ở nhiều stripe).</dd>
   </dl>
   <div class="callout ex">
 <span class="ct">📘 So sánh</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> So sánh lượng I/O mỗi vòng của 3 cách cập nhật khi M và r không vừa RAM.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Basic: $|M| + 2|r|$. Block-based: $k|M| + (k+1)|r|$. Block-stripe: $|M|(1+\varepsilon) + (k+1)|r|$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> 1 tỷ trang × 4 byte = 4 GB, mỗi trang ~10 link ⇒ M ≈ 40 GB: số trong slide.</p></div><!--/g-->
@@ -185,9 +185,9 @@
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <div class="table-wrap"><table>
     <tr><th class="l">Hạn chế</th><th class="l">Giải pháp</th></tr>
-    <tr><td class="l">Chỉ đo độ phổ biến <em>chung</em>, bất lợi cho trang chuyên sâu một chủ đề</td><td class="l">Topic-Specific (Personalized) PageRank – teleport chỉ tới trang thuộc chủ đề (dùng lại ở Chương 9)</td></tr>
-    <tr><td class="l">Chỉ một thước đo quan trọng</td><td class="l">Hubs-and-Authorities (HITS)</td></tr>
-    <tr><td class="l">Dễ bị <strong>link spam</strong> (tạo cấu trúc liên kết giả để đẩy hạng)</td><td class="l">TrustRank</td></tr>
+    <tr><td class="l">Chỉ đo độ phổ biến <em>chung</em>, bất lợi cho trang chuyên sâu một chủ đề</td><td class="l"><mark class="kw">Topic-Specific</mark> (Personalized) PageRank – teleport chỉ tới trang thuộc chủ đề (dùng lại ở Chương 9)</td></tr>
+    <tr><td class="l">Chỉ một thước đo quan trọng</td><td class="l">Hubs-and-Authorities (<mark class="kw">HITS</mark>)</td></tr>
+    <tr><td class="l">Dễ bị <strong><mark class="kw">link spam</mark></strong> (tạo cấu trúc liên kết giả để đẩy hạng)</td><td class="l"><mark class="kw">TrustRank</mark></td></tr>
   </table></div>
 </section>
 

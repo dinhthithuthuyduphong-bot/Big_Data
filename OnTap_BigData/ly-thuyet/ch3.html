@@ -65,13 +65,13 @@ $C_1 = \{a, c, d, e\}$, $C_2 = \{a, d, e\}$.
   <div class="table-wrap"><table>
     <tr><th>Độ đo</th><th>Công thức</th><th class="l">Dùng khi</th></tr>
     <tr><td>Euclid</td><td>$\sqrt{\sum (p_i - q_i)^2}$</td><td class="l">Khoảng cách “thẳng”, k-NN, phân cụm ít chiều</td></tr>
-    <tr><td>Manhattan</td><td>$\sum |p_i - q_i|$</td><td class="l">Di chuyển theo lưới, ít nhạy ngoại lai</td></tr>
-    <tr><td>Minkowski</td><td>$(\sum |p_i - q_i|^p)^{1/p}$</td><td class="l">Tổng quát: p = 1 Manhattan, p = 2 Euclid</td></tr>
+    <tr><td><mark class="kw">Manhattan</mark></td><td>$\sum |p_i - q_i|$</td><td class="l">Di chuyển theo lưới, ít nhạy ngoại lai</td></tr>
+    <tr><td><mark class="kw">Minkowski</mark></td><td>$(\sum |p_i - q_i|^p)^{1/p}$</td><td class="l">Tổng quát: p = 1 Manhattan, p = 2 Euclid</td></tr>
     <tr><td>Cosine</td><td>$\cos\theta = \frac{A\cdot B}{\|A\|\|B\|}$</td><td class="l">Văn bản, dữ liệu nhiều chiều – quan tâm <em>hướng</em></td></tr>
-    <tr><td>Hamming</td><td>số vị trí khác nhau</td><td class="l">Chuỗi bit, biến phân loại, phát hiện lỗi</td></tr>
-    <tr><td>Chebyshev</td><td>$\max_i |p_i - q_i|$</td><td class="l">Nước đi quân vua, kho bãi</td></tr>
-    <tr><td>Sørensen–Dice</td><td>$\frac{2|A\cap B|}{|A|+|B|}$</td><td class="l">Như Jaccard nhưng coi trọng phần chung hơn; phân đoạn ảnh</td></tr>
-    <tr><td>Haversine</td><td>$2r\arcsin\sqrt{\sin^2\frac{\Delta\varphi}{2} + \cos\varphi_1\cos\varphi_2\sin^2\frac{\Delta\lambda}{2}}$</td><td class="l">Khoảng cách trên mặt cầu (GPS)</td></tr>
+    <tr><td><mark class="kw">Hamming</mark></td><td>số vị trí khác nhau</td><td class="l">Chuỗi bit, biến phân loại, phát hiện lỗi</td></tr>
+    <tr><td><mark class="kw">Chebyshev</mark></td><td>$\max_i |p_i - q_i|$</td><td class="l">Nước đi quân vua, kho bãi</td></tr>
+    <tr><td><mark class="kw">Sørensen–Dice</mark></td><td>$\frac{2|A\cap B|}{|A|+|B|}$</td><td class="l">Như Jaccard nhưng coi trọng phần chung hơn; phân đoạn ảnh</td></tr>
+    <tr><td><mark class="kw">Haversine</mark></td><td>$2r\arcsin\sqrt{\sin^2\frac{\Delta\varphi}{2} + \cos\varphi_1\cos\varphi_2\sin^2\frac{\Delta\lambda}{2}}$</td><td class="l">Khoảng cách trên mặt cầu (GPS)</td></tr>
   </table></div>
 </section>
 
@@ -84,7 +84,7 @@ D = “abcdabd” (7 ký tự), k = 2.
 <ol class="steps">
 <li><strong>Trượt cửa sổ độ dài 2</strong> bắt đầu tại vị trí 1, 2, …, 6 (7 − 2 + 1 = 6 cửa sổ): <u>ab</u>cdabd → ab; a<u>bc</u>dabd → bc; ab<u>cd</u>abd → cd; abc<u>da</u>bd → da; abcd<u>ab</u>d → ab; abcda<u>bd</u> → bd.</li>
 <li><strong>Tập</strong> (bỏ trùng – “ab” xuất hiện 2 lần chỉ giữ 1): {ab, bc, cd, da, bd} – 5 phần tử.</li>
-<li><strong>Bag/multiset</strong> (giữ trùng): {ab, bc, cd, da, ab, bd} – 6 phần tử.</li>
+<li><strong><mark class="kw">Bag</mark>/<mark class="kw">multiset</mark></strong> (giữ trùng): {ab, bc, cd, da, ab, bd} – 6 phần tử.</li>
 </ol>
 <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Hai tài liệu có nhiều đoạn chung sẽ có nhiều shingle chung ⇒ Jaccard cao. Cách này bắt được cả việc đổi thứ tự đoạn văn.</p><!--/m--></div>
   <ul>
@@ -93,7 +93,7 @@ D = “abcdabd” (7 ký tự), k = 2.
     <li><strong>Khoảng trắng:</strong> có thể giữ hoặc bỏ; ví dụ bỏ khoảng trắng thì “touch down” và “touchdown” cho cùng shingle.</li>
     <li><strong>Nén shingle:</strong> băm mỗi shingle (dài k byte) thành số 4 byte. Đôi khi hai shingle khác nhau trùng mã băm (hiếm).</li>
   </ul>
-  <h3>Ma trận đặc trưng (characteristic matrix)</h3>
+  <h3><mark class="kw">Ma trận đặc trưng</mark> (<mark class="kw">characteristic matrix</mark>)</h3>
   <p>Hàng = shingle (phần tử), cột = tài liệu (tập), ô = 1 nếu tài liệu chứa shingle. Ma trận rất <strong>thưa</strong> và chỉ là “tưởng tượng” – không thật sự lưu. Jaccard của hai cột = (số hàng cả hai đều 1)/(số hàng ít nhất một bên là 1).</p>
 </section>
 
@@ -158,7 +158,7 @@ Ma trận 5 hàng × 4 tập; $h_1(x) = (x+1) \bmod 5$, $h_2(x) = (3x+1) \bmod 5
   <ol class="steps">
     <li>Chia ma trận chữ ký M (n hàng) thành <strong>b băng</strong>, mỗi băng <strong>r hàng</strong> ($n = b\cdot r$).</li>
     <li>Với mỗi băng: băm đoạn r số của mỗi cột vào một bảng băm có rất nhiều bucket.</li>
-    <li>Hai cột là <strong>cặp ứng viên</strong> nếu chúng rơi vào cùng bucket ở <strong>ít nhất một băng</strong> (giả sử đủ nhiều bucket thì “cùng bucket” ≈ “giống hệt nhau trong băng đó”).</li>
+    <li>Hai cột là <strong><mark class="kw">cặp ứng viên</mark></strong> nếu chúng rơi vào cùng bucket ở <strong>ít nhất một băng</strong> (giả sử đủ nhiều bucket thì “cùng bucket” ≈ “giống hệt nhau trong băng đó”).</li>
     <li>Kiểm tra lại các cặp ứng viên bằng chữ ký đầy đủ hoặc tài liệu gốc.</li>
   </ol>
   <figure class="fig">
@@ -226,7 +226,7 @@ Ma trận 5 hàng × 4 tập; $h_1(x) = (x+1) \bmod 5$, $h_2(x) = (3x+1) \bmod 5
 </section>
 
 <section class="card">
-  <h2>6. Họ hàm nhạy cục bộ (LS families) và AND/OR</h2>
+  <h2>6. Họ hàm nhạy cục bộ (<mark class="kw">LS families</mark>) và <mark class="kw">AND</mark>/<mark class="kw">OR</mark></h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/lec-ch3-71-andor.jpg" alt="Slide bài giảng 3. Finding similar Items – trang 71" loading="lazy"><figcaption>Slide bài giảng 3. Finding similar Items – trang 71</figcaption></figure></div><!--/slides-->
   <p>Tổng quát hoá banding cho mọi độ đo khoảng cách.</p>
   <div class="callout def"><span class="ct">Định nghĩa $(d_1, d_2, p_1, p_2)$-sensitive ($d_1 &lt; d_2$, $p_1 &gt; p_2$)</span>
@@ -246,7 +246,7 @@ Ma trận 5 hàng × 4 tập; $h_1(x) = (x+1) \bmod 5$, $h_2(x) = (3x+1) \bmod 5
 <section class="card">
   <h2>7. LSH cho khoảng cách cosine và Euclid</h2>
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
-  <h3>7.1. Cosine – Random hyperplanes</h3>
+  <h3>7.1. Cosine – <mark class="kw">Random hyperplanes</mark></h3>
   <p>Khoảng cách cosine = góc $\theta$ giữa hai vector (0 đến π, hoặc chia π để về 0..1). Chọn vector ngẫu nhiên r (pháp tuyến của một siêu phẳng qua gốc):</p>
   $$h_r(v) = \begin{cases}1 & r\cdot v \ge 0\\ 0 & r\cdot v &lt; 0\end{cases}\qquad\Pr[h_r(x) = h_r(y)] = 1 - \frac{\theta}{\pi}$$
   <div class="callout idea"><span class="ct">💡 Trực giác</span>Siêu phẳng ngẫu nhiên “cắt ngang” giữa hai vector với xác suất $\theta/\pi$ (góc càng lớn càng dễ bị cắt). Không bị cắt ⇒ hai vector cùng phía ⇒ cùng hash. Họ này là $(d_1, d_2, 1-d_1/\pi, 1-d_2/\pi)$-sensitive.</div>
@@ -264,7 +264,7 @@ Hyperplane có pháp tuyến $r = [0{,}5; -0{,}2]$; $h_r(v) = 1$ nếu $r\cdot v
   $$h_{a,b}(v) = \left\lfloor\frac{a\cdot v + b}{w}\right\rfloor,\quad a \sim \mathcal N(0,1),\ b \in [0, w),\ w = \text{độ rộng bucket}$$
   <p>Chiếu mọi điểm lên một đường thẳng ngẫu nhiên, chia đường thẳng thành các đoạn dài w; mỗi đoạn là một bucket. Hai điểm gần nhau thường rơi cùng đoạn; hai điểm xa hiếm khi cùng đoạn. “Không may” có thể xảy ra: điểm gần nằm ngay hai bên ranh giới (unlucky quantization), hoặc điểm xa nhưng chiếu xuống lại gần nhau (unlucky projection) – vì vậy cần nhiều hàm + AND/OR. Nếu khoảng cách $d \ll w$ thì xác suất cùng bucket ít nhất $1 - d/w$.</p>
   <h3>7.3. Độ tương tự rất cao (J ≥ 90%)</h3>
-  <p>MinHash + LSH kém hiệu quả (cần quá nhiều hàm, quá nhiều băng gây FP). Kỹ thuật thay thế: biểu diễn tập thành chuỗi; <strong>lọc theo độ dài</strong> (hai tập rất giống thì kích thước gần bằng nhau – chỉ so chuỗi có độ dài tương tự); <strong>prefix indexing</strong> (chỉ đánh chỉ mục phần đầu chuỗi); dùng <strong>vị trí</strong> ký tự; kết hợp <strong>vị trí + độ dài phần còn lại</strong>.</p>
+  <p>MinHash + LSH kém hiệu quả (cần quá nhiều hàm, quá nhiều băng gây FP). Kỹ thuật thay thế: biểu diễn tập thành chuỗi; <strong><mark class="kw">lọc theo độ dài</mark></strong> (hai tập rất giống thì kích thước gần bằng nhau – chỉ so chuỗi có độ dài tương tự); <strong><mark class="kw">prefix indexing</mark></strong> (chỉ đánh chỉ mục phần đầu chuỗi); dùng <strong>vị trí</strong> ký tự; kết hợp <strong>vị trí + độ dài phần còn lại</strong>.</p>
 </section>
 
 

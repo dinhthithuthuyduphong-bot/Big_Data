@@ -287,3 +287,8 @@ label.rub input { margin-top: 5px; accent-color: var(--ok); }
 .guide { background: var(--surface-2); border: 1px dashed var(--border); border-radius: 10px; padding: 8px 12px; margin: 6px 0 12px; }
 .guide p { margin: 4px 0; }
 .katex { position: relative; }
+
+/* Keyword có trong bảng tra A→Z của cheatsheet: tô nền để mở trang ra thấy ngay */
+mark.kw { background: #ffe98a; color: inherit; padding: 0 .15em; border-radius: 3px; font-weight: 700; }
+[data-theme="dark"] mark.kw { background: #5a4a00; color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) mark.kw { background: #5a4a00; color: #fff; } }

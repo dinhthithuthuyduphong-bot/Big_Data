@@ -54,7 +54,7 @@
 <section class="card">
   <h2>2. Kiến thức nền: phương sai, hiệp phương sai, trị riêng</h2>
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
-  <h3>2.1. Phương sai và hiệp phương sai</h3>
+  <h3>2.1. <mark class="kw">Phương sai</mark> và <mark class="kw">hiệp phương sai</mark></h3>
   $$s^2 = \frac{\sum_{i=1}^n (X_i - \bar X)^2}{n-1}\qquad \operatorname{cov}(X,Y) = \frac{\sum_{i=1}^n (X_i-\bar X)(Y_i-\bar Y)}{n-1}$$
   <ul>
     <li>Phương sai = độ “trải rộng” của dữ liệu quanh trung bình theo <em>một</em> chiều.</li>
@@ -102,10 +102,10 @@
 <li><strong>Phần giữ lại:</strong> PC1 giữ $58/(58+2) = 58/60 \approx 96{,}7\%$ năng lượng ⇒ giảm từ 2 xuống 1 chiều gần như không mất thông tin.</li>
 </ol>
 <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> λ₁ = 58 so với λ₂ = 2 ⇒ hướng (1,1)/√2 giải thích 58/60 ≈ 97% biến thiên; giảm xuống 1 chiều gần như không mất thông tin.</p><!--/m--></div>
-  <h3>Power iteration – tìm vector riêng lớn nhất cho ma trận lớn</h3>
+  <h3><mark class="kw">Power iteration</mark> – tìm vector riêng lớn nhất cho ma trận lớn</h3>
   <ol class="steps">
     <li>Chọn $x_0$ bất kỳ (ví dụ toàn 1).</li>
-    <li>Lặp $x_{k+1} = \dfrac{M x_k}{\|M x_k\|}$ (chuẩn Frobenius = căn tổng bình phương).</li>
+    <li>Lặp $x_{k+1} = \dfrac{M x_k}{\|M x_k\|}$ (<mark class="kw">chuẩn Frobenius</mark> = căn tổng bình phương).</li>
     <li>Dừng khi $\|x_{k+1} - x_k\| &lt; \varepsilon$. Khi đó x ≈ vector riêng chính, $\lambda_1 = x^T M x$.</li>
     <li>Muốn cặp thứ hai: “trừ” thành phần vừa tìm $M^* = M - \lambda_1 x x^T$ rồi lặp lại trên $M^*$.</li>
   </ol>
@@ -122,13 +122,13 @@
 </section>
 
 <section class="card">
-  <h2>4. SVD – Singular Value Decomposition</h2>
+  <h2>4. <mark class="kw">SVD</mark> – <mark class="kw">Singular Value</mark> Decomposition</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-019.jpg" alt="PDF ôn tập – trang 19" loading="lazy"><figcaption>PDF ôn tập – trang 19</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-021.jpg" alt="PDF ôn tập – trang 21" loading="lazy"><figcaption>PDF ôn tập – trang 21</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-022.jpg" alt="PDF ôn tập – trang 22" loading="lazy"><figcaption>PDF ôn tập – trang 22</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-023.jpg" alt="PDF ôn tập – trang 23" loading="lazy"><figcaption>PDF ôn tập – trang 23</figcaption></figure></div><!--/slides-->
   <div class="callout def">
     Mọi ma trận thực A (m × n) đều phân tích được:
     $$A_{m\times n} = U_{m\times r}\ \Sigma_{r\times r}\ V^T_{r\times n} = \sigma_1 u_1 v_1^T + \sigma_2 u_2 v_2^T + \dots$$
     <ul>
-      <li>r = rank(A). U: các <em>vector kỳ dị trái</em>; V: các <em>vector kỳ dị phải</em>; Σ: đường chéo các <em>giá trị kỳ dị</em> $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$.</li>
+      <li>r = rank(A). U: các <em>vector kỳ dị trái</em>; V: các <em>vector kỳ dị phải</em>; Σ: đường chéo các <em><mark class="kw">giá trị kỳ dị</mark></em> $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$.</li>
       <li>Cột của U và V trực chuẩn: $U^TU = I$, $V^TV = I$. Phân tích luôn tồn tại (và duy nhất, với σ sắp giảm dần).</li>
       <li>Mỗi số hạng $\sigma_i u_i v_i^T$ là một ma trận hạng 1; vì $u_i, v_i$ có độ dài 1, <strong>$\sigma_i$ quyết định “độ lớn” của thành phần</strong>.</li>
     </ul>
@@ -144,7 +144,7 @@
   </table></div>
   <p>SVD cho $\sigma = (12{,}4;\ 9{,}5;\ 1{,}3)$. Diễn giải:</p>
   <dl class="kv">
-    <dt>“Concept”</dt><dd>Mỗi cặp $(u_i, \sigma_i, v_i)$ là một <em>khái niệm ẩn</em> (latent factor): ở đây concept 1 = “Sci-fi”, concept 2 = “Romance”, concept 3 = nhiễu nhỏ.</dd>
+    <dt>“<mark class="kw">Concept</mark>”</dt><dd>Mỗi cặp $(u_i, \sigma_i, v_i)$ là một <em><mark class="kw">khái niệm ẩn</mark></em> (latent factor): ở đây concept 1 = “Sci-fi”, concept 2 = “Romance”, concept 3 = nhiễu nhỏ.</dd>
     <dt>U</dt><dd>Ma trận <strong>user-to-concept</strong>: u1–u4 có trọng số lớn ở cột Sci-fi, u5–u7 lớn ở cột Romance.</dd>
     <dt>Σ</dt><dd><strong>Sức mạnh</strong> mỗi concept: Sci-fi 12,4 &gt; Romance 9,5 ≫ 1,3.</dd>
     <dt>V</dt><dd>Ma trận <strong>movie-to-concept</strong>: hàng đầu của $V^T$ ≈ (0,56; 0,59; 0,56; 0,09; 0,09) – 3 phim sci-fi nặng ở concept 1.</dd>
@@ -161,7 +161,7 @@
     Vì sao bỏ σ nhỏ? $\|A-B\|_F^2 = \sum_i(\sigma_i - s_i)^2$ ⇒ muốn tối thiểu thì giữ nguyên các σ lớn, chỉ đặt 0 cho σ nhỏ. Nếu các σ bị bỏ đều bằng 0 ⇒ tái tạo <strong>chính xác</strong>.
   </div>
   <div class="callout ex">
-<span class="ct">📘 Giữ bao nhiêu σ? – quy tắc 80–90% năng lượng</span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Chọn số chiều k khi cắt SVD: giữ đủ “năng lượng” (80–90%) mà vẫn ít chiều nhất.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Năng lượng giữ lại $= \dfrac{\sum_{i\le k}\sigma_i^2}{\sum_i\sigma_i^2}$ (dùng σ <strong>bình phương</strong>, không dùng σ). Lỗi tái tạo $\|A-B\|_F = \sqrt{\sum_{i&gt;k}\sigma_i^2}$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Bộ σ = [10, 6, 3, 1] do người soạn chọn để bình phương ra số tròn và để k = 1 chưa đủ, k = 2 đã đủ.</p></div><!--/g-->
+<span class="ct">📘 Giữ bao nhiêu σ? – quy tắc 80–90% <mark class="kw">năng lượng</mark></span><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Chọn số chiều k khi cắt SVD: giữ đủ “năng lượng” (80–90%) mà vẫn ít chiều nhất.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Năng lượng giữ lại $= \dfrac{\sum_{i\le k}\sigma_i^2}{\sum_i\sigma_i^2}$ (dùng σ <strong>bình phương</strong>, không dùng σ). Lỗi tái tạo $\|A-B\|_F = \sqrt{\sum_{i&gt;k}\sigma_i^2}$.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Bộ σ = [10, 6, 3, 1] do người soạn chọn để bình phương ra số tròn và để k = 1 chưa đủ, k = 2 đã đủ.</p></div><!--/g-->
 Năng lượng = $\sum_i \sigma_i^2$. Giữ k nhỏ nhất sao cho $\frac{\sum_{i\le k}\sigma_i^2}{\sum_i\sigma_i^2} \ge 80\text{–}90\%$.
 <ol class="steps">
 <li>σ = [10, 6, 3, 1] ⇒ bình phương: 100, 36, 9, 1 ⇒ tổng 146.</li>
@@ -170,7 +170,7 @@ Năng lượng = $\sum_i \sigma_i^2$. Giữ k nhỏ nhất sao cho $\frac{\sum_{
 <li>Lỗi tái tạo: $\|A - B\|_F = \sqrt{3^2 + 1^2} = \sqrt{10} \approx 3{,}16$.</li>
 </ol>
 <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> k = 2 giữ 93% năng lượng; phần bỏ đi chỉ gây lỗi √10 ≈ 3,16.</p><!--/m--></div>
-  <div class="callout warn"><span class="ct">⚠️ Chọn k để dự đoán</span>Training error luôn giảm khi k tăng. Nếu mục tiêu là dự đoán, chọn k theo <strong>validation error</strong> nhỏ nhất – k quá lớn sẽ overfitting (Quiz: chọn rank 40 với validation 0,23, không chọn 80).</div>
+  <div class="callout warn"><span class="ct">⚠️ <mark class="kw">Chọn k</mark> để dự đoán</span>Training error luôn giảm khi k tăng. Nếu mục tiêu là dự đoán, chọn k theo <strong><mark class="kw">validation error</mark></strong> nhỏ nhất – k quá lớn sẽ <mark class="kw">overfitting</mark> (Quiz: chọn rank 40 với validation 0,23, không chọn 80).</div>
   <h3>4.3. Liên hệ với trị riêng</h3>
   $$A^TA = V\Sigma U^T U\Sigma V^T = V\Sigma^2V^T,\qquad AA^T = U\Sigma^2U^T$$
   <p>⇒ V là vector riêng của $A^TA$, U là vector riêng của $AA^T$, $\sigma_i^2$ là trị riêng. Đây cũng là cách tính SVD bằng tay. Độ phức tạp: $O(nm^2)$ hoặc $O(n^2m)$ (lấy cái nhỏ hơn); nhanh hơn nếu chỉ cần vài σ đầu hoặc ma trận thưa.</p>
@@ -219,7 +219,7 @@ Năng lượng = $\sum_i \sigma_i^2$. Giữ k nhỏ nhất sao cho $\frac{\sum_{
 </section>
 
 <section class="card">
-  <h2>6. Phương pháp phi tuyến: Isomap và Autoencoder</h2>
+  <h2>6. Phương pháp phi tuyến: <mark class="kw">Isomap</mark> và <mark class="kw">Autoencoder</mark></h2>
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <p>PCA/SVD chỉ tìm được không gian con <strong>tuyến tính</strong>. Nếu dữ liệu nằm trên một mặt cong (manifold), cần phương pháp phi tuyến.</p>
   <p><strong>Isomap:</strong> xây đồ thị kề giữa các điểm gần nhau → khoảng cách <em>geodesic</em> = đường đi ngắn nhất trên đồ thị (đi “dọc” mặt cong) → áp dụng PCA/SVD lên ma trận khoảng cách đó.</p>

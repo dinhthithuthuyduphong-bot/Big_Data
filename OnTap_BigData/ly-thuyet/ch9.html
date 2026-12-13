@@ -71,7 +71,7 @@
 </section>
 
 <section class="card">
-  <h2>3. Tìm cụm quanh một seed: PPR + Sweep</h2>
+  <h2>3. Tìm cụm quanh một <mark class="kw">seed</mark>: PPR + Sweep</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-089.jpg" alt="PDF ôn tập – trang 89" loading="lazy"><figcaption>PDF ôn tập – trang 89</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-090.jpg" alt="PDF ôn tập – trang 90" loading="lazy"><figcaption>PDF ôn tập – trang 90</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-092.jpg" alt="PDF ôn tập – trang 92" loading="lazy"><figcaption>PDF ôn tập – trang 92</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-093.jpg" alt="PDF ôn tập – trang 93" loading="lazy"><figcaption>PDF ôn tập – trang 93</figcaption></figure></div><!--/slides-->
   <div class="callout idea"><span class="ct">💡 Ý tưởng</span>Chọn một đỉnh <strong>seed s</strong> mà ta quan tâm. Cho người lướt ngẫu nhiên đi từ s và <em>thường xuyên nhảy về s</em>. Nếu s nằm trong một cụm tốt (ít cạnh ra ngoài), người lướt hầu như bị “nhốt” trong cụm đó ⇒ các đỉnh trong cụm có xác suất ghé thăm cao.</div>
   <h3>3.1. Personalized PageRank (PPR)</h3>
@@ -105,13 +105,13 @@
 </section>
 
 <section class="card">
-  <h2>4. Tính PPR xấp xỉ bằng thao tác “push”</h2>
+  <h2>4. Tính PPR xấp xỉ bằng thao tác “<mark class="kw">push</mark>”</h2>
   <!--slides--><div class="slide-grid"><figure class="slide"><img src="../assets/slides/ot-094.jpg" alt="PDF ôn tập – trang 94" loading="lazy"><figcaption>PDF ôn tập – trang 94</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-095.jpg" alt="PDF ôn tập – trang 95" loading="lazy"><figcaption>PDF ôn tập – trang 95</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-096.jpg" alt="PDF ôn tập – trang 96" loading="lazy"><figcaption>PDF ôn tập – trang 96</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-097.jpg" alt="PDF ôn tập – trang 97" loading="lazy"><figcaption>PDF ôn tập – trang 97</figcaption></figure><figure class="slide"><img src="../assets/slides/ot-098.jpg" alt="PDF ôn tập – trang 98" loading="lazy"><figcaption>PDF ôn tập – trang 98</figcaption></figure><figure class="slide"><img src="../assets/slides/lec-ch9-24-push.jpg" alt="Slide bài giảng 9. Graph computing – trang 24" loading="lazy"><figcaption>Slide bài giảng 9. Graph computing – trang 24</figcaption></figure></div><!--/slides-->
-  <p>Power iteration mỗi vòng phải chạm <em>mọi</em> đỉnh ⇒ không “cục bộ”. <strong>Approximate PageRank / PageRank-Nibble</strong> (Andersen, Chung, Lang 2007) chỉ chạm vùng quanh seed: <code>ApproxPageRank(s, β, ε)</code>.</p>
+  <p>Power iteration mỗi vòng phải chạm <em>mọi</em> đỉnh ⇒ không “cục bộ”. <strong><mark class="kw">Approximate PageRank</mark> / <mark class="kw">PageRank-Nibble</mark></strong> (Andersen, Chung, Lang 2007) chỉ chạm vùng quanh seed: <code>ApproxPageRank(s, β, ε)</code>.</p>
   <dl class="kv">
     <dt>r</dt><dd>Ước lượng PPR hiện tại (ban đầu 0).</dd>
-    <dt>q</dt><dd><strong>Residual</strong> – phần PageRank “chưa phân phát” (ban đầu q = a: toàn bộ ở seed).</dd>
-    <dt>Lazy walk</dt><dd>Mỗi bước ở lại chỗ cũ với xác suất ½, đi sang hàng xóm ngẫu nhiên với xác suất ½.</dd>
+    <dt>q</dt><dd><strong><mark class="kw">Residual</mark></strong> – phần PageRank “chưa phân phát” (ban đầu q = a: toàn bộ ở seed).</dd>
+    <dt><mark class="kw">Lazy walk</mark></dt><dd>Mỗi bước ở lại chỗ cũ với xác suất ½, đi sang hàng xóm ngẫu nhiên với xác suất ½.</dd>
   </dl>
   <div class="callout def"><span class="ct">push(u) – thực hiện khi $q_u/d_u \ge \varepsilon$</span>
     $$r_u \leftarrow r_u + (1-\beta)\,q_u\qquad q_u \leftarrow \tfrac12\beta\,q_u\qquad q_v \leftarrow q_v + \tfrac12\beta\,\frac{q_u}{d_u}\ \ \text{với mọi hàng xóm } v$$
@@ -134,7 +134,7 @@
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <div class="callout idea"><span class="ct">💡 Ý tưởng</span>Một nhóm là cộng đồng nếu số cạnh bên trong <strong>nhiều hơn mức kỳ vọng</strong> khi nối cạnh ngẫu nhiên.
   $$Q \propto \sum_{s\in S}\big[(\#\text{cạnh trong nhóm } s) - (\#\text{cạnh kỳ vọng trong nhóm } s)\big]$$</div>
-  <h3>Null model: configuration model</h3>
+  <h3>Null model: <mark class="kw">configuration model</mark></h3>
   <p>Tạo đồ thị ngẫu nhiên <em>giữ nguyên bậc</em> mọi đỉnh: cắt mỗi cạnh thành 2 “nửa cạnh” (tổng 2m nửa), rồi nối ngẫu nhiên. Đỉnh i có $k_i$ nửa cạnh, mỗi nửa nối với một nửa của j với xác suất $k_j/2m$ ⇒ số cạnh kỳ vọng giữa i và j là $\dfrac{k_ik_j}{2m}$.</p>
   <div class="callout def"><span class="ct">⭐ Modularity</span>
     $$Q(G, S) = \frac{1}{2m}\sum_{s\in S}\sum_{i\in s}\sum_{j\in s}\left(A_{ij} - \frac{k_ik_j}{2m}\right)$$

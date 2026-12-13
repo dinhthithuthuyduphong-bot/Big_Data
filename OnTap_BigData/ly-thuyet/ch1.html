@@ -100,14 +100,14 @@
   </div>
   <p><strong>Nhiều dữ liệu hơn có “thông minh” hơn không?</strong></p>
   <div class="grid2">
-    <div class="callout sum"><span class="ct">Có</span>Chịu được lỗi (lỗi nhỏ bị “pha loãng”), phát hiện được <em>long tail</em> và các trường hợp hiếm, machine learning chạy tốt hơn.</div>
+    <div class="callout sum"><span class="ct">Có</span>Chịu được lỗi (lỗi nhỏ bị “pha loãng”), phát hiện được <em><mark class="kw">long tail</mark></em> và các trường hợp hiếm, machine learning chạy tốt hơn.</div>
     <div class="callout warn"><span class="ct">Nhưng</span>Nhiều dữ liệu cũng nhiều lỗi (ví dụ cùng một khái niệm nhưng mỗi nguồn hiểu một kiểu), đủ dữ liệu thì “chứng minh” được bất cứ điều gì, và <strong>vẫn cần con người đặt đúng câu hỏi</strong>.</div>
   </div>
   <h3>3.2. Góc nhìn kinh doanh – “trả tiền bằng dữ liệu”</h3>
   <ul>
     <li><strong>Facebook, Google, Twitter:</strong> bạn dùng dịch vụ miễn phí và “trả” bằng dữ liệu của mình; họ bán quảng cáo dựa trên dữ liệu đó (bạn trả tiền gián tiếp qua nhà quảng cáo).</li>
     <li><strong>Amazon:</strong> bạn vừa trả tiền vừa cho dữ liệu; Amazon dùng dữ liệu để cải thiện dịch vụ (gợi ý sản phẩm – Chương 7).</li>
-    <li><strong>Ẩn dụ Databank:</strong> ngân hàng giữ tiền của bạn và cho tiền “sinh lời”; tương tự, databank giữ dữ liệu của bạn và cho dữ liệu “sinh lời” (lãi hoặc dịch vụ tốt hơn).</li>
+    <li><strong>Ẩn dụ <mark class="kw">Databank</mark>:</strong> ngân hàng giữ tiền của bạn và cho tiền “sinh lời”; tương tự, databank giữ dữ liệu của bạn và cho dữ liệu “sinh lời” (lãi hoặc dịch vụ tốt hơn).</li>
   </ul>
   <h3>3.3. Góc nhìn kỹ thuật – “thu hết, hỏi sau”</h3>
   <ul>
@@ -136,11 +136,11 @@
   </figure>
   <dl class="kv">
     <dt>Generation<br>(sinh dữ liệu)</dt>
-    <dd><strong>Passive recording</strong> – ghi nhận thụ động, dữ liệu có cấu trúc (giao dịch ngân hàng, hoá đơn, hồ sơ chính phủ).<br>
-        <strong>Active generation</strong> – người dùng chủ động tạo, bán/phi cấu trúc (bài đăng, bình luận mạng xã hội).<br>
-        <strong>Automatic production</strong> – máy tự sinh, gắn vị trí/ngữ cảnh, di động (cảm biến, thiết bị IoT).</dd>
+    <dd><strong><mark class="kw">Passive recording</mark></strong> – ghi nhận thụ động, dữ liệu có cấu trúc (giao dịch ngân hàng, hoá đơn, hồ sơ chính phủ).<br>
+        <strong><mark class="kw">Active generation</mark></strong> – người dùng chủ động tạo, bán/phi cấu trúc (bài đăng, bình luận mạng xã hội).<br>
+        <strong><mark class="kw">Automatic production</mark></strong> – máy tự sinh, gắn vị trí/ngữ cảnh, di động (cảm biến, thiết bị IoT).</dd>
     <dt>Acquisition<br>(thu nhận)</dt>
-    <dd><strong>Collection</strong>: <em>pull</em> – hệ thống tự đi lấy (web crawler); <em>push</em> – nguồn tự đẩy về (camera giám sát, click stream).<br>
+    <dd><strong>Collection</strong>: <em><mark class="kw">pull</mark></em> – hệ thống tự đi lấy (web crawler); <em><mark class="kw">push</mark></em> – nguồn tự đẩy về (camera giám sát, click stream).<br>
         <strong>Transmission</strong>: truyền về data center qua đường truyền dung lượng cao.<br>
         <strong>Preprocessing</strong>: tích hợp, làm sạch, loại bỏ dư thừa.</dd>
     <dt>Storage<br>(lưu trữ)</dt>
@@ -148,7 +148,7 @@
         <strong>Quản lý dữ liệu</strong>: hệ file phân tán (HDFS), key-value (Memcached), cột (Cassandra), tài liệu (MongoDB).<br>
         <strong>Mô hình lập trình</strong>: MapReduce, stream processing, graph processing.</dd>
     <dt>Analysis<br>(phân tích)</dt>
-    <dd><strong>Mục tiêu</strong>: <em>descriptive</em> (chuyện gì đã xảy ra), <em>predictive</em> (chuyện gì sẽ xảy ra), <em>prescriptive</em> (nên làm gì).<br>
+    <dd><strong>Mục tiêu</strong>: <em><mark class="kw">descriptive</mark></em> (chuyện gì đã xảy ra), <em><mark class="kw">predictive</mark></em> (chuyện gì sẽ xảy ra), <em><mark class="kw">prescriptive</mark></em> (nên làm gì).<br>
         <strong>Phương pháp</strong>: thống kê, data/text/graph mining, phân cụm, phân lớp, hồi quy, luật kết hợp. Mỗi lĩnh vực cần kỹ thuật riêng.</dd>
   </dl>
   <div class="callout idea"><span class="ct">💡 Các chương sau nằm ở đâu?</span>

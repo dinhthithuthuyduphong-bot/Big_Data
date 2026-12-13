@@ -34,7 +34,7 @@
     Bạn có một bao xu lẫn lộn và muốn biết mỗi loại mệnh giá có bao nhiêu xu.
     <ul>
       <li><strong>Map</strong> = nhiều người cùng lúc, mỗi người bốc một nắm và <em>phân loại</em> xu theo mệnh giá (gắn “nhãn” = mệnh giá).</li>
-      <li><strong>Shuffle</strong> = gom tất cả xu cùng mệnh giá về cùng một chỗ.</li>
+      <li><strong><mark class="kw">Shuffle</mark></strong> = gom tất cả xu cùng mệnh giá về cùng một chỗ.</li>
       <li><strong>Reduce</strong> = mỗi người phụ trách một mệnh giá và <em>đếm</em> – các người đếm làm song song.</li>
     </ul>
   </div>
@@ -88,12 +88,12 @@ reduce(key = từ w, values = [1, 1, ...]):
   </ul>
   <h3>Đồng bộ và thứ tự</h3>
   <ul>
-    <li>Có <strong>barrier</strong> giữa pha map và reduce: reduce chỉ bắt đầu tính khi mọi map xong (nhưng dữ liệu trung gian có thể được copy dần khi từng mapper xong).</li>
+    <li>Có <strong><mark class="kw">barrier</mark></strong> giữa pha map và reduce: reduce chỉ bắt đầu tính khi mọi map xong (nhưng dữ liệu trung gian có thể được copy dần khi từng mapper xong).</li>
     <li>Khoá đến <strong>mỗi reducer</strong> theo thứ tự đã sắp xếp; nhưng <strong>giữa các reducer</strong> không có thứ tự chung.</li>
   </ul>
   <h3>Hai hàm “phụ” thường gặp</h3>
   <dl class="kv">
-    <dt>partition(k₂, n)</dt><dd>Quyết định khoá k₂ đi tới reducer nào trong n reducer. Mặc định: $\text{hash}(k_2) \bmod n$. Mục đích: chia không gian khoá để các reducer chạy song song.</dd>
+    <dt><mark class="kw">partition</mark>(k₂, n)</dt><dd>Quyết định khoá k₂ đi tới reducer nào trong n reducer. Mặc định: $\text{hash}(k_2) \bmod n$. Mục đích: chia không gian khoá để các reducer chạy song song.</dd>
     <dt>combine(k₂, v₂)</dt><dd>“Mini-reducer” chạy ngay trên máy map, trong bộ nhớ, sau pha map. Mục đích: gộp bớt cặp trung gian để <em>giảm lưu lượng mạng</em>.</dd>
   </dl>
   <h3>Lập trình viên KHÔNG biết/không kiểm soát</h3>
@@ -110,9 +110,9 @@ reduce(key = từ w, values = [1, 1, ...]):
   </div>
   <h3>HDFS lưu file thế nào?</h3>
   <ol class="steps">
-    <li>File được <strong>cắt thành các block</strong> (khối lớn; slide không nêu kích thước – trong Hadoop thực tế mặc định 64 MB ở bản 1.x, 128 MB từ bản 2.x).</li>
-    <li>Mỗi block được lưu trên nhiều máy; mỗi bản sao gọi là một <strong>replica</strong>. Mặc định <strong>3 bản</strong>.</li>
-    <li>Chính sách đặt bản sao: <strong>bản 1</strong> trên máy cục bộ (máy đang ghi); <strong>bản 2</strong> trên một <em>rack khác</em>; <strong>bản 3</strong> cùng rack với bản 2 (khác máy). ⇒ Hỏng cả một rack vẫn còn dữ liệu, mà không tốn quá nhiều băng thông liên rack.</li>
+    <li>File được <strong>cắt thành các <mark class="kw">block</mark></strong> (khối lớn; slide không nêu kích thước – trong Hadoop thực tế mặc định 64 MB ở bản 1.x, 128 MB từ bản 2.x).</li>
+    <li>Mỗi block được lưu trên nhiều máy; mỗi <mark class="kw">bản sao</mark> gọi là một <strong><mark class="kw">replica</mark></strong>. Mặc định <strong>3 bản</strong>.</li>
+    <li>Chính sách đặt bản sao: <strong>bản 1</strong> trên máy cục bộ (máy đang ghi); <strong>bản 2</strong> trên một <em><mark class="kw">rack</mark> khác</em>; <strong>bản 3</strong> cùng rack với bản 2 (khác máy). ⇒ Hỏng cả một rack vẫn còn dữ liệu, mà không tốn quá nhiều băng thông liên rack.</li>
   </ol>
   <figure class="fig">
     <svg viewBox="0 0 620 200" role="img" aria-label="Kiến trúc HDFS">
@@ -159,7 +159,7 @@ Nhiệt độ năm 2007 nằm ở hai mapper: mapper 1 có 100, 90; mapper 2 có
 <li><strong>Sửa:</strong> mang theo cặp &lt;tổng, số lượng&gt;: mapper 1 → &lt;100+90, 2&gt; = &lt;190, 2&gt;; mapper 2 → &lt;80, 1&gt;. Reducer cộng từng thành phần: tổng 190+80 = 270, số lượng 2+1 = 3 ⇒ 270/3 = <strong>90</strong> ✔. Cộng tổng và cộng đếm đều là phép distributive nên combiner chạy bao nhiêu lần cũng đúng.</li>
 </ol>
 <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> 87,5 ≠ 90 ⇒ dùng sai combiner làm sai kết quả. Cặp ⟨tổng, đếm⟩ vừa cho kết quả đúng vừa giữ được lợi ích giảm dữ liệu truyền qua mạng.</p><!--/m--></div>
-  <h3>In-mapper combining</h3>
+  <h3><mark class="kw">In-mapper combining</mark></h3>
   <p>Thay vì dùng combiner riêng, mapper tự giữ một bảng băm (từ → số đếm) <em>qua nhiều lần gọi map</em> và chỉ phát ra kết quả ở cuối. <strong>Ưu:</strong> nhanh hơn (không tạo/ghi rồi đọc lại các cặp trung gian). <strong>Nhược:</strong> phải tự quản lý bộ nhớ (bảng băm có thể quá lớn), dễ có lỗi phụ thuộc thứ tự.</p>
   <div class="callout warn"><span class="ct">⚠️ Lưu ý cài đặt</span>Đừng tạo object không cần thiết (tạo object và thu gom rác đều tốn); đừng buffer quá nhiều object (heap giới hạn trên máy thường – chạy được với dữ liệu nhỏ nhưng không scale).</div>
 </section>
@@ -172,7 +172,7 @@ Nhiệt độ năm 2007 nằm ở hai mapper: mapper 1 có 100, 90; mapper 2 có
 <pre><code>map:    for t in tuples: emit(year(t), temp(t))     # (2007,100), (2007,90), ...
 reduce: emit(year, max(values))                     # combiner = reducer</code></pre>
   <p>Shuffle: 2005 → [90]; 2006 → [100, 80]; 2007 → [100, 80] (sau combiner). Kết quả: (2005,90), (2006,100), (2007,100).</p>
-  <h3>5.2. Sắp xếp từ theo tần suất / Top-K</h3>
+  <h3>5.2. Sắp xếp từ theo tần suất / <mark class="kw">Top-K</mark></h3>
   <ul>
     <li>Sắp xếp trong reducer chỉ đúng <em>trong</em> reducer đó. Có nhiều reducer ⇒ <strong>2 vòng MapReduce</strong>: vòng 1 đếm từ; vòng 2 đảo cặp thành (count, word) để framework <em>sắp xếp theo khoá</em> trong pha shuffle/sort.</li>
     <li>Top-K hiệu quả hơn: mỗi reducer ở vòng 1 chỉ xuất <strong>top-K cục bộ</strong>. Đúng vì top-K toàn cục chắc chắn nằm trong top-K cục bộ của reducer chứa nó.</li>
@@ -180,7 +180,7 @@ reduce: emit(year, max(values))                     # combiner = reducer</code><
   <h3>5.3. Phân phối độ dài từ</h3>
 <pre><code>map:    for w in words(doc): emit(len(w), w)
 reduce: emit(length, size_of(values))</code></pre>
-  <h3>5.4. Chỉ mục ngược + PageRank</h3>
+  <h3>5.4. <mark class="kw">Chỉ mục ngược</mark> + PageRank</h3>
 <pre><code>map(page_id, &lt;text, rank&gt;): for w in text: emit(w, &lt;page_id, rank&gt;)
 reduce(w, pages):           emit(w, sort(pages, by rank, giảm dần))</code></pre>
   <h3>5.5. Bạn chung (common friends)</h3>
@@ -208,17 +208,17 @@ reduce(w, pages):           emit(w, sort(pages, by rank, giảm dần))</code></
   <h2>7. Apache Spark</h2>
   <p class="note-out">📎 <em>Mục này có trong slide bài giảng nhưng <strong>không có trong PDF ôn tập</strong> – ưu tiên thấp hơn (xem <a href="../gioi-han-thi.html">Giới hạn thi</a>).</em></p>
   <ul>
-    <li>Chương trình = chuỗi <strong>transformation</strong> và <strong>action</strong> xếp thành đồ thị có hướng không chu trình (<strong>DAG</strong>) tuỳ ý – không bị ép vào khuôn 2 bước map/reduce.</li>
+    <li>Chương trình = chuỗi <strong><mark class="kw">transformation</mark></strong> và <strong><mark class="kw">action</mark></strong> xếp thành đồ thị có hướng không chu trình (<strong><mark class="kw">DAG</mark></strong>) tuỳ ý – không bị ép vào khuôn 2 bước map/reduce.</li>
     <li><strong>Giữ kết quả trung gian trong bộ nhớ (RAM)</strong> ⇒ nhanh hơn nhiều, nhất là thuật toán lặp.</li>
     <li>Hệ sinh thái: Spark Core + Spark SQL, Spark Streaming, MLlib (học máy), GraphX (đồ thị); ngôn ngữ Scala, Python, Java, R.</li>
     <li>Số liệu: sắp xếp 100 TB – Hadoop 2100 máy, 72 phút (2013); Spark 207 máy, 23 phút (2014). WordCount: 3 dòng Spark so với 50+ dòng Java MapReduce.</li>
   </ul>
   <h3>Kiến trúc</h3>
   <ol class="steps">
-    <li><strong>Driver program</strong> (chương trình chính của bạn) tạo <code>SparkContext</code> – “trái tim” điều phối mọi thứ.</li>
-    <li>SparkContext kết nối <strong>cluster manager</strong>, nơi cấp phát worker node.</li>
-    <li>Mỗi worker chạy một hay nhiều <strong>executor</strong> (mỗi executor là một tiến trình JVM), executor kết nối ngược về driver.</li>
-    <li>Driver biến chương trình thành các <strong>task</strong> và gửi cho executor. Executor chạy task và <strong>giữ cache dữ liệu</strong> trong RAM; executor sống suốt thời gian ứng dụng ⇒ khởi động task rất nhanh (khác MapReduce mỗi task là một tiến trình mới).</li>
+    <li><strong><mark class="kw">Driver</mark> program</strong> (chương trình chính của bạn) tạo <code>SparkContext</code> – “trái tim” điều phối mọi thứ.</li>
+    <li>SparkContext kết nối <strong><mark class="kw">cluster manager</mark></strong>, nơi cấp phát worker node.</li>
+    <li>Mỗi worker chạy một hay nhiều <strong><mark class="kw">executor</mark></strong> (mỗi executor là một tiến trình JVM), executor kết nối ngược về driver.</li>
+    <li>Driver biến chương trình thành các <strong>task</strong> và gửi cho executor. Executor chạy task và <strong>giữ <mark class="kw">cache</mark> dữ liệu</strong> trong RAM; executor sống suốt thời gian ứng dụng ⇒ khởi động task rất nhanh (khác MapReduce mỗi task là một tiến trình mới).</li>
   </ol>
   <h3>RDD – Resilient Distributed Dataset</h3>
   <p>Hãy hình dung RDD như một “bảng” khổng lồ được chia thành nhiều <em>phần (partition)</em> nằm trên nhiều máy. Tạo RDD từ: file HDFS/S3/HBase/Cassandra, nguồn streaming, song song hoá một collection, hoặc <em>kết quả của transformation khác</em>.</p>
@@ -244,7 +244,7 @@ messages.cache()                                         # đánh dấu: giữ t
 messages.filter(lambda s: "mysql" in s).count()          # ACTION 1
 messages.filter(lambda s: "php" in s).count()            # ACTION 2</code></pre>
 <ol class="steps">
-<li><strong>Ba dòng đầu (transformation):</strong> Spark chỉ ghi lại “công thức” – lineage: messages = textFile → filter(ERROR) → map(lấy cột 3). Chưa đọc byte nào từ HDFS (lazy evaluation).</li>
+<li><strong>Ba dòng đầu (transformation):</strong> Spark chỉ ghi lại “công thức” – <mark class="kw">lineage</mark>: messages = textFile → filter(ERROR) → map(lấy cột 3). Chưa đọc byte nào từ HDFS (<mark class="kw">lazy evaluation</mark>).</li>
 <li><strong><code>cache()</code>:</strong> chỉ đánh dấu “khi nào tính ra messages thì giữ trong RAM”, cũng chưa chạy.</li>
 <li><strong>Action 1 (<code>count()</code> đầu tiên):</strong> driver chia công việc thành task gửi tới các worker. Mỗi worker đọc block HDFS nằm trên máy mình → lọc dòng bắt đầu bằng ERROR → tách lấy cột thứ 3 → <em>lưu partition messages vào cache</em> → lọc “mysql” → đếm → gửi con số về driver; driver cộng lại.</li>
 <li><strong>Action 2:</strong> messages đã nằm trong RAM nên worker bỏ qua đọc HDFS, filter, map; chỉ lọc “php” và đếm ⇒ rất nhanh (ví dụ bài giảng: Wikipedia 60 GB truy vấn 0,5 s từ RAM so với 20 s từ đĩa).</li>
