@@ -271,17 +271,15 @@ $$\hat r_{1,5} = \frac{\sum_j s_{1j}\, r_{j,5}}{\sum_j s_{1j}} = \frac{0{,}41\cd
     <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> (a) 3,96; (b) RMSE ≈ 0,81; (c) ρ = 0,8 – hai cách xếp hạng khá giống nhau; (d) w ≈ 3,32.</p><!--/m--></div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Ứng dụng Recommendation System" data-tag="Ứng dụng"><div class="stem">Thầy “chắc chắn sẽ cho cái ứng dụng này” [B5 00:00]. Chọn một ứng dụng (ví dụ cá nhân hoá học tập – Personalized Learning [B1 12:43]). Xác định user, item, rating; chọn content-based hay collaborative filtering (hoặc kết hợp); xử lý cold start.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu ứng dụng chắc chắn có [B5 00:00]: mô hình hoá (user, item, rating) → chọn phương pháp có lý do → cold start → đánh giá.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Content-based: giải thích được, gợi ý được item mới, nhưng dễ “bó hẹp” (overspecialization). CF: không cần đặc trưng nhưng bị cold start, first rater, ma trận thưa. Hybrid kết hợp hai cách.</p></div><!--/g-->
-      <p><strong>Khung trả lời 4 ý:</strong> (1) user – item – rating; (2) chọn phương pháp + lý do; (3) cách tính cụ thể; (4) cold start.</p>
-<p><strong>Bước 1 – Mô hình hoá (Personalized Learning [B1 12:43]).</strong> User = sinh viên; item = bài học/bài tập; rating = điểm bài tập (explicit) hoặc mức hoàn thành, thời gian làm, số lần làm lại (implicit). Utility matrix sinh viên × bài rất thưa (mỗi SV làm một phần nhỏ).</p>
-<p><strong>Bước 2 – Chọn phương pháp: kết hợp (hybrid).</strong></p>
-<ul><li><em>Collaborative filtering</em>: tìm sinh viên có kết quả giống nhau (Pearson/centered cosine trên điểm) ⇒ gợi ý bài mà nhóm tương tự làm tốt và có ích; hoặc item-item: bài tương tự bài SV làm tốt (item-item thường ổn định hơn vì số bài ít thay đổi). Không cần mô tả nội dung bài.</li>
-<li><em>Content-based</em>: mỗi bài có đặc trưng (chủ đề, độ khó, kỹ năng), profile SV = trung bình có trọng số đặc trưng các bài SV làm tốt ⇒ gợi ý bài có cosine cao; ưu điểm giải thích được (“vì bạn làm tốt chủ đề X”).</li></ul>
-<p><strong>Bước 3 – Cold start.</strong></p>
-<ul><li>SV mới chưa có lịch sử: cho làm bài kiểm tra đầu vào, dùng thông tin ngành/khoá (content-based/demographic) để có profile ban đầu.</li>
-<li>Bài mới chưa ai làm: CF không gợi ý được ⇒ dùng đặc trưng nội dung (chủ đề, độ khó) để đưa vào gợi ý.</li></ul>
-<p><strong>Bước 4 – Đánh giá.</strong> RMSE trên điểm dự đoán, hoặc precision@k (bài gợi ý có được làm/hoàn thành không), và mức cải thiện kết quả học tập.</p>
-    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ý ăn điểm: ma trận thưa, so sánh hai phương pháp, cold start và cách xử lý.</p><!--/m--></div></div><!--/app-ex-->
+  <!--app-ex--><div class="ex" data-title="Ứng dụng Recommendation System" data-tag="Ứng dụng"><div class="stem">Thầy “chắc chắn sẽ cho cái ứng dụng này” [B5 00:00]. Chọn một ứng dụng (ví dụ cá nhân hoá học tập – Personalized Learning [B1 12:43]). Xác định user, item, rating; chọn content-based hay collaborative filtering (hoặc kết hợp); xử lý cold start.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Bốn ý: (1) user – item – rating; (2) chọn phương pháp và lý do; (3) cách tính cụ thể; (4) cold start.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Content-based: TF-IDF + cosine(profile, item); CF: trung bình có trọng số độ tương tự; hybrid cho cold start.</p></div><!--/g-->
+<p><strong>Ứng dụng: gợi ý việc làm trên trang tuyển dụng.</strong></p>
+<p><strong>Bước 1 – Mô hình hoá.</strong> User = ứng viên; item = tin tuyển dụng; rating ngầm (implicit): xem tin, lưu tin, nộp hồ sơ, được mời phỏng vấn (mỗi mức một điểm). Ma trận ứng viên × tin tuyển dụng rất thưa, và tin tuyển dụng chỉ sống vài tuần rồi hết hạn.</p>
+<p><strong>Bước 2 – Chọn phương pháp: kết hợp (hybrid), lấy content-based làm chính.</strong></p>
+<ul><li><em>Content-based:</em> mỗi tin là vector TF-IDF trên kỹ năng, chức danh, địa điểm (kỹ năng hiếm như “Kafka” có IDF cao nên trọng số lớn). Hồ sơ ứng viên là vector từ CV cộng trung bình vector các tin đã nộp. Gợi ý tin có cosine cao với hồ sơ. Lý do chọn làm chính: tin mới đăng chưa ai tương tác nhưng vẫn gợi ý được ngay.</li>
+<li><em>Collaborative filtering item-item:</em> hai tin giống nhau nếu thường được cùng nhóm ứng viên nộp. Bổ sung các gợi ý mà nội dung không thấy được (người nộp vị trí “phân tích dữ liệu” thường cũng nộp “kỹ sư dữ liệu”).</li></ul>
+<p><strong>Bước 3 – Cold start.</strong> Ứng viên mới: đọc CV để lập hồ sơ ban đầu, hỏi thêm ngành và mức lương mong muốn. Tin mới: content-based theo mô tả công việc. Nhà tuyển dụng mới: dùng thông tin ngành nghề của công ty.</p>
+<p><strong>Bước 4 – Đánh giá.</strong> Tỉ lệ ứng viên nộp hồ sơ vào tin được gợi ý (precision@k), tỉ lệ được mời phỏng vấn; nếu có điểm chấm thì dùng RMSE.</p>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ý ăn điểm: xác định đúng user/item/rating, chọn phương pháp có lý do gắn với đặc điểm dữ liệu, và có cách xử lý cold start.</p><!--/m--></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

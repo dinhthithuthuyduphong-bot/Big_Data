@@ -233,21 +233,19 @@ P(bit = 0) $= e^{-1/8} \approx 0{,}8825$ ⇒ P(bit = 1) $= 1 - 0{,}8825 =$ <stro
     <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ý ăn điểm: đủ tầng, phân vai edge/fog/cloud, và chọn delivery semantics có lý do (bật bơm hai lần hay không bật đều gây hại).</p><!--/m--></div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Ứng dụng Bloom filter (không dùng ví dụ spam)" data-tag="Ứng dụng"><div class="stem">Thầy sẽ hỏi ứng dụng Bloom filter và đánh giá hiệu quả; dùng lại ví dụ spam mail sẽ <strong>không có điểm</strong> [B5 13:30]. Hãy cho một ứng dụng, mô tả cách làm, ưu điểm và hạn chế.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu ứng dụng: thầy không chấm ví dụ spam [B5 13:30]. Trình bày bài toán membership → cách làm Bloom → hiệu quả (có số) → hạn chế.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Bộ nhớ n bit cho m phần tử; FP $\approx (1-e^{-km/n})^k$; không có false negative; kiểm tra O(k), không phụ thuộc m.</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Ví dụ danh sách đen ngân hàng của thầy [B5 14:40].</p></div><!--/g-->
-      <p><strong>Lưu ý đề:</strong> ví dụ spam mail <strong>không được điểm</strong> [B5 13:30] – phải chọn ứng dụng khác và nói được hiệu quả.</p>
-<p><strong>Bước 1 – Chọn ứng dụng (ví dụ của thầy): blacklist nợ xấu chia sẻ giữa các ngân hàng</strong> theo số CCCD [B5 14:40]. Mỗi ngân hàng muốn biết khách có nợ xấu ở ngân hàng khác không, nhưng không được gửi danh sách khách hàng cho nhau.</p>
+  <!--app-ex--><div class="ex" data-title="Ứng dụng Bloom filter (không dùng ví dụ spam)" data-tag="Ứng dụng"><div class="stem">Thầy sẽ hỏi ứng dụng Bloom filter và đánh giá hiệu quả; dùng lại ví dụ spam mail sẽ <strong>không có điểm</strong> [B5 13:30]. Hãy cho một ứng dụng, mô tả cách làm, ưu điểm và hạn chế.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu ứng dụng: không dùng ví dụ spam [B5 13:30]. Trình bày bài toán membership (tập S) → cách làm → hiệu quả có số → hạn chế.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> FP $\approx (1-e^{-km/n})^k$; k tốt nhất $\approx \frac nm\ln 2$; không có false negative.</p></div><!--/g-->
+<p><strong>Bước 1 – Chọn ứng dụng: chặn mật khẩu đã bị lộ.</strong> Khi người dùng đặt mật khẩu mới, hệ thống phải từ chối nếu mật khẩu đó nằm trong danh sách m = 500 triệu mật khẩu đã bị lộ từ các vụ rò rỉ dữ liệu. Tra cơ sở dữ liệu lớn như vậy mỗi lần gõ thì chậm, và không nên lưu danh sách mật khẩu gốc trên máy chủ đăng nhập.</p>
 <p><strong>Bước 2 – Cách làm.</strong></p>
-<ul><li>Khởi tạo mảng n bit = 0, chọn k hàm băm.</li>
-<li><em>Thêm</em>: với mỗi CCCD nợ xấu (m người), tính k giá trị băm và bật k bit tương ứng lên 1.</li>
-<li>Chỉ chia sẻ <em>mảng bit</em> giữa các ngân hàng.</li>
-<li><em>Kiểm tra</em> khách mới: băm CCCD ra k vị trí; nếu có bit = 0 ⇒ <strong>chắc chắn không</strong> trong blacklist; nếu cả k bit = 1 ⇒ “có thể có” ⇒ yêu cầu thẩm định kỹ.</li></ul>
+<ul><li>Tạo mảng n bit toàn 0, chọn k hàm băm.</li>
+<li><em>Thêm:</em> với mỗi mật khẩu trong danh sách, tính k giá trị băm, bật k bit tương ứng lên 1. Máy chủ đăng nhập chỉ giữ mảng bit.</li>
+<li><em>Kiểm tra:</em> băm mật khẩu người dùng đặt ra k vị trí. Có bit bằng 0 ⇒ chắc chắn chưa bị lộ, chấp nhận; cả k bit bằng 1 ⇒ có thể đã bị lộ ⇒ yêu cầu chọn mật khẩu khác.</li></ul>
 <p><strong>Bước 3 – Đánh giá hiệu quả.</strong></p>
-<ul><li>Bộ nhớ: ví dụ m = 10 triệu người, n = 100 triệu bit ≈ 12,5 MB (so với lưu chuỗi CCCD ~120 MB+).</li>
-<li>Tỉ lệ dương tính giả $\approx (1-e^{-km/n})^k$; với n/m = 10, k = 7 (≈ $\frac{n}{m}\ln2$): $(1-e^{-0{,}7})^7 \approx 0{,}8\%$.</li>
-<li>Kiểm tra O(k) – hằng số, không phụ thuộc kích thước danh sách.</li></ul>
-<p><strong>Bước 4 – Ưu / nhược.</strong> Ưu: nhanh, nhỏ, <em>không có false negative</em> (người nợ xấu không lọt), chia sẻ không lộ dữ liệu gốc. Nhược: có false positive (khách tốt bị nghi – xử lý bằng kiểm tra lại); không xoá được phần tử (khi khách trả hết nợ) trừ khi dùng counting Bloom filter tốn bộ nhớ hơn [B5 16:12]; giảm FP bằng tăng n, chọn k phù hợp.</p>
-<p class="muted">Ứng dụng khác (gợi ý của người soạn): crawler kiểm tra URL đã thăm; kiểm tra username đã tồn tại; trình duyệt chặn URL độc hại; whitelist thành viên đã đóng phí.</p>
-    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Chia sẻ được danh sách mà không lộ CCCD, tra cứu tức thì; FP được xử lý bằng bước kiểm tra lại.</p><!--/m--></div></div><!--/app-ex-->
+<ul><li>Bộ nhớ: chọn n = 7 tỷ bit ≈ 875 MB (14 bit cho mỗi mật khẩu), vừa bộ nhớ một máy chủ; lưu 500 triệu chuỗi mật khẩu thì tốn nhiều GB.</li>
+<li>k ≈ 14 × ln 2 ≈ 9,7 ⇒ chọn k = 10: FP ≈ $(1-e^{-10/14})^{10} \approx 0{,}12\%$ – cứ khoảng 800 mật khẩu tốt chỉ có 1 bị từ chối nhầm.</li>
+<li>Kiểm tra O(k), không phụ thuộc kích thước danh sách; mảng bit không chứa mật khẩu gốc.</li>
+<li>Không có false negative ⇒ mật khẩu đã lộ không bao giờ lọt qua.</li></ul>
+<p><strong>Bước 4 – Hạn chế.</strong> Có false positive: một số mật khẩu tốt bị từ chối – chấp nhận được vì người dùng chỉ cần chọn mật khẩu khác; giảm bằng tăng n. Không xoá được phần tử (đặt bit về 0 ảnh hưởng mật khẩu khác) – nhưng bài toán này hầu như không cần xoá; khi có vụ rò rỉ mới chỉ việc thêm vào.</p>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Bloom filter hợp với bài toán “có trong danh sách lớn không?” khi chấp nhận được báo nhầm theo một chiều; phải nêu được con số bộ nhớ và tỉ lệ báo nhầm.</p><!--/m--></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

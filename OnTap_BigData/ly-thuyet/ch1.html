@@ -217,16 +217,16 @@
 <p class="tip">🎯 <strong>Ý ăn điểm:</strong> Dữ liệu cụ thể (nguồn, quy mô) · vì sao là dữ liệu lớn · kỹ thuật gọi đúng tên · lợi ích có thể đo · hạn chế (riêng tư, nhãn ít).</p>
 </div>
 
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Smart City: giao thông <em>(gợi ý của người soạn, lĩnh vực trong PDF tr.8)</em></span>
-<p class="q"><strong>Đề:</strong> Nêu một ứng dụng của dữ liệu lớn trong thành phố thông minh (giao thông).</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Logistics: điều phối giao hàng chặng cuối</span>
+<p class="q"><strong>Đề:</strong> Nêu một ứng dụng của dữ liệu lớn trong giao thông – vận tải, phân tích các V và đề xuất kỹ thuật.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Thành phố muốn phát hiện ùn tắc sớm, điều khiển đèn tín hiệu thích ứng theo lưu lượng xe và gợi ý tuyến đường cho người dân.</li>
-<li><strong>Vì sao là dữ liệu lớn.</strong> Volume: 1 triệu cảm biến, mỗi cảm biến gửi 200 byte mỗi giây, tức khoảng 10⁶ × 200 × 86 400 ≈ 17 TB mỗi ngày. Velocity: dữ liệu đến liên tục và cần quyết định trong vài giây. Variety: ngoài cảm biến còn có camera và bài đăng mạng xã hội về tình hình giao thông. Veracity: cảm biến có thể hỏng, gửi số liệu sai.</li>
-<li><strong>Giải pháp.</strong> Dữ liệu cảm biến đi qua Kafka vào Spark Streaming để tính mật độ xe trên từng đoạn đường theo cửa sổ 5 phút. Dùng reservoir sampling để giữ một mẫu đại diện có kích thước cố định cho lưu trữ lâu dài. Dùng K-means phân cụm toạ độ các điểm đang ùn tắc để tìm các điểm nóng. Kết quả hiển thị trên dashboard bản đồ nhiệt, tổng hợp theo mức chi tiết (LOD): nhìn toàn thành phố thì theo quận, phóng to mới xem từng tuyến đường.</li>
-<li><strong>Vì sao hiệu quả.</strong> Hệ thống ra quyết định trong vài giây. Lượng dữ liệu khổng lồ được tóm tắt thành vài cụm điểm nóng, giúp người quản lý hành động ngay: phân luồng, chỉnh đèn.</li>
-<li><strong>Hạn chế.</strong> Chi phí đầu tư hạ tầng cảm biến lớn, dữ liệu nhiễu, và vấn đề quyền riêng tư với camera, GPS.</li>
+<li><strong>Bài toán.</strong> Công ty giao hàng có 2 triệu đơn mỗi ngày và 30 000 người giao hàng. Cần báo cho khách thời gian dự kiến nhận hàng chính xác, phát hiện đơn có nguy cơ trễ, và thống kê để chia lại khu vực phụ trách.</li>
+<li><strong>Vì sao là dữ liệu lớn.</strong> Velocity: mỗi người giao hàng gửi vị trí 10 giây một lần, 30 000 người làm 12 giờ ⇒ khoảng 30 000 × 4 320 ≈ 1,3·10⁸ vị trí mỗi ngày, và thời gian dự kiến phải cập nhật liên tục. Volume: thêm 2 triệu đơn, ảnh xác nhận giao, lưu nhiều năm. Variety: toạ độ GPS, địa chỉ do khách tự gõ, ảnh, đánh giá dạng văn bản. Veracity: địa chỉ viết sai hoặc mỗi người viết một kiểu, GPS bị lệch trong hẻm nhỏ.</li>
+<li><strong>Giải pháp.</strong> Vị trí và trạng thái đơn đi qua Kafka vào Spark Streaming; tính tốc độ di chuyển trung bình theo từng khu trong cửa sổ trượt 5 phút để cập nhật thời gian dự kiến, đơn nào vượt hạn thì báo trước cho khách. Để xử lý địa chỉ không chuẩn: biến mỗi địa chỉ thành tập shingle ký tự, dùng MinHash và LSH gom các cách viết khác nhau của cùng một địa chỉ mà không phải so mọi cặp. Mỗi đêm chạy MapReduce tính thời gian giao trung bình theo phường và theo khung giờ. Kết quả đưa lên dashboard tổng hợp theo mức chi tiết: thành phố → quận → phường.</li>
+<li><strong>Vì sao hiệu quả.</strong> Thời gian dự kiến dựa trên tình hình thật vài phút gần nhất thay vì con số cố định. LSH tránh phải so hàng nghìn tỷ cặp địa chỉ. MapReduce xử lý dữ liệu nhiều năm song song trên nhiều máy.</li>
+<li><strong>Hạn chế.</strong> Phụ thuộc chất lượng GPS và kết nối của điện thoại người giao hàng; dữ liệu vị trí liên tục là dữ liệu nhạy cảm, cần bảo vệ quyền riêng tư.</li>
 </ol>
-<p class="tip">🎯 <strong>Ý ăn điểm:</strong> có con số ước lượng Volume · mỗi nhu cầu ghép với một kỹ thuật cụ thể của môn và giải thích vì sao.</p>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> Các V gắn với chi tiết bài toán · mỗi nhu cầu ghép một kỹ thuật đã học và nói vì sao · có con số · hạn chế.</p>
 </div>
 <!--/exam-apps-->
 </section><!--/apps-->

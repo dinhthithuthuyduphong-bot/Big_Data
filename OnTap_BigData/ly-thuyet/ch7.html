@@ -277,14 +277,14 @@
 <p class="tip">🎯 <strong>Ý ăn điểm:</strong> User/item/rating + ma trận thưa · collaborative filtering và content-based, mỗi cách 1 ưu/nhược · có một phép tính dự đoán · cold start và cách xử lý.</p>
 </div>
 
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Gợi ý bài hát cho dịch vụ nghe nhạc</span>
-<p class="q"><strong>Đề:</strong> Thiết kế hệ gợi ý bài hát cho một dịch vụ nghe nhạc trực tuyến.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Gợi ý món ăn trên ứng dụng giao đồ ăn</span>
+<p class="q"><strong>Đề:</strong> Thiết kế hệ gợi ý món ăn cho một ứng dụng giao đồ ăn.</p>
 <ol class="steps">
-<li><strong>Mô hình hoá.</strong> User là người nghe, item là bài hát. Người nghe ít khi chấm sao, nên dùng phản hồi ngầm (implicit): nghe hết bài, nghe lại, thêm vào playlist là tín hiệu thích; bỏ qua sau vài giây là tín hiệu không thích. Ma trận hàng chục triệu người nghe × hàng triệu bài hát rất thưa.</li>
-<li><strong>Chọn item-item collaborative filtering.</strong> Hai bài hát giống nhau nếu thường được cùng một nhóm người nghe thích. Dự đoán mức thích của người nghe với bài chưa nghe dựa trên k bài giống nhất mà họ đã nghe. Chọn item-item vì một người nghe có nhiều gu khác nhau (sáng nghe nhạc nhẹ, tối nghe rock) nên so người với người kém ổn định; còn độ giống giữa bài hát ít thay đổi, tính trước offline được.</li>
-<li><strong>Thêm ước lượng nền (baseline).</strong> Dự đoán r̂ = μ + b_x + b_i + phần hiệu chỉnh từ các bài giống. μ là mức thích trung bình toàn hệ thống, b_x là độ lệch của người nghe, b_i là độ lệch của bài hát. Ví dụ μ = 3,5; người nghe này thường chấm thấp hơn trung bình 0,4; bài hát đang được ưa chuộng hơn trung bình 0,6, thì ước lượng nền là 3,5 − 0,4 + 0,6 = 3,7.</li>
-<li><strong>Hiệu quả.</strong> Độ giống giữa bài hát tính trước nên lúc người dùng mở ứng dụng chỉ cần tra bảng, đáp ứng theo thời gian thực. Gợi ý đúng gu giúp người dùng nghe lâu hơn.</li>
-<li><strong>Hạn chế và khắc phục.</strong> Bài hát mới phát hành chưa có ai nghe (cold start), xử lý bằng content-based theo thể loại, nghệ sĩ. Dễ chỉ gợi ý bài nổi tiếng (popularity bias), nên trộn thêm bài ít người biết. Phản hồi ngầm nhiễu: nghe hết bài có thể chỉ vì quên tắt.</li>
+<li><strong>Mô hình hoá.</strong> User là khách hàng, item là món ăn của từng quán. Rating gồm số sao sau khi nhận món (explicit) và hành vi đặt lại món, thêm vào yêu thích (implicit). Ma trận hàng triệu khách × hàng trăm nghìn món rất thưa.</li>
+<li><strong>Chọn item-item collaborative filtering.</strong> Hai món giống nhau nếu thường được cùng nhóm khách đặt và chấm cao. Dự đoán mức thích của khách với món chưa đặt dựa trên k món giống nhất mà khách đã chấm. Chọn item-item vì một khách có nhiều nhu cầu khác nhau (bữa trưa văn phòng, đồ ăn vặt buổi tối), so người với người kém ổn định; còn độ giống giữa các món ít thay đổi, tính trước được.</li>
+<li><strong>Thêm ước lượng nền (baseline).</strong> Dự đoán r̂ = μ + b_x + b_i + phần hiệu chỉnh từ các món giống. Ví dụ μ = 4,1; khách này thường chấm thấp hơn trung bình 0,3; món đang được ưa chuộng hơn trung bình 0,2, thì ước lượng nền là 4,1 − 0,3 + 0,2 = 4,0.</li>
+<li><strong>Hiệu quả.</strong> Độ giống giữa các món tính trước theo lô, lúc khách mở ứng dụng chỉ tra bảng nên trả kết quả tức thì; lọc thêm theo khoảng cách tới quán để món gợi ý giao được.</li>
+<li><strong>Hạn chế và khắc phục.</strong> Món và quán mới chưa có đơn (cold start): dùng content-based theo loại món, giá, nguyên liệu. Dễ chỉ gợi ý món bán chạy (popularity bias): trộn thêm quán mới. Sở thích thay đổi theo giờ trong ngày, nên tách mô hình theo bữa.</li>
 </ol>
 <p class="tip">🎯 <strong>Ý ăn điểm:</strong> Implicit feedback · vì sao chọn item-item · baseline μ + b_x + b_i có số · nhược điểm và cách khắc phục.</p>
 </div>

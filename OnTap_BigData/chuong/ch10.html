@@ -215,23 +215,23 @@ P(một bit vẫn = 0) = $e^{-0{,}2} = 0{,}8187$ ⇒ P(bit = 1) = 0,1813. False 
     <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ý ăn điểm là mỗi lựa chọn đều có lý do gắn với quy mô 50 triệu người dùng.</p><!--/m--></div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Trực quan hoá dữ liệu lớn" data-tag="Ứng dụng"><div class="stem">Câu chắc chắn có [B7 02:50]: trực quan hoá dữ liệu nhỏ và dữ liệu lớn khác nhau chỗ nào? Cho ví dụ một dashboard dữ liệu lớn và các kỹ thuật dùng trong đó.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu chắc chắn có [B7 02:50]: nêu khác biệt (dữ liệu thô vs đã xử lý, tĩnh vs tương tác, giới hạn pixel), rồi cho một dashboard ví dụ có gọi tên kỹ thuật.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> 6 kỹ thuật [PDF tr.99].</p></div><!--/g-->
-      <p><strong>Bước 1 – So sánh dữ liệu nhỏ và dữ liệu lớn [B7 02:50].</strong></p>
+  <!--app-ex--><div class="ex" data-title="Trực quan hoá dữ liệu lớn" data-tag="Ứng dụng"><div class="stem">Câu chắc chắn có [B7 02:50]: trực quan hoá dữ liệu nhỏ và dữ liệu lớn khác nhau chỗ nào? Cho ví dụ một dashboard dữ liệu lớn và các kỹ thuật dùng trong đó.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu chắc chắn có [B7 02:50]: nêu khác biệt (dữ liệu vẽ, số bản ghi so với pixel, cách xem, hiệu năng), rồi một dashboard ví dụ, mỗi phần gắn một kỹ thuật.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> 6 kỹ thuật [PDF tr.99]: pixel-oriented, aggregation &amp; LOD, distortion, clutter reduction, query-based, GPU.</p></div><!--/g-->
+<p><strong>Bước 1 – So sánh dữ liệu nhỏ và dữ liệu lớn.</strong></p>
 <div class="table-wrap"><table>
 <tr><th>Khía cạnh</th><th>Dữ liệu nhỏ</th><th>Dữ liệu lớn</th></tr>
-<tr><td>Dữ liệu được vẽ</td><td>Dữ liệu thô, vẽ trực tiếp</td><td>Dữ liệu <strong>đã xử lý/tổng hợp</strong> (aggregation, sampling)</td></tr>
-<tr><td>Số bản ghi so với pixel</td><td>Ít hơn – mỗi điểm thấy được</td><td>Nhiều hơn số pixel ⇒ chồng chéo, rối ⇒ cần <strong>giảm rối</strong></td></tr>
-<tr><td>Cách xem</td><td>Một hình tĩnh đủ</td><td>Phải <strong>tương tác</strong> và <strong>query</strong> (lọc, phóng to, level of detail)</td></tr>
-<tr><td>Hiệu năng</td><td>Không đáng kể</td><td>Cần tốc độ: tính trước, render GPU</td></tr>
+<tr><td>Vẽ cái gì</td><td>Vẽ thẳng dữ liệu thô</td><td>Vẽ dữ liệu đã xử lý, tổng hợp, lấy mẫu</td></tr>
+<tr><td>Số bản ghi so với pixel</td><td>Ít hơn – thấy từng điểm</td><td>Gấp nhiều lần ⇒ chồng lấn, rối ⇒ phải giảm rối</td></tr>
+<tr><td>Cách xem</td><td>Một hình tĩnh là đủ</td><td>Tương tác, truy vấn, phóng to theo mức chi tiết</td></tr>
+<tr><td>Hiệu năng</td><td>Không đáng kể</td><td>Phải tính trước, render song song (GPU)</td></tr>
 </table></div>
-<p><strong>Bước 2 – Ví dụ dashboard dữ liệu lớn: giao thông thành phố.</strong></p>
-<ul><li>Bản đồ nhiệt mật độ/tốc độ theo khu ⇒ <em>aggregation</em> (tổng hợp theo ô lưới).</li>
-<li>Phóng to quận → phường → tuyến đường mới tải chi tiết ⇒ <em>level of detail</em>.</li>
-<li>Chọn khung giờ, tuyến, loại phương tiện ⇒ <em>query-based / tương tác</em>.</li>
-<li>Luồng di chuyển giữa các khu gom thành bó ⇒ <em>edge bundling</em> (clutter reduction).</li>
-<li>Render hàng triệu điểm mượt ⇒ <em>GPU</em> [PDF tr.99].</li></ul>
-<p><strong>Kết luận.</strong> Ý chính cần nêu được: dữ liệu lớn không vẽ thô mà vẽ dữ liệu đã xử lý, và phải có tương tác/truy vấn.</p>
-    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Hai ý bắt buộc: không vẽ dữ liệu thô; phải có tương tác/query.</p><!--/m--></div></div><!--/app-ex-->
+<p><strong>Bước 2 – Ví dụ: dashboard giám sát trung tâm dữ liệu.</strong> 50 000 máy chủ, mỗi máy gửi 200 chỉ số (CPU, bộ nhớ, nhiệt độ, lỗi…) mỗi 10 giây ⇒ 50 000 × 200 × 8 640 ≈ 8,6·10¹⁰ giá trị mỗi ngày.</p>
+<ul><li><strong>Pixel-oriented:</strong> lưới 50 000 ô, mỗi ô một máy, tô màu theo mức tải ⇒ cả trung tâm vừa một màn hình, máy nóng bất thường nổi lên ngay.</li>
+<li><strong>Aggregation &amp; LOD:</strong> mặc định xem theo phòng máy → dãy tủ → tủ; bấm vào mới tải đến từng máy và từng chỉ số.</li>
+<li><strong>Query-based:</strong> chọn “dãy B, 2 giờ qua, chỉ số nhiệt độ” thì mới truy vấn đúng phần đó.</li>
+<li><strong>Clutter reduction:</strong> chỉ hiện các máy vượt ngưỡng, gộp các cảnh báo trùng nhau.</li>
+<li><strong>GPU:</strong> cập nhật lưới 50 000 ô mỗi 10 giây vẫn mượt.</li></ul>
+<p><strong>Kết luận.</strong> Hai ý bắt buộc: dữ liệu lớn không vẽ dữ liệu thô mà vẽ dữ liệu đã xử lý; và phải có tương tác/truy vấn.</p>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Hai ý bắt buộc: không vẽ dữ liệu thô; phải có tương tác/query. Ví dụ dashboard giúp mỗi kỹ thuật có chỗ dùng cụ thể.</p><!--/m--></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

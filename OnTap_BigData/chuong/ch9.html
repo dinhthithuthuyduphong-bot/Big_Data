@@ -199,14 +199,13 @@
     <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ứng viên mới cho a là d, e – các điểm không có trong B[a] nhưng cách a hai bước.</p><!--/m--></div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Ứng dụng Personalized PageRank" data-tag="Ứng dụng"><div class="stem">Nêu ý tưởng PPR khác PageRank ở chỗ nào [B7 00:00] và cho một ứng dụng của việc tìm cụm quanh một đỉnh seed.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Hai ý: (1) PPR khác PageRank ở teleport về seed và chỉ tính quanh seed [B7 00:00]; (2) một ứng dụng tìm cụm quanh seed.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Thời gian PPR xấp xỉ ~ $1/(\varepsilon(1-\beta))$, không phụ thuộc kích thước đồ thị [PDF tr.93].</p></div><!--/g-->
-      <p><strong>Bước 1 – PageRank vs PPR [B7 00:00].</strong></p>
-<ul><li><em>PageRank</em>: teleport tới <strong>mọi</strong> node với xác suất đều; mỗi vòng power iteration xử lý mọi node, mọi cạnh ⇒ đo độ quan trọng <em>toàn cục</em>.</li>
-<li><em>Personalized PageRank</em>: teleport luôn quay về <strong>seed s</strong> ⇒ điểm đo mức “gần/liên quan” tới s. Bản xấp xỉ (push) chỉ đẩy năng lượng từ các node có $q_u/d_u \ge \varepsilon$ nên chỉ chạm vùng nhỏ quanh s ⇒ thời gian không phụ thuộc kích thước đồ thị.</li>
-<li>Từ vector PPR: sắp node giảm dần theo $r_u/d_u$, sweep tìm tiền tố có conductance nhỏ nhất ⇒ cụm cục bộ quanh s.</li></ul>
-<p><strong>Bước 2 – Ứng dụng: tìm vòng bạn bè (circles) của một người</strong> trên Facebook/Twitter (ví dụ trong slide): đỉnh = người dùng, cạnh = quan hệ bạn bè; seed = người cần tìm; cụm conductance thấp quanh seed = nhóm bạn gắn kết (cùng lớp, cùng công ty). Không cần phân cụm cả mạng tỷ người.</p>
-<p><strong>Ứng dụng khác (gợi ý):</strong> phát hiện nhóm tài khoản gian lận quanh một tài khoản đã biết là gian lận (seed); truy vết nhóm tiếp xúc gần quanh một ca bệnh; gợi ý kết bạn (node có PPR cao nhưng chưa là bạn).</p>
-    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ý ăn điểm: “PageRank dùng toàn đồ thị, PPR chỉ tính các đỉnh có năng lượng”, kèm một ứng dụng cụ thể.</p><!--/m--></div></div><!--/app-ex-->
+  <!--app-ex--><div class="ex" data-title="Ứng dụng Personalized PageRank" data-tag="Ứng dụng"><div class="stem">Nêu ý tưởng PPR khác PageRank ở chỗ nào [B7 00:00] và cho một ứng dụng của việc tìm cụm quanh một đỉnh seed.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Hai ý: PPR khác PageRank ở teleport và ở chỗ chỉ tính vùng quanh seed [B7 00:00]; một ứng dụng cụ thể có seed và ý nghĩa của cụm.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Push khi $q_u/d_u \ge \varepsilon$; sweep theo $r_u/d_u$, chọn tập có conductance $\phi$ nhỏ nhất.</p></div><!--/g-->
+<p><strong>Bước 1 – PageRank và PPR.</strong></p>
+<ul><li><strong>PageRank:</strong> teleport tới mọi đỉnh với xác suất như nhau; mỗi vòng power iteration xử lý mọi đỉnh, mọi cạnh ⇒ đo độ quan trọng <em>toàn cục</em>, chi phí theo kích thước cả đồ thị.</li>
+<li><strong>Personalized PageRank:</strong> teleport luôn quay về seed s ⇒ điểm đo mức gần gũi với s. Bản xấp xỉ dùng thao tác push, chỉ xử lý các đỉnh còn năng lượng $q_u/d_u \ge \varepsilon$; năng lượng giảm dần khi đi xa s nên chỉ chạm vùng nhỏ quanh s ⇒ thời gian không phụ thuộc kích thước đồ thị.</li>
+<li>Từ vector PPR: sắp đỉnh giảm dần theo $r_u/d_u$, sweep các tập tiền tố, chọn tập có conductance nhỏ nhất ⇒ cụm cục bộ quanh s.</li></ul>
+<p><strong>Bước 2 – Ứng dụng: gợi ý đọc tiếp cho nhà nghiên cứu.</strong> Đồ thị đồng trích dẫn: đỉnh = bài báo; hai bài nối với nhau nếu thường được cùng trích dẫn trong một bài khác. Seed = bài mà người dùng đang đọc. Chạy PPR quanh seed rồi sweep ⇒ cụm conductance thấp là nhóm bài cùng chủ đề hẹp với bài đang đọc; gợi ý các bài có điểm PPR cao nhất trong cụm. Không cần phân cụm cả kho hàng chục triệu bài, trả kết quả ngay khi người dùng mở bài.</p>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ý ăn điểm: “PageRank dùng toàn đồ thị, PPR chỉ tính các đỉnh có năng lượng quanh seed”, kèm một ứng dụng nêu rõ seed và cụm tìm được nghĩa là gì.</p><!--/m--></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

@@ -282,16 +282,16 @@ Hyperplane có pháp tuyến $r = [0{,}5; -0{,}2]$; $h_r(v) = 1$ nếu $r\cdot v
 <!--exam-apps-->
 <h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
 <p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Phát hiện đạo văn giữa các luận văn <em>(ví dụ thầy nói [B2 00:00])</em></span>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Phát hiện bài nộp lập trình sao chép nhau</span>
 <p class="q"><strong>Đề:</strong> Nêu một ứng dụng của tìm đối tượng tương tự, mô tả cách áp dụng và đánh giá hiệu quả.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Một kho có 1 triệu luận văn. Cần tìm các cặp luận văn có nội dung gần giống nhau để phát hiện đạo văn.</li>
-<li><strong>Vì sao khó.</strong> Nếu so mọi cặp thì có C(10⁶, 2) ≈ 5·10¹¹ cặp; với tốc độ 10⁶ phép so mỗi giây cũng mất khoảng 5 ngày. Mỗi văn bản lại rất dài, nên không thể so trực tiếp.</li>
-<li><strong>Giải pháp gồm 3 bước.</strong> Bước 1 – Shingling: biến mỗi luận văn thành tập k-shingle (chuỗi k ≈ 9 ký tự, hoặc 3 từ liên tiếp). Độ giống của hai văn bản đo bằng độ tương tự Jaccard J(A, B) = |A ∩ B| / |A ∪ B|. Bước 2 – MinHash: nén mỗi tập shingle thành chữ ký gồm 100 số, khoảng 400 byte mỗi văn bản, cả kho khoảng 400 MB nên vừa bộ nhớ. MinHash giữ được độ tương tự vì P[h(A) = h(B)] = J(A, B). Bước 3 – LSH: chia chữ ký thành b = 20 băng, mỗi băng r = 5 hàng, băm từng băng vào bucket. Chỉ những cặp trùng nhau ở ít nhất một băng (cặp ứng viên) mới được so Jaccard thật.</li>
-<li><strong>Đánh giá hiệu quả.</strong> Ngưỡng của LSH là t ≈ (1/b)^(1/r) = (1/20)^(1/5) ≈ 0,55. Cặp giống nhau 80% được phát hiện với xác suất 1 − (1 − 0,8⁵)²⁰ ≈ 99,96%. Cặp chỉ giống 30% bị đưa vào kiểm tra nhầm với xác suất khoảng 4,7%; điều này chỉ tốn thêm thời gian kiểm tra chứ không làm sai kết quả cuối. Số cặp phải so giảm từ 5·10¹¹ xuống chỉ còn số cặp ứng viên, rất nhỏ.</li>
-<li><strong>Hạn chế và điều chỉnh.</strong> LSH vẫn có false negative và false positive. Muốn ít bỏ sót hơn thì tăng b (giảm r); muốn ít báo nhầm hơn thì tăng r. Nếu người chép diễn đạt lại câu chữ (paraphrase) thì shingle ký tự khó phát hiện.</li>
+<li><strong>Bài toán.</strong> Hệ thống chấm bài lập trình trực tuyến có 200 000 bài nộp cho cùng một bộ đề. Cần tìm các cặp bài chép nhau, kể cả khi người chép đã đổi tên biến.</li>
+<li><strong>Vì sao khó.</strong> Số cặp cần so là C(2·10⁵, 2) ≈ 2·10¹⁰; mỗi bài dài hàng trăm dòng. So trực tiếp từng cặp quá chậm.</li>
+<li><strong>Giải pháp gồm 3 bước.</strong> Bước 1 – Shingling: tách mỗi bài thành dãy token, thay mọi tên biến bằng cùng một ký hiệu (để đổi tên biến không có tác dụng), rồi lấy tập các chuỗi 5 token liên tiếp. Độ giống giữa hai bài là độ tương tự Jaccard của hai tập. Bước 2 – MinHash: nén mỗi tập thành chữ ký 100 số (400 byte), cả kho chỉ 80 MB; MinHash giữ độ tương tự vì P[h(A) = h(B)] = J(A, B). Bước 3 – LSH: chia chữ ký thành b = 25 băng, mỗi băng r = 4 hàng; chỉ các cặp trùng ít nhất một băng mới được so Jaccard thật.</li>
+<li><strong>Đánh giá hiệu quả.</strong> Ngưỡng t ≈ (1/25)^(1/4) ≈ 0,45. Cặp giống 60% thành cặp ứng viên với xác suất 1 − (1 − 0,6⁴)²⁵ ≈ 96,9%. Cặp chỉ giống 20% (giống do cùng làm một đề) bị lấy nhầm với xác suất 1 − (1 − 0,2⁴)²⁵ ≈ 3,9%, và sẽ bị loại ở bước so Jaccard thật. Số cặp phải kiểm tra giảm từ 2·10¹⁰ xuống chỉ còn số cặp ứng viên.</li>
+<li><strong>Hạn chế và điều chỉnh.</strong> Muốn ít bỏ sót hơn thì tăng b, giảm r; muốn ít cặp nhầm thì tăng r. Người chép đổi cả cấu trúc (đảo thứ tự hàm, viết lại vòng lặp) thì shingle khó phát hiện. Kết quả chỉ là nghi vấn, cần giảng viên xem lại.</li>
 </ol>
-<p class="tip">🎯 <strong>Ý ăn điểm:</strong> đối tượng → tập shingle · độ đo Jaccard · vì sao MinHash (nén, giữ Jaccard) · vì sao LSH (tránh $N^2$) · chọn r, b.</p>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> Đối tượng → tập shingle · độ đo Jaccard · vì sao MinHash (nén, giữ Jaccard) · vì sao LSH (tránh N²) · chọn r, b có số.</p>
 </div>
 
 <div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Khách hàng mua giống nhau để gợi ý <em>(slide bài giảng)</em></span>

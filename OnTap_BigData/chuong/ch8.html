@@ -299,17 +299,17 @@ $$d(i,j) = \frac{b + c}{a + b + c}.$$</p>
     <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Chuẩn hoá giúp thuộc tính thang lớn (thu nhập) không lấn át thuộc tính thang nhỏ khi tính khoảng cách.</p><!--/m--></div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Ứng dụng phân cụm K-means" data-tag="Ứng dụng"><div class="stem">Thầy dặn “đặt nặng vào K-means” [B5 01:12]. Nêu một ứng dụng của K-means, mô tả dữ liệu đầu vào, các bước thuật toán, cách chọn k và hạn chế.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu trọng tâm [B5 01:12]: dữ liệu và chuẩn hoá → 4 bước thuật toán → chọn k (elbow) → ưu/hạn chế.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Độ phức tạp $O(tkn)$; elbow: vẽ khoảng cách trung bình tới tâm theo k, chọn k tại “khuỷu tay” [PDF tr.61].</p></div><!--/g-->
-      <p><strong>Bước 1 – Ứng dụng & dữ liệu.</strong> Phân khúc khách hàng viễn thông (ví dụ trong slide): mỗi khách là một vector số (phút gọi/tháng, GB data, chi tiêu, số SMS…). Trước khi chạy phải <em>chuẩn hoá</em> (min-max hoặc z-score) vì các đặc trưng khác thang đo.</p>
+  <!--app-ex--><div class="ex" data-title="Ứng dụng phân cụm K-means" data-tag="Ứng dụng"><div class="stem">Thầy dặn “đặt nặng vào K-means” [B5 01:12]. Nêu một ứng dụng của K-means, mô tả dữ liệu đầu vào, các bước thuật toán, cách chọn k và hạn chế.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Nêu ứng dụng, dữ liệu đầu vào (có chuẩn hoá nếu cần), đủ các bước, cách chọn k (elbow) và ít nhất 2 hạn chế [B5 01:12].</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Độ phức tạp $O(tkn)$; chọn k ở khuỷu tay của đường khoảng cách trung bình tới tâm [PDF tr.61].</p></div><!--/g-->
+<p><strong>Bước 1 – Ứng dụng &amp; dữ liệu: nén ảnh bằng giảm số màu.</strong> Ảnh 4000 × 3000 = 12 triệu điểm ảnh, mỗi điểm là vector 3 chiều (R, G, B), mỗi màu 24 bit. Ý tưởng: chỉ dùng k màu đại diện, mỗi điểm ảnh lưu chỉ số của màu gần nhất. Ba thành phần cùng thang 0–255 nên không cần chuẩn hoá.</p>
 <p><strong>Bước 2 – Các bước thuật toán.</strong></p>
-<ol><li>Chọn k và k tâm ban đầu (ngẫu nhiên, hoặc chọn các điểm xa nhau / K-means++).</li>
-<li>Gán mỗi khách vào tâm gần nhất (khoảng cách Euclid).</li>
-<li>Tính lại mỗi tâm = trung bình các điểm trong cụm.</li>
-<li>Lặp 2–3 đến khi không điểm nào đổi cụm / tâm ổn định.</li></ol>
-<p><strong>Bước 3 – Chọn k.</strong> Chạy với k = 1, 2, 4, 8…; vẽ khoảng cách trung bình tới tâm theo k: giảm nhanh khi k còn nhỏ hơn số cụm thật, sau đó gần như không giảm ⇒ chọn k tại “khuỷu tay” (elbow) [PDF tr.61]. Có thể kiểm tra thêm bằng silhouette.</p>
-<p><strong>Bước 4 – Dùng kết quả.</strong> Mỗi cụm là một phân khúc (ví dụ “gọi nhiều – ít data”, “data nhiều – trẻ”) ⇒ thiết kế gói cước, khuyến mãi riêng.</p>
-<p><strong>Bước 5 – Ưu / hạn chế.</strong> Ưu: đơn giản, độ phức tạp $O(tkn)$, song song hoá được (MapReduce). Hạn chế: phải chọn k trước; nhạy với ngoại lai và tâm khởi tạo (tối ưu cục bộ); chỉ tìm cụm lồi, kích thước tương đương; chỉ dùng cho dữ liệu số (có trung bình).</p>
-    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ý ăn điểm: đủ các bước, có elbow, nêu ít nhất 2 hạn chế.</p><!--/m--></div></div><!--/app-ex-->
+<ol><li>Chọn k (ví dụ 16) và k tâm ban đầu là các màu cách xa nhau.</li>
+<li>Gán mỗi điểm ảnh vào tâm có màu gần nhất (khoảng cách Euclid trong không gian RGB).</li>
+<li>Tính lại mỗi tâm = trung bình màu các điểm trong cụm.</li>
+<li>Lặp 2–3 đến khi không còn điểm nào đổi cụm.</li></ol>
+<p><strong>Bước 3 – Chọn k.</strong> Chạy với k = 2, 4, 8, 16, 32…; vẽ khoảng cách trung bình từ điểm ảnh tới tâm (độ sai màu). Đường giảm nhanh rồi đi ngang; chọn k ở khuỷu tay, nơi tăng thêm màu hầu như không làm ảnh đẹp hơn.</p>
+<p><strong>Bước 4 – Hiệu quả.</strong> Với k = 16, mỗi điểm chỉ cần 4 bit thay vì 24 bit ⇒ dung lượng giảm khoảng 6 lần (36 MB → 6 MB, cộng bảng 16 màu không đáng kể). Độ phức tạp $O(tkn)$: t = 20, k = 16, n = 1,2·10⁷ ⇒ khoảng 3,8·10⁹ phép tính khoảng cách; có thể chạy trên một mẫu điểm ảnh để tìm tâm rồi gán toàn bộ một lần.</p>
+<p><strong>Bước 5 – Hạn chế.</strong> Phải chọn k trước; kết quả phụ thuộc tâm khởi tạo (tối ưu cục bộ); vùng chuyển màu mượt (bầu trời) bị thành từng mảng; màu hiếm nhưng quan trọng có thể bị gộp vào màu phổ biến.</p>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ý ăn điểm: dữ liệu là gì, đủ 4 bước, chọn k bằng elbow, có con số hiệu quả và ít nhất 2 hạn chế.</p><!--/m--></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

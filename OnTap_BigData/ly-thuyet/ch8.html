@@ -241,28 +241,29 @@
 <!--exam-apps-->
 <h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
 <p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Phân khúc khách hàng viễn thông bằng K-means <em>(slide Ch8 tr.5 “Predicting Customer Spending on Telecommunication Services Based on Information Extracted from Cluster Analysis”; elbow slide tr.35–36 / [PDF tr.61]; thầy dặn “đặt nặng vào K-means” [B5 01:12]. Con số 10 triệu thuê bao và danh sách đặc trưng là giả định của người soạn)</em></span>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Phân nhóm người dùng ứng dụng tập thể dục bằng K-means</span>
 <p class="q"><strong>Đề:</strong> Nêu một ứng dụng của K-means: dữ liệu, các bước, chọn k, hạn chế.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Nhà mạng có 10 triệu thuê bao, muốn chia khách hàng thành các nhóm để thiết kế gói cước và dự đoán chi tiêu.</li>
-<li><strong>Dữ liệu.</strong> Mỗi khách hàng là một vector gồm: số phút gọi mỗi tháng, số GB data, số SMS, mức chi tiêu, thời gian dùng mạng. Phải chuẩn hoá (z-score hoặc min-max) vì các đặc trưng khác thang đo; nếu không, chi tiêu (hàng trăm nghìn đồng) sẽ lấn át số GB data.</li>
-<li><strong>Thuật toán K-means.</strong> Bước 1: chọn k và k tâm ban đầu, nên chọn các điểm xa nhau. Bước 2: gán mỗi khách hàng vào tâm gần nhất theo khoảng cách Euclid. Bước 3: tính lại mỗi tâm bằng trung bình các điểm trong cụm. Bước 4: lặp bước 2 và 3 đến khi không còn điểm nào đổi cụm.</li>
-<li><strong>Chọn k.</strong> Chạy với k = 1, 2, 4, 8, … và vẽ khoảng cách trung bình từ các điểm đến tâm. Đường này giảm nhanh đến k đúng rồi gần như không đổi; chọn k tại “khuỷu tay” (elbow).</li>
-<li><strong>Hiệu quả.</strong> Độ phức tạp O(t·k·n), tuyến tính theo số khách hàng: với t = 20 vòng, k = 5, n = 10⁷ thì khoảng 10⁹ phép tính khoảng cách. Bước gán chạy song song được trên MapReduce hoặc Spark.</li>
-<li><strong>Hạn chế.</strong> Phải chọn trước k; nhạy với ngoại lai và với tâm khởi tạo; chỉ tìm được cụm dạng lồi (tròn). Khi dữ liệu không vừa bộ nhớ thì dùng BFR.</li>
+<li><strong>Bài toán.</strong> Ứng dụng tập thể dục có 5 triệu người dùng, muốn chia người dùng thành các nhóm để gợi ý giáo án tập luyện phù hợp cho từng nhóm.</li>
+<li><strong>Dữ liệu.</strong> Mỗi người dùng là một vector: số bước chân trung bình mỗi ngày, số phút tập mỗi tuần, số giờ ngủ, nhịp tim lúc nghỉ, tuổi. Phải chuẩn hoá (z-score hoặc min-max) vì các đặc trưng khác thang đo: số bước chân hàng nghìn sẽ lấn át số giờ ngủ nếu để nguyên.</li>
+<li><strong>Thuật toán K-means.</strong> Bước 1: chọn k và k tâm ban đầu, nên chọn các điểm cách xa nhau. Bước 2: gán mỗi người dùng vào tâm gần nhất theo khoảng cách Euclid. Bước 3: tính lại mỗi tâm bằng trung bình các điểm trong cụm. Bước 4: lặp bước 2–3 đến khi không còn ai đổi cụm.</li>
+<li><strong>Chọn k.</strong> Chạy với k = 1, 2, 4, 8, … và vẽ khoảng cách trung bình từ các điểm tới tâm. Đường này giảm nhanh đến k đúng rồi gần như đi ngang; chọn k tại khuỷu tay (elbow). Ví dụ được 4 nhóm: ít vận động, đi bộ đều đặn, tập cường độ cao, ngủ ít.</li>
+<li><strong>Hiệu quả.</strong> Độ phức tạp O(t·k·n): với t = 30 vòng, k = 4, n = 5·10⁶ là khoảng 6·10⁸ phép tính khoảng cách, tuyến tính theo số người dùng; bước gán chạy song song được trên Spark.</li>
+<li><strong>Hạn chế.</strong> Phải chọn trước k; nhạy với ngoại lai (dữ liệu sai do quên đeo thiết bị) và với tâm khởi tạo; chỉ tìm cụm dạng lồi. Dữ liệu không vừa bộ nhớ thì dùng BFR.</li>
 </ol>
-<p class="tip">🎯 <strong>Ý ăn điểm:</strong> dữ liệu + chuẩn hoá · đủ 4 bước · elbow · ≥ 2 hạn chế.</p>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> Dữ liệu + chuẩn hoá · đủ 4 bước · elbow · có con số độ phức tạp · ≥ 2 hạn chế.</p>
 </div>
 
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Tìm điểm nóng giao thông từ dữ liệu GPS <em>(gợi ý của người soạn. Slide Ch8 tr.13 “GPS clustering for public traffic” chỉ nêu phân cụm quỹ đạo GPS bằng căn chỉnh hồ sơ ABPA [L. Rueda, 2008], không phải K-means điểm nóng)</em></span>
-<p class="q"><strong>Đề:</strong> Dùng phân cụm để tìm điểm nóng giao thông từ dữ liệu GPS.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Phân cụm chấn tâm động đất: cụm hình dài</span>
+<p class="q"><strong>Đề:</strong> Dữ liệu có các cụm hình dài, cong. K-means có phù hợp không? Đề xuất cách phân cụm.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Có hàng tỷ bản ghi GPS của taxi. Cần biết khu vực nào hay ùn tắc theo từng giờ.</li>
-<li><strong>Cách làm.</strong> Lọc các bản ghi có tốc độ thấp (dưới 10 km/h) trong giờ cao điểm. Mỗi bản ghi là một điểm (vĩ độ, kinh độ), độ đo là khoảng cách Euclid. Phân cụm các điểm này bằng K-means: mỗi tâm cụm là một điểm nóng, kích thước cụm thể hiện mức độ nghiêm trọng.</li>
-<li><strong>Hiệu quả.</strong> Từ hàng tỷ điểm, chỉ còn vài chục điểm nóng để cơ quan quản lý hành động như phân luồng, chỉnh đèn tín hiệu.</li>
-<li><strong>Hạn chế.</strong> Ùn tắc thường kéo dài theo tuyến đường, tạo cụm hình dài và cong, trong khi K-means chỉ tìm được cụm tròn hoặc lồi. Khi đó dùng CURE (nhiều điểm đại diện cho mỗi cụm) hoặc phương pháp theo mật độ.</li>
+<li><strong>Bài toán.</strong> Cơ quan địa chất có hàng triệu trận động đất nhỏ đã ghi nhận, mỗi trận là một điểm (vĩ độ, kinh độ). Muốn tìm các vùng hoạt động địa chấn, thường chạy dọc theo các đường đứt gãy.</li>
+<li><strong>Vì sao K-means không hợp.</strong> K-means gán mỗi điểm vào tâm gần nhất nên chỉ tạo được cụm dạng tròn, lồi, kích thước gần nhau. Một đường đứt gãy dài và cong sẽ bị cắt thành nhiều cụm tròn, hoặc bị gộp chung với vùng bên cạnh.</li>
+<li><strong>Cách làm – CURE.</strong> Lấy mẫu ngẫu nhiên vừa bộ nhớ và phân cụm phân cấp trên mẫu. Mỗi cụm được đại diện bằng nhiều điểm (ví dụ 10 điểm) chọn cách xa nhau nhất, sau đó dịch các điểm đại diện về phía tâm cụm 20%. Hai cụm được gộp nếu có cặp điểm đại diện đủ gần. Cuối cùng quét toàn bộ dữ liệu, gán mỗi điểm vào cụm có điểm đại diện gần nhất.</li>
+<li><strong>Hiệu quả.</strong> Nhiều điểm đại diện mô tả được hình dạng dài, cong của cụm; dịch về tâm giảm ảnh hưởng của điểm ngoại lai; chỉ cần đọc toàn bộ dữ liệu một lần ở bước cuối.</li>
+<li><strong>Hạn chế.</strong> Phải chọn số điểm đại diện và tỉ lệ dịch; kết quả phụ thuộc mẫu lấy ban đầu; khoảng cách Euclid trên vĩ độ, kinh độ chỉ gần đúng ở vùng nhỏ.</li>
 </ol>
-<p class="tip">🎯 <strong>Ý ăn điểm:</strong> nêu điểm dữ liệu và độ đo · biết giới hạn hình dạng cụm của K-means.</p>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> Nêu điểm dữ liệu và độ đo · biết K-means chỉ hợp cụm tròn/lồi · CURE dùng nhiều điểm đại diện co về tâm.</p>
 </div>
 
 <div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Phân loại thiên thể SDSS bằng BFR <em>(slide Ch8 tr.9: 2 tỷ “sky objects”, 7 chiều, Sloan Digital Sky Survey; BFR: DS/CS/RS tr.42–48, 2d + 1 giá trị tr.45, Mahalanobis tr.50–52)</em></span>

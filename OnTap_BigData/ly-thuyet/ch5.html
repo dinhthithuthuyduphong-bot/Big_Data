@@ -325,16 +325,16 @@
 <p class="tip">🎯 <strong>Ý ăn điểm:</strong> Bộ nhớ cố định · thuật toán giữ phần tử thứ n với xác suất s/n · tính chất mọi phần tử cùng xác suất · lấy mẫu theo đúng đơn vị câu hỏi.</p>
 </div>
 
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Hệ thống tưới thông minh (Agriculture 4.0) <em>(smart irrigation – slide bài giảng Ch5)</em></span>
-<p class="q"><strong>Đề:</strong> Thiết kế kiến trúc xử lý luồng cho hệ thống tưới tiêu thông minh. Nêu vai trò của từng tầng.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Bãi đỗ xe thông minh</span>
+<p class="q"><strong>Đề:</strong> Thiết kế kiến trúc xử lý luồng cho hệ thống bãi đỗ xe thông minh của một thành phố. Nêu vai trò của từng tầng.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Trên nhiều cánh đồng có cảm biến độ ẩm đất và nhiệt độ. Hệ thống cần bật bơm đúng lúc để tiết kiệm nước, đồng thời lưu dữ liệu để phân tích lâu dài.</li>
-<li><strong>Kiến trúc.</strong> Cảm biến gửi dữ liệu về gateway tại ruộng (edge); gateway bật bơm ngay khi đất quá khô, kể cả khi mất mạng. Dữ liệu tiếp tục đi qua tầng thu thập vào hàng đợi Kafka, mỗi loại cảm biến một topic. Spark Streaming trên fog hoặc cloud tính độ ẩm trung bình từng khu theo cửa sổ trượt 10 phút. Trạng thái hiện tại lưu trong bộ nhớ; lịch sử lưu vào kho dài hạn để phân tích theo lô, kết hợp dự báo thời tiết. Cuối cùng là ứng dụng cho nông dân theo dõi và điều khiển.</li>
-<li><strong>Vì sao cần Kafka và Spark.</strong> Không nối thẳng cảm biến với ứng dụng vì nối thẳng chỉ là một – một, trong khi hệ thống có nhiều nguồn và nhiều bên dùng. Kafka làm trung gian (broker) tách nguồn và bên dùng, giữ dữ liệu khi bên xử lý chậm. Spark xử lý dữ liệu ngay khi dữ liệu đến.</li>
-<li><strong>Cơ chế giao nhận.</strong> Lệnh bật bơm dùng at-least-once, viết lệnh dạng idempotent, ví dụ “đặt bơm khu A = BẬT đến 10:30”. Như vậy không mất lệnh, và nhận trùng lệnh cũng không tưới gấp đôi.</li>
-<li><strong>Hiệu quả và hạn chế.</strong> Phản ứng tức thời ở edge, phân tích dài hạn ở cloud; thêm cảm biến hay ứng dụng mới rất dễ. Hạn chế: chi phí thiết bị, cảm biến hỏng gửi số liệu sai, kết nối mạng ở nông thôn kém.</li>
+<li><strong>Bài toán.</strong> Thành phố có 20 000 ô đỗ xe gắn cảm biến có xe/không có xe. Người lái cần biết ngay chỗ trống gần nhất; ban quản lý cần thống kê để điều chỉnh giá và quy hoạch.</li>
+<li><strong>Kiến trúc.</strong> Cảm biến gửi trạng thái về bộ điều khiển tại từng bãi (edge); bộ điều khiển cập nhật bảng điện tử số chỗ trống và mở barie ngay tại chỗ, kể cả khi mất mạng. Dữ liệu tiếp tục qua tầng thu thập vào Kafka, mỗi khu một topic. Spark Streaming tính tỉ lệ lấp đầy từng bãi trong cửa sổ trượt 5 phút và dự báo bãi sắp đầy. Trạng thái hiện tại lưu trong bộ nhớ để ứng dụng tra cứu tức thì; lịch sử lưu vào kho dài hạn để phân tích theo lô (giờ cao điểm, giá theo khung giờ). Cuối cùng là ứng dụng chỉ đường cho người lái và dashboard cho ban quản lý.</li>
+<li><strong>Vì sao cần Kafka và Spark.</strong> Nối thẳng cảm biến với ứng dụng là một – một, trong khi có nhiều nguồn (cảm biến, camera, máy thu phí) và nhiều bên dùng (ứng dụng, bảng điện tử, bộ phận tính phí). Kafka làm trung gian tách nguồn và bên dùng, giữ đệm khi bên xử lý chậm. Spark xử lý ngay khi dữ liệu đến.</li>
+<li><strong>Cơ chế giao nhận.</strong> Dùng at-least-once để không mất cập nhật, và viết thông điệp dạng idempotent: “ô A12 = có xe lúc 10:31” thay vì “số chỗ trống giảm 1”. Nhận trùng thông điệp cũng không làm sai số chỗ trống.</li>
+<li><strong>Hiệu quả và hạn chế.</strong> Người lái bớt vòng tìm chỗ, giảm ùn tắc; thêm bãi mới hay ứng dụng mới không phải sửa các phần còn lại. Hạn chế: chi phí lắp cảm biến, cảm biến bị che hoặc hỏng báo sai, xe đỗ lấn hai ô.</li>
 </ol>
-<p class="tip">🎯 <strong>Ý ăn điểm:</strong> nêu đủ các tầng · vai trò Kafka và Spark · edge/fog/cloud · chọn delivery semantics có lý do.</p>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> Đủ các tầng (edge → thu thập → Kafka → Spark → lưu trữ → ứng dụng) · vì sao cần broker · at-least-once + lệnh idempotent · hạn chế.</p>
 </div>
 <!--/exam-apps-->
 </section><!--/apps-->

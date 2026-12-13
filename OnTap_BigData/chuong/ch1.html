@@ -220,23 +220,20 @@ $$10^6\times200\times86\,400 = 1{,}728\cdot10^{13}\text{ B}.$$
     <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Big Data không chỉ là “nhiều dữ liệu”: cần cả kỹ thuật xử lý lẫn câu hỏi kinh doanh thì mới tạo ra giá trị.</p><!--/m--></div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Ứng dụng Big Data trong một lĩnh vực" data-tag="Ứng dụng"><div class="stem">Theo thầy, đề <strong>chắc chắn</strong> có câu ứng dụng [B1 10:50]. Chọn một lĩnh vực trong PDF ôn tập tr.8 (ví dụ giao thông Smart City hoặc nông nghiệp 4.0). (a) Mô tả bài toán dữ liệu lớn trong lĩnh vực đó và các V nổi bật. (b) Đề xuất kỹ thuật đã học để giải.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu ứng dụng chắc chắn có [B1 10:50]. Trình bày theo mẫu 5 ý: bài toán → dữ liệu và các V nổi bật (có con số) → kỹ thuật đã học (gọi đúng tên chương) → vì sao hiệu quả → hạn chế.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Ánh xạ bài toán vào kỹ thuật đã học: tìm tương tự → MinHash/LSH (Ch3); giảm chiều → SVD/CUR (Ch4); luồng dữ liệu → Bloom/sampling (Ch5); xếp hạng → PageRank (Ch6); gợi ý → CF (Ch7); phân nhóm → K-means (Ch8); cụm trên đồ thị → PPR (Ch9); hiển thị → visualization (Ch10).</p><p><strong>🔢 Vì sao số liệu như vậy:</strong> Lĩnh vực lấy từ PDF ôn tập tr.8.</p></div><!--/g-->
-      <p><strong>Cách làm bài ứng dụng (khung 3 bước):</strong> (1) mô tả bối cảnh & dữ liệu, (2) chỉ ra các V để chứng minh đây là bài toán dữ liệu lớn, (3) ghép từng nhu cầu với một kỹ thuật cụ thể đã học và giải thích vì sao.</p>
-<p><strong>Bước 1 – Bối cảnh (ví dụ giao thông Smart City).</strong> Thành phố có hàng triệu cảm biến vòng từ, camera tại nút giao, GPS từ xe buýt/taxi, và bài đăng mạng xã hội về kẹt xe. Mục tiêu: phát hiện ùn tắc sớm, điều khiển đèn, gợi ý tuyến đường.</p>
+  <!--app-ex--><div class="ex" data-title="Ứng dụng Big Data trong một lĩnh vực" data-tag="Ứng dụng"><div class="stem">Theo thầy, đề <strong>chắc chắn</strong> có câu ứng dụng [B1 10:50]. Chọn một lĩnh vực trong PDF ôn tập tr.8 (ví dụ giao thông Smart City hoặc nông nghiệp 4.0). (a) Mô tả bài toán dữ liệu lớn trong lĩnh vực đó và các V nổi bật. (b) Đề xuất kỹ thuật đã học để giải.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu ứng dụng [B1 10:50]: mô tả bài toán và các V (0,5đ), rồi ghép từng nhu cầu với một kỹ thuật cụ thể và nói vì sao (0,5đ).</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> Khung 3 bước: bối cảnh &amp; dữ liệu → các V → nhu cầu ↔ kỹ thuật (streaming Ch.5, clustering Ch.8, trực quan hoá Ch.10…).</p></div><!--/g-->
+<p><strong>Bước 1 – Bối cảnh (lĩnh vực môi trường: giám sát chất lượng không khí).</strong> Thành phố lắp 5 000 trạm đo bụi mịn PM2.5, NO₂, O₃…, mỗi trạm gửi số đo mỗi phút; kèm ảnh vệ tinh, dữ liệu thời tiết và mật độ giao thông. Mục tiêu: cảnh báo người dân khi không khí xấu, tìm nguồn ô nhiễm, hỗ trợ quyết định hạn chế xe hoặc tạm dừng công trình.</p>
 <p><strong>Bước 2 – Các V nổi bật.</strong></p>
-<ul><li><em>Volume</em>: hàng chục TB/ngày (xem bài 5V ở trên: riêng cảm biến ~17 TB/ngày).</li>
-<li><em>Velocity</em>: dữ liệu đến liên tục từng giây, quyết định phải gần thời gian thực.</li>
-<li><em>Variety</em>: số liệu, video, văn bản.</li>
-<li><em>Veracity</em>: cảm biến hỏng, bài đăng sai.</li></ul>
+<ul><li><strong>Velocity:</strong> 5 000 × 1 440 = 7,2 triệu bản ghi mỗi ngày đến liên tục; cảnh báo phải phát ra trong vài phút khi chỉ số vượt ngưỡng.</li>
+<li><strong>Volume:</strong> mỗi bản ghi khoảng 12 chỉ số ⇒ gần 90 triệu giá trị mỗi ngày, cộng ảnh vệ tinh dung lượng lớn, lưu nhiều năm để so sánh.</li>
+<li><strong>Variety:</strong> chuỗi số từ cảm biến, ảnh vệ tinh, dữ liệu thời tiết, phản ánh của người dân dạng văn bản.</li>
+<li><strong>Veracity:</strong> cảm biến giá rẻ bị trôi số, hỏng khi mưa; cần hiệu chỉnh và loại ngoại lai.</li></ul>
 <p><strong>Bước 3 – Ghép kỹ thuật với nhu cầu.</strong></p>
-<ul><li><em>Thu thập & xử lý thời gian thực</em>: kiến trúc streaming (nguồn → Kafka → Spark Streaming); dùng cửa sổ trượt để tính mật độ xe 5 phút gần nhất (Ch.5).</li>
-<li><em>Giảm lưu trữ</em>: lấy mẫu reservoir giữ mẫu đại diện cố định kích thước (Ch.5).</li>
-<li><em>Tìm điểm nóng</em>: K-means trên tọa độ các sự kiện kẹt xe ⇒ các cụm là vùng hay ùn tắc (Ch.8).</li>
-<li><em>Nút giao quan trọng</em>: coi mạng đường là đồ thị, chạy PageRank để tìm nút giao “trung tâm” cần ưu tiên (Ch.6 – gợi ý mở rộng).</li>
-<li><em>Trình bày</em>: dashboard tổng hợp (aggregation, level-of-detail) có tương tác/query (Ch.10).</li></ul>
-<p><strong>Kết luận.</strong> Câu trả lời đạt khi nêu đúng bài toán + các V (0,5đ) và giải pháp gắn kỹ thuật cụ thể, có giải thích vì sao phù hợp (0,5đ).</p>
-<p class='muted'>Đây là gợi ý của người soạn; lĩnh vực khác (y tế ICU, nông nghiệp 4.0, giáo dục cá nhân hoá) đều được nếu làm đủ 3 bước.</p>
-    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Bài đạt điểm cao khi nêu được <em>vì sao kỹ thuật đó hợp</em> với đặc điểm dữ liệu (lớn, nhanh, đa dạng), không chỉ kể tên kỹ thuật.</p><!--/m--></div></div><!--/app-ex-->
+<ul><li><em>Thu thập và cảnh báo tức thời:</em> trạm → Kafka → Spark Streaming, tính chỉ số trung bình theo cửa sổ trượt 1 giờ cho từng khu; vượt ngưỡng thì gửi cảnh báo (Ch.5). Loại giá trị phi lý trước khi tính.</li>
+<li><em>Tìm vùng ô nhiễm giống nhau:</em> mỗi trạm là vector mức ô nhiễm theo 24 giờ, chuẩn hoá rồi phân cụm K-means ⇒ nhóm “ô nhiễm giờ cao điểm” (do giao thông), nhóm “ô nhiễm ban đêm” (do nhà máy) (Ch.8).</li>
+<li><em>Lưu trữ và phân tích dài hạn:</em> HDFS cho lịch sử; MapReduce/Spark tính trung bình theo ngày, theo mùa.</li>
+<li><em>Trình bày:</em> bản đồ nhiệt tổng hợp theo mức chi tiết (thành phố → quận → trạm), người dùng chọn khu, khung giờ để truy vấn (Ch.10).</li></ul>
+<p><strong>Kết luận.</strong> Đạt điểm khi nêu đúng bài toán và các V (0,5đ), và mỗi nhu cầu có kỹ thuật cụ thể kèm lý do (0,5đ).</p>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Bài ứng dụng ăn điểm khi mỗi V gắn với chi tiết của bài toán và mỗi kỹ thuật trả lời “vì sao hợp”.</p><!--/m--></div></div><!--/app-ex-->
 </div>
 </body>
 </html>

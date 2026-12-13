@@ -216,16 +216,14 @@ $$|M|(1+\varepsilon) + (k+1)|r| = 40\cdot1{,}1 + 20 = 44 + 20 = \mathbf{64\ GB}.
     <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> 48 GB, 180 GB, 64 GB ⇒ block-stripe là lựa chọn khi r không vừa RAM.</p><!--/m--></div>
   </div>
 
-  <!--app-ex--><div class="ex" data-title="Ứng dụng PageRank" data-tag="Ứng dụng"><div class="stem">Thầy sẽ hỏi ứng dụng của PageRank [B6 07:03]. Nêu 2 ứng dụng ngoài máy tìm kiếm: mô tả đỉnh, cạnh của đồ thị và ý nghĩa điểm PageRank. Nêu thêm vì sao cần teleport.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Câu ứng dụng [B6 07:03]: với mỗi ứng dụng nêu đỉnh, cạnh và hướng, ý nghĩa điểm cao, cách dùng kết quả; cuối cùng giải thích teleport.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> PageRank đo “quan trọng” theo đệ quy: được nhiều trang quan trọng trỏ tới thì quan trọng. Teleport xử lý dead end và spider trap.</p></div><!--/g-->
-      <p><strong>Khung trả lời:</strong> với mỗi ứng dụng nêu (1) đỉnh, (2) cạnh + hướng, (3) điểm PageRank cao nghĩa là gì, (4) dùng kết quả làm gì.</p>
-<p><strong>Ứng dụng 1 – Mạng trích dẫn khoa học.</strong> Đỉnh = bài báo; cạnh có hướng P → Q khi P trích dẫn Q. PageRank cao = bài được nhiều bài <em>quan trọng</em> trích dẫn (không chỉ đếm số trích dẫn – một trích dẫn từ bài kinh điển giá trị hơn 10 trích dẫn từ bài ít ai đọc). Dùng: xếp hạng bài báo, gợi ý tài liệu đọc, đánh giá ảnh hưởng.</p>
-<p><strong>Ứng dụng 2 – Mạng xã hội.</strong> Đỉnh = người dùng; cạnh u → v khi u follow v. PageRank cao = người có ảnh hưởng (được nhiều người có ảnh hưởng theo dõi). Dùng: chọn KOL cho marketing, gợi ý “who to follow”, phát hiện tài khoản quan trọng.</p>
-<p class="muted">Khác: nút giao quan trọng trong mạng đường, nút quan trọng trong mạng truyền thông, gen/protein quan trọng trong mạng sinh học.</p>
+  <!--app-ex--><div class="ex" data-title="Ứng dụng PageRank" data-tag="Ứng dụng"><div class="stem">Thầy sẽ hỏi ứng dụng của PageRank [B6 07:03]. Nêu 2 ứng dụng ngoài máy tìm kiếm: mô tả đỉnh, cạnh của đồ thị và ý nghĩa điểm PageRank. Nêu thêm vì sao cần teleport.</div><div class="sol"><!--g--><div class="guide"><p><strong>🧭 Đề hỏi gì – vì sao giải như vậy:</strong> Thầy sẽ hỏi ứng dụng PageRank [B6 07:03]. Mỗi ứng dụng nêu đỉnh, cạnh + hướng, ý nghĩa điểm cao, dùng kết quả làm gì; sau đó giải thích teleport.</p><p><strong>📐 Công thức / quy tắc áp dụng:</strong> $r = \beta Mr + \frac{1-\beta}{N}\mathbf 1$, β ≈ 0,8–0,9.</p></div><!--/g-->
+<p><strong>Ứng dụng 1 – Chuỗi cung ứng.</strong> Đỉnh = doanh nghiệp; cạnh A → B khi A mua linh kiện, nguyên liệu của B (A “phụ thuộc” B). PageRank cao = nhà cung cấp mà nhiều doanh nghiệp quan trọng phụ thuộc vào, kể cả gián tiếp qua nhiều tầng. Dùng: xác định nhà cung cấp then chốt để tìm nguồn dự phòng; nếu nhà cung cấp này gặp sự cố thì ảnh hưởng lan rộng.</p>
+<p><strong>Ứng dụng 2 – Mạng email nội bộ doanh nghiệp.</strong> Đỉnh = nhân viên; cạnh u → v khi u thường gửi email cho v để hỏi ý kiến, xin quyết định. PageRank cao = người được nhiều người quan trọng tìm đến, không nhất thiết là người có chức danh cao. Dùng: tìm nhân sự chủ chốt “ngầm” để giữ chân, phân công người kế nhiệm, phát hiện điểm nghẽn thông tin.</p>
 <p><strong>Vì sao cần teleport.</strong></p>
-<ul><li><em>Dead end</em>: trang không có out-link ⇒ M không còn stochastic, importance rò rỉ, tổng PageRank → 0 (xem bài dead end).</li>
-<li><em>Spider trap</em>: nhóm trang chỉ trỏ vào nhau ⇒ hút hết importance (r → (0, 0, 1)).</li>
-<li>Giải pháp: mỗi bước với xác suất β đi theo link, với xác suất 1 − β nhảy tới trang ngẫu nhiên (β ≈ 0,8–0,9); ở dead end luôn teleport. Khi đó $r = \beta Mr + \frac{1-\beta}{N}\mathbf 1$ có nghiệm duy nhất và power iteration hội tụ.</li></ul>
-    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ánh xạ đúng đỉnh/cạnh/hướng là ý ăn điểm chính.</p><!--/m--></div></div><!--/app-ex-->
+<ul><li><strong>Dead end:</strong> đỉnh không có cạnh ra (doanh nghiệp không mua của ai, nhân viên không gửi email cho ai) ⇒ M không còn stochastic, PageRank rò rỉ, tổng dần về 0.</li>
+<li><strong>Spider trap:</strong> nhóm đỉnh chỉ trỏ vào nhau ⇒ hút hết điểm của cả đồ thị.</li>
+<li>Giải pháp: mỗi bước, với xác suất β đi theo cạnh, với xác suất 1 − β nhảy tới một đỉnh ngẫu nhiên; ở dead end luôn nhảy. Khi đó $r = \beta Mr + \frac{1-\beta}{N}\mathbf 1$ có nghiệm duy nhất và power iteration hội tụ.</li></ul>
+    <!--m--><p class="tip">📌 <strong>Kết quả nói lên điều gì:</strong> Ánh xạ đúng đỉnh/cạnh/hướng và nói được “điểm cao nghĩa là gì” là ý ăn điểm chính.</p><!--/m--></div></div><!--/app-ex-->
 </div>
 </body>
 </html>
