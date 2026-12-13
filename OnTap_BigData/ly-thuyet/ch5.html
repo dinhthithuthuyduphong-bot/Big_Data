@@ -303,33 +303,35 @@
 <h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
 <p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
 <div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Bloom filter: blacklist nợ xấu giữa các ngân hàng <em>(ví dụ của thầy [B5 14:40]; không dùng spam mail [B5 13:30])</em></span>
-<p class="q"><strong>Đề:</strong> Cho một ứng dụng Bloom filter (không dùng spam), mô tả cách làm, đánh giá hiệu quả và hạn chế.</p>
+<p class="q"><strong>Đề:</strong> Cho một ứng dụng thực tế của Bloom filter (không dùng ví dụ lọc thư rác). Mô tả cách làm, đánh giá hiệu quả và hạn chế.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Ngân hàng A có danh sách S gồm số CCCD của khách nợ xấu (ví dụ m = 10 triệu). Ngân hàng B muốn biết người đến vay có trong S không, nhưng A không được gửi danh tính khách.</li>
-<li><strong>Cách làm.</strong> A tạo mảng n bit = 0 và k hàm hash. <em>Thêm</em>: mỗi CCCD trong S → k vị trí → bật lên 1. A chỉ gửi <em>mảng bit</em> cho B. <em>Kiểm tra</em> tại B: hash CCCD người vay; có bit 0 ⇒ chắc chắn không nợ xấu; cả k bit = 1 ⇒ có thể nợ xấu ⇒ thẩm định thêm.</li>
-<li><strong>Đánh giá hiệu quả (có số).</strong> n = 100 triệu bit ≈ 12,5 MB (lưu chuỗi CCCD cần hơn 100 MB); k ≈ $\frac nm\ln2 \approx 7$ ⇒ FP ≈ $(1-e^{-km/n})^k = (1-e^{-0{,}7})^7 \approx 0{,}8\%$. Kiểm tra O(k) = O(1), không phụ thuộc số khách (duyệt O(n), cây O(log n)). Không lưu dữ liệu gốc ⇒ chia sẻ không lộ danh tính. Không có false negative ⇒ người nợ xấu không lọt.</li>
-<li><strong>Hạn chế.</strong> False positive (khách tốt bị nghi – xử lý bằng kiểm tra lại; giảm bằng tăng n, chọn k hợp lý, k ≤ n/m); <strong>không xoá được</strong> khi khách trả hết nợ (đặt bit về 0 ảnh hưởng người khác); counting Bloom filter xoá được nhưng tốn bộ nhớ hơn nhiều [B5 16:12].</li>
+<li><strong>Bài toán.</strong> Ngân hàng A có danh sách S gồm số CCCD của các khách hàng nợ xấu, khoảng m = 10 triệu người. Ngân hàng B muốn biết người đến vay có nằm trong danh sách này hay không, nhưng A không được phép gửi danh tính khách hàng cho B.</li>
+<li><strong>Cách làm.</strong> A tạo một mảng n bit, ban đầu toàn bằng 0, và chọn k hàm băm. Thêm phần tử: với mỗi số CCCD trong S, tính k hàm băm được k vị trí và bật các bit đó lên 1. A chỉ gửi mảng bit cho B. Kiểm tra: B băm số CCCD của người vay bằng k hàm băm; nếu có ít nhất một bit bằng 0 thì người này chắc chắn không nợ xấu; nếu cả k bit đều bằng 1 thì người này có thể nợ xấu, cần thẩm định thêm.</li>
+<li><strong>Đánh giá hiệu quả.</strong> Chọn n = 100 triệu bit, chỉ khoảng 12,5 MB, trong khi lưu trực tiếp danh sách số CCCD cần hơn 100 MB. Số hàm băm k ≈ (n/m)·ln 2 ≈ 7, khi đó xác suất false positive ≈ (1 − e^(−km/n))^k = (1 − e^(−0,7))^7 ≈ 0,8%. Mỗi lần kiểm tra chỉ tốn k phép băm, tức O(1), không phụ thuộc số khách hàng; so với duyệt danh sách O(n) hay dùng cây O(log n). Mảng bit không chứa dữ liệu gốc nên chia sẻ được mà không lộ danh tính. Bloom filter không có false negative, nên người nợ xấu không bao giờ lọt qua.</li>
+<li><strong>Hạn chế và cách khắc phục.</strong> Có false positive: một số khách tốt bị nghi oan; xử lý bằng cách thẩm định lại, và giảm bằng cách tăng số bit n và chọn k hợp lý (k ≤ n/m). Không xoá được phần tử khi khách đã trả hết nợ, vì đặt bit về 0 sẽ ảnh hưởng đến những người khác dùng chung bit đó. Có thể dùng bộ đếm thay cho bit để xoá được, nhưng tốn bộ nhớ hơn nhiều.</li>
 </ol>
 <p class="tip">🎯 <strong>Ý ăn điểm:</strong> ứng dụng khác spam, nói rõ tập S · cách thêm/kiểm tra · O(1) + tiết kiệm bộ nhớ + không lộ dữ liệu · FP và không xoá được.</p>
 </div>
 
 <div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Reservoir sampling cho log truy vấn <em>(ví dụ của thầy [B5 07:03]; PDF tr.67–70)</em></span>
+<p class="q"><strong>Đề:</strong> Máy tìm kiếm nhận luồng truy vấn không ngừng nhưng bộ nhớ có hạn. Làm sao giữ một mẫu đại diện? Đánh giá hiệu quả.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Máy tìm kiếm nhận luồng truy vấn không ngừng (100 GB, 1 TB, 10 TB…), nhưng bộ nhớ chỉ giữ được mẫu cố định 2 GB. Cần mẫu đại diện để trả lời “bao nhiêu % truy vấn bị lặp lại”.</li>
-<li><strong>Cách làm.</strong> Giữ s phần tử đầu; phần tử thứ n được giữ với xác suất s/n và thay một phần tử ngẫu nhiên trong mẫu. (Để trả lời câu hỏi theo user: băm user_id vào bucket, giữ toàn bộ truy vấn của các user được chọn – lấy mẫu theo key.)</li>
-<li><strong>Hiệu quả.</strong> Bộ nhớ cố định dù luồng dài vô hạn; mỗi phần tử đã thấy nằm trong mẫu với cùng xác suất s/n ⇒ phân bố mẫu giống toàn bộ dữ liệu. Ví dụ s = 10, n = 50 ⇒ mỗi phần tử có xác suất 0,2.</li>
-<li><strong>Hạn chế.</strong> Kết quả xấp xỉ; nếu lấy mẫu theo truy vấn (không theo user) thì câu hỏi về “truy vấn lặp của một user” sẽ bị ước lượng sai.</li>
+<li><strong>Bài toán.</strong> Máy tìm kiếm nhận luồng truy vấn liên tục (100 GB, 1 TB, 10 TB…), nhưng bộ nhớ chỉ giữ được một mẫu cố định khoảng 2 GB. Cần một mẫu đại diện để trả lời các câu hỏi thống kê, ví dụ bao nhiêu phần trăm truy vấn bị lặp lại.</li>
+<li><strong>Cách làm – Reservoir sampling.</strong> Giữ nguyên s phần tử đầu tiên vào mẫu. Khi phần tử thứ n đến (n &gt; s), giữ nó với xác suất s/n; nếu giữ thì thay ngẫu nhiên một phần tử đang có trong mẫu. Nếu câu hỏi tính theo từng người dùng, ta lấy mẫu theo người dùng: băm user_id vào các bucket và giữ toàn bộ truy vấn của những người dùng được chọn.</li>
+<li><strong>Vì sao hiệu quả.</strong> Bộ nhớ cố định dù luồng dài vô hạn. Mọi phần tử đã đi qua đều nằm trong mẫu với cùng xác suất s/n, nên phân bố của mẫu giống phân bố của toàn bộ dữ liệu. Ví dụ s = 10, n = 50 thì mỗi phần tử có xác suất 0,2 nằm trong mẫu.</li>
+<li><strong>Hạn chế.</strong> Kết quả chỉ là xấp xỉ. Nếu lấy mẫu theo từng truy vấn thay vì theo người dùng, câu hỏi về truy vấn lặp của một người dùng sẽ bị ước lượng sai.</li>
 </ol>
 <p class="tip">🎯 <strong>Ý ăn điểm:</strong> ý tưởng D lớn → mẫu d nhỏ · xác suất s/n · bộ nhớ cố định.</p>
 </div>
 
 <div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Hệ thống tưới thông minh (Agriculture 4.0) <em>(smart irrigation – slide bài giảng Ch5)</em></span>
+<p class="q"><strong>Đề:</strong> Thiết kế kiến trúc xử lý luồng cho hệ thống tưới tiêu thông minh. Nêu vai trò của từng tầng.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Cảm biến độ ẩm đất/nhiệt độ trên nhiều cánh đồng; bật bơm đúng lúc, tiết kiệm nước.</li>
-<li><strong>Kiến trúc.</strong> Cảm biến (MQTT) → gateway (<em>edge</em>: bật bơm ngay khi đất quá khô, chạy cả khi mất mạng) → tầng thu thập → <em>Kafka</em> (topic theo loại cảm biến) → <em>Spark Streaming</em> trên <em>fog/cloud</em> (sliding window 10 phút, độ ẩm trung bình từng khu) → in-memory store (trạng thái hiện tại) + long-term store (lịch sử, batch analytics kết hợp dự báo thời tiết) → app cho nông dân.</li>
-<li><strong>Delivery semantics.</strong> Lệnh bật bơm dùng at-least-once + idempotent (“đặt bơm khu A = ON đến 10:30”) – không mất lệnh, nhận trùng không tưới gấp đôi.</li>
-<li><strong>Hiệu quả.</strong> Phản ứng tức thời tại edge, phân tích dài hạn ở cloud; Kafka tách nguồn và bên dùng nên thêm cảm biến/ứng dụng mới dễ dàng.</li>
-<li><strong>Hạn chế.</strong> Chi phí thiết bị, cảm biến hỏng (veracity), kết nối mạng ở nông thôn.</li>
+<li><strong>Bài toán.</strong> Trên nhiều cánh đồng có cảm biến độ ẩm đất và nhiệt độ. Hệ thống cần bật bơm đúng lúc để tiết kiệm nước, đồng thời lưu dữ liệu để phân tích lâu dài.</li>
+<li><strong>Kiến trúc.</strong> Cảm biến gửi dữ liệu về gateway tại ruộng (edge); gateway bật bơm ngay khi đất quá khô, kể cả khi mất mạng. Dữ liệu tiếp tục đi qua tầng thu thập vào hàng đợi Kafka, mỗi loại cảm biến một topic. Spark Streaming trên fog hoặc cloud tính độ ẩm trung bình từng khu theo cửa sổ trượt 10 phút. Trạng thái hiện tại lưu trong bộ nhớ; lịch sử lưu vào kho dài hạn để phân tích theo lô, kết hợp dự báo thời tiết. Cuối cùng là ứng dụng cho nông dân theo dõi và điều khiển.</li>
+<li><strong>Vì sao cần Kafka và Spark.</strong> Không nối thẳng cảm biến với ứng dụng vì nối thẳng chỉ là một – một, trong khi hệ thống có nhiều nguồn và nhiều bên dùng. Kafka làm trung gian (broker) tách nguồn và bên dùng, giữ dữ liệu khi bên xử lý chậm. Spark xử lý dữ liệu ngay khi dữ liệu đến.</li>
+<li><strong>Cơ chế giao nhận.</strong> Lệnh bật bơm dùng at-least-once, viết lệnh dạng idempotent, ví dụ “đặt bơm khu A = BẬT đến 10:30”. Như vậy không mất lệnh, và nhận trùng lệnh cũng không tưới gấp đôi.</li>
+<li><strong>Hiệu quả và hạn chế.</strong> Phản ứng tức thời ở edge, phân tích dài hạn ở cloud; thêm cảm biến hay ứng dụng mới rất dễ. Hạn chế: chi phí thiết bị, cảm biến hỏng gửi số liệu sai, kết nối mạng ở nông thôn kém.</li>
 </ol>
 <p class="tip">🎯 <strong>Ý ăn điểm:</strong> nêu đủ các tầng · vai trò Kafka và Spark · edge/fog/cloud · chọn delivery semantics có lý do.</p>
 </div>
