@@ -10,40 +10,41 @@
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #e8e8e8; --muted: #aaa; --line: #444; --hi: #5a4a00; --ch: #8fb0ff; --bg: #15171c; --star: #ff7b6b; } }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
-  body { font: 7.05pt/1.24 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  body { font: 8pt/1.32 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 13px; }
   .bar a, .bar button { font: inherit; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); text-decoration: none; cursor: pointer; }
   .bar .sp { flex: 1; }
-  .sheet { width: 210mm; max-width: 100%; margin: 0 auto; padding: 5mm; }
-  .page { columns: 3; column-gap: 3.2mm; column-rule: 0.5px solid var(--line); }
+  .sheet { width: 297mm; max-width: 100%; margin: 0 auto; padding: 5mm; }
+  .page { columns: 4; column-gap: 4mm; column-rule: 0.6px solid var(--line); }
   .page + .page { break-before: page; margin-top: 6mm; }
-  .p2 { font-size: 6.75pt; }
-  .p2 code, .p2 .f { font-size: 7.05pt; }
-  h1 { column-span: all; font-size: 10pt; margin: 0 0 1.5mm; display: flex; justify-content: space-between; gap: 6px; border-bottom: 1.2px solid var(--ink); padding-bottom: .8mm; }
-  h1 small { font-weight: 400; font-size: 6.6pt; color: var(--muted); align-self: flex-end; }
-  h2 { font-size: 7.8pt; margin: 1.6mm 0 .6mm; padding: .4mm 1.2mm; background: var(--ch); color: #fff; border-radius: 1mm; break-after: avoid; }
+  .p2 { font-size: 7.7pt; }
+  h1 { column-span: all; font-size: 11pt; margin: 0 0 1.5mm; display: flex; justify-content: space-between; gap: 6px; border-bottom: 1.2px solid var(--ink); padding-bottom: .8mm; }
+  h1 small { font-weight: 400; font-size: 7pt; color: var(--muted); align-self: flex-end; }
+  h2 { font-size: 1.12em; margin: 1.6mm 0 .6mm; padding: .4mm 1.2mm; background: var(--ch); color: #fff; border-radius: 1mm; break-after: avoid; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) h2 { color: #0d1430; } }
   h2:first-of-type { margin-top: 0; }
   dl { margin: 0; }
-  dt { font-weight: 700; margin-top: .55mm; break-after: avoid; }
-  dt .r { font-weight: 400; color: var(--ch); font-size: 6.3pt; margin-left: .6mm; white-space: nowrap; }
+  dl > dt { font-weight: 700; margin-top: .9mm; padding-top: .7mm; border-top: 0.4px dotted var(--line); break-after: avoid; color: var(--ch); }
+  dl > dt:first-child { border-top: 0; padding-top: 0; margin-top: .3mm; }
+  dd { break-before: avoid; }
+  dt .r { font-weight: 600; color: var(--muted); font-size: .88em; margin-left: .6mm; white-space: nowrap; }
   dd { margin: 0 0 0 1.6mm; }
   .s { color: var(--star); font-weight: 700; }
   mark { background: var(--hi); color: inherit; padding: 0 .3mm; }
-  code, .f { font-family: "Cambria Math", "Times New Roman", serif; font-size: 7.4pt; white-space: nowrap; }
+  code, .f { font-family: "Cambria Math", "Times New Roman", serif; font-size: 1.05em; white-space: nowrap; }
   .box { border: 0.8px solid var(--ink); border-radius: 1mm; padding: .8mm 1.2mm; margin: 1mm 0; break-inside: avoid; }
   .box b.t { display: block; }
   ul { margin: .3mm 0 0; padding-left: 3mm; }
   li { margin: 0; }
-  .leg { color: var(--muted); font-size: 6.4pt; column-span: all; margin: 0 0 1mm; }
-  @page { size: A4; margin: 0; }
+  .leg { color: var(--muted); font-size: .9em; column-span: all; margin: 0 0 1mm; }
+  @page { size: A4 landscape; margin: 0; }
   @media print {
     .bar { display: none; }
     :root { --ink: #000; --muted: #444; --line: #999; --hi: #fff0a0; --ch: #1d3f8f; --bg: #fff; --star: #b00; }
     h2 { color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .sheet { padding: 5mm 5.5mm; width: auto; }
-    .page { height: 287mm; overflow: hidden; column-fill: auto; }
+    .page { height: 200mm; overflow: hidden; column-fill: auto; }
     .page + .page { margin-top: 0; }
   }
   @media screen and (max-width: 700px) {
@@ -59,7 +60,7 @@
   <a href="index.html">← Trang chủ</a>
   <a href="gioi-han-thi.html">Giới hạn thi</a>
   <span class="sp"></span>
-  <span>In: A4 · lề “Không/None” · bật “Hình nền/Background graphics” · in 2 mặt</span>
+  <span>In: A4 <b>ngang</b> · lề “Không/None” · bật “Hình nền/Background graphics” · in 2 mặt</span>
   <button type="button" onclick="window.print()">🖨️ In</button>
 </div>
 
@@ -108,8 +109,8 @@
 <dt>Rank, vì sao giảm chiều <span class="r">[C4 §1]</span></dt><dd>Hàng phụ thuộc tuyến tính ⇒ lưu cơ sở + toạ độ. Giảm lưu trữ/tính toán, khử nhiễu, trực quan hoá.</dd>
 <dt>Trị riêng <span class="r">[C4 §2.2]</span></dt><dd>det(M − λI) = 0; (M − λI)x = 0; Σλ = vết, Πλ = det.</dd>
 <dt>PCA <span class="r">[C4 §3]</span></dt><dd>Vector riêng của MᵀM (hiệp phương sai) với λ lớn = hướng biến thiên lớn; chiếu điểm: M·e. <b>Power iteration</b>: x ← Mx/‖Mx‖ (cho ma trận lớn).</dd>
-<dt>SVD <span class="r">[C4 §4]</span></dt><dd><mark><code>A = UΣVᵀ</code></mark>: U = user–concept, Σ = độ mạnh concept, V = item–concept. Giữ k σ lớn đến khi Σσ² đạt 80–90% năng lượng; lỗi <code>‖A−B‖_F = √(Σ bỏ σᵢ²)</code>. Truy vấn: q′ = qV; dự đoán q′Vᵀ [§4.4].</dd>
-<dt>CUR <span class="r">[C4 §5]</span></dt><dd>C = cột thật, R = hàng thật, chọn ngẫu nhiên với <code>P = Σa²(cột)/‖A‖²_F</code>, chia √(c·P). U = W⁺ (slide) / Y(Z⁺)²Xᵀ (PDF tr.25) – thầy: không cần nhớ cách chọn U.</dd>
+<dt>SVD <span class="r">[C4 §4]</span></dt><dd><mark><code>A = UΣVᵀ</code></mark>: U = user–concept, Σ = độ mạnh concept, V = item–concept. Giữ k σ lớn đến khi Σσ² đạt 80–90% năng lượng; lỗi <code>‖A−B‖<sub>F</sub> = √(Σ bỏ σᵢ²)</code>. Truy vấn: q′ = qV; dự đoán q′Vᵀ [§4.4].</dd>
+<dt>CUR <span class="r">[C4 §5]</span></dt><dd>C = cột thật, R = hàng thật, chọn ngẫu nhiên với <code>P = Σa²(cột)/‖A‖²<sub>F</sub></code>, chia √(c·P). U = W⁺ (slide) / Y(Z⁺)²Xᵀ (PDF tr.25) – thầy: không cần nhớ cách chọn U.</dd>
 <dt><span class="s">★</span> SVD vs CUR <span class="r">[C4 §5]</span></dt><dd>SVD: lỗi nhỏ nhất nhưng U, V <b>đặc</b>, tốn bộ nhớ, khó diễn giải. CUR: C, R <b>thưa</b> (giữ tính thưa của A), dễ diễn giải, lỗi lớn hơn chút ⇒ dữ liệu lớn, thưa nên chọn CUR.</dd>
 <dt>Phi tuyến <span class="r">[C4 §6]</span></dt><dd>Isomap (khoảng cách geodesic trên đồ thị láng giềng), Autoencoder (encoder → mã ngắn → decoder).</dd>
 </dl>
@@ -135,8 +136,8 @@
 
 <h2>C6 · PageRank</h2>
 <dl>
-<dt>Flow model <span class="r">[C6 §2]</span></dt><dd><code>r_j = Σ_{i→j} r_i/d_i</code> (d_i = out-degree), Σr = 1. Link từ trang quan trọng có giá trị hơn.</dd>
-<dt>Ma trận M, power iteration <span class="r">[C6 §3]</span></dt><dd>M_ij = 1/d_j nếu j→i (cột stochastic); <mark><code>r = Mr</code></mark> (r = vector riêng λ=1). Lặp từ 1/N đến <code>‖r⁽ᵗ⁺¹⁾ − r⁽ᵗ⁾‖₁ &lt; ε</code> (~50 vòng). Random surfer: r = phân phối dừng.</dd>
+<dt>Flow model <span class="r">[C6 §2]</span></dt><dd><code>r<sub>j</sub> = Σ<sub>i→j</sub> r<sub>i</sub>/d<sub>i</sub></code> (d<sub>i</sub> = out-degree), Σr = 1. Link từ trang quan trọng có giá trị hơn.</dd>
+<dt>Ma trận M, power iteration <span class="r">[C6 §3]</span></dt><dd>M<sub>ij</sub> = 1/d<sub>j</sub> nếu j→i (cột stochastic); <mark><code>r = Mr</code></mark> (r = vector riêng λ=1). Lặp từ 1/N đến <code>‖r⁽ᵗ⁺¹⁾ − r⁽ᵗ⁾‖₁ &lt; ε</code> (~50 vòng). Random surfer: r = phân phối dừng.</dd>
 <dt><span class="s">★</span> Dead end / Spider trap <span class="r">[C6 §4]</span></dt><dd>Dead end: không out-link ⇒ điểm “rò” (tổng &lt; 1). Spider trap: nhóm chỉ trỏ vào nhau ⇒ hút hết điểm (ví dụ y,a,m với m→m ⇒ (0,0,1)).</dd>
 <dt>Teleport, Google matrix <span class="r">[C6 §5]</span></dt><dd><mark><code>A = βM + (1−β)·(1/N)·𝟙𝟙ᵀ</code></mark>, β = 0,8–0,9. Dead end: cột → 1/N. Ví dụ spider trap β=0,8 ⇒ (7/33, 5/33, 21/33).</dd>
 <dt>Web thật <span class="r">[C6 §6]</span></dt><dd>r′ = βMr; S = Σr′; cộng (1−S)/N. M thưa: lưu (nguồn, bậc, đích). I/O mỗi vòng: basic <code>|M| + 2|r|</code>; block-based <code>k|M| + (k+1)|r|</code>; block-stripe <code>|M|(1+ε) + (k+1)|r|</code>.</dd>
@@ -150,8 +151,8 @@
 <dt>Content-based <span class="r">[C7 §2]</span></dt><dd>Item profile = vector đặc trưng (<b>TF-IDF</b>: <code>TF = f/max f</code>, <code>IDF = log₂(N/nᵢ)</code>); user profile = trung bình (có trọng số, trừ trung bình) các item đã thích; gợi ý theo cosine. Ưu: không cần user khác, item mới gợi ý được, giải thích được. Nhược: tìm đặc trưng khó, overspecialization, user mới.</dd>
 <dt>Collaborative filtering <span class="r">[C7 §3]</span></dt><dd>Độ giống user: Jaccard (bỏ giá trị), cosine (ô trống = 0), <b>centered cosine/Pearson</b> (trừ trung bình). Dự đoán <code>r̂ = Σ s·r / Σ s</code> trên k láng giềng. <b>Item-item</b> thường tốt hơn user-user (“items are simpler, users have multiple tastes”). Nhược: <b>cold start</b>, sparsity, first rater, popularity bias.</dd>
 <dt>Đánh giá <span class="r">[C7 §4]</span></dt><dd><code>RMSE = √(Σ(r̂−r)²/n)</code>; precision@k; Spearman <code>ρ = 1 − 6Σd²/(n(n²−1))</code>.</dd>
-<dt>Baseline <span class="r">[C7 §5]</span></dt><dd><code>b_xi = μ + b_x + b_i</code> (+ CF cục bộ). Joe: 3,7 + 0,5 − 0,2 = 4 → −1 ⇒ 3.</dd>
-<dt>Latent factor <span class="r">[C7 §6]</span></dt><dd>R ≈ Q·Pᵀ; <mark><code>r̂ = μ + b_x + b_i + q_i·p_x</code></mark>; học bằng SGD + regularization λ (chống overfit). Netflix Prize: RMSE 0,9514 → giảm 10%.</dd>
+<dt>Baseline <span class="r">[C7 §5]</span></dt><dd><code>b<sub>xi</sub> = μ + b<sub>x</sub> + b<sub>i</sub></code> (+ CF cục bộ). Joe: 3,7 + 0,5 − 0,2 = 4 → −1 ⇒ 3.</dd>
+<dt>Latent factor <span class="r">[C7 §6]</span></dt><dd>R ≈ Q·Pᵀ; <mark><code>r̂ = μ + b<sub>x</sub> + b<sub>i</sub> + q<sub>i</sub>·p<sub>x</sub></code></mark>; học bằng SGD + regularization λ (chống overfit). Netflix Prize: RMSE 0,9514 → giảm 10%.</dd>
 <dt><span class="s">★</span> Câu ứng dụng <span class="r">[C7 §7]</span></dt><dd>Chắc chắn có [B5 00:00]. Personalized Learning [B1 12:43]: user = SV, item = bài, rating = điểm/hoàn thành; CF vs content-based (mỗi cách 1 ưu, 1 nhược); <b>cold start</b> ⇒ bài kiểm tra đầu vào, hybrid.</dd>
 </dl>
 
@@ -168,9 +169,9 @@
 <dl>
 <dt>Cụm tốt, conductance <span class="r">[C9 §2]</span></dt><dd>Nhiều cạnh trong, ít cạnh ra. <mark><code>φ(A) = cut(A) / min(vol(A), 2m − vol(A))</code></mark>, vol = tổng bậc; φ nhỏ = tốt.</dd>
 <dt><span class="s">★</span> PPR vs PageRank <span class="r">[C9 §3]</span></dt><dd>PPR: teleport luôn về <b>seed</b>. PageRank dùng <b>toàn bộ</b> đỉnh/cạnh mỗi vòng; PPR xấp xỉ chỉ tính đỉnh có năng lượng và hàng xóm ⇒ thời gian ~<code>1/(ε(1−β))</code>, <b>không phụ thuộc kích thước đồ thị</b> [PDF tr.93]. “Không đụng toàn bộ dữ liệu nếu không cần” [B7 01:25].</dd>
-<dt>Sweep <span class="r">[C9 §3.2]</span></dt><dd>Sắp đỉnh theo r_u/d_u giảm dần; thêm dần, cập nhật vol += d_u, cut += d_u − 2·(cạnh tới tập cũ); chọn φ nhỏ nhất.</dd>
-<dt>Push <span class="r">[C9 §4]</span></dt><dd>r_u += (1−β)q_u; q_u ← ½βq_u; hàng xóm q_v += ½βq_u/d_u; chỉ push khi q_u/d_u ≥ ε.</dd>
-<dt>Modularity <span class="r">[C9 §5]</span></dt><dd><code>Q = Σ_s [e_s/m − (vol(s)/2m)²]</code>; 0,3–0,7 = cộng đồng rõ; một nhóm duy nhất ⇒ Q = 0.</dd>
+<dt>Sweep <span class="r">[C9 §3.2]</span></dt><dd>Sắp đỉnh theo r<sub>u</sub>/d<sub>u</sub> giảm dần; thêm dần, cập nhật vol += d<sub>u</sub>, cut += d<sub>u</sub> − 2·(cạnh tới tập cũ); chọn φ nhỏ nhất.</dd>
+<dt>Push <span class="r">[C9 §4]</span></dt><dd>r<sub>u</sub> += (1−β)q<sub>u</sub>; q<sub>u</sub> ← ½βq<sub>u</sub>; hàng xóm q<sub>v</sub> += ½βq<sub>u</sub>/d<sub>u</sub>; chỉ push khi q<sub>u</sub>/d<sub>u</sub> ≥ ε.</dd>
+<dt>Modularity <span class="r">[C9 §5]</span></dt><dd><code>Q = Σ<sub>s</sub> [e<sub>s</sub>/m − (vol(s)/2m)²]</code>; 0,3–0,7 = cộng đồng rõ; một nhóm duy nhất ⇒ Q = 0.</dd>
 <dt>k-NN graph, NN-Descent <span class="r">[C9 §6]</span></dt><dd>“Hàng xóm của hàng xóm cũng là hàng xóm”: B* = B ∪ R (reverse), ứng viên = láng giềng của B*; dừng khi số cập nhật &lt; δNK.</dd>
 <dt>Ứng dụng <span class="r">[C9 §7]</span></dt><dd>Vòng bạn bè quanh 1 user, nhóm tài khoản gian lận quanh seed, gợi ý kết bạn.</dd>
 </dl>
