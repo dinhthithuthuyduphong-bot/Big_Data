@@ -230,24 +230,23 @@
 
 </div>
 <div class="box rxbox"><b class="t">🧩 Khung trả lời câu “pipeline / đề xuất giải pháp”</b>
-① <b>Vì sao cách thường không được</b> (có số: N², không vừa RAM, độ trễ) ② <b>Các bước pipeline</b>, mỗi bước ghi input → output ③ <b>Tham số</b> và cách chọn ④ <b>Vì sao hiệu quả</b> (độ phức tạp, bộ nhớ, song song) ⑤ <b>Hạn chế</b> và cách khắc phục. Dò “▶” trong từng chương.</div>
+① <b>Vì sao cách thường không được</b> (N², không vừa RAM, độ trễ) ② <b>Các bước pipeline</b>, mỗi bước input → output ③ <b>Tham số</b> và cách chọn ④ <b>Vì sao hiệu quả</b> (độ phức tạp, bộ nhớ) ⑤ <b>Hạn chế</b> và cách khắc phục. Dò “▶” ở mỗi chương.</div>
 <div class="box"><b class="t">🔎 Từ khoá trong đề → kỹ thuật</b>
 <ul>
-<li>gần trùng, đạo văn, tìm cặp giống nhau → <b>MinHash + LSH</b> (C3); vector số → LSH cosine/Euclid</li>
+<li>“N² cặp”, gần trùng, đạo văn → <b>MinHash + LSH</b> (C3); vector số → LSH cosine/Euclid</li>
 <li>giảm chiều, concept ẩn, ma trận lớn thưa → <b>SVD / CUR</b> (C4)</li>
-<li>có thuộc / đã thấy chưa / danh sách đen → <b>Bloom</b> · bao nhiêu lần → <b>Count-Min</b> · bao nhiêu cái khác nhau → <b>Flajolet–Martin / HyperLogLog</b> · mẫu đều → <b>Reservoir</b> (C5)</li>
-<li>quan trọng, uy tín, ảnh hưởng, xếp hạng nút → <b>PageRank</b> (C6)</li>
+<li>bộ nhớ nhỏ, luồng (C5): có thuộc / đã thấy chưa / danh sách đen → <b>Bloom</b> · bao nhiêu lần → <b>Count-Min</b> · bao nhiêu cái khác nhau → <b>Flajolet–Martin / HyperLogLog</b> · mẫu đều → <b>Reservoir</b></li>
+<li>quan trọng, uy tín, ảnh hưởng, xếp hạng nút → <b>PageRank</b>; không vừa RAM → block-stripe (C6)</li>
 <li>gợi ý (C7): ít rating + có mô tả → <b>content-based</b>; nhiều rating → <b>collaborative filtering</b></li>
 <li>chia nhóm, phân khúc → <b>K-means</b>; không vừa RAM → <b>BFR</b>; hình dạng bất kỳ → <b>CURE</b> (C8)</li>
 <li>cộng đồng, nhóm quanh 1 người (seed) → <b>PPR + sweep</b> (C9)</li>
 <li>thời gian thực, cảm biến, N nguồn–N đích → <b>Kafka + Spark Streaming</b> · xử lý lô → <b>MapReduce/Spark</b> · hàng tỷ điểm cần hiển thị → C10</li>
-<li>Dấu hiệu chung: “N² cặp” ⇒ LSH · “không vừa RAM” ⇒ BFR / block-stripe · “bộ nhớ nhỏ, luồng” ⇒ thuật toán xác suất C5.</li>
+<li><b>Chỉ có ký hiệu →</b> r, b, cặp ứng viên → C3 · σ, UΣV<sup>T</sup> → C4 · k hàm hash, n bit → C5 · β, teleport → C6 · Pearson, RMSE → C7 · SUMSQ, Mahalanobis → C8 · α, conductance → C9</li>
 </ul></div>
 <div class="box"><b class="t">⚠️ Bẫy trắc nghiệm hay gặp</b>
 <ul>
 <li>Bloom: <b>không có false negative</b>, chỉ có false positive; không xoá được phần tử. Count-Min: chỉ đếm <b>dư</b>.</li>
 <li>r↑ ⇒ ngưỡng s dịch phải (ít false positive); b↑ ⇒ dịch trái (ít false negative).</li>
-<li>M của PageRank: <b>cột</b> = trang nguồn, cột cộng = 1. β = xác suất đi theo link; 1−β = teleport.</li>
 </ul></div>
 </section>
 </div>
