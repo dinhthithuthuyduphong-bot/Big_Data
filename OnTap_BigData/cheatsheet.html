@@ -188,7 +188,7 @@
 <dt>Baseline <span class="r">[C7 §5]</span></dt><dd><code>b<sub>xi</sub> = μ + b<sub>x</sub> + b<sub>i</sub></code> (+ collaborative filtering cục bộ).</dd>
 <dt>Latent factor <span class="r">[C7 §6]</span></dt><dd>R ≈ Q·Pᵀ; <mark><code>r̂ = μ + b<sub>x</sub> + b<sub>i</sub> + q<sub>i</sub>·p<sub>x</sub></code></mark>; học bằng stochastic gradient descent + regularization λ (chống overfit). Netflix Prize: RMSE 0,9514 → giảm 10%.</dd>
 <dt><span class="s">★</span> Câu ứng dụng <span class="r">[C7 §7]</span></dt><dd>Chắc chắn có [B5 00:00]. Personalized Learning [B1 12:43]: user = sinh viên, item = bài, rating = điểm/hoàn thành; collaborative filtering vs content-based (mỗi cách 1 ưu, 1 nhược); <b>cold start</b> ⇒ bài kiểm tra đầu vào, hybrid.</dd>
-<dt class="rx">▶ Dự đoán rating (item-item)</dt><dd class="rx">① Trừ trung bình từng hàng phim ② Pearson s<sub>ij</sub> giữa phim cần đoán và phim khác ③ Chọn k phim giống nhất <i>mà user đã chấm</i> ④ r̂ = Σs·r / Σs. Chọn cách: có đặc trưng item/item mới → content-based; nhiều rating → collaborative filtering; cả hai → hybrid.</dd>
+<dt class="rx">▶ Dự đoán rating (item-item)</dt><dd class="rx">① Trừ trung bình từng hàng phim ② Pearson s<sub>ij</sub> giữa phim cần đoán và phim khác ③ Chọn k phim giống nhất <i>mà user đã chấm</i> ④ r̂ = Σs·r / Σs. <b>Chọn cách:</b> ít rating (hệ mới) + item có mô tả → content-based; nhiều rating → collaborative filtering; cả hai → hybrid.</dd>
 </dl>
 
 </div>
@@ -237,7 +237,7 @@
 <li>giảm chiều, concept ẩn, ma trận lớn thưa → <b>SVD / CUR</b> (C4)</li>
 <li>có thuộc / đã thấy chưa / danh sách đen → <b>Bloom</b> · bao nhiêu lần → <b>Count-Min</b> · bao nhiêu cái khác nhau → <b>Flajolet–Martin / HyperLogLog</b> · mẫu đều → <b>Reservoir</b> (C5)</li>
 <li>quan trọng, uy tín, ảnh hưởng, xếp hạng nút → <b>PageRank</b> (C6)</li>
-<li>gợi ý, “có thể thích”, đoán rating → <b>collaborative filtering / content-based</b> (C7)</li>
+<li>gợi ý (C7): ít rating + có mô tả → <b>content-based</b>; nhiều rating → <b>collaborative filtering</b></li>
 <li>chia nhóm, phân khúc → <b>K-means</b>; không vừa RAM → <b>BFR</b>; hình dạng bất kỳ → <b>CURE</b> (C8)</li>
 <li>cộng đồng, nhóm quanh 1 người (seed) → <b>PPR + sweep</b> (C9)</li>
 <li>thời gian thực, cảm biến, N nguồn–N đích → <b>Kafka + Spark Streaming</b> · xử lý lô → <b>MapReduce/Spark</b> · hàng tỷ điểm cần hiển thị → C10</li>
