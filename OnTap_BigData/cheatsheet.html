@@ -59,7 +59,9 @@
   .idx { font-size: .93em; }
   .idx p { margin: .2mm 0; }
   .idx .L { display: inline-block; min-width: 3mm; text-align: center; font-weight: 700; color: #fff; background: #444; border-radius: .5mm; padding: 0 .4mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .idx .ir { color: var(--muted); font-size: .88em; font-weight: 600; }
+  .idx p > b { background: #ffe98a; color: #000; padding: 0 .4mm; border-radius: .5mm; box-decoration-break: clone; -webkit-box-decoration-break: clone; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .idx p > b { background: #5a4a00; color: #fff; } }
+  .idx .ir { color: #1d3f8f; font-size: .88em; font-weight: 700; }
   @page { size: A4 landscape; margin: 0; }
   @media print {
     .bar { display: none; }
