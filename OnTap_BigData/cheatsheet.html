@@ -32,7 +32,8 @@
   .s { color: var(--star); font-weight: 700; }
   mark { background: var(--hi); color: inherit; padding: 0 .3mm; }
   code, .f { font-family: "Cambria Math", "Times New Roman", serif; font-size: 1.05em; white-space: nowrap; }
-  .box { border: 0.8px solid var(--ink); border-radius: 1mm; padding: .8mm 1.2mm; margin: 1mm 0; break-inside: avoid; }
+  .box { border: 0.8px solid var(--ink); border-radius: 1mm; padding: .8mm 1.2mm; margin: 1mm 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .box li { break-inside: avoid; }
   .box b.t { display: block; }
   ul { margin: .3mm 0 0; padding-left: 3mm; }
   li { margin: 0; }
@@ -152,11 +153,12 @@
 <dt>Sampling <span class="r">[C5 §5.1]</span></dt><dd>(Cấu trúc dữ liệu xác suất: D lớn → d nhỏ bằng hashing/sampling.) Tỉ lệ cố định: băm <i>khoá</i>. <b>Reservoir</b> (s cố định): giữ phần tử thứ n với xác suất s/n, thay ngẫu nhiên ⇒ mọi phần tử có xác suất s/n.</dd>
 <dt><span class="s">★</span> Bloom filter <span class="r">[C5 §5.2, §7]</span></dt><dd>Mảng n bit + k hash; thêm: bật k bit; hỏi: <b>mọi</b> bit = 1 ⇒ “có thể có”, một bit 0 ⇒ “chắc chắn không”. <b>Không FN, có FP</b>. <mark><code>FP ≈ (1 − e^(−km/n))ᵏ</code></mark> (m = số phần tử), k ≤ n/m (slide: n = 8 bit/phần tử). O(k), không phụ thuộc m; không lộ dữ liệu; không xoá được. <b>KHÔNG dùng ví dụ spam</b> [B5 13:30] ⇒ blacklist nợ xấu ngân hàng theo CCCD [B5 14:40], whitelist.</dd>
 <dt>Count-Min <span class="r">[C5 §5.3]</span></dt><dd>d hàng × w ô; tăng ô hᵢ(x) mọi hàng; ước lượng = <b>min</b> (chỉ dư, không thiếu).</dd>
-<dt>Flajolet–Martin <span class="r">[C5 §5.4]</span></dt><dd>Đếm số phần tử phân biệt: R = số 0 cuối dài nhất của h(x) ⇒ ≈ 2ᴿ; nhiều hash, trung vị của trung bình; HyperLogLog.</dd>
-<dt>Edge / Fog / Cloud <span class="r">[C5 §6]</span></dt><dd>Độ trễ: edge (sát thiết bị) &lt; fog &lt; cloud; sức mạnh ngược lại.</dd>
-<dt class="rx">▶ Chọn thuật toán luồng</dt><dd class="rx">Thuộc tập → <b>Bloom</b> · tần suất → <b>Count-Min</b> · số phân biệt → <b>FM/HLL</b> · mẫu đều → <b>Reservoir</b> · theo thời gian → <b>window</b>. Bloom báo “có” ⇒ kiểm tra lại ở nguồn.</dd>
+<dt>Flajolet–Martin <span class="r">[C5 §5.4]</span></dt><dd>Đếm số phần tử <b>phân biệt</b> (distinct) với vài bit bộ nhớ: R = số 0 cuối dài nhất của h(x) ⇒ ≈ 2ᴿ; nhiều hash, trung vị của trung bình; HyperLogLog.</dd>
+<dt>Edge / Fog / Cloud <span class="r">[C5 §6]</span></dt><dd>Độ trễ edge &lt; fog &lt; cloud; sức mạnh ngược lại.</dd>
+<dt class="rx">▶ Chọn thuật toán luồng – đề hỏi gì?</dt><dd class="rx">“x <b>có trong</b> tập?” → <b>Bloom</b> · “x xuất hiện <b>bao nhiêu lần</b>?” → <b>Count-Min</b> · “có bao nhiêu cái <b>khác nhau</b> (phân biệt/unique/distinct)?” → <b>FM/HyperLogLog</b> · “<b>lấy mẫu</b> đều s phần tử” → <b>Reservoir</b> · “trong <b>10 phút gần nhất</b>” → <b>window</b>. Thấy “luồng / bộ nhớ nhỏ / duyệt 1 lần” ⇒ cấu trúc xác suất (kết quả xấp xỉ).</dd>
 </dl>
 </div>
+<div class="box"><b class="t"><span class="s">★</span> Chắc chắn có trong tự luận</b>Ứng dụng · MapReduce bạn chung · Bloom (≠ spam) · RecSys + cold start · Viz nhỏ vs lớn · (+ PPR, SVD/CUR, K-means).</div>
 </section>
 
 <!-- ================= MẶT 2 ================= -->
@@ -230,19 +232,24 @@
 </div>
 <div class="box rxbox"><b class="t">🧩 Khung trả lời câu “pipeline / đề xuất giải pháp”</b>
 ① <b>Vì sao cách thường không được</b> (có số: N², không vừa RAM, độ trễ) ② <b>Các bước pipeline</b>, mỗi bước ghi input → output ③ <b>Tham số</b> và cách chọn ④ <b>Vì sao hiệu quả</b> (độ phức tạp, bộ nhớ, song song) ⑤ <b>Hạn chế</b> và cách khắc phục. Dò “▶” trong từng chương.</div>
-<div class="box"><b class="t">🗺️ Bài toán → kỹ thuật</b>
-Gần trùng → <b>MinHash+LSH</b> (C3) · ma trận lớn thưa → <b>SVD/CUR</b> (C4) · thuộc tập → <b>Bloom</b> (C5) · xếp hạng nút → <b>PageRank</b> (C6) · gợi ý → <b>CF/content</b> (C7) · nhóm điểm → <b>K-means/BFR</b> (C8) · cụm quanh 1 đỉnh → <b>PPR</b> (C9) · thời gian thực → <b>Kafka + Spark Streaming</b> · lô → <b>MapReduce/Spark</b> · hiển thị → C10. Hai hướng chung: <b>lặp</b> và <b>hashing/xác suất</b>.</div>
-<div class="box"><b class="t"><span class="s">★</span> Chắc chắn có trong tự luận</b>
-Ứng dụng Big Data 1 lĩnh vực · MapReduce kiểu bạn chung · Bloom (ứng dụng ≠ spam, hiệu quả, hạn chế) · RecSys ứng dụng + cold start · Visualization nhỏ vs lớn. Hay hỏi thêm: ứng dụng PageRank/PPR, PPR vs PageRank, SVD vs CUR, K-means.</div>
+<div class="box"><b class="t">🔎 Từ khoá trong đề → kỹ thuật</b>
+<ul>
+<li>gần trùng, đạo văn, tìm cặp giống nhau → <b>MinHash + LSH</b> (C3); vector số → LSH cosine/Euclid</li>
+<li>giảm chiều, concept ẩn, ma trận lớn thưa → <b>SVD / CUR</b> (C4)</li>
+<li>có thuộc / đã thấy chưa / danh sách đen → <b>Bloom</b> · bao nhiêu lần → <b>Count-Min</b> · bao nhiêu cái khác nhau → <b>FM/HLL</b> · mẫu đều → <b>Reservoir</b> (C5)</li>
+<li>quan trọng, uy tín, ảnh hưởng, xếp hạng nút → <b>PageRank</b> (C6)</li>
+<li>gợi ý, “có thể thích”, đoán rating → <b>CF / content-based</b> (C7)</li>
+<li>chia nhóm, phân khúc → <b>K-means</b>; không vừa RAM → <b>BFR</b>; hình dạng bất kỳ → <b>CURE</b> (C8)</li>
+<li>cộng đồng, nhóm quanh 1 người (seed) → <b>PPR + sweep</b> (C9)</li>
+<li>thời gian thực, cảm biến, N nguồn–N đích → <b>Kafka + Spark Streaming</b> · xử lý lô → <b>MapReduce/Spark</b> · hàng tỷ điểm cần hiển thị → C10</li>
+<li>Dấu hiệu chung: “N² cặp” ⇒ LSH · “không vừa RAM” ⇒ BFR / block-stripe · “bộ nhớ nhỏ, luồng” ⇒ thuật toán xác suất C5.</li>
+</ul></div>
 <div class="box"><b class="t">⚠️ Bẫy trắc nghiệm hay gặp</b>
 <ul>
 <li>Bloom: <b>không có false negative</b>, chỉ có FP; không xoá được phần tử. Count-Min: chỉ đếm <b>dư</b>.</li>
 <li>r↑ ⇒ ngưỡng s dịch phải (ít FP); b↑ ⇒ dịch trái (ít FN).</li>
 <li>M của PageRank: <b>cột</b> = trang nguồn, cột cộng = 1. β = xác suất đi theo link; 1−β = teleport.</li>
 <li>Không teleport: trang không có in-link có r = 0; có teleport: r ≥ (1−β)/N.</li>
-<li>Centered cosine: ô trống = 0 = trung tính. Item-item thường tốt hơn user-user.</li>
-<li>K-means hội tụ cục bộ (phụ thuộc tâm đầu); hierarchical O(N²)+ không hợp dữ liệu lớn.</li>
-<li>Năng lượng SVD dùng <b>σ²</b>. Shuffle là pha tốn nhất. φ nhỏ = cụm tốt.</li>
 </ul></div>
 </section>
 </div>
