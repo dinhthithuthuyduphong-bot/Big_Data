@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet Big Data</title>
+<meta name="description" content="Tờ dò bài 1 tờ A4 hai mặt: keyword quan trọng của 10 chương, kèm chương · mục và tóm tắt.">
+<style>
+  :root { --ink: #111; --muted: #555; --line: #bbb; --hi: #fff3b0; --ch: #1d3f8f; --bg: #fff; --star: #c0392b; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #e8e8e8; --muted: #aaa; --line: #444; --hi: #5a4a00; --ch: #8fb0ff; --bg: #15171c; --star: #ff7b6b; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font: 7.05pt/1.24 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .bar a, .bar button { font: inherit; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); text-decoration: none; cursor: pointer; }
+  .bar .sp { flex: 1; }
+  .sheet { width: 210mm; max-width: 100%; margin: 0 auto; padding: 5mm; }
+  .page { columns: 3; column-gap: 3.2mm; column-rule: 0.5px solid var(--line); }
+  .page + .page { break-before: page; margin-top: 6mm; }
+  .p2 { font-size: 6.75pt; }
+  .p2 code, .p2 .f { font-size: 7.05pt; }
+  h1 { column-span: all; font-size: 10pt; margin: 0 0 1.5mm; display: flex; justify-content: space-between; gap: 6px; border-bottom: 1.2px solid var(--ink); padding-bottom: .8mm; }
+  h1 small { font-weight: 400; font-size: 6.6pt; color: var(--muted); align-self: flex-end; }
+  h2 { font-size: 7.8pt; margin: 1.6mm 0 .6mm; padding: .4mm 1.2mm; background: var(--ch); color: #fff; border-radius: 1mm; break-after: avoid; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) h2 { color: #0d1430; } }
+  h2:first-of-type { margin-top: 0; }
+  dl { margin: 0; }
+  dt { font-weight: 700; margin-top: .55mm; break-after: avoid; }
+  dt .r { font-weight: 400; color: var(--ch); font-size: 6.3pt; margin-left: .6mm; white-space: nowrap; }
+  dd { margin: 0 0 0 1.6mm; }
+  .s { color: var(--star); font-weight: 700; }
+  mark { background: var(--hi); color: inherit; padding: 0 .3mm; }
+  code, .f { font-family: "Cambria Math", "Times New Roman", serif; font-size: 7.4pt; white-space: nowrap; }
+  .box { border: 0.8px solid var(--ink); border-radius: 1mm; padding: .8mm 1.2mm; margin: 1mm 0; break-inside: avoid; }
+  .box b.t { display: block; }
+  ul { margin: .3mm 0 0; padding-left: 3mm; }
+  li { margin: 0; }
+  .leg { color: var(--muted); font-size: 6.4pt; column-span: all; margin: 0 0 1mm; }
+  @page { size: A4; margin: 0; }
+  @media print {
+    .bar { display: none; }
+    :root { --ink: #000; --muted: #444; --line: #999; --hi: #fff0a0; --ch: #1d3f8f; --bg: #fff; --star: #b00; }
+    h2 { color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet { padding: 5mm 5.5mm; width: auto; }
+    .page { height: 287mm; overflow: hidden; column-fill: auto; }
+    .page + .page { margin-top: 0; }
+  }
+  @media screen and (max-width: 700px) {
+    body { font-size: 11px; }
+    .page { columns: 1; }
+    code, .f { white-space: normal; }
+    h1 { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="index.html">← Trang chủ</a>
+  <a href="gioi-han-thi.html">Giới hạn thi</a>
+  <span class="sp"></span>
+  <span>In: A4 · lề “Không/None” · bật “Hình nền/Background graphics” · in 2 mặt</span>
+  <button type="button" onclick="window.print()">🖨️ In</button>
+</div>
+
+<div class="sheet">
+<!-- ================= MẶT 1 ================= -->
+<section class="page">
+<h1>BIG DATA – CHEATSHEET (mặt 1: Ch1–Ch5) <small>[Cx §y] = chương x, mục y trên trang lý thuyết · <span class="s">★</span> = thầy nói chắc chắn/hay hỏi</small></h1>
+
+<h2>C1 · Giới thiệu Big Data</h2>
+<dl>
+<dt>Big Data <span class="r">[C1 §1]</span></dt><dd>Dữ liệu vượt khả năng lưu/xử lý của công cụ truyền thống trong thời gian chấp nhận được. Nguồn: web, cảm biến IoT, mạng xã hội, giao dịch.</dd>
+<dt>5V <span class="r">[C1 §2]</span></dt><dd><b>Volume</b> (khối lượng + <i>số mẫu</i>: thuật toán n², n³ là “tiêu”) · <b>Velocity</b> (thời gian xử lý khi dữ liệu đến, ví dụ ICU) · <b>Variety</b> (có cấu trúc/phi cấu trúc/multimedia) · <b>Veracity</b> (thiếu, sai, outlier) · <b>Value</b>.</dd>
+<dt>Data → Information → Knowledge → Value <span class="r">[C1 §1]</span></dt><dd>Ví dụ kẹo mút: người mua &gt;25t, người ăn &lt;10t → mẹ sợ sâu răng → nhờ nha sĩ quảng cáo. “Data alone is silent”.</dd>
+<dt>3 góc nhìn <span class="r">[C1 §3]</span></dt><dd>Triết học (kinh nghiệm/trí tuệ) · Kinh doanh (“trả tiền bằng dữ liệu”) · Kỹ thuật (“thu hết, hỏi sau”).</dd>
+<dt>Chuỗi giá trị <span class="r">[C1 §4]</span></dt><dd>Generation → Acquisition → Storage → Analysis.</dd>
+<dt>Bottleneck, mang tính toán đến dữ liệu <span class="r">[C1 §5]</span></dt><dd>Nút thắt là I/O đĩa: 10¹⁰ trang × 20 KB = 200 TB; HDD 150 MB/s ⇒ ~15 ngày; 1000 máy ⇒ ~22 phút ⇒ scale-out.</dd>
+<dt><span class="s">★</span> Câu ứng dụng <span class="r">[C1 §6]</span></dt><dd>Chắc chắn có [B1 10:50]. Mẫu 5 ý: bài toán → dữ liệu &amp; V (có số) → kỹ thuật (tên chương) → vì sao hiệu quả → hạn chế. Ví dụ: ICU, Personalized Learning, Smart City.</dd>
+</dl>
+
+<h2>C2 · MapReduce &amp; Spark</h2>
+<dl>
+<dt>Map / Reduce <span class="r">[C2 §1]</span></dt><dd>Map: (k,v) → list(k′,v′). Shuffle/Sort gom theo key. Reduce: (k′,[v′]) → kết quả. <mark>Cùng key ⇒ cùng reducer.</mark></dd>
+<dt>Runtime lo gì <span class="r">[C2 §2]</span></dt><dd>Lập lịch, chuyển dữ liệu (data locality), đồng bộ (barrier giữa map–reduce), lỗi (chạy lại task). Partitioner: hash(k) mod R.</dd>
+<dt>Hadoop / HDFS <span class="r">[C2 §3]</span></dt><dd>File cắt block lớn (64–128 MB), mỗi block 3 bản sao; NameNode (metadata) + DataNode (dữ liệu). Ghi một lần, đọc nhiều lần.</dd>
+<dt>Combiner <span class="r">[C2 §4]</span></dt><dd>Reduce cục bộ ở mapper ⇒ giảm dữ liệu shuffle. Chỉ dùng reducer làm combiner khi hàm <b>giao hoán + kết hợp</b> (sum, max, min, count). <b>Trung bình ✘</b> ⇒ gửi ⟨tổng, đếm⟩. In-mapper combining: gộp trong bộ nhớ của mapper.</dd>
+<dt>Mẫu bài <span class="r">[C2 §5]</span></dt><dd>Max theo năm (key = năm) · Top-K/sắp tần suất · độ dài từ (key = len) · chỉ mục ngược + PageRank (key = từ, value = (trang, PR)) · <b>bạn chung</b>.</dd>
+<dt><span class="s">★</span> Bạn chung <span class="r">[C2 §5.5]</span></dt><dd><b>Nghĩ Reduce trước</b> [B4 01:00]. Map(P, L): ∀f∈L phát (<b>sort(P,f)</b>, L). Reduce((X,Y),[L₁,L₂]) = L₁ ∩ L₂. Biến thể “gợi ý kết bạn”: Map phát ((X,Y), Z) cho mọi cặp X&lt;Y trong L của Z + đánh dấu cặp đã là bạn; Reduce bỏ cặp có dấu, đếm Z.</dd>
+<dt>Hạn chế MapReduce <span class="r">[C2 §6]</span></dt><dd>Ghi đĩa giữa các bước ⇒ chậm với bài lặp/tương tác.</dd>
+<dt>Spark, RDD <span class="r">[C2 §7]</span></dt><dd>Driver + executors; RDD = tập phân tán, bất biến, nằm trong RAM. <b>Transformation</b> (map, filter: lazy) vs <b>Action</b> (count, collect: chạy thật). <code>cache()</code> giữ trong RAM. <b>Lineage</b>: tính lại partition mất ⇒ chịu lỗi.</dd>
+</dl>
+
+<h2>C3 · Finding similar items</h2>
+<dl>
+<dt>Vì sao cần <span class="r">[C3 §1]</span></dt><dd>So mọi cặp: N(N−1)/2 ≈ N²/2; N = 10⁶ ⇒ 5·10¹¹ cặp ≈ 5 ngày. Mục tiêu: O(N), không N².</dd>
+<dt>Jaccard <span class="r">[C3 §2.1]</span></dt><dd><code>sim = |C₁∩C₂| / |C₁∪C₂|</code>, d = 1 − sim. Độ đo khác [§2.2]: Euclid, cosine, edit, Hamming.</dd>
+<dt>Shingling <span class="r">[C3 §3]</span></dt><dd>k-shingle = chuỗi con k ký tự liên tiếp; số cửa sổ = len − k + 1; tập (bỏ trùng). Ma trận đặc trưng: hàng = shingle, cột = tài liệu.</dd>
+<dt>MinHash <span class="r">[C3 §4]</span></dt><dd>h(C) = hàng đầu tiên (theo hoán vị) có 1. <mark><code>P[h(C₁)=h(C₂)] = sim(C₁,C₂)</code></mark>. Thực tế: SIG = ∞; tại hàng x, cột có 1: SIG ← min(SIG, hᵢ(x)). Chữ ký ~100 số. Chỉ dùng cho Jaccard.</dd>
+<dt>LSH – banding <span class="r">[C3 §5]</span></dt><dd>Chữ ký = b băng × r hàng; băm từng băng; trùng bucket ở ≥1 băng ⇒ ứng viên. <mark><code>P = 1 − (1 − sʳ)ᵇ</code></mark>; ngưỡng <code>s ≈ (1/b)^(1/r)</code>. b=20, r=5: s=0,8 ⇒ 99,965%; s=0,3 ⇒ 4,7% (FP).</dd>
+<dt>Đường cong S, FN/FP <span class="r">[C3 §5.2]</span></dt><dd>Trong băng = AND (r↑ ⇒ FP↓), giữa băng = OR (b↑ ⇒ FN↓). Thầy hỏi ý nghĩa r, b, dùng ở đâu, không hỏi chứng minh.</dd>
+<dt>LS family, AND/OR <span class="r">[C3 §6]</span></dt><dd>(d₁,d₂,p₁,p₂)-sensitive. AND r: pʳ; OR b: 1−(1−p)ᵇ.</dd>
+<dt>Cosine / Euclid <span class="r">[C3 §7]</span></dt><dd>Random hyperplane: h = [r·v ≥ 0], P(trùng) = 1 − θ/180°. Euclid: <code>h = ⌊(a·v + b)/w⌋</code>.</dd>
+</dl>
+
+<h2>C4 · Dimensionality reduction</h2>
+<dl>
+<dt>Rank, vì sao giảm chiều <span class="r">[C4 §1]</span></dt><dd>Hàng phụ thuộc tuyến tính ⇒ lưu cơ sở + toạ độ. Giảm lưu trữ/tính toán, khử nhiễu, trực quan hoá.</dd>
+<dt>Trị riêng <span class="r">[C4 §2.2]</span></dt><dd>det(M − λI) = 0; (M − λI)x = 0; Σλ = vết, Πλ = det.</dd>
+<dt>PCA <span class="r">[C4 §3]</span></dt><dd>Vector riêng của MᵀM (hiệp phương sai) với λ lớn = hướng biến thiên lớn; chiếu điểm: M·e. <b>Power iteration</b>: x ← Mx/‖Mx‖ (cho ma trận lớn).</dd>
+<dt>SVD <span class="r">[C4 §4]</span></dt><dd><mark><code>A = UΣVᵀ</code></mark>: U = user–concept, Σ = độ mạnh concept, V = item–concept. Giữ k σ lớn đến khi Σσ² đạt 80–90% năng lượng; lỗi <code>‖A−B‖_F = √(Σ bỏ σᵢ²)</code>. Truy vấn: q′ = qV; dự đoán q′Vᵀ [§4.4].</dd>
+<dt>CUR <span class="r">[C4 §5]</span></dt><dd>C = cột thật, R = hàng thật, chọn ngẫu nhiên với <code>P = Σa²(cột)/‖A‖²_F</code>, chia √(c·P). U = W⁺ (slide) / Y(Z⁺)²Xᵀ (PDF tr.25) – thầy: không cần nhớ cách chọn U.</dd>
+<dt><span class="s">★</span> SVD vs CUR <span class="r">[C4 §5]</span></dt><dd>SVD: lỗi nhỏ nhất nhưng U, V <b>đặc</b>, tốn bộ nhớ, khó diễn giải. CUR: C, R <b>thưa</b> (giữ tính thưa của A), dễ diễn giải, lỗi lớn hơn chút ⇒ dữ liệu lớn, thưa nên chọn CUR.</dd>
+<dt>Phi tuyến <span class="r">[C4 §6]</span></dt><dd>Isomap (khoảng cách geodesic trên đồ thị láng giềng), Autoencoder (encoder → mã ngắn → decoder).</dd>
+</dl>
+
+<h2>C5 · Data streaming</h2>
+<dl>
+<dt>Luồng, hệ thời gian thực <span class="r">[C5 §1]</span></dt><dd>Vô hạn, đến liên tục, đọc một lần, bộ nhớ có hạn. Hard / soft / near real-time.</dd>
+<dt><span class="s">★</span> Kiến trúc, broker <span class="r">[C5 §2]</span></dt><dd>Collection → Message queue → Analysis → Storage → Data access. Vì sao không truyền thẳng: point-to-point 1-1, cần <b>N-to-N</b> ⇒ broker (Producer–Broker–Consumer) [B5 04:22].</dd>
+<dt>Kafka + Spark, delivery <span class="r">[C5 §3]</span></dt><dd>Kafka: topic, partition, broker, lưu log, đọc lại được. Spark Streaming xử lý. <b>At-most-once</b> (có thể mất) · <b>at-least-once</b> (có thể trùng) · <b>exactly-once</b>.</dd>
+<dt>Event time, window <span class="r">[C5 §4]</span></dt><dd>Time skew = thời điểm xử lý − thời điểm sự kiện. Tumbling (không chồng), sliding (chồng: số cửa sổ = độ dài/bước), session.</dd>
+<dt>Cấu trúc dữ liệu xác suất <span class="r">[C5 §5]</span></dt><dd>D lớn → d nhỏ bằng hashing/sampling, kết quả xấp xỉ.</dd>
+<dt>Sampling <span class="r">[C5 §5.1]</span></dt><dd>Tỉ lệ cố định: băm <i>khoá</i>. <b>Reservoir</b> (s cố định): giữ phần tử thứ n với xác suất s/n, thay ngẫu nhiên ⇒ mọi phần tử có xác suất s/n.</dd>
+<dt><span class="s">★</span> Bloom filter <span class="r">[C5 §5.2, §7]</span></dt><dd>Mảng n bit + k hash; thêm: bật k bit; hỏi: <b>mọi</b> bit = 1 ⇒ “có thể có”, một bit 0 ⇒ “chắc chắn không”. <b>Không FN, có FP</b>. <mark><code>FP ≈ (1 − e^(−km/n))ᵏ</code></mark> (m = số phần tử), k ≤ n/m (tối ưu ≈ (n/m)·ln2). O(k), không phụ thuộc m; không lộ dữ liệu; không xoá được. <b>KHÔNG dùng ví dụ spam</b> [B5 13:30] ⇒ blacklist nợ xấu ngân hàng theo CCCD [B5 14:40], whitelist, cache/URL đã duyệt.</dd>
+<dt>Count-Min <span class="r">[C5 §5.3]</span></dt><dd>d hàng × w ô; tăng ô hᵢ(x) mọi hàng; ước lượng = <b>min</b> (chỉ dư, không thiếu).</dd>
+<dt>Flajolet–Martin <span class="r">[C5 §5.4]</span></dt><dd>Đếm số phần tử phân biệt: R = số 0 cuối dài nhất của h(x) ⇒ ≈ 2ᴿ; nhiều hash, trung vị của trung bình; HyperLogLog.</dd>
+<dt>Edge / Fog / Cloud <span class="r">[C5 §6]</span></dt><dd>Edge sát thiết bị, độ trễ thấp nhất · Fog lớp giữa · Cloud mạnh nhất, độ trễ cao.</dd>
+</dl>
+</section>
+
+<!-- ================= MẶT 2 ================= -->
+<section class="page p2">
+<h1>BIG DATA – CHEATSHEET (mặt 2: Ch6–Ch10 + đề thi) <small>Đề: 90′ · 20 câu trắc nghiệm (5đ) + 5 câu tự luận (5đ) [PDF tr.100]</small></h1>
+
+<h2>C6 · PageRank</h2>
+<dl>
+<dt>Flow model <span class="r">[C6 §2]</span></dt><dd><code>r_j = Σ_{i→j} r_i/d_i</code> (d_i = out-degree), Σr = 1. Link từ trang quan trọng có giá trị hơn.</dd>
+<dt>Ma trận M, power iteration <span class="r">[C6 §3]</span></dt><dd>M_ij = 1/d_j nếu j→i (cột stochastic); <mark><code>r = Mr</code></mark> (r = vector riêng λ=1). Lặp từ 1/N đến <code>‖r⁽ᵗ⁺¹⁾ − r⁽ᵗ⁾‖₁ &lt; ε</code> (~50 vòng). Random surfer: r = phân phối dừng.</dd>
+<dt><span class="s">★</span> Dead end / Spider trap <span class="r">[C6 §4]</span></dt><dd>Dead end: không out-link ⇒ điểm “rò” (tổng &lt; 1). Spider trap: nhóm chỉ trỏ vào nhau ⇒ hút hết điểm (ví dụ y,a,m với m→m ⇒ (0,0,1)).</dd>
+<dt>Teleport, Google matrix <span class="r">[C6 §5]</span></dt><dd><mark><code>A = βM + (1−β)·(1/N)·𝟙𝟙ᵀ</code></mark>, β = 0,8–0,9. Dead end: cột → 1/N. Ví dụ spider trap β=0,8 ⇒ (7/33, 5/33, 21/33).</dd>
+<dt>Web thật <span class="r">[C6 §6]</span></dt><dd>r′ = βMr; S = Σr′; cộng (1−S)/N. M thưa: lưu (nguồn, bậc, đích). I/O mỗi vòng: basic <code>|M| + 2|r|</code>; block-based <code>k|M| + (k+1)|r|</code>; block-stripe <code>|M|(1+ε) + (k+1)|r|</code>.</dd>
+<dt>Hạn chế <span class="r">[C6 §7]</span></dt><dd>Một điểm chung, không theo chủ đề (⇒ topic-specific PR); link spam/link farm (⇒ TrustRank).</dd>
+<dt><span class="s">★</span> Ứng dụng <span class="r">[C6 §8]</span></dt><dd>Mạng trích dẫn (bài báo → bài được trích dẫn), mạng xã hội (KOL), mạng truyền thông. Nêu rõ đỉnh / cạnh / hướng / ý nghĩa điểm cao.</dd>
+</dl>
+
+<h2>C7 · Recommender systems</h2>
+<dl>
+<dt>Utility matrix <span class="r">[C7 §1]</span></dt><dd>User × item, rất <b>thưa</b>. Thu thập explicit (chấm sao) / implicit (mua, xem). Vấn đề: thu thập, ngoại suy rating chưa biết, đánh giá.</dd>
+<dt>Content-based <span class="r">[C7 §2]</span></dt><dd>Item profile = vector đặc trưng (<b>TF-IDF</b>: <code>TF = f/max f</code>, <code>IDF = log₂(N/nᵢ)</code>); user profile = trung bình (có trọng số, trừ trung bình) các item đã thích; gợi ý theo cosine. Ưu: không cần user khác, item mới gợi ý được, giải thích được. Nhược: tìm đặc trưng khó, overspecialization, user mới.</dd>
+<dt>Collaborative filtering <span class="r">[C7 §3]</span></dt><dd>Độ giống user: Jaccard (bỏ giá trị), cosine (ô trống = 0), <b>centered cosine/Pearson</b> (trừ trung bình). Dự đoán <code>r̂ = Σ s·r / Σ s</code> trên k láng giềng. <b>Item-item</b> thường tốt hơn user-user (“items are simpler, users have multiple tastes”). Nhược: <b>cold start</b>, sparsity, first rater, popularity bias.</dd>
+<dt>Đánh giá <span class="r">[C7 §4]</span></dt><dd><code>RMSE = √(Σ(r̂−r)²/n)</code>; precision@k; Spearman <code>ρ = 1 − 6Σd²/(n(n²−1))</code>.</dd>
+<dt>Baseline <span class="r">[C7 §5]</span></dt><dd><code>b_xi = μ + b_x + b_i</code> (+ CF cục bộ). Joe: 3,7 + 0,5 − 0,2 = 4 → −1 ⇒ 3.</dd>
+<dt>Latent factor <span class="r">[C7 §6]</span></dt><dd>R ≈ Q·Pᵀ; <mark><code>r̂ = μ + b_x + b_i + q_i·p_x</code></mark>; học bằng SGD + regularization λ (chống overfit). Netflix Prize: RMSE 0,9514 → giảm 10%.</dd>
+<dt><span class="s">★</span> Câu ứng dụng <span class="r">[C7 §7]</span></dt><dd>Chắc chắn có [B5 00:00]. Personalized Learning [B1 12:43]: user = SV, item = bài, rating = điểm/hoàn thành; CF vs content-based (mỗi cách 1 ưu, 1 nhược); <b>cold start</b> ⇒ bài kiểm tra đầu vào, hybrid.</dd>
+</dl>
+
+<h2>C8 · Clustering</h2>
+<dl>
+<dt>Chuẩn hoá, khoảng cách <span class="r">[C8 §2]</span></dt><dd>Min-max <code>(x−min)/(max−min)</code>, z-score <code>(x−μ)/σ</code>. Minkowski Lp (p=1 Manhattan, p=2 Euclid). Nhị phân bất đối xứng: <code>d = (b+c)/(a+b+c)</code> (bỏ cặp cùng 0). Hỗn hợp: trung bình d từng thuộc tính.</dd>
+<dt>Hierarchical <span class="r">[C8 §3]</span></dt><dd>Gộp dần → dendrogram. Single link = min, complete = max, average, centroid. O(N²)–O(N³) ⇒ không hợp dữ liệu lớn.</dd>
+<dt><span class="s">★</span> K-means <span class="r">[C8 §4]</span></dt><dd>(1) chọn k, tâm (xa nhau) (2) gán điểm vào tâm gần nhất (3) tâm = trung bình cụm (4) lặp đến khi không đổi. <code>O(tkn)</code>. <b>Elbow</b>: khoảng cách TB tới tâm giảm nhanh đến k đúng [PDF tr.61]; silhouette <code>s = (b−a)/max(a,b)</code>. Hạn chế: chọn k, nhạy ngoại lai/khởi tạo, cụm lồi, chỉ dữ liệu số. Bisecting K-means.</dd>
+<dt>BFR <span class="r">[C8 §5]</span></dt><dd>K-means cho dữ liệu trên đĩa. DS (đã gán, tóm tắt) / CS (mini-cụm) / RS (lẻ). Mỗi cụm <mark>2d+1 số: N, SUM, SUMSQ</mark>; tâm = SUM/N, σ² = SUMSQ/N − (SUM/N)². Mahalanobis <code>√Σ((xᵢ−cᵢ)/σᵢ)²</code> &lt; 3√d ⇒ nhận. Giả định phân bố chuẩn, trục song song.</dd>
+<dt>CURE <span class="r">[C8 §6]</span></dt><dd>Cụm hình dạng bất kỳ: lấy mẫu, chọn điểm đại diện xa nhau, dịch 20% về tâm; gộp cụm có đại diện gần.</dd>
+</dl>
+
+<h2>C9 · Graph computing</h2>
+<dl>
+<dt>Cụm tốt, conductance <span class="r">[C9 §2]</span></dt><dd>Nhiều cạnh trong, ít cạnh ra. <mark><code>φ(A) = cut(A) / min(vol(A), 2m − vol(A))</code></mark>, vol = tổng bậc; φ nhỏ = tốt.</dd>
+<dt><span class="s">★</span> PPR vs PageRank <span class="r">[C9 §3]</span></dt><dd>PPR: teleport luôn về <b>seed</b>. PageRank dùng <b>toàn bộ</b> đỉnh/cạnh mỗi vòng; PPR xấp xỉ chỉ tính đỉnh có năng lượng và hàng xóm ⇒ thời gian ~<code>1/(ε(1−β))</code>, <b>không phụ thuộc kích thước đồ thị</b> [PDF tr.93]. “Không đụng toàn bộ dữ liệu nếu không cần” [B7 01:25].</dd>
+<dt>Sweep <span class="r">[C9 §3.2]</span></dt><dd>Sắp đỉnh theo r_u/d_u giảm dần; thêm dần, cập nhật vol += d_u, cut += d_u − 2·(cạnh tới tập cũ); chọn φ nhỏ nhất.</dd>
+<dt>Push <span class="r">[C9 §4]</span></dt><dd>r_u += (1−β)q_u; q_u ← ½βq_u; hàng xóm q_v += ½βq_u/d_u; chỉ push khi q_u/d_u ≥ ε.</dd>
+<dt>Modularity <span class="r">[C9 §5]</span></dt><dd><code>Q = Σ_s [e_s/m − (vol(s)/2m)²]</code>; 0,3–0,7 = cộng đồng rõ; một nhóm duy nhất ⇒ Q = 0.</dd>
+<dt>k-NN graph, NN-Descent <span class="r">[C9 §6]</span></dt><dd>“Hàng xóm của hàng xóm cũng là hàng xóm”: B* = B ∪ R (reverse), ứng viên = láng giềng của B*; dừng khi số cập nhật &lt; δNK.</dd>
+<dt>Ứng dụng <span class="r">[C9 §7]</span></dt><dd>Vòng bạn bè quanh 1 user, nhóm tài khoản gian lận quanh seed, gợi ý kết bạn.</dd>
+</dl>
+
+<h2>C10 · Visualization &amp; Review</h2>
+<dl>
+<dt>Tiền chú ý <span class="r">[C10 §1]</span></dt><dd>Màu, kích thước, hình dạng, hướng, vị trí được mắt xử lý ngay (thí nghiệm đếm số 3).</dd>
+<dt>3 nguyên tắc Tufte <span class="r">[C10 §2]</span></dt><dd>(1) Kể một câu chuyện (2) Graphical integrity: <code>Lie Factor = hiệu ứng hình / hiệu ứng dữ liệu</code> ≈ 1 (3) Tối thiểu phức tạp: <code>data-ink ratio = data-ink / tổng mực</code> → 1, bỏ chartjunk/3D.</dd>
+<dt><span class="s">★</span> Nhỏ vs lớn <span class="r">[C10 §3]</span></dt><dd>Chắc chắn có [B7 02:50]. Dữ liệu lớn: <b>không vẽ dữ liệu thô</b>, vẽ dữ liệu đã xử lý/tổng hợp; <b>tương tác + query</b>; hàng tỷ bản ghi vs ~2 triệu pixel (1600×1200) ⇒ clutter, hiệu năng.</dd>
+<dt>6 kỹ thuật <span class="r">[C10 §3 · PDF tr.99]</span></dt><dd>Pixel-oriented · Aggregation &amp; LOD · Distortion (bản đồ trên điện thoại) · Clutter reduction (sampling, reordering, <b>edge bundling</b>) · Query-based · GPU/GPGPU. Công cụ: Power BI, Tableau, Qlik Sense…</dd>
+</dl>
+
+<div class="box"><b class="t">🗺️ Bài toán → kỹ thuật (câu thiết kế/ứng dụng)</b>
+<ul>
+<li>Gần trùng, đạo văn, ảnh giống → <b>MinHash + LSH</b> (C3)</li>
+<li>Ma trận lớn, thưa → <b>SVD/CUR</b> (C4) · Membership → <b>Bloom</b> (C5)</li>
+<li>Xếp hạng nút → <b>PageRank</b> (C6) · Gợi ý → <b>CF / content / latent</b> (C7)</li>
+<li>Phân nhóm điểm → <b>K-means/BFR</b> (C8) · Cụm quanh 1 đỉnh → <b>PPR + sweep</b> (C9)</li>
+<li>Thu thập thời gian thực → <b>Kafka + Spark Streaming</b> (C5) · Xử lý lô → <b>MapReduce/Spark</b> (C2) · Dashboard → C10</li>
+<li>2 hướng giải Big Data: <b>lặp</b> (power iteration, K-means) và <b>cấu trúc dữ liệu xác suất/hashing</b> (MinHash, Bloom, FM) [B6].</li>
+</ul></div>
+<div class="box"><b class="t"><span class="s">★</span> Chắc chắn có trong tự luận</b>
+Ứng dụng Big Data 1 lĩnh vực · MapReduce kiểu bạn chung · Bloom (ứng dụng ≠ spam, hiệu quả, hạn chế) · RecSys ứng dụng + cold start · Visualization nhỏ vs lớn. Hay hỏi thêm: ứng dụng PageRank/PPR, PPR vs PageRank, SVD vs CUR, K-means.</div>
+<div class="box"><b class="t">⚠️ Bẫy trắc nghiệm hay gặp</b>
+<ul>
+<li>Bloom: <b>không có false negative</b>, chỉ có FP; không xoá được phần tử. Count-Min: chỉ đếm <b>dư</b>.</li>
+<li>MinHash chỉ cho <b>Jaccard</b>; cosine dùng hyperplane, Euclid dùng chiếu lên đường thẳng.</li>
+<li>r↑ ⇒ ngưỡng s dịch phải (ít FP); b↑ ⇒ dịch trái (ít FN).</li>
+<li>Combiner chỉ cho hàm giao hoán + kết hợp; <b>trung bình ✘</b>. Shuffle là pha tốn nhất.</li>
+<li>Spark: transformation <b>lazy</b>, action mới chạy; chịu lỗi nhờ <b>lineage</b>, không nhờ sao chép.</li>
+<li>Năng lượng SVD dùng <b>σ²</b>, không dùng σ. CUR giữ tính thưa, SVD thì không.</li>
+<li>M của PageRank: <b>cột</b> = trang nguồn, cột cộng = 1. β = xác suất đi theo link; 1−β = teleport.</li>
+<li>Không teleport: trang không có in-link có r = 0; có teleport: r ≥ (1−β)/N.</li>
+<li>Centered cosine: ô trống = 0 = trung tính. Item-item thường tốt hơn user-user.</li>
+<li>K-means hội tụ cục bộ (phụ thuộc tâm đầu); hierarchical O(N²)+ không hợp dữ liệu lớn.</li>
+<li>Bất đối xứng nhị phân: <b>bỏ cặp cùng 0</b>. φ nhỏ = cụm tốt; Q 0,3–0,7 = cộng đồng rõ.</li>
+</ul></div>
+</section>
+</div>
+</body>
+</html>
