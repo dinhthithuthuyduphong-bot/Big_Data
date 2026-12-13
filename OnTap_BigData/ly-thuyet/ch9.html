@@ -197,28 +197,28 @@
 <!--exam-apps-->
 <h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
 <p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Tìm vòng bạn bè (circles) của một người <em>(slide bài giảng; ý tưởng PPR [B7 00:00])</em></span>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Tìm nhóm thuê bao liên lạc dày đặc quanh một thuê bao</span>
 <p class="q"><strong>Đề:</strong> Nêu ý tưởng Personalized PageRank khác PageRank và một ứng dụng tìm cụm quanh một đỉnh.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Mạng xã hội có hàng tỷ người. Với một người dùng s, cần tìm nhóm bạn gắn kết (cùng lớp, cùng công ty) để gợi ý chia sẻ hoặc tạo nhóm.</li>
-<li><strong>Đồ thị và tiêu chí.</strong> Mỗi đỉnh là một người dùng, mỗi cạnh là quan hệ bạn bè. Một cụm tốt có nhiều cạnh bên trong và ít cạnh đi ra ngoài, tức conductance φ(A) = cut(A) / min(vol(A), 2m − vol(A)) nhỏ.</li>
-<li><strong>Cách làm.</strong> Chạy Personalized PageRank với seed s, nghĩa là teleport luôn quay về s. Tính xấp xỉ bằng thuật toán push: chỉ đẩy năng lượng từ những đỉnh có q_u / d_u ≥ ε. Sau đó sắp các đỉnh giảm dần theo r_u / d_u, duyệt (sweep) các tập tiền tố và chọn tập có φ nhỏ nhất.</li>
-<li><strong>Khác PageRank và vì sao hiệu quả.</strong> PageRank thường teleport đến mọi đỉnh và mỗi vòng duyệt toàn bộ đỉnh và cạnh của đồ thị. PPR xấp xỉ chỉ chạm đến vùng quanh s, nên thời gian khoảng 1/(ε(1 − β)), tỉ lệ với kích thước cụm chứ không phụ thuộc kích thước đồ thị; bước sweep tốn thời gian tuyến tính.</li>
-<li><strong>Hạn chế.</strong> Kết quả phụ thuộc vào seed và ε: ε nhỏ thì tìm được cụm lớn hơn nhưng chậm hơn. Người thuộc nhiều nhóm thì khó tách.</li>
+<li><strong>Bài toán.</strong> Nhà mạng có hàng trăm triệu thuê bao. Với một thuê bao s vừa đăng ký gói cước nhóm, cần tìm những người thường xuyên liên lạc với s (gia đình, đồng nghiệp) để mời vào nhóm.</li>
+<li><strong>Đồ thị và tiêu chí.</strong> Mỗi đỉnh là một thuê bao, có cạnh khi hai thuê bao gọi hoặc nhắn tin cho nhau trong tháng. Nhóm tốt có nhiều cạnh bên trong, ít cạnh ra ngoài, tức conductance φ(A) = cut(A) / min(vol(A), 2m − vol(A)) nhỏ.</li>
+<li><strong>Cách làm.</strong> Chạy Personalized PageRank với seed s: mỗi lần teleport đều quay về s, nên điểm của một đỉnh đo mức gần gũi với s. Tính xấp xỉ bằng thao tác push: chỉ xử lý đỉnh u có q_u / d_u ≥ ε. Sắp các đỉnh có điểm theo r_u / d_u giảm dần, sweep qua các tập tiền tố, tính φ của từng tập và chọn tập có φ nhỏ nhất.</li>
+<li><strong>Khác PageRank và vì sao nhanh.</strong> PageRank thường teleport tới mọi đỉnh và mỗi vòng lặp phải nhân với toàn bộ ma trận, tức đụng tới mọi đỉnh và cạnh của đồ thị hàng tỷ cạnh. PPR xấp xỉ chỉ lan năng lượng ra vùng nhỏ quanh s, năng lượng giảm dần khi đi xa; thời gian khoảng 1/(ε(1 − β)), tỉ lệ với kích thước nhóm cần tìm chứ không phụ thuộc kích thước mạng. Bước sweep chạy tuyến tính.</li>
+<li><strong>Hạn chế.</strong> Kết quả phụ thuộc seed và ε: ε nhỏ thì nhóm lớn hơn nhưng chậm hơn. Thuê bao tổng đài, giao hàng liên lạc với rất nhiều người làm nhiễu, nên loại các đỉnh bậc quá lớn.</li>
 </ol>
 <p class="tip">🎯 <strong>Ý ăn điểm:</strong> PageRank dùng toàn đồ thị vs PPR chỉ tính đỉnh có năng lượng · conductance + sweep · ứng dụng cụ thể.</p>
 </div>
 
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Phát hiện nhóm tài khoản gian lận <em>(gợi ý của người soạn)</em></span>
-<p class="q"><strong>Đề:</strong> Dùng phát hiện cộng đồng trên đồ thị để tìm nhóm tài khoản gian lận.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Phát hiện nhóm tài khoản ảo thao túng lượt thích</span>
+<p class="q"><strong>Đề:</strong> Dùng phát hiện cộng đồng trên đồ thị để tìm nhóm tài khoản ảo trên mạng xã hội.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Ngân hàng phát hiện một tài khoản lừa đảo và muốn tìm các tài khoản đồng phạm.</li>
-<li><strong>Mô hình đồ thị.</strong> Mỗi đỉnh là một tài khoản. Có cạnh giữa hai tài khoản khi chúng giao dịch với nhau; trọng số theo số lần hoặc giá trị giao dịch.</li>
-<li><strong>Cách làm.</strong> Lấy tài khoản đã biết làm seed. Chạy Personalized PageRank và sweep để tìm cụm có conductance thấp quanh seed. Cụm này là nhóm tài khoản giao dịch dày đặc với nhau nhưng ít giao dịch ra ngoài, nên được đưa vào danh sách kiểm tra.</li>
-<li><strong>Hiệu quả.</strong> Không cần phân cụm cả mạng hàng trăm triệu tài khoản, vì chỉ tính cục bộ quanh seed. Trả lời gần như tức thời khi có tài khoản bị báo cáo.</li>
-<li><strong>Hạn chế.</strong> Kẻ gian có thể giao dịch với nhiều tài khoản hợp lệ để che giấu. Kết quả cần người thẩm định lại.</li>
+<li><strong>Bài toán.</strong> Mạng xã hội phát hiện một tài khoản ảo chuyên bấm thích, theo dõi thuê. Cần tìm cả nhóm tài khoản ảo cùng hoạt động với nó.</li>
+<li><strong>Mô hình đồ thị.</strong> Mỗi đỉnh là một tài khoản. Có cạnh giữa hai tài khoản khi chúng thường xuyên cùng bấm thích một bài trong vòng vài phút; trọng số theo số lần trùng.</li>
+<li><strong>Cách làm.</strong> Lấy tài khoản đã biết làm seed, chạy Personalized PageRank xấp xỉ bằng push rồi sweep để tìm tập có conductance thấp nhất quanh seed. Tập này là nhóm tài khoản luôn hành động cùng nhau nhưng ít liên quan tới phần còn lại của mạng, đúng đặc điểm của nhóm tài khoản ảo.</li>
+<li><strong>Hiệu quả.</strong> Chỉ tính quanh seed nên không cần phân cụm toàn bộ mạng hàng tỷ tài khoản; có kết quả gần như ngay khi có tài khoản bị báo cáo, và lặp lại với mỗi seed mới.</li>
+<li><strong>Hạn chế.</strong> Nhóm ảo có thể bấm thích thêm nhiều bài phổ biến để trà trộn. Người thật cùng một hội nhóm cũng hay thích cùng bài, nên kết quả cần người kiểm duyệt.</li>
 </ol>
-<p class="tip">🎯 <strong>Ý ăn điểm:</strong> seed là gì, cụm tìm được nghĩa là gì, vì sao chỉ cần tính cục bộ.</p>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> Seed là gì · cụm tìm được nghĩa là gì · vì sao chỉ cần tính cục bộ · hạn chế.</p>
 </div>
 
 <div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Đánh giá phân nhóm khách hàng bằng modularity <em>(gợi ý của người soạn)</em></span>

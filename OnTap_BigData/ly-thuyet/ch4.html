@@ -261,16 +261,16 @@ Năng lượng = $\sum_i \sigma_i^2$. Giữ k nhỏ nhất sao cho $\frac{\sum_{
 <!--exam-apps-->
 <h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
 <p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Hệ gợi ý trên ma trận user × sản phẩm: SVD hay CUR? <em>([B3 05:25–08:13], [PDF tr.27–28])</em></span>
-<p class="q"><strong>Đề:</strong> Ma trận 10 triệu user × 1 triệu sản phẩm rất thưa. Dùng kỹ thuật giảm chiều nào? Giải thích.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Dịch vụ nghe nhạc: SVD hay CUR?</span>
+<p class="q"><strong>Đề:</strong> Một dịch vụ nghe nhạc có ma trận 20 triệu người nghe × 5 triệu bài hát, rất thưa. Muốn giảm chiều để tìm sở thích ẩn thì dùng SVD hay CUR? Giải thích.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Cần tìm các “concept” ẩn như thể loại, sở thích để dự đoán rating và tìm user tương tự. Ma trận có 10¹³ ô nhưng phần lớn bằng 0.</li>
-<li><strong>Giảm chiều để làm gì.</strong> Chiếu mỗi user từ 1 triệu chiều (sản phẩm) xuống k concept, ví dụ k = 50. Khi đó việc so sánh và dự đoán diễn ra trong không gian nhỏ; hai user không mua chung sản phẩm nào vẫn so được qua concept.</li>
-<li><strong>So sánh SVD và CUR.</strong> SVD phân tích A = U·Σ·Vᵀ và cho xấp xỉ hạng k tốt nhất. Tuy nhiên U và V là ma trận đặc dù A thưa: riêng U đã có 10⁷ × 50 số khác 0, tốn bộ nhớ, tính lâu, và concept khó diễn giải. CUR lấy C là một số cột thật và R là một số hàng thật của A, chọn ngẫu nhiên theo bình phương chuẩn. Vì vậy C và R vẫn thưa, U nhỏ, nên tốn ít bộ nhớ và tính nhanh; cột của C là sản phẩm thật nên dễ diễn giải.</li>
-<li><strong>Kết luận.</strong> Em chọn CUR cho ma trận rất lớn và thưa, chấp nhận sai số lớn hơn SVD một chút. Ví dụ trong bài giảng: với mạng tác giả – hội nghị DBLP kích thước 428K × 3659, CUR chạy nhanh hơn và tốn ít bộ nhớ hơn SVD.</li>
-<li><strong>Hạn chế.</strong> CUR là thuật toán ngẫu nhiên; độ chính xác tăng chậm hơn khi tăng số cột, số hàng; có thể chọn trùng các cột quan trọng.</li>
+<li><strong>Bài toán.</strong> Mỗi ô của ma trận là số lần một người nghe một bài hát; mỗi người chỉ nghe vài trăm bài nên gần như toàn bộ 10¹⁴ ô bằng 0. Cần tìm các “concept” ẩn như dòng nhạc, tâm trạng để gợi ý bài hát và tìm người nghe có gu giống nhau.</li>
+<li><strong>Giảm chiều để làm gì.</strong> Thay vì mô tả mỗi người nghe bằng 5 triệu con số, ta chiếu xuống k concept, ví dụ k = 50. Hai người không nghe chung bài nào vẫn so được với nhau nếu cùng thích một dòng nhạc.</li>
+<li><strong>SVD.</strong> A = U·Σ·Vᵀ, giữ k giá trị kỳ dị lớn nhất cho xấp xỉ hạng k tốt nhất (lỗi nhỏ nhất). Nhưng U và V là ma trận đặc dù A thưa: riêng U đã có 2·10⁷ × 50 = 10⁹ số khác 0, còn A chỉ có khoảng vài tỷ ô khác 0. Tính SVD trên ma trận cỡ này rất tốn bộ nhớ và thời gian; concept là tổ hợp tuyến tính của mọi bài hát nên khó giải thích.</li>
+<li><strong>CUR.</strong> A ≈ C·U·R, trong đó C gồm một số cột thật (bài hát thật) và R gồm một số hàng thật (người nghe thật), được chọn ngẫu nhiên với xác suất tỉ lệ với bình phương chuẩn của cột/hàng; U là giả nghịch đảo của phần giao W. Vì C và R lấy từ A nên vẫn thưa, U chỉ là ma trận nhỏ; tốn ít bộ nhớ và tính nhanh; mỗi cột là một bài hát thật nên dễ diễn giải.</li>
+<li><strong>Kết luận.</strong> Em chọn CUR, vì với ma trận cực lớn và thưa thì bộ nhớ và thời gian là ràng buộc chính, còn sai số lớn hơn SVD một chút vẫn chấp nhận được. Bài giảng cũng cho thấy trên dữ liệu tác giả – hội nghị DBLP (428K × 3659), CUR nhanh hơn và tốn ít bộ nhớ hơn SVD. Hạn chế của CUR: kết quả ngẫu nhiên, có thể chọn trùng cột, và độ chính xác tăng chậm khi tăng số cột/hàng.</li>
 </ol>
-<p class="tip">🎯 <strong>Ý ăn điểm:</strong> SVD đặc vs CUR thưa · CUR dùng cột/hàng thật · kết luận theo bộ nhớ/tính toán vs độ chính xác.</p>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> SVD cho U, V đặc vs CUR giữ thưa · CUR dùng cột/hàng thật nên dễ diễn giải · kết luận theo bộ nhớ/tính toán vs độ chính xác.</p>
 </div>
 
 <div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Nén ảnh / nhận dạng khuôn mặt bằng PCA <em>(slide bài giảng – ứng dụng PCA)</em></span>

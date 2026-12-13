@@ -165,16 +165,16 @@
 <!--exam-apps-->
 <h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
 <p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Dashboard giao thông thành phố <em>(câu chắc chắn có [B7 02:50]; ví dụ của người soạn)</em></span>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Dashboard doanh thu chuỗi siêu thị</span>
 <p class="q"><strong>Đề:</strong> Trực quan hoá dữ liệu lớn khác dữ liệu nhỏ thế nào? Cho ví dụ.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Có 2 tỷ bản ghi GPS mỗi ngày. Người quản lý cần xem tình hình giao thông trên màn hình khoảng 2 triệu điểm ảnh (1600 × 1200).</li>
-<li><strong>Khác biệt với dữ liệu nhỏ.</strong> Dữ liệu nhỏ có thể vẽ trực tiếp từng điểm. Với dữ liệu lớn, số bản ghi gấp khoảng 1000 lần số điểm ảnh, nên vẽ thô sẽ chồng lấn, rối và hiển thị rất chậm. Vì vậy phải vẽ dữ liệu đã xử lý, tổng hợp, và cho người dùng tương tác, truy vấn.</li>
-<li><strong>Các kỹ thuật sử dụng.</strong> Aggregation và mức chi tiết (LOD): dùng Spark tính trước tốc độ trung bình theo ô lưới × giờ; thu nhỏ thì xem theo quận, phóng to mới tải phường và tuyến đường. Pixel-oriented: bản đồ nhiệt, mỗi ô một màu. Query-based: người dùng chọn khung giờ, khu vực thì hệ thống mới truy vấn xuống query engine. Clutter reduction: chỉ tô các ô có tốc độ thấp. GPU: render mượt khi kéo thả, phóng to.</li>
-<li><strong>Nguyên tắc thiết kế (Tufte).</strong> Kể một câu chuyện rõ ràng (“các điểm nóng giờ cao điểm”), không dùng 3D, thang màu trung thực (Lie Factor ≈ 1), bỏ trang trí thừa để tỉ lệ data-ink cao.</li>
-<li><strong>Hạn chế.</strong> Tổng hợp làm mất chi tiết từng xe; tính trước nhiều mức LOD tốn dung lượng lưu trữ.</li>
+<li><strong>Bài toán.</strong> Chuỗi siêu thị có 2 000 cửa hàng, mỗi ngày khoảng 500 triệu dòng hoá đơn (mỗi dòng một mặt hàng). Ban giám đốc cần một dashboard xem doanh thu theo vùng, cửa hàng, ngành hàng, trên màn hình khoảng 2 triệu điểm ảnh.</li>
+<li><strong>Khác biệt với dữ liệu nhỏ.</strong> Dữ liệu nhỏ, ví dụ doanh thu 12 tháng của một cửa hàng, vẽ thẳng thành biểu đồ cột là đủ. Ở đây số dòng gấp hàng trăm lần số điểm ảnh: vẽ thô thì chồng lấn, rối, và trình duyệt không tải nổi. Vì vậy không vẽ dữ liệu thô mà vẽ dữ liệu đã xử lý, tổng hợp; người xem phải tương tác (lọc, phóng to, chọn thời gian) và mỗi thao tác là một truy vấn lấy đúng phần dữ liệu cần.</li>
+<li><strong>Các kỹ thuật sử dụng.</strong> Aggregation và mức chi tiết (LOD): mỗi đêm dùng Spark tính sẵn doanh thu theo vùng → tỉnh → cửa hàng → ngành hàng; màn hình đầu chỉ có vùng, bấm vào mới mở cấp sâu hơn. Query-based: chọn “ngành sữa, tháng này, miền Trung” thì hệ thống mới truy vấn và chỉ vẽ phần đó. Pixel-oriented: bảng nhiệt 2 000 cửa hàng × 365 ngày, mỗi ô một màu theo doanh thu, thấy ngay cửa hàng sụt giảm. Clutter reduction: chỉ hiện 20 mặt hàng tăng hoặc giảm mạnh nhất thay vì hàng chục nghìn mã. GPU: render bảng nhiệt lớn và kéo thả mượt.</li>
+<li><strong>Nguyên tắc thiết kế (Tufte).</strong> Mỗi màn hình kể một câu chuyện rõ (“cửa hàng nào đang tụt doanh thu”), không dùng biểu đồ 3D, trục và thang màu trung thực (Lie Factor ≈ 1), bỏ trang trí thừa để tỉ lệ data-ink cao.</li>
+<li><strong>Hạn chế.</strong> Dữ liệu tổng hợp theo đêm nên không thấy diễn biến trong ngày; tính sẵn nhiều cấp tổng hợp tốn dung lượng; muốn xem đến từng hoá đơn thì phải truy vấn riêng.</li>
 </ol>
-<p class="tip">🎯 <strong>Ý ăn điểm:</strong> không vẽ dữ liệu thô · tương tác & query · giới hạn pixel/hiệu năng · kể ≥ 4 kỹ thuật [PDF tr.99].</p>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> Không vẽ dữ liệu thô · tương tác &amp; query · giới hạn pixel/hiệu năng · kể ≥ 4 kỹ thuật gắn với ví dụ.</p>
 </div>
 
 <div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Mạng đường bay với edge bundling <em>(slide Ch10 tr.69 có hình “Edge Bundling”, tr.70 là đồ thị trên bản đồ Mỹ trước/sau khi gom cạnh, trích Holten &amp; van Wijk, “Force-Directed Edge Bundling for Graph Visualization”; gọi là “mạng đường bay” là diễn giải của người soạn)</em></span>

@@ -206,39 +206,40 @@
 <!--exam-apps-->
 <h3>✍️ Bài làm mẫu – trình bày như khi đi thi</h3>
 <p>Mỗi bài trình bày đủ 5 ý: <strong>(1) bài toán</strong> → <strong>(2) dữ liệu &amp; vì sao là Big Data / mô hình hoá</strong> → <strong>(3) giải pháp từng bước, gọi đúng tên kỹ thuật</strong> → <strong>(4) vì sao hiệu quả (có con số, so với cách thông thường)</strong> → <strong>(5) hạn chế &amp; cách khắc phục</strong>. Dòng “🎯 Ý ăn điểm” là các ý giám khảo tìm khi chấm.</p>
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Xếp hạng bài báo trong mạng trích dẫn <em>(slide: citation networks; thầy sẽ hỏi ứng dụng PageRank [B6 07:03])</em></span>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 1 – Tóm tắt văn bản bằng cách xếp hạng câu (TextRank)</span>
 <p class="q"><strong>Đề:</strong> Nêu ứng dụng của PageRank ngoài máy tìm kiếm.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Có hàng chục triệu bài báo khoa học. Cần biết bài nào có ảnh hưởng nhất để xếp hạng và gợi ý đọc.</li>
-<li><strong>Mô hình đồ thị.</strong> Mỗi đỉnh là một bài báo. Có cạnh có hướng P → Q khi bài P trích dẫn bài Q. Mỗi bài chia đều độ quan trọng của mình cho các bài nó trích dẫn: r_Q = Σ_{P→Q} r_P / d_P, trong đó d_P là số bài mà P trích dẫn.</li>
-<li><strong>Tính toán.</strong> Lập ma trận M (stochastic theo cột) rồi lặp r ← β·M·r + (1 − β)/N với β ≈ 0,85, đến khi ‖r(t+1) − r(t)‖₁ &lt; ε. Phần teleport (1 − β) giải quyết dead end (bài không trích dẫn bài nào) và spider trap (nhóm bài chỉ trích dẫn lẫn nhau).</li>
-<li><strong>Vì sao tốt hơn đếm số trích dẫn.</strong> Đếm trích dẫn coi mọi trích dẫn như nhau. PageRank cho trích dẫn từ bài quan trọng giá trị cao hơn, nên khó bị “bơm” điểm bằng nhiều bài kém chất lượng trích dẫn lẫn nhau. Ma trận M thưa nên mỗi vòng lặp chỉ tốn thời gian tuyến tính theo số cạnh, chạy được trên MapReduce hoặc Spark.</li>
-<li><strong>Hạn chế.</strong> Bài mới chưa kịp được trích dẫn sẽ có điểm thấp. PageRank đo ảnh hưởng chung chứ không theo chủ đề; muốn theo chủ đề thì dùng topic-specific PageRank.</li>
+<li><strong>Bài toán.</strong> Một trang tin muốn tự động tóm tắt mỗi bài báo dài bằng 3 câu quan trọng nhất.</li>
+<li><strong>Mô hình đồ thị.</strong> Mỗi đỉnh là một câu trong bài. Nối hai câu bằng một cạnh nếu chúng có nhiều từ chung; cạnh coi là hai chiều, trọng số là độ giống nhau. Ý tưởng giống “liên kết là phiếu bầu”: một câu được nhiều câu khác “nhắc tới” nội dung thì quan trọng, và được câu quan trọng nhắc tới thì càng quan trọng.</li>
+<li><strong>Tính toán.</strong> Mỗi câu chia điểm của mình cho các câu kề theo tỉ lệ trọng số cạnh, tạo thành ma trận M stochastic theo cột. Lặp r ← β·M·r + (1 − β)/N với β ≈ 0,85 đến khi ‖r(t+1) − r(t)‖₁ &lt; ε. Phần teleport đảm bảo câu không giống câu nào (đỉnh cô lập) vẫn có điểm và thuật toán hội tụ. Chọn 3 câu có điểm cao nhất, giữ theo thứ tự xuất hiện trong bài.</li>
+<li><strong>Vì sao hiệu quả.</strong> Không cần dữ liệu huấn luyện hay nhãn tóm tắt mẫu, áp dụng được cho mọi chủ đề. Câu được chọn là câu “trung tâm”, mang nội dung mà nhiều câu khác cùng bàn tới. Đồ thị của một bài chỉ vài chục đỉnh nên tính rất nhanh; hàng triệu bài thì chạy song song từng bài trên Spark.</li>
+<li><strong>Hạn chế.</strong> Chỉ dựa vào từ chung nên không nhận ra hai câu cùng ý nhưng khác từ. Các câu được chọn có thể trùng ý nhau; cần loại câu quá giống câu đã chọn.</li>
 </ol>
-<p class="tip">🎯 <strong>Ý ăn điểm:</strong> nêu rõ đỉnh, cạnh, hướng cạnh · ý nghĩa điểm PageRank cao · vì sao cần teleport.</p>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> Nêu rõ đỉnh, cạnh · ý nghĩa điểm cao · công thức lặp và teleport · hạn chế.</p>
 </div>
 
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Tìm người có ảnh hưởng trên mạng xã hội <em>(slide: social networks)</em></span>
-<p class="q"><strong>Đề:</strong> Dùng PageRank tìm người có ảnh hưởng (KOL) trên mạng xã hội.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 2 – Tìm thư viện phần mềm quan trọng trong mạng phụ thuộc</span>
+<p class="q"><strong>Đề:</strong> Dùng PageRank tìm các thư viện phần mềm quan trọng nhất trong một kho mã nguồn mở.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Doanh nghiệp muốn chọn KOL (người có ảnh hưởng) để quảng bá sản phẩm.</li>
-<li><strong>Mô hình đồ thị.</strong> Mỗi đỉnh là một tài khoản. Có cạnh u → v khi u theo dõi v; xem như u “bỏ phiếu” cho v.</li>
-<li><strong>Cách làm.</strong> Chạy PageRank có teleport trên đồ thị này, xếp hạng tài khoản theo điểm giảm dần, sau đó lọc theo lĩnh vực của sản phẩm.</li>
-<li><strong>Vì sao hợp lý.</strong> Người được nhiều người có ảnh hưởng theo dõi sẽ có điểm cao. Người chỉ có nhiều follower ảo thì điểm không cao, vì follower ảo ít được ai theo dõi nên điểm thấp và đóng góp nhỏ. Tức là liên kết từ đỉnh quan trọng có giá trị hơn.</li>
-<li><strong>Hạn chế.</strong> Mạng có hàng tỷ cạnh nên vector r không vừa bộ nhớ, phải dùng block-stripe update. PageRank vẫn có thể bị thao túng bằng link farm.</li>
+<li><strong>Bài toán.</strong> Kho gói phần mềm mã nguồn mở có hàng triệu thư viện. Cần biết thư viện nào quan trọng nhất để ưu tiên rà soát bảo mật và tài trợ người bảo trì, vì một lỗi ở đó lan ra rất nhiều phần mềm.</li>
+<li><strong>Mô hình đồ thị.</strong> Mỗi đỉnh là một thư viện. Có cạnh A → B khi A phụ thuộc (dùng) B; xem như A “bỏ phiếu” cho B.</li>
+<li><strong>Cách làm.</strong> Chạy PageRank có teleport với β ≈ 0,85 trên đồ thị phụ thuộc rồi xếp hạng các thư viện theo điểm giảm dần. Thư viện không phụ thuộc ai (dead end, rất phổ biến ở các thư viện nền tảng) được xử lý bằng teleport.</li>
+<li><strong>Vì sao hợp lý.</strong> Đếm số thư viện phụ thuộc trực tiếp chưa đủ: một thư viện nhỏ được hai framework lớn dùng có thể quan trọng hơn thư viện được trăm dự án ít người dùng. PageRank cho phiếu từ thư viện quan trọng giá trị cao hơn, nên tìm ra cả những thư viện nền tảng nằm sâu bên dưới. Ma trận thưa nên mỗi vòng lặp tuyến tính theo số cạnh.</li>
+<li><strong>Hạn chế.</strong> Không tính số lượt tải hay mức độ sử dụng thực tế; thư viện mới chưa được ai phụ thuộc có điểm thấp; có thể bị thổi điểm bằng cách tạo nhiều gói giả phụ thuộc vào nhau.</li>
 </ol>
-<p class="tip">🎯 <strong>Ý ăn điểm:</strong> giải thích “link từ trang quan trọng có giá trị hơn”.</p>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> Đỉnh, cạnh, hướng cạnh đúng · vì sao “được thư viện quan trọng phụ thuộc” có giá trị hơn · dùng kết quả để làm gì.</p>
 </div>
 
-<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Nút quan trọng trong mạng truyền thông <em>(slide: communication networks)</em></span>
-<p class="q"><strong>Đề:</strong> Dùng PageRank tìm nút quan trọng trong mạng truyền thông.</p>
+<div class="callout app"><span class="ct">✍️ Bài làm mẫu 3 – Đánh giá uy tín người bán trên sàn thương mại điện tử</span>
+<p class="q"><strong>Đề:</strong> Dùng PageRank đánh giá mức uy tín của người bán trên sàn thương mại điện tử.</p>
 <ol class="steps">
-<li><strong>Bài toán.</strong> Nhà mạng muốn biết router hoặc trạm nào quan trọng nhất để ưu tiên bảo vệ và dự phòng.</li>
-<li><strong>Mô hình đồ thị.</strong> Mỗi đỉnh là một router hoặc trạm. Mỗi cạnh là một kết nối, có hướng theo chiều luồng lưu lượng.</li>
-<li><strong>Cách làm và ý nghĩa.</strong> Chạy PageRank trên đồ thị. Nút có PageRank cao là nút nhận nhiều luồng từ các nút quan trọng khác, tức là nút trung tâm. Nếu nút này hỏng thì ảnh hưởng lớn đến cả mạng, nên cần đầu tư dự phòng cho nó trước.</li>
-<li><strong>Hạn chế.</strong> PageRank cơ bản không tính băng thông hay trọng số cạnh nếu không mở rộng mô hình.</li>
+<li><strong>Bài toán.</strong> Sàn muốn xếp hạng uy tín người bán. Đếm số đánh giá 5 sao dễ bị gian lận bằng tài khoản ảo tự mua, tự khen.</li>
+<li><strong>Mô hình đồ thị.</strong> Mỗi đỉnh là một tài khoản (người mua hoặc người bán). Có cạnh u → v khi u mua hàng của v và đánh giá tốt; trọng số theo số đơn đã hoàn tất.</li>
+<li><strong>Cách làm.</strong> Chạy PageRank có teleport; để chống tài khoản ảo hiệu quả hơn, cho teleport chỉ quay về một tập tài khoản đáng tin (đã xác minh, mua lâu năm), giống topic-specific PageRank. Xếp hạng người bán theo điểm nhận được.</li>
+<li><strong>Vì sao hợp lý.</strong> Đánh giá từ tài khoản uy tín mang nhiều điểm hơn. Một cụm tài khoản ảo chỉ đánh giá lẫn nhau thì teleport không bao giờ nhảy vào cụm và gần như không có cạnh từ tài khoản thật đi vào, nên điểm của cả cụm gần bằng 0; người bán dựa vào đánh giá ảo không lên hạng được.</li>
+<li><strong>Hạn chế.</strong> Người bán mới chưa có đơn hàng bị điểm thấp, cần cơ chế hỗ trợ riêng. Kẻ gian có thể dùng tài khoản thật bị thuê để đánh giá. Đồ thị lớn hàng trăm triệu cạnh nên phải tính phân tán, theo khối.</li>
 </ol>
-<p class="tip">🎯 <strong>Ý ăn điểm:</strong> ánh xạ đúng đỉnh/cạnh và nói được kết quả dùng để làm gì.</p>
+<p class="tip">🎯 <strong>Ý ăn điểm:</strong> Ánh xạ đúng đỉnh/cạnh/trọng số · vì sao chống được đánh giá ảo · dùng kết quả để làm gì · hạn chế.</p>
 </div>
 <!--/exam-apps-->
 </section><!--/apps-->

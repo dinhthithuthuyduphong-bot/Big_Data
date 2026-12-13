@@ -104,7 +104,7 @@
 <dt>Data → Information → Knowledge → Value <span class="r">[C1 §1]</span></dt><dd>Phải phân tích mới ra giá trị: “data alone is silent” (ví dụ kẹo mút).</dd>
 <dt>3 góc nhìn · chuỗi giá trị <span class="r">[C1 §3, §4]</span></dt><dd>Triết học · kinh doanh · kỹ thuật (“thu hết, hỏi sau”). Generation → Acquisition → Storage → Analysis.</dd>
 <dt>Bottleneck, mang tính toán đến dữ liệu <span class="r">[C1 §5]</span></dt><dd>Nút thắt là I/O đĩa: 10¹⁰ trang × 20 KB = 200 TB; HDD 150 MB/s ⇒ ~15 ngày; 1000 máy ⇒ ~22 phút ⇒ scale-out.</dd>
-<dt><span class="s">★</span> Câu ứng dụng <span class="r">[C1 §6]</span></dt><dd>Chắc chắn có [B1 10:50]. Dùng khung 🧩 (mặt 2). Ví dụ: ICU, Personalized Learning, Smart City.</dd>
+<dt><span class="s">★</span> Câu ứng dụng <span class="r">[C1 §6]</span></dt><dd>Chắc chắn có [B1 10:50]. Dùng khung 🧩 (mặt 2). Ví dụ: bảo trì động cơ máy bay, sinh viên nguy cơ bỏ học, Smart City.</dd>
 </dl>
 
 </div>
@@ -197,7 +197,7 @@
 <dt><span class="s">★</span> Dead end / Spider trap <span class="r">[C6 §4]</span></dt><dd>Dead end: không out-link ⇒ điểm “rò” (tổng &lt; 1). Spider trap: nhóm chỉ trỏ vào nhau ⇒ hút hết điểm (ví dụ y,a,m với m→m ⇒ (0,0,1)).</dd>
 <dt>Teleport, Google matrix <span class="r">[C6 §5]</span></dt><dd><mark><code>A = βM + (1−β)·(1/N)·𝟙𝟙ᵀ</code></mark>, β = 0,8–0,9. Dead end: cột → 1/N. Trang không in-link: r = (1−β)/N.</dd>
 <dt>Web thật <span class="r">[C6 §6]</span></dt><dd>r′ = βMr; S = Σr′; cộng (1−S)/N. M thưa: lưu (nguồn, bậc, đích). I/O mỗi vòng (basic / block-based / block-stripe) [§6.3].</dd>
-<dt><span class="s">★</span> Ứng dụng <span class="r">[C6 §8]</span></dt><dd>Mạng trích dẫn (bài báo → bài được trích dẫn), mạng xã hội (người có ảnh hưởng), mạng truyền thông. Nêu rõ đỉnh / cạnh / hướng / ý nghĩa điểm cao.</dd>
+<dt><span class="s">★</span> Ứng dụng <span class="r">[C6 §8]</span></dt><dd>Xếp hạng câu để tóm tắt, thư viện phần mềm (A dùng B ⇒ A → B), uy tín người bán. Nêu rõ đỉnh / cạnh / hướng / ý nghĩa điểm cao.</dd>
 <dt class="rx">▶ Quy trình tính PageRank</dt><dd class="rx">① Lập M: cột = nguồn, M<sub>ij</sub> = 1/d<sub>j</sub> ② Tìm dead end (cột 0 → 1/N) và spider trap ③ A = βM + (1−β)/N ④ Lặp r = Ar từ 1/N đến ‖Δr‖₁ &lt; ε (đồ thị nhỏ: giải hệ + Σr = 1) ⑤ Không vừa RAM → block-stripe.</dd>
 </dl>
 
@@ -237,7 +237,7 @@
 <dt>Push <span class="r">[C9 §4]</span></dt><dd>r<sub>u</sub> += (1−β)q<sub>u</sub>; q<sub>u</sub> ← ½βq<sub>u</sub>; hàng xóm q<sub>v</sub> += ½βq<sub>u</sub>/d<sub>u</sub>; chỉ push khi q<sub>u</sub>/d<sub>u</sub> ≥ ε.</dd>
 <dt>Modularity <span class="r">[C9 §5]</span></dt><dd><code>Q = Σ<sub>s</sub> [e<sub>s</sub>/m − (vol(s)/2m)²]</code>; 0,3–0,7 = cộng đồng rõ; một nhóm duy nhất ⇒ Q = 0.</dd>
 <dt>k-NN graph, NN-Descent <span class="r">[C9 §6]</span></dt><dd>B* = B ∪ R (reverse); ứng viên = láng giềng của B*.</dd>
-<dt class="rx">▶ Tìm cụm quanh 1 đỉnh</dt><dd class="rx">① Chọn seed ② PPR xấp xỉ bằng push (ε, β) ③ Sắp đỉnh theo r/d giảm dần ④ Sweep: tính φ từng tập tiền tố ⑤ Lấy φ nhỏ nhất. Ứng dụng [§7]: vòng bạn bè, nhóm gian lận quanh seed. Đánh giá cả phân hoạch → modularity Q.</dd>
+<dt class="rx">▶ Tìm cụm quanh 1 đỉnh</dt><dd class="rx">① Chọn seed ② PPR xấp xỉ bằng push (ε, β) ③ Sắp đỉnh theo r/d giảm dần ④ Sweep: tính φ từng tập tiền tố ⑤ Lấy φ nhỏ nhất. Ứng dụng [§7]: nhóm thuê bao quanh 1 thuê bao, nhóm tài khoản ảo. Đánh giá cả phân hoạch → modularity Q.</dd>
 </dl>
 
 </div>
